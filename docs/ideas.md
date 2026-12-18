@@ -79,6 +79,17 @@ it only if they ask to be named ([166](decisions.md#d166)).
   the rest from outside the site (§ Beyond the site); this would be an optional feature of the
   site itself.
 
+  How it might work (Robin, 18 December 2026; ideas, not decisions): many words match more than one
+  article, so a click alone cannot find the right one. Tagging the Norwegian text with each word's
+  word class would send most clicks to the right article, or to a short list. Only the words that
+  need it are tagged: not a word that is already a link, and not one whose form matches a single
+  article. A run of words that is a set phrase ("gjøre narr av") links to the set phrase. A tagger
+  does the bulk; its error rate is measured on reviewed samples, and AI agents tag what a tool gets
+  wrong and pick the article where two of the same word class remain, since the context decides.
+  The words stay plain text, with an underline in their own colour on a pointer over them, so the
+  page is not busy; whether it is on by default or only in the For learners preset is open. The
+  definitions first, then perhaps the example sentences; English words are not made clickable.
+
 **Not taken:** a cloud of random words at the reader's CEFR level on the front page.
 
 ## Pictures on noun articles, from Wikimedia (for later)

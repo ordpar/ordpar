@@ -126,6 +126,8 @@ out.none = { head: x.head, now: classesNow(),
   get: ['nestminis', 'levels', 'phraseorder', 'audio'].map(k => x.sh.getSetting(k)),
   stored: x.stored };
 globalThis.window = globalThis; globalThis.ordparRead = k => localStorage.getItem(k);
+// mini.js listens on the window: bun's global has addEventListener, node's has not (GitHub's run uses node)
+if (typeof globalThis.addEventListener !== 'function') globalThis.addEventListener = () => {};
 (0, eval)(MINI_SRC);
 out.none.mini = globalThis.ordparMinis.nestMode();
 const S = settingsJs();
