@@ -5,11 +5,38 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "i alle tilfeller",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 25550,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 30442,
+          "lemma": "i alle fall",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 30514,
+          "lemma": "iallfall",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -46,20 +73,18 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "i hvert fall",
    "hgno": 0,
    "id": 1145770,
    "is_standard": true,
    "lemma": "i hvert fall",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2019-01-01",
@@ -78,9 +103,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2022-02-11 16:25:55"
+ "submitted": "2026-06-16 10:26:10"
 }

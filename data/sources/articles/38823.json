@@ -1,0 +1,229 @@
+{
+ "article_id": 38823,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "$: som uttrykker $",
+        "items": [
+         {
+          "id": "i_spraakv",
+          "type_": "entity"
+         },
+         {
+          "article_id": 38883,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 45610,
+            "lemma": "modus",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "article": {
+         "article_id": 117423,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "verb ($) som står til et annet verb og uttrykker modus",
+              "items": [
+               {
+                "text": "burde, kunne, monne, måtte, skulle, tore, ville",
+                "type_": "usage"
+               }
+              ],
+              "type_": "explanation"
+             }
+            ],
+            "id": 2,
+            "type_": "definition"
+           }
+          ],
+          "pronunciation": []
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1143432,
+           "lemma": "modale hjelpeverb",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 117423,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "modale hjelpeverb"
+        ],
+        "type_": "sub_article"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "i $: som gjelder $",
+        "items": [
+         {
+          "id": "mus",
+          "type_": "entity"
+         },
+         {
+          "article_id": 29358,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 34687,
+            "lemma": "kirketoneart",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "kirketoneartene"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $",
+    "items": [
+     {
+      "id": "m.lat.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "modalis",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "jamfør $",
+    "items": [
+     {
+      "article_id": 38883,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 45610,
+        "lemma": "modus",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "modal",
+   "hgno": 0,
+   "id": 45548,
+   "inflection_class": "a1",
+   "lemma": "modal",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "modal"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "modale"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "modale"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "modalt"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 441,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-12-08 16:20:48",
+ "suggest": [
+  "modal"
+ ]
+}

@@ -5,26 +5,16 @@
    {
     "elements": [
      {
-      "content": "drap som har uaktsomhet som årsak",
-      "items": [],
-      "type_": "explanation"
-     },
-     {
-      "content": "drap som ikke er planlagt",
-      "items": [],
-      "type_": "explanation"
-     },
-     {
-      "content": "til forskjell fra $",
+      "attest": [],
+      "content": "drap som har $ som årsak",
       "items": [
        {
-        "article_id": 102033,
-        "definition_id": null,
+        "article_id": 63577,
         "lemmas": [
          {
           "hgno": 0,
-          "id": 1143716,
-          "lemma": "forsettlig drap",
+          "id": 72766,
+          "lemma": "uaktsomhet",
           "type_": "lemma"
          }
         ],
@@ -34,13 +24,35 @@
       "type_": "explanation"
      },
      {
-      "content": "Se: $",
+      "attest": [],
+      "content": "drap som ikke er planlagt",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "til forskjell fra $ og $",
       "items": [
        {
-        "article_id": 63576,
+        "article_id": 102033,
         "lemmas": [
          {
-          "lemma": "uaktsom"
+          "hgno": 0,
+          "id": 1143716,
+          "lemma": "forsettlig drap",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 104291,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1145014,
+          "lemma": "overlagt drap",
+          "type_": "lemma"
          }
         ],
         "type_": "article_ref"

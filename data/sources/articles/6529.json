@@ -7,16 +7,18 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "avsperring av fiendtlig havn $ kyst",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -34,25 +36,27 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "hindring av forbindelse",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 22190,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -68,21 +72,25 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "avsperring av en arbeidsplass som kampmiddel i en arbeidskonflikt",
         "items": [],
         "type_": "explanation"
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -92,20 +100,20 @@
     "items": [
      {
       "id": "ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "fra $",
     "items": [
      {
       "id": "it.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
   ],
   "pronunciation": [
@@ -122,6 +130,7 @@
    "hgno": 0,
    "id": 7693,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "blokade",
    "paradigm_info": [
     {
@@ -169,8 +178,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-01-25 13:53:39",
- "suggest": [
-  "blokade"
- ]
+ "submitted": "2026-11-11 12:40:45"
 }

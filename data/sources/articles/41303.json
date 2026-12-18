@@ -5,62 +5,149 @@
    {
     "elements": [
      {
-      "content": "person som har slått seg ned på et hittil ubebygd sted og bygd hus",
-      "items": [],
-      "type_": "explanation"
-     },
-     {
-      "content": "$, $",
-      "items": [
+      "elements": [
        {
-        "article_id": 8161,
-        "definition_id": null,
-        "lemmas": [
-         {
-          "hgno": 0,
-          "id": 9713,
-          "lemma": "bureiser",
-          "type_": "lemma"
-         }
-        ],
-        "type_": "article_ref"
+        "attest": [],
+        "content": "person som rydder og etablerer gårdsbruk eller annen bolig på en ubebygd tomt",
+        "items": [],
+        "type_": "explanation"
        },
        {
-        "article_id": 45004,
-        "definition_id": 4,
-        "definition_order": 0,
-        "lemmas": [
+        "attest": [],
+        "content": "$, $",
+        "items": [
          {
-          "hgno": 0,
-          "id": 51971,
-          "lemma": "pioner",
-          "type_": "lemma"
+          "article_id": 8161,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 9713,
+            "lemma": "bureiser",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 45004,
+          "definition_id": 4,
+          "definition_order": 0,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 51971,
+            "lemma": "pioner",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
-        "type_": "article_ref"
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "nybyggerne i Østerdalen var ofte arbeidsomme einstøinger",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
-      "type_": "explanation"
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "norske $ i Amerika",
-       "items": [
-        {
-         "items": [],
-         "text": "nybyggere",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
+      "elements": [
+       {
+        "attest": [],
+        "content": "$ som bosetter seg et sted som hovedsakelig eller opprinnelig er bebodd av en annen folkegruppe",
+        "items": [
+         {
+          "article_id": 41303,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 48286,
+            "lemma": "nybygger",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 100407,
+          "definition_id": 3,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 158987,
+            "lemma": "bosetter",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 158923,
+            "lemma": "busetter",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "norske $ i Amerika",
+         "items": [
+          {
+           "text": "nybyggere",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "urbefolkningen ble fortrengt av nybyggere",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
-    "id": 2,
+    "id": 1,
     "sub_definition": false,
     "type_": "definition"
    }
@@ -73,7 +160,9 @@
    "id": 48286,
    "inflection_class": "m2",
    "initial_lexeme": "ny",
+   "is_standard": true,
    "lemma": "nybygger",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -120,8 +209,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2023-02-16 13:10:40",
- "suggest": [
-  "nybygger"
- ]
+ "submitted": "2026-09-16 06:28:31"
 }

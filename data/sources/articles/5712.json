@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 4942,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -26,6 +26,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -43,21 +44,23 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "følesesmessig preget",
+        "attest": [],
+        "content": "følelsesmessig preget",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 20894,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -76,7 +79,6 @@
          },
          {
           "article_id": 115829,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -91,6 +93,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -108,10 +111,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -121,7 +126,6 @@
     "items": [
      {
       "article_id": 5703,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -150,65 +154,9 @@
    "hgno": 0,
    "id": 6700,
    "inflection_class": "a4",
+   "is_standard": true,
    "lemma": "beveget",
    "paradigm_info": [
-    {
-     "from": "2014-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Pos",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "beveget"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Plur"
-       ],
-       "word_form": "bevegete"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Def",
-        "Sing"
-       ],
-       "word_form": "bevegete"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Neuter",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "beveget"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      }
-     ],
-     "inflection_group": "ADJ_regular",
-     "paradigm_id": 452,
-     "standardisation": "STANDARD",
-     "tags": [
-      "ADJ"
-     ],
-     "to": null
-    },
     {
      "from": "2014-01-01",
      "inflection": [
@@ -265,13 +213,67 @@
       "ADJ"
      ],
      "to": null
+    },
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "beveget"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "bevegete"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "bevegete"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "beveget"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2021-02-03 14:30:48",
- "suggest": [
-  "beveget"
- ]
+ "submitted": "2026-11-17 07:32:15"
 }

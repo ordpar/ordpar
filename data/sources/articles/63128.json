@@ -7,17 +7,30 @@
      {
       "elements": [
        {
-        "content": "føle uvisshet, være rådvill",
+        "attest": [],
+        "content": "være usikker på om noe er rett, sant, godt $",
+        "items": [
+         {
+          "id": "e_l",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "være i tvil, være usikker",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "$ på noe",
+         "content": "$ på opplysningene",
          "items": [
           {
            "text": "tvile",
@@ -26,30 +39,67 @@
          ]
         },
         "type_": "example"
-       }
-      ],
-      "id": 3,
-      "type_": "definition"
-     },
-     {
-      "elements": [
-       {
-        "content": "i $:",
-        "items": [
-         {
-          "id": "pr_pt",
-          "type_": "grammar"
-         }
-        ],
-        "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "stille seg $ til noe",
+         "content": "han tvilte ikke på historien",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hun tviler på alt som blir sagt",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt som adjektiv: $, usikker",
+        "items": [
+         {
+          "article_id": 52690,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 60773,
+            "lemma": "skeptisk",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "stille seg $ til forslaget",
          "items": [
           {
            "text": "tvilende",
@@ -58,17 +108,30 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "en tvilende mine",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -76,7 +139,9 @@
    "hgno": 0,
    "id": 72235,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "tvile",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -198,8 +263,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26",
- "suggest": [
-  "tvile"
- ]
+ "submitted": "2024-11-04 12:55:33"
 }

@@ -1,0 +1,105 @@
+{
+ "article_id": 124677,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er oppnevnt av universitetet til å opptre som kritiker av doktoravhandling ved en $",
+      "items": [
+       {
+        "article_id": 10542,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12334,
+          "lemma": "doktordisputas",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 42588,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 49775,
+          "lemma": "opponere",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "Se: $",
+      "items": [
+       {
+        "article_id": 42587,
+        "lemmas": [
+         {
+          "lemma": "opponent"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "opponent ex officio",
+   "hgno": 0,
+   "id": 2009499,
+   "lemma": "opponent ex officio",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2022-10-04",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "opponent ex officio"
+      }
+     ],
+     "inflection_group": "EXPR",
+     "paradigm_id": 2470,
+     "standardisation": "REGISTERED",
+     "tags": [
+      "EXPR"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2022-10-04 13:39:22",
+ "suggest": [
+  "opponent ex officio"
+ ]
+}

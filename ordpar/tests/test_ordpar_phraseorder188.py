@@ -2,15 +2,17 @@
 """Site decisions 188 (2026-11-16): the set phrases ordered by CEFR level, the static half and the
 rendered pages.
 
-* **The setting** `phraseorder` = alpha (the default) | level, in the Article section's Language
+* **The setting** `phraseorder` = level (the default since site decisions 226, 2026-12-17, listed
+  first) | alpha (the default until then), in the Article section's Language
   subsection right after the level box's setting (`levels`); its words (the label, the two choices,
   a hint that says what each does, that a level keeps its phrases alphabetical and that in a
   translated article the untranslated phrases still come last); shown only while `levels` is on
   (`settings.js` `shown`); stored, exported, read from the address and reset like the rest
   (`CLASS_KEYS`, `personal.js`, `head.settings_table`); the head script's and the shell's class
   `ordpar-phraseorder-level`.
-* **The presets**: For learners names `phraseorder` level; no other preset names it, so each gives
-  the default, alpha; For learners' "?" line names the order.
+* **The presets**: For learners names `phraseorder` level, Plain alpha (site decisions 227); no
+  other preset names it, so each gives the default, level since 226; For learners' "?" line names
+  the order.
 * **The renderer** (`article._expr_html`, `fragment`): each embedded set phrase with a level carries
   it on its block (`<div class="ordbok-expr" data-level="B1">`), and a set-phrase section with any
   levelled block carries `ordpar-exprs`; with no levels (the deck's call), or none of its phrases
@@ -30,11 +32,18 @@ rendered pages.
 * **Help**: a sentence on the order in "Practising your Norwegian: For learners" and in "CEFR
   levels"; both marked in the file's opening comment as drafts (site decisions 188).
 * **Rendered pages** (through `build_site.Builder` on the real mirror; skipped without it): *hus*
-  (24627) and *ete* (13208, with untranslated set phrases), each block's level the level of its
-  term's box and of `ordpar/levels.tsv`; the same pages built without levels as before.
+  (24627) and *oktav* (41924, with untranslated set phrases), each block's level the level of its
+  term's box and of `ordpar/levels.tsv`; the same pages built without levels as before. *oktav*
+  since 2026-12-09, when every set phrase of *ete* (13208), the page until then, was translated: it
+  then had both translated (three) and untranslated (four) set phrases. Since the library of
+  2026-12-11 no translated page has an untranslated set phrase, so the four are made untranslated
+  for the test (`fixturepages`: their library rows withheld, so each is drawn exactly as a set
+  phrase no batch has reached): *tostrøken*, *trestrøken*, *firstrøken* and *femstrøken oktav*,
+  the four with no library row on 2026-12-09.
 
 `ORDPAR_TEST_ROOT` names another copy of the repository (`git archive HEAD ordpar` unpacked over a
-checkout) to show it failing on the version before the change. Stdlib unittest.
+checkout) to show it failing on the version before the change (not re-checked since *oktav*'s set
+phrases were withheld for the test, 2026-12-17). Stdlib unittest.
 """
 import json
 import os
@@ -57,8 +66,9 @@ SITE = os.path.join(ORDPAR, "site")
 PREFIX = ":where(html.ordpar-levels-on.ordpar-phraseorder-level)"
 #: a section's own blocks and its untranslated group's, never a block deeper down (a small article's)
 BLOCK = ":is(.ordpar-exprs,.ordpar-exprs>.ordpar-untr)>.ordbok-expr"
-WORDS = {"settings.phraseorder": "Order of the set phrases",
-         "settings.phraseorder.alpha": "Alphabetical, as in Bokmålsordboka",
+#: the words since site decisions 208, which widened the setting to the search's results
+WORDS = {"settings.phraseorder": "Order of set phrases and search results",
+         "settings.phraseorder.alpha": "Same order as ordbokene.no",
          "settings.phraseorder.level": "By CEFR level, A1 first"}
 
 
@@ -74,8 +84,9 @@ def _strings():
 class TheSetting(unittest.TestCase):
     js = _read(SITE, "shell.js")
 
-    def test_a_right_below_the_level_box_alpha_first(self):
-        self.assertIn("{ key: 'phraseorder', values: ['alpha', 'level'], def: 'alpha', section: 'article', "
+    def test_a_right_below_the_level_box_level_first(self):
+        # site decisions 226: by level the default, listed first (107)
+        self.assertIn("{ key: 'phraseorder', values: ['level', 'alpha'], def: 'level', section: 'article', "
                       "sub: 'language' }", self.js)
         order = re.findall(r"\{ key: '(\w+)'", self.js)
         self.assertEqual(order[order.index("levels") + 1], "phraseorder")
@@ -85,7 +96,7 @@ class TheSetting(unittest.TestCase):
         for k, v in WORDS.items():
             self.assertEqual(s.get(k), v, k)
         hint = s.get("settings.phraseorder.hint") or ""
-        for w in ("Alphabetical", "By CEFR level", "A1", "within", "alphabetical", "untranslated",
+        for w in ("Same order as ordbokene.no", "By CEFR level", "A1", "within", "alphabetical", "untranslated",
                   "CEFR level after the headword"):
             self.assertIn(w, hint)
 
@@ -98,8 +109,9 @@ class TheSetting(unittest.TestCase):
         self.assertIn("cl.toggle('ordpar-phraseorder-level', getSetting('phraseorder') === 'level');", self.js)
         self.assertIn("'phraseorder'", re.search(r"var SETTING_KEYS = \[([^\]]*)\]",
                                                  _read(SITE, "personal.js")).group(1))
-        self.assertIn(("phraseorder", ["alpha", "level"]), head.settings_table())
-        self.assertIn("s.getItem('phraseorder')==='level'&&c.add('ordpar-phraseorder-level');", head.THEME_JS)
+        self.assertIn(("phraseorder", ["level", "alpha"]), head.settings_table())
+        # site decisions 226: the default's class, unless alpha is stored
+        self.assertIn("s.getItem('phraseorder')!=='alpha'&&c.add('ordpar-phraseorder-level');", head.THEME_JS)
         # before the first paint: in the head script, after the level box's class
         self.assertLess(head.THEME_JS.index("ordpar-levels-on"), head.THEME_JS.index("ordpar-phraseorder-level"))
 
@@ -110,13 +122,14 @@ class ThePresets(unittest.TestCase):
         p = {x["id"]: x["values"] for x in L._presets()}
         self.assertEqual(p["learners"].get("phraseorder"), "level")
         self.assertEqual(p["learners"].get("levels"), "on")
+        self.assertEqual(p["plain"].get("phraseorder"), "alpha")     # site decisions 227
         for pid in ("default", "english", "concise"):
-            self.assertNotIn("phraseorder", p[pid], pid)     # each gives the default, alpha
+            self.assertNotIn("phraseorder", p[pid], pid)     # each gives the default, level since 226
 
     def test_b_its_line_names_the_order(self):
         note = _strings()["settings.presets.learners.note"]
         self.assertIn("CEFR level", note)
-        self.assertIn("set phrases ordered by level", note)
+        self.assertIn("set phrases and the search results ordered by level", note)   # site decisions 208
 
 
 EX = {1: {"id": 1, "lemmas": [{"form": "ha det"}], "pos_en": "fixed expression",
@@ -309,9 +322,9 @@ class Help(unittest.TestCase):
         _t, body = about.help_page()
         learners = re.search(r"<strong>Practising your Norwegian: For learners\.</strong>(.*?)</p>", body, re.S)
         self.assertIsNotNone(learners)
-        self.assertIn("<em>Order of the set phrases</em>", learners.group(1))
+        self.assertIn("<em>Order of set phrases and search results</em>", learners.group(1))   # 208
         cefr = re.search(r'<h2 id="cefr-levels">CEFR levels</h2>(.*?)(?:<h2|$)', body, re.S).group(1)
-        self.assertIn("<em>Order of the set phrases</em>", cefr)
+        self.assertIn("<em>Order of set phrases and search results</em>", cefr)   # site decisions 208
         self.assertIn("A1 first", cefr)
         comment = _read(ORDPAR, "help.md").split("-->", 1)[0]
         self.assertIn("site decisions 188", comment)
@@ -320,16 +333,21 @@ class Help(unittest.TestCase):
 
 # ---- rendered pages --------------------------------------------------------------------------
 
+#: *oktav*'s set phrases with no library row on 2026-12-09, withheld for the rendered pages
+#: (`fixturepages`): *tostrøken*, *trestrøken*, *firstrøken* and *femstrøken oktav*
+OKTAV_UNTRANSLATED = (105885, 105927, 101854, 101785)
+
+
 @unittest.skipUnless(L.mirror_path(), "no mirror (ordpar/local-paths.json `mirror`)")
 class RenderedPages(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        b = L.builder(True)
+        b = L.builder(True, OKTAV_UNTRANSLATED)
         cls.lv = b.levels
-        cls.pages = {aid: b.page(aid)["html"] for aid in (24627, 13208)}
-        bare = L.builder(False)
-        cls.bare = {aid: bare.page(aid)["html"] for aid in (24627, 13208)}
+        cls.pages = {aid: L.render(b, aid) for aid in (24627, 41924)}
+        bare = L.builder(False, OKTAV_UNTRANSLATED)
+        cls.bare = {aid: L.render(bare, aid) for aid in (24627, 41924)}
 
     def test_a_each_block_its_terms_level(self):
         for aid, html in self.pages.items():
@@ -343,12 +361,13 @@ class RenderedPages(unittest.TestCase):
 
     def test_b_the_order_the_sheet_will_draw(self):
         # the page's order is alphabetical within each group; what level order makes of it
-        b = L.builder(True)
-        root, lib = b.store.page_library(13208)
+        # oktav's four untranslated set phrases are withheld for the test (OKTAV_UNTRANSLATED)
+        b = L.builder(True, OKTAV_UNTRANSLATED)
+        root, lib = b.store.page_library(41924)   # *ete* (13208) until 2026-12-09
         order = [e for e in article.g._expr_order(root["exprs"], lib) if lib.get(e) is not None]
-        untr = set(b.untranslated_on_translated.get(13208) or [])
+        untr = set(b.untranslated_on_translated.get(41924) or [])
         self.assertTrue(untr and len(untr) < len(order))
-        shown = re.findall(r'<div class="ordbok-expr" data-level="(\w+)">', self.pages[13208])
+        shown = re.findall(r'<div class="ordbok-expr" data-level="(\w+)">', self.pages[41924])
         want = [self.lv[e] for e in order if e not in untr] + [self.lv[e] for e in order if e in untr]
         self.assertEqual(shown, want)
 

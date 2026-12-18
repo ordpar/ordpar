@@ -1,0 +1,140 @@
+{
+ "article_id": 68022,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "fra et sted i vest",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "båten kom $ øyene",
+         "items": [
+          {
+           "text": "vestafra",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt $: fra vest mot øst",
+        "items": [
+         {
+          "id": "s_adv",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det blåser $",
+         "items": [
+          {
+           "text": "vestafra",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "fra",
+   "hgno": 0,
+   "id": 78540,
+   "initial_lexeme": "vesta",
+   "lemma": "vestafra",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "vestafra"
+      }
+     ],
+     "inflection_group": "ADP",
+     "paradigm_id": 556,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADP"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "fra",
+   "hgno": 0,
+   "id": 78565,
+   "initial_lexeme": "vesten",
+   "lemma": "vestenfra",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "vestenfra"
+      }
+     ],
+     "inflection_group": "ADP",
+     "paradigm_id": 556,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADP"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-12-04 12:55:00",
+ "suggest": [
+  "vestafra",
+  "vestenfra"
+ ]
+}

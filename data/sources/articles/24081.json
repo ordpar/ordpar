@@ -1,0 +1,171 @@
+{
+ "article_id": 24081,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "$: $ som ble utkjempet på en holme $ et avgrenset område",
+        "items": [
+         {
+          "id": "o_norr_forh",
+          "type_": "domain"
+         },
+         {
+          "article_id": 63079,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72179,
+            "lemma": "tvekamp",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "id": "el",
+          "type_": "relation"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 5,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "$: $",
+        "items": [
+         {
+          "id": "overf",
+          "type_": "rhetoric"
+         },
+         {
+          "article_id": 11090,
+          "definition_id": 4,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 12929,
+            "lemma": "duell",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "partilederne møttes til $ på tv i går",
+         "items": [
+          {
+           "text": "holmgang",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 6,
+      "type_": "definition"
+     }
+    ],
+    "id": 4,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $ $",
+    "items": [
+     {
+      "id": "norr.",
+      "type_": "language"
+     },
+     {
+      "text": "holmganga",
+      "type_": "usage"
+     },
+     {
+      "id": "f",
+      "type_": "grammar"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "gang",
+   "hgno": 0,
+   "id": 28417,
+   "inflection_class": "m1",
+   "initial_lexeme": "holm",
+   "lemma": "holmgang",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "holmgang"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "holmgangen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "holmganger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "holmgangene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-09-27 13:44:35",
+ "suggest": [
+  "holmgang"
+ ]
+}

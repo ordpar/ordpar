@@ -26,12 +26,16 @@ in number order, then the rest in number order); then the exceptions file
 * **The built site** (`ordpar/out/`, skipped when absent or built without `--freq`): *var*
   starts with *være* II; the six faults the first build's spelling count made are right
   (`KNOWN`: *helt* → *hel*, *varer* → not *var* I, *satte* → *sette*, *mener* → *mene*,
-  *varen* → *vare* I through the exceptions file); *bomber* → the noun *bombe* I, its word's
-  list order (translated first; the verb *bombe* II is not); *varer* → *vare* III, IV, I, then *var*
+  *varen* → *vare* I through the exceptions file); *bomber* → the verb *bombe* II, its word's
+  list order (both translated since 2026-11-27, so the verb first; until then the noun *bombe* I,
+  the verb untranslated); *varer* → *vare* III, IV, I, then *var*
   I (Robin, 2026-10-27); *været* → *vær* II, III (its word lifted), then *være* III; the agent-noun
-  loan is gone (*heller* → *gjerne*, *timer* → *time* I); a tie keeps the results' order
-  (*forer*: *fôre* II and III, one figure, II first); *etterspurte* lists the untranslated verb
-  before the translated adjective; every line of the exceptions file names a real inflected
+  loan is gone (*heller* → *gjerne*, *drømmer* → *drøm*; *timer* → *time* I until 2026-12-09, when
+  *time* II was translated: one word with *time* I, its verb now first by the list view's order); a
+  tie keeps the results' order (*forer*: *fôre* II and III, one figure, II first); *tølene* lists
+  the untranslated noun *tøle* before the translated noun *tøler* (until 2026-12-17 an untranslated
+  verb before a translated adjective: *etterspurte* until 2026-12-09, *tørrlagte* until 2026-12-11,
+  *gruslagte* until 2026-12-15 and *avkokte*, each when its verb was translated); every line of the exceptions file names a real inflected
   form and articles under it, and those ids' words lead the built rows; the word page `/bm-en/var/`
   draws *var*'s rows in the index's order.
 
@@ -53,6 +57,9 @@ SITE = os.path.join(ORDPAR, "site")
 sys.path.insert(0, ORDPAR)
 
 import build_index as B  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402
+import examplepins  # noqa: E402  (the untranslated example still untranslated)
 
 INDEX = os.environ.get("ORDPAR_TEST_INDEX") or os.path.join(ORDPAR, "out", "index")
 PAGES = os.environ.get("ORDPAR_TEST_PAGES") or os.path.join(ORDPAR, "out", "bm-en")
@@ -63,7 +70,9 @@ VAERE, VADE = 69211, 66098
 KNOWN = {"helt": (22945, 22968),      # hel, heil II, not hele VI
          "satte": (51169, 50239),     # sette, not satt
          "mener": (37860, 37856),     # mene, meine, not men II
-         "bomber": (6920, 6921),      # the noun bombe I: one word, the list view's order (translated first)
+         "bomber": (6921, 6920),      # the verb bombe II: one word, the list view's order (both
+                                      # translated since 2026-11-27, so the verb first; until then
+                                      # the noun bombe I, the verb untranslated)
          "varen": (66635, 66620)}     # vare I, not var I (the exceptions file)
 #: *varer*: the fault was *var* I first; the word *vare* now leads in the list view's order,
 #: III, IV, I, then *var* I (the order as ruled, decisions 143)
@@ -72,12 +81,20 @@ VARER = [66637, 66638, 66635, 66620]
 #: *været*: the exception names *vær* III; its word is lifted whole, *vær* II first
 VAERET = [69202, 69203, 69212]
 #: the agent-noun loan of `article_freq` (the measurement's doubt 3), not read by E2
+#: (*drømmer* since 2026-12-09: the verb *drømme* leads by `article_freq`, the noun *drøm* by E2;
+#: *timer*, *time* I not *time, taime* II, until then, when *time* II was translated: the two are
+#: one word, so E2 no longer orders them and the list view's order puts the verb first)
 AGENT = {"heller": (19935, 23013),    # gjerne, not helle II
-         "timer": (61018, 61019)}     # time I, not time, taime II
+         "drømmer": (11025, 11026)}   # drøm, not drømme
 #: a tie in the build: *fôre, fore* II and III have the same E2 figure, so the results' order
 TIE = ("forer", [16106, 16107])
-#: an untranslated headword more common than a translated one, listed first
-UNTRANSLATED_FIRST = {"etterspurte": (125888, 13350)}
+#: an untranslated headword more common than a translated one, listed first: *tølene*, the noun
+#: *tøle* (untranslated, among the last the admission order reaches; 2026-12-17) before the noun
+#: *tøler* (*etterspurte*, *etterspørre* before *etterspurt*, until 2026-12-09, *tørrlagte*,
+#: *tørrlegge* before *tørrlagt*, until 2026-12-11, *gruslagte*, *gruslegge* before *gruslagt*,
+#: until 2026-12-15, and *avkokte*, *avkoke* before *avkokt*, until 2026-12-17, each when its verb
+#: was translated; no verb and participle of this shape is left as late in the order)
+UNTRANSLATED_FIRST = {"tølene": (136413, 63351)}
 
 
 def _runner():
@@ -341,6 +358,8 @@ class BuiltSite(unittest.TestCase):
         if why:
             raise unittest.SkipTest(why)
         cls.idx = B.Index(INDEX)
+        # the untranslated example must still be untranslated (`examplepins`)
+        examplepins.untranslated(__file__, (136413, "tøle"))
 
     def _ids(self, q):
         res = self.idx.lookup(q)
@@ -418,7 +437,7 @@ class BuiltSite(unittest.TestCase):
         if not os.path.exists(path):
             self.skipTest("no word page %s" % path)
         with open(path, encoding="utf-8") as fh:
-            html = fh.read()
+            html = builtpage.full(fh.read())          # written in full (site decisions 156)
         secs = re.findall(r'<section class="ordpar-inflected">(.*?)</section>', html, re.S)
         self.assertEqual(len(secs), 1)
         got = [int(x) for x in re.findall(r'href="/bm-en/(\d+)/"', secs[0])]

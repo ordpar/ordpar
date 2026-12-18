@@ -1,0 +1,114 @@
+{
+ "article_id": 122562,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "mann som har drept mange individer på kort tid",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $ og $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 122567,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2005944,
+          "lemma": "massedrapskvinne",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 37298,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 43724,
+          "lemma": "massemorder",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "mann",
+   "hgno": 0,
+   "id": 2005938,
+   "inflection_class": "m.",
+   "initial_lexeme": "massedrap",
+   "junction": "s",
+   "lemma": "massedrapsmann",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "massedrapsmann"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "massedrapsmannen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "massedrapsmenn"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "massedrapsmennene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 623,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-03-15 17:24:52",
+ "suggest": [
+  "massedrapsmann"
+ ]
+}

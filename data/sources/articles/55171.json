@@ -1,0 +1,125 @@
+{
+ "article_id": 55171,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "griljert skive av kjøttfilet",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 69483,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 80166,
+          "lemma": "wienersnitsel",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 80165,
+          "lemma": "wienerschnitzel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av tysk $, $ av $ ‘snitt’, ‘avskåret stykke’",
+    "items": [
+     {
+      "text": "Schnitzel",
+      "type_": "usage"
+     },
+     {
+      "id": "oppr",
+      "type_": "entity"
+     },
+     {
+      "text": "Schnitz",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "snitsel",
+   "hgno": 0,
+   "id": 63528,
+   "inflection_class": "m.",
+   "is_standard": true,
+   "lemma": "snitsel",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "snitsel"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "snitselen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "snitsler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "snitslene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 584,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-04-08 08:42:29"
+}

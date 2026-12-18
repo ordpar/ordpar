@@ -1,0 +1,181 @@
+{
+ "article_id": 127134,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "tidsrom som er avsatt til samtale",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ $",
+        "items": [
+         {
+          "id": "jf",
+          "type_": "entity"
+         },
+         {
+          "article_id": 62018,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 70927,
+            "lemma": "treffetid",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "tid en bruker på telefonsamtaler i løpet av et bestemt tidsrom",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "en gjennomsnittlig samtaletid på ti minutter hver dag",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "annotated_lemma": null,
+   "final_lexeme": "tid",
+   "hgno": 0,
+   "id": 2034788,
+   "inflection_class": "f1,m1",
+   "initial_lexeme": "samtale",
+   "lemma": "samtaletid",
+   "markdown_lemma": "samtaletid",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "markdown_word_form": "samtaletid",
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "samtaletid"
+      },
+      {
+       "markdown_word_form": "samtaletiden",
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "samtaletiden"
+      },
+      {
+       "markdown_word_form": "samtaletider",
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "samtaletider"
+      },
+      {
+       "markdown_word_form": "samtaletidene",
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "samtaletidene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "markdown_word_form": "samtaletid",
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "samtaletid"
+      },
+      {
+       "markdown_word_form": "samtaletida",
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "samtaletida"
+      },
+      {
+       "markdown_word_form": "samtaletider",
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "samtaletider"
+      },
+      {
+       "markdown_word_form": "samtaletidene",
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "samtaletidene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 760,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Fem"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-03-21 14:00:37",
+ "suggest": [
+  "samtaletid"
+ ]
+}

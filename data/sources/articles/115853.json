@@ -1,0 +1,118 @@
+{
+ "article_id": 115853,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som er et $ av hva varen koster på markedet",
+      "items": [
+       {
+        "article_id": 46236,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 53250,
+          "lemma": "pris",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 19856,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 23143,
+          "lemma": "gjennomsnitt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "gjennomsnittsprisen på laks økte med to kroner per kilo denne uken",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "pris",
+   "hgno": 0,
+   "id": 102840,
+   "inflection_class": "m1",
+   "initial_lexeme": "gjennomsnitt",
+   "junction": "s",
+   "lemma": "gjennomsnittspris",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "gjennomsnittspris"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "gjennomsnittsprisen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "gjennomsnittspriser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "gjennomsnittsprisene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-03-24 11:49:24",
+ "suggest": [
+  "gjennomsnittspris"
+ ]
+}

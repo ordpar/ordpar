@@ -8,6 +8,30 @@
       "content": "forsvunnet eller tapt lykke eller lykketilstand",
       "items": [],
       "type_": "explanation"
+     },
+     {
+      "content": "Se: $, $",
+      "items": [
+       {
+        "article_id": 44113,
+        "lemmas": [
+         {
+          "lemma": "paradis"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 59896,
+        "lemmas": [
+         {
+          "lemma": "tape"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
      }
     ],
     "id": 1,
@@ -18,10 +42,30 @@
  },
  "lemmas": [
   {
+   "final_lexeme": "det tapte paradis",
    "hgno": 0,
    "id": 2010865,
+   "is_standard": true,
    "lemma": "det tapte paradis",
-   "type_": "lemma"
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2022-12-05",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "det tapte paradis"
+      }
+     ],
+     "inflection_group": "EXPR",
+     "paradigm_id": 2470,
+     "standardisation": "REGISTERED",
+     "tags": [],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
- ]
+ ],
+ "submitted": "2022-12-05 14:52:02"
 }

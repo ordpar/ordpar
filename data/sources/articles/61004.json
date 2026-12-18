@@ -1,0 +1,149 @@
+{
+ "article_id": 61004,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 42666,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 80915,
+          "lemma": "økning",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 80914,
+          "lemma": "øking",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 3778,
+          "lemma": "auking",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 67350,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 77739,
+          "lemma": "vekst",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "det var stor $ i befolkningen",
+       "items": [
+        {
+         "text": "tilvekst",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ i boksamlingen er liten",
+       "items": [
+        {
+         "text": "tilveksten",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "vekst",
+   "hgno": 0,
+   "id": 69775,
+   "inflection_class": "m1",
+   "initial_lexeme": "til",
+   "lemma": "tilvekst",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "tilvekst"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "tilveksten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "tilvekster"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "tilvekstene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-04-10 12:43:44",
+ "suggest": [
+  "tilvekst"
+ ]
+}

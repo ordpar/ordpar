@@ -37,9 +37,13 @@ sys.path.insert(0, ORDPAR)
 from sitegen import article, page, wordpages  # noqa: E402
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 def _read(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 STRINGS = json.loads(_read(SITE, "strings", "en.json"))

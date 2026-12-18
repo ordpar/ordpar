@@ -1,0 +1,121 @@
+{
+ "article_id": 107153,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "person som identifiserer seg med det kjønnet som ble registrert ved fødselen",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forskj_fra",
+        "type_": "entity"
+       },
+       {
+        "article_id": 107154,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160694,
+          "lemma": "transperson",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 8877,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 10527,
+        "lemma": "cis-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "person",
+   "hgno": 0,
+   "id": 160693,
+   "inflection_class": "m1",
+   "initial_lexeme": "cis",
+   "lemma": "cisperson",
+   "paradigm_info": [
+    {
+     "from": "2018-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "cisperson"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "cispersonen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "cispersoner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "cispersonene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-12-09 12:58:57",
+ "suggest": [
+  "cisperson"
+ ]
+}

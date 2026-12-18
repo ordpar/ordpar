@@ -1,0 +1,121 @@
+{
+ "article_id": 64795,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "sykdomstilstand som skyldes dårlig nyrefunksjon, slik at avfallsstoffer hoper seg opp i organismen",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 64830,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 74233,
+          "lemma": "urinforgiftning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $, av $ $ ‘urin’ og $ ‘blod’",
+    "items": [
+     {
+      "id": "nylat.",
+      "type_": "entity"
+     },
+     {
+      "id": "gr",
+      "type_": "entity"
+     },
+     {
+      "text": "ouron",
+      "type_": "usage"
+     },
+     {
+      "text": "haima",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "uremi",
+   "hgno": 0,
+   "id": 74185,
+   "inflection_class": "m1",
+   "lemma": "uremi",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "uremi"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "uremien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "uremier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "uremiene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-08-26 12:45:30",
+ "suggest": [
+  "uremi"
+ ]
+}

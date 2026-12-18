@@ -1,0 +1,110 @@
+{
+ "article_id": 902,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ til å utnytte $ som er knyttet til gårdsbruk $ jordeiendom",
+      "items": [
+       {
+        "article_id": 48355,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 55528,
+          "lemma": "rett",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 901,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1749,
+          "lemma": "allmenning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "el",
+        "type_": "relation"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "rett",
+   "hgno": 0,
+   "id": 1750,
+   "inflection_class": "m1",
+   "initial_lexeme": "allmenning",
+   "junction": "s",
+   "lemma": "allmenningsrett",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "allmenningsrett"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "allmenningsretten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "allmenningsretter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "allmenningsrettene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-02-08 10:14:55",
+ "suggest": [
+  "allmenningsrett"
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "article_id": 3045,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "psykologisk behandlingsform som bygger på $ og dermed retter seg mot pasientens $",
+      "items": [
+       {
+        "article_id": 4999,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 5853,
+          "lemma": "behaviorisme",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 3039,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3599,
+          "lemma": "atferd",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 82138,
+          "lemma": "adferd",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "relation"
+       },
+       {
+        "article_id": 46770,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 53807,
+          "lemma": "psykoanalyse",
+          "markdown_lemma": "psykoanalyse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "terapi",
+   "hgno": 0,
+   "id": 3606,
+   "inflection_class": "m1",
+   "initial_lexeme": "atferd",
+   "junction": "s",
+   "lemma": "atferdsterapi",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "atferdsterapi"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "atferdsterapien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "atferdsterapier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "atferdsterapiene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "terapi",
+   "hgno": 0,
+   "id": 156947,
+   "inflection_class": "m1",
+   "initial_lexeme": "adferd",
+   "junction": "s",
+   "lemma": "adferdsterapi",
+   "paradigm_info": [
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "adferdsterapi"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "adferdsterapien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "adferdsterapier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "adferdsterapiene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-03-05 13:09:31",
+ "suggest": [
+  "atferdsterapi",
+  "adferdsterapi"
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "article_id": 124788,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "energienhet på én $ i én time",
+      "items": [
+       {
+        "article_id": 37633,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 44100,
+          "lemma": "megawatt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "symbol $ eller $",
+      "items": [
+       {
+        "text": "MWh",
+        "type_": "usage"
+       },
+       {
+        "text": "MWt",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "time",
+   "hgno": 0,
+   "id": 2009703,
+   "inflection_class": "m1",
+   "initial_lexeme": "megawatt",
+   "lemma": "megawattime",
+   "neg_junction": "t",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "megawattime"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "megawattimen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "megawattimer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "megawattimene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "time",
+   "hgno": 0,
+   "id": 2009704,
+   "inflection_class": "m1",
+   "initial_lexeme": "megawatt",
+   "junction": "-",
+   "lemma": "megawatt-time",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "megawatt-time"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "megawatt-timen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "megawatt-timer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "megawatt-timene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-07-03 09:10:24",
+ "suggest": [
+  "megawattime",
+  "megawatt-time"
+ ]
+}

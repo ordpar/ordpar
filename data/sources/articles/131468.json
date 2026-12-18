@@ -1,7 +1,70 @@
 {
  "article_id": 131468,
  "body": {
-  "definitions": []
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "måte å tenke på",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "mønster i ens tanker",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 59812,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68463,
+          "lemma": "tankegang",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 59807,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68458,
+          "lemma": "tankebane",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "bli fanget i et negativt tankemønster",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
  },
  "lemmas": [
   {
@@ -179,9 +242,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2024-02-15 08:19:23"
+ "submitted": "2025-08-18 07:38:06"
 }

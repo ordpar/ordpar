@@ -1,0 +1,164 @@
+{
+ "article_id": 12326,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "ledning eller plate som leder elektrisk strøm til $ fra væske $ gass",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "id": "el",
+        "type_": "relation"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "basisk $",
+       "items": [
+        {
+         "text": "elektrode",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "likestrøm passerer gjennom to elektroder",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘vei’, laget av den engelske kjemikeren $, 1791–1867",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "language"
+     },
+     {
+      "text": "hodos",
+      "type_": "usage"
+     },
+     {
+      "text": "M. Faraday",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 12324,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 14398,
+        "lemma": "elektro-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 41793,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 265,
+        "lemma": "-ode",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "elektrode",
+   "hgno": 0,
+   "id": 14400,
+   "inflection_class": "m1",
+   "lemma": "elektrode",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "elektrode"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "elektroden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "elektroder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "elektrodene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-12-07 10:03:16",
+ "suggest": [
+  "elektrode"
+ ]
+}

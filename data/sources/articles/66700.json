@@ -186,7 +186,7 @@
                "items": []
               },
               "quote": {
-               "content": "han blir varm om hjerte når det blir snakk om Odda",
+               "content": "han blir varm om hjertet når det blir snakk om Odda",
                "items": []
               },
               "type_": "example"
@@ -279,16 +279,41 @@
            {
             "elements": [
              {
+              "attest": [],
               "content": "venne seg til forholdene",
               "items": [],
               "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "hun begynte for kun en uke siden, så hun er ikke helt varm i trøya ennå",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "de nye folkene har vært her en stund nå, så de begynnger å bli varme i trøya",
+               "items": []
+              },
+              "type_": "example"
              }
             ],
             "id": 2,
+            "sub_definition": false,
             "type_": "definition"
            }
-          ],
-          "pronunciation": []
+          ]
          },
          "lemmas": [
           {
@@ -411,6 +436,18 @@
               "content": "holde interessen oppe for en sak",
               "items": [],
               "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "stille opp på intervju for å holde saken varm",
+               "items": []
+              },
+              "type_": "example"
              }
             ],
             "id": 1,
@@ -490,31 +527,6 @@
        }
       ],
       "id": 1,
-      "sub_definition": false,
-      "type_": "definition"
-     },
-     {
-      "elements": [
-       {
-        "attest": [],
-        "content": "fersk, ny",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "attest": [],
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "følge et varmt spor",
-         "items": []
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 8,
       "sub_definition": false,
       "type_": "definition"
      },
@@ -688,6 +700,31 @@
       "id": 7,
       "sub_definition": false,
       "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "fersk, ny, aktuell",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "følge et varmt spor",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 8,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
     "id": 4,
@@ -714,12 +751,13 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "varm",
    "hgno": 0,
    "id": 76678,
    "inflection_class": "a1",
+   "is_standard": true,
    "lemma": "varm",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -790,8 +828,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-08-26 12:19:20",
- "suggest": [
-  "varm"
- ]
+ "submitted": "2026-08-24 13:11:38"
 }

@@ -322,7 +322,10 @@ out([rows().length, main.querySelector('.ordpar-personal-empty').hidden]);""")
         tmp = tempfile.mkdtemp()
         try:
             B.copy_shell(tmp)
-            html = _read(tmp, "favourites", "index.html")
+            # the build links the copies in short class names (site decisions 156 part B):
+            # `builtpage.full` reads `/site/c/<file>` as `/site/<file>`
+            import builtpage
+            html = builtpage.full(_read(tmp, "favourites", "index.html"))
             for src in ("/site/inflection.js?v=", "/site/article.js?v=", "/site/mini.js?v="):
                 self.assertIn(src, html)
         finally:

@@ -23,7 +23,9 @@ What it writes (all under `out/offline/`, which is published with the site):
                                 (the form labels' words, site decisions 117), `random-en.json`
                                 (Random word's English pool, site decisions 155)
     shell.<hash>.bin            the shell pages (`SHELL_PAGES`, and those of `OPTIONAL_PAGES`
-                                the build wrote; listed at the end of --help) and `out/site/`
+                                the build wrote; listed at the end of --help) and `out/site/`, but
+                                the scripts and sheets in long class names that have a copy in
+                                the short ones under `out/site/c/` (`is_long_copy`)
     manifest.json               the build id, every bundle and pack, every file
     version.json                the build id alone — what the app polls on opening
 
@@ -219,8 +221,20 @@ def other_files(out):
             dirs[:] = sorted(d for d in dirs if os.path.join(root, d) != os.path.join(out, "site", "og"))
             for n in sorted(names):
                 p = os.path.join(root, n)
-                files["/" + os.path.relpath(p, out).replace(os.sep, "/")] = p
+                url = "/" + os.path.relpath(p, out).replace(os.sep, "/")
+                if is_long_copy(out, url):
+                    continue
+                files[url] = p
     return files
+
+
+def is_long_copy(out, url):
+    """Whether `url` is a script or sheet in the long class names that has its copy in the short
+    ones under `/site/c/` (site decisions 156, part B): the long copy is for a page an earlier
+    build wrote, which no copy on a device holds, so it is not in the offline copy."""
+    if not (url.startswith("/site/") and url.endswith((".js", ".css"))) or url.startswith("/site/c/"):
+        return False
+    return os.path.isfile(os.path.join(out, "site", "c", *url[len("/site/"):].split("/")))
 
 
 def file_group(url):

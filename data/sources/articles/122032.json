@@ -1,0 +1,151 @@
+{
+ "article_id": 122032,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "gradinndeling for $",
+      "items": [
+       {
+        "article_id": 131696,
+        "definition_id": 1,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2190769,
+          "lemma": "temperaturmåling",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $, $, $, $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 8764,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 10420,
+          "lemma": "celsiusskala",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 13606,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 15799,
+          "lemma": "fahrenheitskala",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 29135,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 34413,
+          "lemma": "kelvinskala",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 47658,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 159521,
+          "lemma": "reaumurskala",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "skala",
+   "hgno": 0,
+   "id": 169166,
+   "inflection_class": "m1",
+   "initial_lexeme": "temperatur",
+   "is_standard": true,
+   "lemma": "temperaturskala",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2022-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "temperaturskala"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "temperaturskalaen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "temperaturskalaer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "temperaturskalaene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2025-08-18 13:11:19"
+}

@@ -7,23 +7,97 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "vare lenge",
         "items": [],
         "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 105923,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 1145549,
+            "lemma": "trekke ut",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "de frykter saken drar ut i tid",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "hale ut",
         "items": [],
         "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 11059,
+          "definition_id": 4,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 12906,
+            "lemma": "drøye",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 12837,
+            "lemma": "dryge",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "mot slutten forsøkte hjemmelaget kun å dra ut tiden",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
@@ -43,17 +117,19 @@
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "dra ut",
    "hgno": 0,
    "id": 1140774,
+   "is_standard": true,
    "lemma": "dra ut",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2019-01-01",
@@ -75,8 +151,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:03:24",
- "suggest": [
-  "dra ut"
- ]
+ "submitted": "2026-05-12 06:08:19"
 }

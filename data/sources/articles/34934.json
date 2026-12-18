@@ -1,0 +1,228 @@
+{
+ "article_id": 34934,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "fotstykke i strømpe",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 55421,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 63813,
+            "lemma": "sokkelest",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 57803,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 66210,
+            "lemma": "strømpelest",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "som etterledd i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "modell til å lage sko etter $ til å sette i sko for å bevare fasongen",
+        "items": [
+         {
+          "id": "el",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "article": {
+         "article_id": 103644,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "holde seg til det en kan",
+              "items": [],
+              "type_": "explanation"
+             }
+            ],
+            "id": 2,
+            "type_": "definition"
+           }
+          ],
+          "pronunciation": []
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1142171,
+           "lemma": "bli ved sin lest",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 103644,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "bli ved sin lest"
+        ],
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 103645,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "bedømme eller behandle alle likt og unyansert",
+              "items": [],
+              "type_": "explanation"
+             }
+            ],
+            "id": 2,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 2005740,
+           "lemma": "skjære alle over [én|samme] lest",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 103645,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "skjære alle over [én|samme] lest"
+        ],
+        "type_": "sub_article"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "norr.",
+      "type_": "entity"
+     },
+     {
+      "text": "leistr",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "lest",
+   "hgno": 1,
+   "id": 169046,
+   "inflection_class": "m1",
+   "lemma": "lest",
+   "paradigm_info": [
+    {
+     "from": "2021-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lest"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lesten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lester"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lestene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-10-07 13:45:24",
+ "suggest": [
+  "lest"
+ ]
+}

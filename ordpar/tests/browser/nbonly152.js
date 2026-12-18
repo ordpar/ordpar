@@ -2,10 +2,15 @@
 // "English equivalents" sub-setting with the rows' and hovers' choices, the header icon (remembered,
 // one state with Settings), the headword icon where Definer hides the header, and the labels setting.
 //
+// Site decisions 217 amended 152's phone copy: a phone's header has no icon, and the icon's setting
+// `nbicon` is off by default. So the icon is stored "on" where a check needs it, and on a phone the
+// layer is switched by its radio in Settings (`switchLayer`), the page then opened again.
+//
 // For one viewport (args.mobile: a phone, taps; else a computer, clicks), in a fresh context:
-//   off        — hus (args.hus) with nothing stored but the eye on: no layer class, its English shown,
-//                the eye shown, the header icon shown (the one for the width) and not pressed
-//   on         — the icon pressed: the layer's classes, `nbonly` stored "on", the icon pressed; the
+//   off        — hus (args.hus) with nothing stored but the eye and the icon on: no layer class, its
+//                English shown, the eye shown, on a computer the header icon shown and not pressed,
+//                on a phone none
+//   on         — the layer switched on (the icon on a computer, Settings on a phone): the layer's classes, `nbonly` stored "on", the icon pressed; the
 //                ENGLISH SCAN of `<main>` (below) finds no English from the dictionary's content; the
 //                word class and, the table opened, the inflection words in Norwegian; the eye hidden;
 //                the headings Norwegian too (152's follow-up: the layer turns every label)
@@ -15,8 +20,8 @@
 //   search     — `#q=` args.search (rows): the scan, empty, the rows' right side the first Norwegian
 //                definition (`lang="nb"`); the suggestions for args.suggest: no English on the right
 //   personal   — hus favourited and searched; History and Favourites: the scan, empty, Norwegian lines
-//   switch     — `direction` stored "en": the switch hidden, the box Norwegian, Random word draws a
-//                Norwegian word, the stored direction still "en"; on a phone the icon still shown;
+//   switch     — `direction` stored "en": the switch hidden and its row with it, the box Norwegian,
+//                Random word draws a Norwegian word, the stored direction still "en"; on a phone no icon;
 //                with the equivalents shown, the switch back and on
 //   rows0      — the rows on "nothing": no row's right side shown
 //   hover      — (computer) the hovers on "Norwegian definition": a link's Norwegian peek, no English;
@@ -28,8 +33,8 @@
 //                definitions' English still shown
 //   nbl        — (152's follow-up, Robin 2026-10-31) `labels` stored "en", the layer on: every label
 //                shown Norwegian (no `.ordpar-l-en` shown) on hus, args.go, the word page args.word and
-//                in a small article; the layer off by the icon: English again, `labels` still "en"
-//   back       — the icon pressed again: no layer class, the English and the eye back
+//                in a small article; the layer switched off: English again, `labels` still "en"
+//   back       — the layer switched off again: no layer class, the English and the eye back
 // The ENGLISH SCAN: every text node shown in `<main>` (or the box given) whose nearest `lang` is
 // English, outside the site's own words (the view line, the result controls, the headings, labels and
 // buttons, a screen reader's labels): `content` lists them, `site` the site's own words left.
@@ -76,6 +81,18 @@ async function press(p, selector) {
   await sleep(400);
   return true;
 }
+// the layer switched (site decisions 217): on a computer by the header's icon; on a phone, which has
+// none, by Norwegian only's radio in Settings, then `url` opened again
+async function switchLayer(p, url) {
+  if (!args.mobile) return press(p, ICON);
+  const to = (await p.eval(`localStorage.getItem('nbonly')`)) === 'on' ? 'off' : 'on';
+  await p.goto(base + '/settings/', 900);
+  const ok = await p.eval(`(() => { const r = document.querySelector('input[name="ordpar-nbonly"][value="${to}"]');
+    if (!r) return false; r.click(); return r.checked; })()`);
+  await sleep(400);
+  await p.goto(url, 900);
+  return ok;
+}
 const VISIBLE = sel => `[...document.querySelectorAll(${JSON.stringify(sel)})].filter(x => x.getClientRects().length && getComputedStyle(x).visibility !== 'hidden')`;
 const TEXTS = sel => `${VISIBLE(sel)}.map(x => x.innerText.replace(/\\s+/g, ' ').trim())`;
 const CLS = `document.documentElement.className`;
@@ -105,14 +122,15 @@ run(async () => {
   const go = async (url, settle) => { await p.goto('about:blank', 50); await p.goto(url, settle); };
   const hus = base + '/bm-en/' + args.hus + '/';
   await p.goto(hus, 300);
-  await p.eval(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem('exeye', 'on'); true`);
+  await p.eval(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem('exeye', 'on');
+    localStorage.setItem('nbicon', 'on'); true`);
   await p.goto(hus, 900);
 
   R.off = await p.eval(STATE);
   R.off.scan = await p.eval(SCAN());
 
-  // the icon pressed: Norwegian only for the whole site, remembered
-  R.pressed = await press(p, ICON);
+  // the layer switched on: Norwegian only for the whole site, remembered
+  R.pressed = await switchLayer(p, hus);
   await sleep(500);
   R.on = await p.eval(STATE);
   R.on.scan = await p.eval(SCAN());
@@ -167,7 +185,8 @@ run(async () => {
   await p.goto(base + '/bm-en/', 900);
   R.sw = { switchShown: await p.eval(`${VISIBLE('.ordpar-switch')}.length`),
     boxLang: await p.eval(`document.getElementById('ordpar-q').lang`),
-    icon: await p.eval(`${VISIBLE(ICON)}.map(b => b.parentNode.className)`) };
+    icon: await p.eval(`${VISIBLE(ICON)}.map(b => b.parentNode.className)`),
+    row: await p.eval(`${VISIBLE('.ordpar-direction')}.length`) };
   await press(p, '.ordpar-random');
   await until(p, `location.hash.indexOf('#q=') === 0 || location.hash.indexOf('#en=') === 0 || /\\/bm-en\\/[^#]+\\/$/.test(location.pathname)`, 10000);
   await sleep(800);
@@ -220,7 +239,8 @@ run(async () => {
   // in the address too, so *hus* opens its article (site decisions 158: under the default it
   // shows the list, *hus* being also an inflected form of *huse*), whose headword holds the icon
   await p.eval(`localStorage.clear(); sessionStorage.clear(); true`);
-  await go(base + '/bm-en/#nbonly=on&listview=multi&q=' + encodeURIComponent('hus'), 1500);
+  // (`nbicon=on` too: the headword's icon follows the icon's setting, off by default since 217)
+  await go(base + '/bm-en/#nbonly=on&nbicon=on&listview=multi&q=' + encodeURIComponent('hus'), 1500);
   await until(p, `document.querySelector('main .ordpar-article .ordbok-head')`, 10000);
   await p.eval(`(() => { const s = document.createElement('style'); s.textContent = ${JSON.stringify(args.css)};
     document.head.appendChild(s); return true; })()`);
@@ -248,7 +268,8 @@ run(async () => {
   // article, whatever `labels` says (stored "en" here), never writing it; `listview` = multi, so
   // the word page of *hus* opens its article (site decisions 158: the default shows the list)
   await p.eval(`localStorage.clear(); sessionStorage.clear(); localStorage.setItem('labels', 'en');
-    localStorage.setItem('nbonly', 'on'); localStorage.setItem('listview', 'multi'); true`);
+    localStorage.setItem('nbonly', 'on'); localStorage.setItem('listview', 'multi');
+    localStorage.setItem('nbicon', 'on'); true`);
   R.nbl = {};
   for (const [name, url] of [['hus', hus], ['go', base + '/bm-en/' + args.go + '/'],
                              ['word', base + '/bm-en/' + encodeURIComponent(args.word) + '/']]) {
@@ -266,17 +287,17 @@ run(async () => {
   await sleep(600);
   R.nbl.mini = Object.assign({ opened: miniOpened }, await p.eval(LABELS('.ordbok-xmini')));
   await p.eval(`localStorage.removeItem('layout'); true`);
-  // the layer off by the icon: the reader's own English labels again, `labels` still "en"
+  // the layer switched off: the reader's own English labels again, `labels` still "en"
   await go(hus, 900);
-  await press(p, ICON);
+  await switchLayer(p, hus);
   await sleep(500);
   R.nbl.off = await p.eval(LABELS('main'));
   await p.eval(`localStorage.setItem('nbonly', 'on'); localStorage.removeItem('labels'); true`);   // for "back"
 
-  // back off by the icon: the reader's own settings again
+  // back off: the reader's own settings again
   await p.eval(`localStorage.setItem('exeye', 'on'); true`);
   await p.goto(hus, 900);
-  await press(p, ICON);
+  await switchLayer(p, hus);
   await sleep(500);
   R.back = await p.eval(STATE);
   await done({ base, R });

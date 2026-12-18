@@ -19,9 +19,10 @@ Pins, in `build_index.py` (`en_split_unit`, `en_key_of`, `en_norm`, `en_spelling
 * **the tails files** (148's follow-up: the English similar words reach other
   first letters as the Norwegian ones do) — the one-word keys again, filed by their second and
   third characters, each with only what a similar row needs (no spans, no gloss);
-* **over the build** (skipped without `ordpar/out/index/en/`): the sizes in the manifest; order
-  (c) — *go*: *gå* first; *house*: *hus*, *house*, *bosette*; *candle* one article; the similar
-  words of *swimming* (*swim*, *go swimming* …) and of *house* after a hit (none of its own
+* **over the build** (skipped without `ordpar/out/index/en/`): the sizes in the manifest; the
+  results' order (site decisions 207, which replaced order (c)) — *go*: *gå* first; *house*: *hus*,
+  *house*, *huse*; *dovekie* one article; the similar
+  words of *swimming* (*swim*, *indoor swimming pool* …) and of *house* after a hit (none of its own
   articles); *hoose* past the first letter: *house*, *choose*, *horse*, *loose*, *hose*; the
   requests — a search's results ONE file cold and none warm, the similar words then the two tails
   files and the second letter's; and lookup.js agreeing with the Python twin, under bun, on the
@@ -206,10 +207,13 @@ class TheShards(unittest.TestCase):
         self.assertEqual(sorted(self.files["h"]["a"]), ["5", "6"])
         self.assertEqual((self.files["h"]["c"], self.files["h"]["p"]), (7, 7))
 
-    def test_order_c(self):
-        # units 1 and 2 one tier, by band: gå (unit 2, band 12) before dra (unit 1, band 11)
-        self.assertEqual([m["id"] for m in self.E.matches("go")], [2, 1])
-        self.assertEqual([m["id"] for m in self.E.matches("To Go")], [2, 1])
+    def test_the_order(self):
+        # site decisions 207: the entry number plus the level step; built without levels, every
+        # article counts as having none, so the entry decides: dra (entry 1, band 11) before gå
+        # (entry 2, band 12). Until 207, entries 1 and 2 were one tier ranked by band, gå first.
+        # The order with levels: test_ordpar_enlevel207.py
+        self.assertEqual([m["id"] for m in self.E.matches("go")], [1, 2])
+        self.assertEqual([m["id"] for m in self.E.matches("To Go")], [1, 2])
 
     def test_suggest_and_similar(self):
         self.assertEqual([i["word"] for i in self.E.suggest("go")], ["go", "go swimming"])
@@ -252,7 +256,10 @@ class OverTheBuild(unittest.TestCase):
     def test_the_manifest(self):
         en = self.manifest["english"]
         self.assertGreater(en["articles"], 9000)
-        self.assertEqual(en["explanations_not_indexed"], 3)
+        # 0 since the summary glosses were re-authored (2026-11-27): no unit of the build is an
+        # explanation in brackets alone any more (it was 3); the rule itself is pinned above, on
+        # the small library (test_only_the_site_translated)
+        self.assertEqual(en["explanations_not_indexed"], 0)
         files = {f["k"]: f for f in en["files"]}
         self.assertIn("h", files)
         for f in en["files"]:
@@ -260,17 +267,28 @@ class OverTheBuild(unittest.TestCase):
         self.assertEqual(en["gzip"], sum(f["gzip"] for f in en["files"]))
         self.assertEqual(en["largest_gzip"], max(f["gzip"] for f in en["files"]))
 
-    def test_order_c_on_real_searches(self):
-        self.assertEqual(self.words("go")[0], "gå")               # Robin's case for (c)
-        self.assertEqual(self.words("house")[:3], ["hus", "house", "bosette"])
+    def test_the_order_on_real_searches(self):
+        self.assertEqual(self.words("go")[0], "gå")               # Robin's case for (c), kept by 207
+        # site decisions 207, the entry number plus the level step: hus (A1, entry 1), housemusikk
+        # (B1, entry 1), house (B2, entry 1, band 9), huse (B2, entry 1, band 8). Under order (c),
+        # until 207, the band alone ranked entries 1 and 2: hus, house, huse, then housemusikk. Until
+        # 2026-11-27 the third was bosette, whose re-authored gloss ("to settle") no longer says
+        # "house"; then housemusikk, until huse was translated (the build of 2026-11-29). Since the
+        # library of 2026-12-09 housemusikk's gloss is "house music", no longer "house", so hus
+        # (score 0), then house and huse, both score 3, by the band (9, then 8)
+        self.assertEqual(self.words("house")[:3], ["hus", "house", "huse"])
         self.assertEqual(self.words("run")[0], "løpe")
-        self.assertEqual(len(self.words("candle")), 1)
+        # one article: alkekonge ("little auk (British), dovekie (US)"); "candle" until 2026-11-29, when
+        # stearinlys was translated beside lys
+        self.assertEqual(self.words("dovekie"), ["alkekonge"])
         self.assertEqual(self.words("color"), self.words("colour"))   # the map
 
     def test_similar_words(self):
         sim = [i["word"] for i in self.E.similar("swimming")]
         self.assertIn("swim", sim)
-        self.assertIn("go swimming", sim)
+        # a phrase with the word that starts with another letter: "go swimming" until the library
+        # of 2026-12-09, when no gloss said it any more; now svømmehall's "indoor swimming pool"
+        self.assertIn("indoor swimming pool", sim)
         hits = [m["id"] for m in self.E.matches("house")]
         sh = self.E.shard("h")
         for i in self.E.similar("house", shown=hits):

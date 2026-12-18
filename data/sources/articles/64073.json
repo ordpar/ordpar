@@ -5,11 +5,36 @@
    {
     "elements": [
      {
-      "content": "$, hyling, $, tuting",
+      "attest": [],
+      "content": "det å $",
+      "items": [
+       {
+        "article_id": 64083,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 73407,
+          "lemma": "ule",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "lyd når noe eller noen uler",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
       "items": [
        {
         "article_id": 24947,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -22,7 +47,8 @@
        },
        {
         "article_id": 63028,
-        "definition_id": null,
+        "definition_id": 4,
+        "definition_order": 2,
         "lemmas": [
          {
           "hgno": 2,
@@ -35,9 +61,34 @@
        }
       ],
       "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "ulet fra vinden",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "sette i et ul",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -47,7 +98,6 @@
     "items": [
      {
       "article_id": 64083,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -61,8 +111,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -70,7 +119,9 @@
    "hgno": 1,
    "id": 73397,
    "inflection_class": "n1",
+   "is_standard": true,
    "lemma": "ul",
+   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -158,8 +209,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:44",
- "suggest": [
-  "ul"
- ]
+ "submitted": "2024-06-24 13:36:52"
 }

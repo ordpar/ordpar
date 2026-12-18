@@ -1,0 +1,181 @@
+{
+ "article_id": 11313,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "sykdom som skyldes plutselig trykkfall når en $",
+      "items": [
+       {
+        "article_id": 11307,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 13169,
+          "lemma": "dykke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "dykker"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 62598,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71635,
+          "lemma": "trykkfallssyke",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 71634,
+          "lemma": "trykkfallssjuke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "det er viktig å utligne trykket for å unngå dykkersyke",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "syke",
+   "hgno": 0,
+   "id": 13177,
+   "inflection_class": "m1",
+   "initial_lexeme": "dykker",
+   "lemma": "dykkersyke",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "dykkersyke"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "dykkersyken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "dykkersyker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "dykkersykene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "sjuke",
+   "hgno": 0,
+   "id": 13176,
+   "inflection_class": "m1",
+   "initial_lexeme": "dykker",
+   "lemma": "dykkersjuke",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "dykkersjuke"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "dykkersjuken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "dykkersjuker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "dykkersjukene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-11-20 09:21:33",
+ "suggest": [
+  "dykkersyke",
+  "dykkersjuke"
+ ]
+}

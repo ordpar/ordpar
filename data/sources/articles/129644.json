@@ -1,0 +1,145 @@
+{
+ "article_id": 129644,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ som brukes til kollektivtransport innad i en by",
+      "items": [
+       {
+        "article_id": 8218,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 9789,
+          "lemma": "buss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "til forskjell fra $, $ og $",
+      "items": [
+       {
+        "article_id": 97113,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 95261,
+          "lemma": "ekspressbuss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 15549,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 18049,
+          "lemma": "flybuss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 62909,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71984,
+          "lemma": "turbuss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "ta flybussen inn til byen og bybuss videre til rett adresse",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "buss",
+   "hgno": 0,
+   "id": 92595,
+   "inflection_class": "m1",
+   "initial_lexeme": "by",
+   "is_standard": true,
+   "lemma": "bybuss",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "bybuss"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "bybussen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "bybusser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "bybussene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-03-18 13:59:28"
+}

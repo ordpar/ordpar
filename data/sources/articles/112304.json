@@ -1,0 +1,200 @@
+{
+ "article_id": 112304,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "system av $, $, $ $ som forsyner forbrukerne med $",
+      "items": [
+       {
+        "article_id": 28129,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33327,
+          "lemma": "kabel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "kabler"
+       },
+       {
+        "article_id": 34217,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 40219,
+          "lemma": "ledning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "ledninger"
+       },
+       {
+        "article_id": 61828,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 70708,
+          "lemma": "transformatorstasjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "transformatorstasjoner"
+       },
+       {
+        "id": "o_l",
+        "type_": "entity"
+       },
+       {
+        "article_id": 12317,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 14391,
+          "lemma": "elektrisitet",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 112305,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 163750,
+          "lemma": "elnett",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "nett",
+   "hgno": 0,
+   "id": 163749,
+   "inflection_class": "n1",
+   "initial_lexeme": "elektrisitet",
+   "junction": "s",
+   "lemma": "elektrisitetsnett",
+   "paradigm_info": [
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "elektrisitetsnett"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "elektrisitetsnettet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "elektrisitetsnett"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "elektrisitetsnetta"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "elektrisitetsnett"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "elektrisitetsnettet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "elektrisitetsnett"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "elektrisitetsnettene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 679,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-12-07 10:03:16",
+ "suggest": [
+  "elektrisitetsnett"
+ ]
+}

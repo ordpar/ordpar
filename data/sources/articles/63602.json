@@ -82,6 +82,78 @@
       "type_": "example"
      },
      {
+      "article": {
+       "article_id": 137034,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "uten hensyn til",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "content": "$ om",
+            "items": [
+             {
+              "article_id": 63585,
+              "definition_id": 2,
+              "definition_order": 1,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 72776,
+                "lemma": "uansett",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "uavhengig av om du vil eller ikke, må du være med",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 3095563,
+         "lemma": "uavhengig av",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 137034,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "uavhengig av"
+      ],
+      "type_": "sub_article"
+     },
+     {
       "elements": [
        {
         "attest": [],
@@ -115,13 +187,14 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "avhengig",
    "hgno": 0,
    "id": 72794,
    "inflection_class": "a2",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "uavhengig",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2014-01-01",
@@ -184,8 +257,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-10-23 10:58:45",
- "suggest": [
-  "uavhengig"
- ]
+ "submitted": "2026-07-22 12:49:58"
 }

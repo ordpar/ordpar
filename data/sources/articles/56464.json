@@ -1,0 +1,102 @@
+{
+ "article_id": 56464,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som studerer $ er utdannet i språkvitenskap",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 35305,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 41076,
+          "lemma": "lingvist",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "viter",
+   "hgno": 0,
+   "id": 64955,
+   "inflection_class": "m2",
+   "initial_lexeme": "språk",
+   "lemma": "språkviter",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "språkviter"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "språkviteren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "språkvitere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "språkviterne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-11-10 10:43:08",
+ "suggest": [
+  "språkviter"
+ ]
+}

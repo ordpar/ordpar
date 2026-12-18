@@ -1,0 +1,117 @@
+{
+ "article_id": 70361,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person $ foretak som har $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 35369,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 41142,
+          "lemma": "lisens",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "jamfør $",
+    "items": [
+     {
+      "article_id": 22590,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 147,
+        "lemma": "-haver",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "haver",
+   "hgno": 0,
+   "id": 120490,
+   "inflection_class": "m2",
+   "initial_lexeme": "lisens",
+   "lemma": "lisenshaver",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lisenshaver"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lisenshaveren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lisenshavere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lisenshaverne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-14 06:57:59",
+ "suggest": [
+  "lisenshaver"
+ ]
+}

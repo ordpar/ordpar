@@ -1,0 +1,105 @@
+{
+ "article_id": 122615,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ på sykdommen $",
+      "items": [
+       {
+        "article_id": 9978,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 11704,
+          "lemma": "diagnose",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 122964,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2006660,
+          "lemma": "myalgisk encefalopati",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "diagnose",
+   "hgno": 0,
+   "id": 2006015,
+   "inflection_class": "m1",
+   "initial_lexeme": "ME",
+   "junction": "-",
+   "lemma": "ME-diagnose",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ME-diagnose"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ME-diagnosen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ME-diagnoser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ME-diagnosene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-05-05 06:45:57",
+ "suggest": [
+  "ME-diagnose"
+ ]
+}

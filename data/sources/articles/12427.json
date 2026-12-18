@@ -5,80 +5,21 @@
    {
     "elements": [
      {
-      "content": "sideordnende, disjunktiv konjunksjon",
-      "items": [],
-      "type_": "explanation"
-     },
-     {
       "elements": [
        {
-        "content": "brukt for å sideordne to ledd som gjensidig utelukker hverandre (eksklusiv disjunksjon):",
+        "attest": [],
+        "content": "brukt til å sideordne to ledd som står for gjensidig utelukkende alternativer",
         "items": [],
         "type_": "explanation"
        },
        {
-        "explanation": {
-         "content": "se $",
-         "items": [
-          {
-           "article_id": 67846,
-           "definition_id": null,
-           "lemmas": [
-            {
-             "hgno": 2,
-             "id": 78335,
-             "lemma": "verken",
-             "type_": "lemma"
-            },
-            {
-             "hgno": 0,
-             "id": 82640,
-             "lemma": "hverken",
-             "type_": "lemma"
-            }
-           ],
-           "type_": "article_ref"
-          }
-         ]
-        },
-        "quote": {
-         "content": "verken – eller",
-         "items": []
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "se $",
-         "items": [
-          {
-           "article_id": 12864,
-           "definition_id": null,
-           "lemmas": [
-            {
-             "hgno": 0,
-             "id": 14986,
-             "lemma": "enten",
-             "type_": "lemma"
-            }
-           ],
-           "type_": "article_ref"
-          }
-         ]
-        },
-        "quote": {
-         "content": "enten – eller",
-         "items": []
-        },
-        "type_": "example"
-       },
-       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "vær stille, $ så ...",
+         "content": "pengene $ livet",
          "items": [
           {
            "text": "eller",
@@ -89,22 +30,7 @@
         "type_": "example"
        },
        {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "et være $ ikke være",
-         "items": [
-          {
-           "text": "eller",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -121,12 +47,13 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "pengene $ livet",
+         "content": "et være $ ikke være",
          "items": [
           {
            "text": "eller",
@@ -135,35 +62,242 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 108666,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "elements": [
+               {
+                "attest": [],
+                "content": "brukt for å uttrykke at bare ett av alternativene gjelder eller er mulig",
+                "items": [],
+                "type_": "explanation"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "enten i dag eller i morgen",
+                 "items": []
+                },
+                "type_": "example"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "enten går det, eller så går det ikke",
+                 "items": []
+                },
+                "type_": "example"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "enten Per eller Ola eller Kjell",
+                 "items": []
+                },
+                "type_": "example"
+               }
+              ],
+              "id": 3,
+              "sub_definition": false,
+              "type_": "definition"
+             },
+             {
+              "elements": [
+               {
+                "attest": [],
+                "content": "brukt for å innlede $ og indirekte spørresetninger",
+                "items": [
+                 {
+                  "article_id": 68326,
+                  "lemmas": [
+                   {
+                    "hgno": 0,
+                    "id": 78875,
+                    "lemma": "vilkårssetning",
+                    "type_": "lemma"
+                   }
+                  ],
+                  "type_": "article_ref",
+                  "word_form": "vilkårssetninger"
+                 }
+                ],
+                "type_": "explanation"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "vi blir med enten det blir sol eller regn",
+                 "items": []
+                },
+                "type_": "example"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "enten du vil eller ikke, må du rydde rommet ditt",
+                 "items": []
+                },
+                "type_": "example"
+               }
+              ],
+              "id": 4,
+              "sub_definition": false,
+              "type_": "definition"
+             }
+            ],
+            "id": 2,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1143511,
+           "lemma": "enten … eller …",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 108666,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "enten … eller …"
+        ],
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 112666,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "brukt til å uttrykke at ingen av de nevnte alternativene gjelder eller er mulige",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "de fikk verken mat eller vann",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "hun ville verken bekrefte eller avkrefte ryktene",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "jeg kan ikke komme, verken i dag eller i morgen",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "katten var ikke å finne, verken oppe, nede, ute eller inne",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 2,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1141268,
+           "lemma": "verken … eller …",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 112666,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "verken … eller …"
+        ],
+        "type_": "sub_article"
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "brukt for å sideordne to ledd som ikke gjensidig utelukker hverandre (inklusiv disjunksjon):",
+        "attest": [],
+        "content": "brukt til å sideordne to eller flere ledd som står for nokså likeverdige alternativer",
         "items": [],
         "type_": "explanation"
        },
        {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "bruk en knapp $ lignende",
-         "items": [
-          {
-           "text": "eller",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -180,6 +314,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -196,28 +331,13 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "mer $ mindre gjennomtenkt",
-         "items": [
-          {
-           "text": "eller",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "av en $ annen merkelig grunn",
+         "content": "feste noe med en knapp $ lignende",
          "items": [
           {
            "text": "eller",
@@ -229,32 +349,19 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "brukt for å binde sammen ledd som betyr det samme:",
+        "attest": [],
+        "content": "brukt til å binde sammen to ledd som betyr det samme",
         "items": [],
         "type_": "explanation"
        },
        {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "Bibelen $ Den hellige skrift",
-         "items": [
-          {
-           "text": "eller",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -269,53 +376,113 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "Bibelen $ Den hellige skrift",
+         "items": [
+          {
+           "text": "eller",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
        }
       ],
       "id": 5,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt sist i ja/nei-spørsmål for å uttrykke at det finnes et annet, men ofte mindre sannsynlig, alternativ",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "går det bra, eller?",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "klar for ferie, eller?",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "$ $($)$($)",
+    "content": "$ $($)$($), $ ‘av annen skikkelse, på annen måte’",
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
-      "text": "ell",
-      "type_": "usage"
-     },
-     {
-      "text": "ig",
-      "type_": "usage"
-     },
-     {
-      "text": "a",
+      "text": "ella",
       "type_": "usage"
      },
      {
       "text": "r",
       "type_": "usage"
+     },
+     {
+      "text": ", elliga",
+      "type_": "usage"
+     },
+     {
+      "text": "r",
+      "type_": "usage"
+     },
+     {
+      "id": "oppr",
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "eller",
    "hgno": 0,
    "id": 14510,
+   "is_standard": true,
    "lemma": "eller",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -337,8 +504,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:44:34",
- "suggest": [
-  "eller"
- ]
+ "submitted": "2026-06-26 12:18:56"
 }

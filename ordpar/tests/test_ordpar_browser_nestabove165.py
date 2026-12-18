@@ -1,6 +1,7 @@
 """Site decisions 165: a nested small article stays inside the window (headless Edge).
 
-A nested box (`nestminis` `second`, the default, and `stacked`) is `position: fixed`, so the page
+A nested box (`nestminis` `second`, the default until site decisions 224 (2026-12-17) and named
+here since, and `stacked`) is `position: fixed`, so the page
 cannot be scrolled to it. Until 165 `mini.js` `placeNested` always set it below its word, at least
 160 px tall, so from a word near the window's bottom it ran past the window (Robin's screenshot,
 *stusslig* -> *stakkarslig (1)*, about 70 px of room). Through `browser/nestabove165.js`, with real
@@ -27,11 +28,11 @@ import harness  # noqa: E402
 
 IDS = dict(bat=8608, skip=52833, two=54202)
 RUNS = {
-    "computer": dict(w=1280, h=900, cases=[dict(name="low", at="low", mode=None),
+    "computer": dict(w=1280, h=900, cases=[dict(name="low", at="low", mode="second"),
                                            dict(name="low-stacked", at="low", mode="stacked"),
-                                           dict(name="high", at="high", mode=None)]),
-    "phone": dict(w=390, h=844, mobile=True, cases=[dict(name="low", at="low", mode=None),
-                                                    dict(name="high", at="high", mode=None)]),
+                                           dict(name="high", at="high", mode="second")]),
+    "phone": dict(w=390, h=844, mobile=True, cases=[dict(name="low", at="low", mode="second"),
+                                                    dict(name="high", at="high", mode="second")]),
 }
 
 SITE = None

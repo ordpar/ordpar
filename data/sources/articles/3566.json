@@ -1,0 +1,126 @@
+{
+ "article_id": 3566,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som skriver mye i en eller flere $",
+      "items": [
+       {
+        "article_id": 3545,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 4208,
+          "lemma": "avis",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "aviser"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 53579,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 61751,
+          "lemma": "skribent",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "hun er en kjent avisskribent",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "skribent",
+   "hgno": 0,
+   "id": 4228,
+   "inflection_class": "m1",
+   "initial_lexeme": "avis",
+   "lemma": "avisskribent",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "avisskribent"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "avisskribenten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "avisskribenter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "avisskribentene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-06 11:34:31",
+ "suggest": [
+  "avisskribent"
+ ]
+}

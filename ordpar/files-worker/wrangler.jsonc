@@ -1,0 +1,23 @@
+// The files Worker's Wrangler configuration (site decisions 156). README.md has the commands and the
+// deploy steps. It has no script: the Worker serves static assets only, so no request runs code and
+// none counts against the account's daily Worker requests. The assets folder is not in the
+// repository; `ordpar/deploy.py prepare` fills it and prints the deploy command, which names it
+// with `--assets`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ordpar-files",
+  "compatibility_date": "2026-10-01",
+  // the free ordpar-files.<subdomain>.workers.dev address, beside the audio Worker; no per-version
+  // preview addresses
+  "workers_dev": true,
+  "preview_urls": false,
+  // Workers Logs OFF, as the audio Worker and the receiver: Cloudflare keeps no per-request log of
+  // this Worker. New Workers have observability on by default, so it is turned off explicitly; no
+  // traces, no Logpush.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+  "logpush": false
+}

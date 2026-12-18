@@ -1,4 +1,4 @@
-// The receiver's own tests, under bun with no network (site decisions 26, 62, 104): run by
+// The receiver's own tests, under bun with no network (site decisions 26, 104): run by
 // ordpar/tests/test_ordpar_receiver104.py, or here with `bun test`. D1 is stood in for by
 // bun:sqlite running the migration and the same SQL strings; KV by a Map that keeps expirations.
 import { describe, expect, test, beforeEach, setSystemTime } from 'bun:test';
@@ -88,85 +88,26 @@ beforeEach(() => { env = { DB: d1(), SECRETS: kv(), ALLOW_LOCAL: '0', COUNTING: 
 
 /* ------------------------------------------------------------ validation */
 
-describe('parseEvent: what an event may carry', () => {
-  test('the five types, each with exactly its fields; any other field dropped', () => {
-    expect(R.parseEvent('{"type":"view","path":"/bm-en/12/","id":"x","ua":"y"}'))
-      .toEqual({ status: 'ok', event: { type: 'view', path: '/bm-en/12/' } });
+describe('parseEvent: what an event may carry (site decisions 104, 2026-11-30: daily readers only)', () => {
+  test('two kinds, a visit and an install, each its kind and nothing else; any other field dropped', () => {
+    expect(R.parseEvent('{"type":"view","path":"/bm-en/12/","id":"x","ua":"y","query":"hus","lang":"en"}'))
+      .toEqual({ status: 'ok', event: { type: 'view' } });
+    expect(R.parseEvent('{"type":"view"}')).toEqual({ status: 'ok', event: { type: 'view' } });
     expect(R.parseEvent('{"type":"install","path":"/x"}')).toEqual({ status: 'ok', event: { type: 'install' } });
-    expect(R.parseEvent('{"type":"hit","query":"hus","session":"s"}'))
-      .toEqual({ status: 'ok', event: { type: 'hit', query: 'hus', lang: 'nb' } });
-    expect(R.parseEvent('{"type":"miss","query":"vus"}'))
-      .toEqual({ status: 'ok', event: { type: 'miss', query: 'vus', word: null, position: null, lang: 'nb' } });
-    expect(R.parseEvent('{"type":"miss","query":"vus","word":"hus","position":2}'))
-      .toEqual({ status: 'ok', event: { type: 'miss', query: 'vus', word: 'hus', position: 2, lang: 'nb' } });
-    expect(R.parseEvent('{"type":"pick","query":"hu","word":"hus","position":1,"code":"c"}'))
-      .toEqual({ status: 'ok', event: { type: 'pick', query: 'hu', word: 'hus', position: 1, lang: 'nb' } });
   });
 
-  test("148's follow-up: a search's language, 'en' or 'nb', kept with it; missing, 'nb'; anything else 400", () => {
-    expect(R.parseEvent('{"type":"hit","query":"House","lang":"en"}'))
-      .toEqual({ status: 'ok', event: { type: 'hit', query: 'house', lang: 'en' } });
-    expect(R.parseEvent('{"type":"hit","query":"hus","lang":"nb"}').event.lang).toBe('nb');
-    expect(R.parseEvent('{"type":"miss","query":"hoose","word":"choose","position":2,"lang":"en"}'))
-      .toEqual({ status: 'ok', event: { type: 'miss', query: 'hoose', word: 'choose', position: 2, lang: 'en' } });
-    expect(R.parseEvent('{"type":"miss","query":"hoose","word":null,"position":null,"lang":"en"}').event)
-      .toEqual({ type: 'miss', query: 'hoose', word: null, position: null, lang: 'en' });
-    expect(R.parseEvent('{"type":"pick","query":"hou","word":"house","position":1,"lang":"en"}').event)
-      .toEqual({ type: 'pick', query: 'hou', word: 'house', position: 1, lang: 'en' });
-    // the same rules as the Norwegian search: a digit or over 40 characters drops it
-    expect(R.parseEvent('{"type":"hit","query":"house 2","lang":"en"}').status).toBe('drop');
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: 'a'.repeat(41), lang: 'en' })).status).toBe('drop');
-    for (const l of ['"EN"', '"pl"', '""', '1', 'true', '["en"]']) {
-      expect(R.parseEvent('{"type":"hit","query":"house","lang":' + l + '}').status).toBe('bad');
+  test('the search messages of the earlier design are not events', () => {
+    for (const t of ['{"type":"hit","query":"hus"}', '{"type":"hit","query":"hus","lang":"en"}',
+      '{"type":"miss","query":"vus"}', '{"type":"miss","query":"vus","word":"hus","position":2}',
+      '{"type":"pick","query":"hu","word":"hus","position":1}']) {
+      expect(R.parseEvent(t)).toEqual({ status: 'bad' });
     }
-    // a view and an install carry no language
-    expect(R.parseEvent('{"type":"view","path":"/","lang":"en"}').event).toEqual({ type: 'view', path: '/' });
-    expect(R.parseEvent('{"type":"install","lang":"en"}').event).toEqual({ type: 'install' });
-  });
-
-  test('62: a query with a digit, or over 40 characters, drops the event', () => {
-    expect(R.parseEvent('{"type":"hit","query":"hus2"}').status).toBe('drop');
-    expect(R.parseEvent('{"type":"miss","query":"ring 22 33 44 55"}').status).toBe('drop');
-    expect(R.parseEvent('{"type":"hit","query":"٣"}').status).toBe('drop');          // any script's digits
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: 'a'.repeat(40) })).status).toBe('ok');
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: 'a'.repeat(41) })).status).toBe('drop');
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: 'æ'.repeat(40) })).status).toBe('ok');   // characters, not bytes
-    expect(R.parseEvent(JSON.stringify({ type: 'pick', query: 'h', word: 'x'.repeat(61), position: 1 })).status).toBe('drop');
-  });
-
-  test('the query stored NFC, spaces collapsed', () => {
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: '  gå   hjem ' })).event.query).toBe('gå hjem');
-  });
-
-  test('decisions 104: the query and the word chosen stored lower-cased, so "Hus" and "hus" are one string', () => {
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: 'Hus' })).event.query).toBe('hus');
-    expect(R.parseEvent(JSON.stringify({ type: 'hit', query: 'ÆRE Å' })).event.query).toBe('ære å');
-    expect(R.parseEvent(JSON.stringify({ type: 'miss', query: 'Vus', word: 'Hus', position: 1 })).event)
-      .toEqual({ type: 'miss', query: 'vus', word: 'hus', position: 1, lang: 'nb' });
-    expect(R.parseEvent(JSON.stringify({ type: 'pick', query: 'OS', word: 'Oslo', position: 2 })).event)
-      .toEqual({ type: 'pick', query: 'os', word: 'oslo', position: 2, lang: 'nb' });
-    expect(R.cleanQuery('A'.repeat(40))).toBe('a'.repeat(40));
-    expect(R.cleanQuery('A'.repeat(41))).toBe(null);
   });
 
   test('not an event: 400 material', () => {
-    for (const t of ['', 'x', '[]', 'null', '{"type":"click"}', '{"type":"view"}', '{"type":"hit"}',
-      '{"type":"hit","query":"   "}', '{"type":"pick","query":"hu","word":"hus"}',
-      '{"type":"pick","query":"hu","word":"hus","position":0}',
-      '{"type":"pick","query":"hu","word":"hus","position":1.5}',
-      '{"type":"miss","query":"vus","word":"hus"}',
-      JSON.stringify({ type: 'view', path: '/' + 'a'.repeat(600) })]) {
+    for (const t of ['', 'x', '[]', 'null', '{}', '{"type":"click"}', '{"type":"toString"}', '{"type":"__proto__"}',
+      '{"type":["view"]}', '{"type":"VIEW"}', JSON.stringify({ type: 'view', pad: 'a'.repeat(600) })]) {
       expect(R.parseEvent(t).status).toBe('bad');
-    }
-  });
-
-  test('a view stores a known path, anything else as /other (a mistyped address can hold a word)', () => {
-    for (const p of ['/', '/bm-en/', '/bm-en/1/', '/bm-en/1234567/', '/about/', '/privacy/', '/settings/',
-      '/favourites/', '/history/']) {
-      expect(R.cleanPath(p)).toBe(p);
-    }
-    for (const p of ['/bm-en/hus', '/bm-en/?q=hus', '/bm-en/12', '/x/', '/bm-en/12345678/', 'about']) {
-      expect(R.cleanPath(p)).toBe(R.OTHER_PATH);
     }
   });
 
@@ -179,10 +120,10 @@ describe('parseEvent: what an event may carry', () => {
     expect(R.allowedOrigin(null, true)).toBe(false);
   });
 
-  test('day and minute in UTC', () => {
+  test('the day in UTC; no minute', () => {
     const d = new Date('2026-10-23T23:59:30Z');
     expect(R.dayOf(d)).toBe('2026-10-23');
-    expect(R.minuteOf(d)).toBe(1439);
+    expect(R.minuteOf).toBe(undefined);
     expect(R.daysBefore('2026-03-01', 1)).toBe('2026-02-28');
     expect(R.daysBefore('2026-10-23', 90)).toBe('2026-07-25');
   });
@@ -274,111 +215,87 @@ describe('104: the daily scrambled code', () => {
 
 /* ------------------------------------------------------------ the endpoint */
 
+const count = (table) => rows(`SELECT count(*) AS n FROM ${table}`)[0].n;
+
 describe('the endpoint: POST /e', () => {
-  test('a view: 204, no body, CORS for ordpar.no; stored as day, minute, path, code — nothing else', async () => {
-    const res = await send({ type: 'view', path: '/bm-en/5/' }, { now: new Date('2026-10-23T10:15:00Z') });
+  test('a visit: 204, no body, CORS for ordpar.no; stored as exactly one line (the day and the code) and one more in the hour\'s count', async () => {
+    const res = await send({ type: 'view' }, { now: new Date('2026-10-23T10:15:00Z') });
     expect(res.status).toBe(204);
     expect(await res.text()).toBe('');
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://ordpar.no');
-    const v = rows('SELECT * FROM views');
-    expect(v.length).toBe(1);
-    expect(Object.keys(v[0]).sort()).toEqual(['code', 'day', 'minute', 'path']);
-    expect(v[0]).toMatchObject({ day: '2026-10-23', minute: 615, path: '/bm-en/5/' });
+    const all = everyRow();
+    expect(all.map((r) => r.table).sort()).toEqual(['hourly_views', 'reader_codes']);   // nothing else
+    expect(rows('SELECT * FROM hourly_views')).toEqual([{ hour: '2026-10-23T10', views: 1 }]);
+    const v = rows('SELECT * FROM reader_codes');
+    expect(Object.keys(v[0]).sort()).toEqual(['code', 'day']);
+    expect(v[0].day).toBe('2026-10-23');
     expect(v[0].code).toMatch(/^[0-9a-f]{16}$/);
     // the address and the browser name are nowhere in the database
-    const dump = JSON.stringify(rows("SELECT * FROM views")) + JSON.stringify(rows('SELECT * FROM searches'));
+    const dump = JSON.stringify(all);
     expect(dump).not.toContain('192.0.2.1');
     expect(dump).not.toContain('Chrome');
   });
 
-  test('search events and installs carry no code', async () => {
-    await send({ type: 'hit', query: 'hus' });
-    await send({ type: 'miss', query: 'vus', word: 'hus', position: 1 });
-    await send({ type: 'miss', query: 'kvs', word: null, position: null });
-    await send({ type: 'pick', query: 'hu', word: 'hus', position: 3 });
-    await send({ type: 'install' });
-    await send({ type: 'install' });
-    // 148's follow-up: the English search, marked
-    await send({ type: 'hit', query: 'House', lang: 'en' });
-    await send({ type: 'miss', query: 'hoose', word: 'choose', position: 2, lang: 'en' });
-    await send({ type: 'pick', query: 'hou', word: 'house', position: 1, lang: 'en' });
-    const s = rows('SELECT kind, lang, q, word, pos FROM searches ORDER BY kind, lang, q');
-    expect(s).toEqual([
-      { kind: 'hit', lang: 'en', q: 'house', word: null, pos: null },
-      { kind: 'hit', lang: 'nb', q: 'hus', word: null, pos: null },
-      { kind: 'miss', lang: 'en', q: 'hoose', word: 'choose', pos: 2 },
-      { kind: 'miss', lang: 'nb', q: 'kvs', word: null, pos: null },
-      { kind: 'miss', lang: 'nb', q: 'vus', word: 'hus', pos: 1 },
-      { kind: 'pick', lang: 'en', q: 'hou', word: 'house', pos: 1 },
-      { kind: 'pick', lang: 'nb', q: 'hu', word: 'hus', pos: 3 },
-    ]);
-    expect(rows('SELECT n FROM installs')[0].n).toBe(2);
-    expect(rows('SELECT count(*) AS n FROM views')[0].n).toBe(0);
-    expect(env.SECRETS.m.size).toBe(0);           // no secret even read for these
+  test('a second visit with the same code that day adds no reader line, only to the hour\'s count; whatever a visit carries is dropped', async () => {
+    await send({ type: 'view' }, { now: new Date('2026-10-23T10:15:00Z') });
+    const before = JSON.stringify(rows('SELECT * FROM reader_codes'));
+    await send({ type: 'view' }, { now: new Date('2026-10-23T10:16:00Z') });
+    await send({ type: 'view', path: '/bm-en/hus/', query: 'hus' }, { now: new Date('2026-10-23T23:59:00Z') });
+    expect(JSON.stringify(rows('SELECT * FROM reader_codes'))).toBe(before);
+    expect(rows('SELECT * FROM hourly_views')).toEqual([
+      { hour: '2026-10-23T10', views: 2 }, { hour: '2026-10-23T23', views: 1 }]);
+    expect(everyRow().map((r) => r.table).sort()).toEqual(['hourly_views', 'hourly_views', 'reader_codes']);
+    expect(count('reader_codes')).toBe(1);
+    expect(JSON.stringify(everyRow())).not.toContain('hus');
   });
 
-  test('dropped by 62\'s rule: 204, nothing stored', async () => {
-    expect((await send({ type: 'hit', query: 'ring 99 88 77' })).status).toBe(204);
-    expect(rows('SELECT count(*) AS n FROM searches')[0].n).toBe(0);
+  test('a search message is refused (400) and nothing is stored', async () => {
+    for (const body of [{ type: 'hit', query: 'hus' }, { type: 'hit', query: 'house', lang: 'en' },
+      { type: 'miss', query: 'vus', word: 'hus', position: 1 }, { type: 'miss', query: 'kvs', word: null, position: null },
+      { type: 'pick', query: 'hu', word: 'hus', position: 3 }]) {
+      const res = await send(body);
+      expect(res.status).toBe(400);
+      expect(await res.text()).toBe('');
+    }
+    expect(everyRow()).toEqual([]);
+    expect(env.SECRETS.m.size).toBe(0);
+  });
+
+  test('an install: a count per day, no code, no secret read', async () => {
+    await send({ type: 'install' });
+    await send({ type: 'install', path: '/x' });
+    expect(rows('SELECT * FROM installs')).toEqual([{ day: '2026-10-23', n: 2 }]);
+    expect(everyRow().length).toBe(1);
+    expect(env.SECRETS.m.size).toBe(0);
   });
 
   test('bots (layers 2 and 5): 204, nothing stored', async () => {
-    expect((await send({ type: 'view', path: '/' }, { ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' })).status).toBe(204);
-    expect((await send({ type: 'view', path: '/' }, { asn: 16509 })).status).toBe(204);
-    expect((await send({ type: 'hit', query: 'hus' }, { ua: '' })).status).toBe(204);
-    expect(rows('SELECT count(*) AS n FROM views')[0].n + rows('SELECT count(*) AS n FROM searches')[0].n).toBe(0);
+    expect((await send({ type: 'view' }, { ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' })).status).toBe(204);
+    expect((await send({ type: 'view' }, { asn: 16509 })).status).toBe(204);
+    expect((await send({ type: 'view' }, { ua: '' })).status).toBe(204);
+    expect(everyRow()).toEqual([]);
   });
 
   test('decisions 104: Sec-GPC: 1 — answered 204, nothing stored, no secret made', async () => {
     const gpc = { headers: { 'Sec-GPC': '1' } };
-    expect((await send({ type: 'view', path: '/' }, gpc)).status).toBe(204);
-    expect((await send({ type: 'hit', query: 'hus' }, gpc)).status).toBe(204);
-    expect((await send({ type: 'pick', query: 'hu', word: 'hus', position: 1 }, gpc)).status).toBe(204);
+    expect((await send({ type: 'view' }, gpc)).status).toBe(204);
     expect((await send({ type: 'install' }, gpc)).status).toBe(204);
-    expect(rows('SELECT count(*) AS n FROM views')[0].n + rows('SELECT count(*) AS n FROM searches')[0].n
-      + rows('SELECT count(*) AS n FROM installs')[0].n).toBe(0);
+    expect(everyRow()).toEqual([]);
     expect(env.SECRETS.m.size).toBe(0);
     // any other value is no signal
-    await send({ type: 'hit', query: 'hus' }, { headers: { 'Sec-GPC': '0' } });
-    expect(rows('SELECT count(*) AS n FROM searches')[0].n).toBe(1);
-  });
-
-  test('decisions 104: a search is stored lower-cased', async () => {
-    await send({ type: 'hit', query: 'Hus' });
-    await send({ type: 'miss', query: 'VUS', word: 'Hus', position: 1 });
-    expect(rows('SELECT q, word FROM searches ORDER BY q')).toEqual([{ q: 'hus', word: null }, { q: 'vus', word: 'hus' }]);
-  });
-
-  test('decisions 104: search lines keep no order of arrival — no rowid, a random key, stored in its order', async () => {
-    const letters = 'abcdefghijklmnopqrstuvwxyz';
-    const sent = [];
-    for (let i = 0; i < 40; i++) {
-      const k = (i * 17) % 40;                                           // not in sorted order either
-      const q = 'q' + letters[Math.floor(k / 26)] + letters[k % 26];
-      sent.push(q);
-      await send({ type: 'hit', query: q });
-    }
-    expect(() => rows('SELECT rowid FROM searches')).toThrow();          // WITHOUT ROWID
-    const got = rows('SELECT * FROM searches');                          // the table's own order
-    expect(got.length).toBe(40);
-    expect(got.map((r) => r.q)).not.toEqual(sent);                       // not the order they came in
-    expect(got.map((r) => r.q).sort()).toEqual(sent.slice().sort());
-    for (const r of got) expect(r.id).toMatch(/^[0-9a-f]{32}$/);
-    expect(new Set(got.map((r) => r.id)).size).toBe(40);
-    expect(got.map((r) => r.id)).toEqual(got.map((r) => r.id).slice().sort());   // ordered by the key alone
-    // the columns: nothing that could hold a time of day
-    expect(Object.keys(got[0]).sort()).toEqual(['day', 'id', 'kind', 'lang', 'pos', 'q', 'word']);
+    await send({ type: 'view' }, { headers: { 'Sec-GPC': '0' } });
+    expect(count('reader_codes')).toBe(1);
   });
 
   test('anything else: 400 with no body and no echo', async () => {
     const cases = [
-      [{ type: 'view', path: '/' }, { origin: 'https://example.com' }],
-      [{ type: 'view', path: '/' }, { origin: null }],
-      [{ type: 'view', path: '/' }, { origin: 'http://127.0.0.1:8099' }],
-      [{ type: 'view', path: '/' }, { path: '/x' }],
+      [{ type: 'view' }, { origin: 'https://example.com' }],
+      [{ type: 'view' }, { origin: null }],
+      [{ type: 'view' }, { origin: 'http://127.0.0.1:8099' }],
+      [{ type: 'view' }, { path: '/x' }],
       [null, { method: 'GET' }],
       ['<script>alert(1)</script>', {}],
-      [{ type: 'view', path: '/', pad: 'x'.repeat(600) }, {}],
+      [{ type: 'view', pad: 'x'.repeat(600) }, {}],
       [{ type: 'unknown' }, {}],
     ];
     for (const [body, o] of cases) {
@@ -386,7 +303,7 @@ describe('the endpoint: POST /e', () => {
       expect(res.status).toBe(400);
       expect(await res.text()).toBe('');
     }
-    expect(rows('SELECT count(*) AS n FROM views')[0].n).toBe(0);
+    expect(everyRow()).toEqual([]);
   });
 
   test('a preflight from ordpar.no is answered; local test origins only with ALLOW_LOCAL', async () => {
@@ -394,19 +311,20 @@ describe('the endpoint: POST /e', () => {
     expect(res.status).toBe(204);
     expect(res.headers.get('Access-Control-Allow-Methods')).toBe('POST');
     env.ALLOW_LOCAL = '1';
-    expect((await send({ type: 'view', path: '/' }, { origin: 'http://127.0.0.1:8099' })).status).toBe(204);
+    expect((await send({ type: 'view' }, { origin: 'http://127.0.0.1:8099' })).status).toBe(204);
   });
 
-  test('one day: one reader, one code; the next day, a new code', async () => {
+  test('one day: one line per device; the next day, a new code', async () => {
     const d1 = new Date('2026-10-23T08:00:00Z'), d2 = new Date('2026-10-24T08:00:00Z');
-    await send({ type: 'view', path: '/' }, { now: d1 });
-    await send({ type: 'view', path: '/about/' }, { now: d1 });
-    await send({ type: 'view', path: '/' }, { now: d1, ip: '198.51.100.7' });
-    await send({ type: 'view', path: '/' }, { now: d2 });
-    const c = rows('SELECT day, code FROM views ORDER BY rowid');
-    expect(c[0].code).toBe(c[1].code);
-    expect(c[2].code).not.toBe(c[0].code);
-    expect(c[3].code).not.toBe(c[0].code);
+    await send({ type: 'view' }, { now: d1 });
+    await send({ type: 'view' }, { now: d1 });
+    await send({ type: 'view' }, { now: d1, ip: '198.51.100.7' });
+    await send({ type: 'view' }, { now: d2 });
+    const c = rows('SELECT day, code FROM reader_codes');
+    expect(c.length).toBe(3);
+    const first = c.filter((r) => r.day === '2026-10-23').map((r) => r.code);
+    expect(first.length).toBe(2);
+    expect(first).not.toContain(c.find((r) => r.day === '2026-10-24').code);
   });
 
   test('a body over 512 bytes is refused when it comes without a Content-Length, counted in bytes', async () => {
@@ -422,7 +340,7 @@ describe('the endpoint: POST /e', () => {
       Object.defineProperty(r, 'cf', { value: { asn: 2119 } });
       return r;
     };
-    const big = JSON.stringify({ type: 'view', path: '/', pad: 'ø'.repeat(300) });
+    const big = JSON.stringify({ type: 'view', pad: 'ø'.repeat(300) });
     expect(big.length).toBeLessThan(R.MAX_BODY);
     expect(new TextEncoder().encode(big).length).toBeGreaterThan(R.MAX_BODY);
     pending = [];
@@ -430,113 +348,185 @@ describe('the endpoint: POST /e', () => {
     await Promise.all(pending);
     expect(res.status).toBe(400);
     expect(await res.text()).toBe('');
-    expect(rows('SELECT count(*) AS n FROM views')[0].n).toBe(0);
-    // a small streamed body is read whole and stored
+    expect(everyRow()).toEqual([]);
+    // a small streamed body is read whole and acted on
     pending = [];
-    const ok = await handle(streamed(JSON.stringify({ type: 'hit', query: 'ø'.repeat(40) })), env, (p) => pending.push(p));
+    const ok = await handle(streamed(JSON.stringify({ type: 'view', pad: 'ø'.repeat(40) })), env, (p) => pending.push(p));
     await Promise.all(pending);
     expect(ok.status).toBe(204);
-    expect(rows('SELECT q FROM searches')[0].q).toBe('ø'.repeat(40));
+    expect(count('reader_codes')).toBe(1);
+  });
+});
+
+/* ------------------------------------------------------------ the stored shape */
+
+/** Every table and view in the schema, with its columns, and every index with its columns. */
+function schema() {
+  const db = env.DB.raw;
+  const tables = db.query("SELECT name FROM sqlite_master WHERE type IN ('table', 'view') AND name NOT LIKE 'sqlite_%'")
+    .all().map((t) => ({ name: t.name, cols: db.query(`PRAGMA table_info("${t.name}")`).all().map((c) => c.name) }));
+  const indexes = db.query("SELECT name, tbl_name FROM sqlite_master WHERE type = 'index'").all()
+    .map((i) => ({ name: i.name, table: i.tbl_name, cols: db.query(`PRAGMA index_info("${i.name}")`).all().map((c) => c.name) }));
+  return { tables, indexes };
+}
+
+/** Every row of every table, as {table, values}. */
+function everyRow() {
+  const out = [];
+  for (const t of schema().tables) {
+    for (const r of rows(`SELECT * FROM "${t.name}"`)) out.push({ table: t.name, values: Object.values(r).map(String) });
+  }
+  return out;
+}
+
+/** The reports' and the survey's tables (site decisions 166, 173): what a reader writes and sends
+ *  themselves, under their own rules, apart from the counting. */
+const READERS_OWN = ['reports', 'report_hours', 'surveys'];
+
+describe('site decisions 104 (2026-11-30): the counting stores daily readers, hourly page views and installs, nothing else', () => {
+  test('the counting\'s tables, exactly: the reader lines, the daily readers, the hourly views, the installs', () => {
+    const { tables } = schema();
+    const counting = tables.filter((t) => !READERS_OWN.includes(t.name));
+    expect(counting.map((t) => t.name).sort()).toEqual(['daily_readers', 'hourly_views', 'installs', 'reader_codes']);
+    expect(tables.find((t) => t.name === 'hourly_views').cols.sort()).toEqual(['hour', 'views']);
+    expect(tables.find((t) => t.name === 'reader_codes').cols.sort()).toEqual(['code', 'day']);
+    expect(tables.find((t) => t.name === 'daily_readers').cols.sort()).toEqual(['day', 'readers']);
+    expect(tables.find((t) => t.name === 'installs').cols.sort()).toEqual(['day', 'n']);
+  });
+
+  test('no table has a column that could hold a path, a query, a word or a minute (the reports and the survey apart); only the reader lines hold a code', () => {
+    const { tables, indexes } = schema();
+    // `hour` is the hourly count's key ("2026-10-23T10"), in the one table with no code
+    const ALLOWED = new Set(['day', 'code', 'readers', 'n', 'hour', 'views']);
+    expect(tables.filter((t) => t.cols.includes('code')).map((t) => t.name)).toEqual(['reader_codes']);
+    expect(tables.filter((t) => t.cols.includes('hour') && !READERS_OWN.includes(t.name)).map((t) => t.name))
+      .toEqual(['hourly_views']);
+    for (const t of tables.filter((x) => !READERS_OWN.includes(x.name))) {
+      expect([t.name, t.cols.filter((c) => !ALLOWED.has(c))]).toEqual([t.name, []]);
+    }
+    for (const i of indexes.filter((x) => !READERS_OWN.includes(x.table))) {
+      expect([i.name, i.cols.filter((c) => !ALLOWED.has(c))]).toEqual([i.name, []]);
+    }
+  });
+
+  test('the reader lines keep no order of arrival: no rowid, the key (day, code) alone', async () => {
+    for (const ip of ['192.0.2.9', '192.0.2.1', '198.51.100.7', '203.0.113.4']) await send({ type: 'view' }, { ip });
+    expect(() => rows('SELECT rowid FROM reader_codes')).toThrow();          // WITHOUT ROWID
+    const got = rows('SELECT * FROM reader_codes');                           // the table's own order
+    expect(got.length).toBe(4);
+    expect(got.map((r) => r.code)).toEqual(got.map((r) => r.code).slice().sort());   // the key's order
+  });
+});
+
+/* ------------------------------------------------------------ the hourly count of page views */
+
+describe('site decisions 104 (2026-11-30): page views counted per UTC hour, nothing else', () => {
+  test('three visits from one code in one hour: one reader line, an hourly count of 3', async () => {
+    for (const m of ['10:05', '10:20', '10:59']) {
+      expect((await send({ type: 'view' }, { now: new Date('2026-10-23T' + m + ':00Z') })).status).toBe(204);
+    }
+    expect(count('reader_codes')).toBe(1);
+    expect(rows('SELECT * FROM hourly_views')).toEqual([{ hour: '2026-10-23T10', views: 3 }]);
+  });
+
+  test('visits in two hours give two rows, in the key\'s order', async () => {
+    await send({ type: 'view' }, { now: new Date('2026-10-23T14:10:00Z') });
+    await send({ type: 'view' }, { now: new Date('2026-10-23T09:59:00Z'), ip: '198.51.100.7' });
+    await send({ type: 'view' }, { now: new Date('2026-10-23T14:50:00Z'), ip: '198.51.100.7' });
+    expect(rows('SELECT * FROM hourly_views')).toEqual([
+      { hour: '2026-10-23T09', views: 1 }, { hour: '2026-10-23T14', views: 2 }]);
+    expect(count('reader_codes')).toBe(2);
+  });
+
+  test('the table holds the hour and a count only: no code, no path, no minute, no rowid', () => {
+    const t = schema().tables.find((x) => x.name === 'hourly_views');
+    expect(t.cols.sort()).toEqual(['hour', 'views']);
+    expect(() => rows('SELECT rowid FROM hourly_views')).toThrow();          // WITHOUT ROWID
+    expect(schema().indexes.filter((i) => i.table === 'hourly_views')).toEqual([]);
+  });
+
+  test('a refused or dropped message raises nothing', async () => {
+    await send({ type: 'hit', query: 'hus' });                                  // refused, 400
+    await send({ type: 'view' }, { origin: 'https://example.com' });            // another origin
+    await send({ type: 'view' }, { ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' });
+    await send({ type: 'view' }, { asn: 16509 });                               // a data centre
+    await send({ type: 'view' }, { headers: { 'Sec-GPC': '1' } });              // Global Privacy Control
+    await send({ type: 'install' });                                            // an install is not a page view
+    expect(rows('SELECT * FROM hourly_views')).toEqual([]);
+    expect(count('reader_codes')).toBe(0);
+  });
+
+  test('the reader line and the hour\'s count are written in one batch; the daily run leaves the counts', async () => {
+    const calls = [];
+    const db = env.DB;
+    env.DB = Object.assign({}, db, { batch: async (stmts) => { calls.push(stmts.map((s) => s.sql)); return db.batch(stmts); } });
+    await send({ type: 'view' }, { now: new Date('2026-10-22T23:30:00Z') });
+    env.DB = db;
+    expect(calls.length).toBe(1);
+    expect(calls[0].length).toBe(2);
+    expect(calls[0].join(' ')).toContain('reader_codes');
+    expect(calls[0].join(' ')).toContain('hourly_views');
+    await daily(env, new Date('2026-10-23T00:05:00Z'));
+    expect(rows('SELECT * FROM hourly_views')).toEqual([{ hour: '2026-10-22T23', views: 1 }]);
+    expect(count('reader_codes')).toBe(0);
   });
 });
 
 /* ------------------------------------------------------------ the daily run */
 
-function view(day, minute, code, path = '/bm-en/1/') {
-  env.DB.raw.query(`INSERT INTO views VALUES (?1, ?2, ?3, ?4)`).run(day, minute, path, code);
-}
-let searchKey = 0;
-function search(day, kind, q, word = null, pos = null) {
-  env.DB.raw.query(`INSERT INTO searches (id, day, kind, q, word, pos) VALUES (?1, ?2, ?3, ?4, ?5, ?6)`)
-    .run(String(++searchKey).padStart(32, '0'), day, kind, q, word, pos);
+/** One reader line as the Worker stores it (`store`). */
+function line(day, code) {
+  env.DB.raw.query('INSERT INTO reader_codes (day, code) VALUES (?1, ?2) ON CONFLICT DO NOTHING').run(day, code);
 }
 
-describe('the daily run: totals with layer 6, retention', () => {
-  test('totals for every finished day not yet totalled; today left alone', async () => {
-    view('2026-10-21', 600, 'a');
-    view('2026-10-22', 600, 'a'); view('2026-10-22', 601, 'a', '/'); view('2026-10-22', 900, 'b');
-    view('2026-10-23', 10, 'c');
+describe('the daily run: a finished day counted, its lines deleted', () => {
+  test('every finished day: its readers are its lines, stored; its lines deleted in the same run; today left alone', async () => {
+    line('2026-10-21', 'a');
+    line('2026-10-22', 'a'); line('2026-10-22', 'b'); line('2026-10-22', 'b');   // the second b stores nothing
+    line('2026-10-23', 'c');
     const out = await daily(env, new Date('2026-10-23T00:05:00Z'));
-    expect(out.totalled).toEqual(['2026-10-21', '2026-10-22']);
-    expect(rows('SELECT * FROM daily_views ORDER BY day')).toEqual([
-      { day: '2026-10-21', views: 1, readers: 1, paced_codes: 0, paced_views: 0 },
-      { day: '2026-10-22', views: 3, readers: 2, paced_codes: 0, paced_views: 0 },
+    expect(out.counted).toEqual(['2026-10-21', '2026-10-22']);
+    expect(rows('SELECT * FROM daily_readers ORDER BY day')).toEqual([
+      { day: '2026-10-21', readers: 1 },
+      { day: '2026-10-22', readers: 2 },
     ]);
-    expect(rows("SELECT path, views FROM daily_paths WHERE day='2026-10-22' ORDER BY path"))
-      .toEqual([{ path: '/', views: 1 }, { path: '/bm-en/1/', views: 2 }]);
+    expect(rows('SELECT day, code FROM reader_codes')).toEqual([{ day: '2026-10-23', code: 'c' }]);
     // run again the same morning: nothing to do, nothing doubled
-    expect((await daily(env, new Date('2026-10-23T03:00:00Z'))).totalled).toEqual([]);
-    expect(rows('SELECT count(*) AS n FROM daily_views')[0].n).toBe(2);
+    expect((await daily(env, new Date('2026-10-23T03:00:00Z'))).counted).toEqual([]);
+    expect(rows('SELECT * FROM daily_readers ORDER BY day').map((r) => r.readers)).toEqual([1, 2]);
   });
 
-  test('layer 6: a code at an inhuman pace is left out of the totals, its lines kept', async () => {
-    const day = '2026-10-22';
-    for (let i = 0; i < R.PACE_MAX; i++) view(day, 300 + Math.floor(i / 20), 'bot');   // 100 in 5 minutes
-    for (let i = 0; i < R.PACE_MAX - 1; i++) view(day, 400 + Math.floor(i / 10), 'keen'); // 99 in 10 minutes
-    for (let i = 0; i < 150; i++) view(day, 600 + i, 'slow');                          // 150 over 150 minutes
-    view(day, 700, 'human');
+  test('visits through the Worker, then the run: one number for the day, no line left', async () => {
+    const day = new Date('2026-10-22T09:00:00Z');
+    for (const ip of ['192.0.2.1', '192.0.2.1', '198.51.100.7', '192.0.2.1']) await send({ type: 'view' }, { ip, now: day });
+    await send({ type: 'install' }, { now: day });
+    expect(count('reader_codes')).toBe(2);
     await daily(env, new Date('2026-10-23T00:05:00Z'));
-    expect(rows('SELECT * FROM daily_views')[0]).toEqual(
-      { day, views: 99 + 150 + 1, readers: 3, paced_codes: 1, paced_views: 100 });
-    expect(rows("SELECT count(*) AS n FROM views WHERE code='bot'")[0].n).toBe(100);
-    expect(rows('SELECT sum(views) AS n FROM daily_paths')[0].n).toBe(250);
+    expect(rows('SELECT * FROM daily_readers')).toEqual([{ day: '2026-10-22', readers: 2 }]);
+    expect(count('reader_codes')).toBe(0);
+    expect(rows('SELECT * FROM installs')).toEqual([{ day: '2026-10-22', n: 1 }]);
   });
 
-  test('the window slides: 100 views across two fixed 10-minute blocks still count as one burst', async () => {
-    const day = '2026-10-22';
-    for (let i = 0; i < 100; i++) view(day, 305 + (i % 10), 'bot');    // minutes 305–314
+  test('a line that arrives for a day already counted is added to it, not lost', async () => {
+    line('2026-10-22', 'a');
     await daily(env, new Date('2026-10-23T00:05:00Z'));
-    expect(rows('SELECT paced_codes FROM daily_views')[0].paced_codes).toBe(1);
+    line('2026-10-22', 'b');
+    await daily(env, new Date('2026-10-24T00:05:00Z'));
+    expect(rows('SELECT * FROM daily_readers')).toEqual([{ day: '2026-10-22', readers: 2 }]);
+    expect(count('reader_codes')).toBe(0);
   });
 
-  test('104: view lines past 1 day deleted (their totals made first, and kept); yesterday kept; searches keep 30', async () => {
-    expect(R.VIEW_DAYS).toBe(1);
-    expect(R.RETAIN_DAYS).toBe(30);
-    const today = '2026-10-23';
-    const first = R.daysBefore(today, 1);                      // 2026-10-22: kept
-    view(R.daysBefore(first, 1), 600, 'old');                 // 2026-10-21: never totalled, then deleted
-    view(R.daysBefore(first, 20), 600, 'older');
-    view(first, 600, 'kept');
-    search(R.daysBefore(first, 20), 'hit', 'hus');             // a search line of the same day stays
-    const out = await daily(env, new Date(today + 'T00:05:00Z'));
-    expect(out.firstView).toBe(first);
-    expect(rows('SELECT day FROM views').map((r) => r.day)).toEqual([first]);
-    expect(rows('SELECT day FROM daily_views ORDER BY day').map((r) => r.day))
-      .toEqual([R.daysBefore(first, 20), R.daysBefore(first, 1), first]);
-    expect(rows('SELECT day FROM searches').map((r) => r.day)).toEqual([R.daysBefore(first, 20)]);
-  });
-
-  test('62: search lines past 30 days become counts, only for strings seen at least 3 times', async () => {
-    const today = '2026-10-23', old = '2026-07-01', recent = '2026-10-01';
-    // "vus": twice past the 30 days, once within them -> seen 3 times: its old lines kept as counts
-    search(old, 'miss', 'vus', 'hus', 1); search(old, 'miss', 'vus', 'hus', 1); search(recent, 'miss', 'vus');
-    // "ola nordmann": twice -> dropped
-    search(old, 'hit', 'ola nordmann'); search(old, 'hit', 'ola nordmann');
-    // "hus": three hits past the 30 days -> kept
-    search(old, 'hit', 'hus'); search(old, 'hit', 'hus'); search(old, 'hit', 'hus');
-    // "hu" typed, "hus" picked: once -> dropped
-    search(old, 'pick', 'hu', 'hus', 1);
-    await daily(env, new Date(today + 'T00:05:00Z'));
-    expect(rows('SELECT kind, q, word, pos, n FROM search_kept ORDER BY q, kind')).toEqual([
-      { kind: 'hit', q: 'hus', word: '', pos: 0, n: 3 },
-      { kind: 'miss', q: 'vus', word: 'hus', pos: 1, n: 2 },
-    ]);
-    expect(rows('SELECT day, q FROM searches')).toEqual([{ day: recent, q: 'vus' }]);
-    // the recent "vus" folds later and joins the kept string, which has been seen 3 times
-    await daily(env, new Date('2027-01-15T00:05:00Z'));
-    expect(rows("SELECT kind, word, pos, n FROM search_kept WHERE q='vus' ORDER BY word")).toEqual([
-      { kind: 'miss', word: '', pos: 0, n: 1 },
-      { kind: 'miss', word: 'hus', pos: 1, n: 2 },
-    ]);
-    expect(rows('SELECT count(*) AS n FROM searches')[0].n).toBe(0);
-  });
-
-  test("148's follow-up: the language is not carried into the counts (the privacy page lists what a count keeps)", async () => {
-    const today = '2026-10-23', old = '2026-07-01';
-    env.DB.raw.query(`INSERT INTO searches (id, day, kind, lang, q) VALUES ('e1', ?1, 'hit', 'en', 'house'),
-      ('e2', ?1, 'hit', 'en', 'house'), ('n1', ?1, 'hit', 'nb', 'house')`).run(old);
-    await daily(env, new Date(today + 'T00:05:00Z'));
-    expect(rows('SELECT * FROM search_kept')).toEqual([{ kind: 'hit', q: 'house', word: '', pos: 0, n: 3 }]);
+  test('the count and the deletion go together: one batch', async () => {
+    line('2026-10-22', 'a');
+    const calls = [];
+    const db = env.DB;
+    env.DB = Object.assign({}, db, { batch: async (stmts) => { calls.push(stmts.map((s) => s.sql)); return db.batch(stmts); } });
+    await daily(env, new Date('2026-10-23T00:05:00Z'));
+    env.DB = db;
+    expect(calls.length).toBe(1);
+    expect(calls[0].length).toBe(2);
+    expect(calls[0][0]).toContain('INSERT INTO daily_readers');
+    expect(calls[0][1]).toContain('DELETE FROM reader_codes');
   });
 
   test('the run rotates the secret', async () => {
@@ -560,12 +550,13 @@ describe('wrangler.jsonc', () => {
     expect(cfg.observability.traces.enabled).toBe(false);
     expect(cfg.logpush).toBe(false);
   });
-  test('one daily Cron Trigger, local origins off, D1 bound; KV (the daily secret) waiting in a comment while the counting is off (166)', () => {
+  test('one daily Cron Trigger, local origins off, D1 bound; KV (the daily secret) bound with the counting on (104)', () => {
     expect(cfg.triggers.crons).toEqual(['5 0 * * *']);
     expect(cfg.vars.ALLOW_LOCAL).toBe('0');
     expect(cfg.d1_databases[0].binding).toBe('DB');
-    expect(cfg.kv_namespaces).toBe(undefined);           // put back before COUNTING "1" (README)
-    expect(text).toMatch(/"binding": "SECRETS"/);
+    expect(cfg.kv_namespaces.length).toBe(1);
+    expect(cfg.kv_namespaces[0].binding).toBe('SECRETS');
+    expect(cfg.kv_namespaces[0].id).toMatch(/^[0-9a-f]{32}$/);
     expect(cfg.workers_dev).toBe(true);
   });
   test('the Worker never logs', () => {

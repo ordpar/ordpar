@@ -1,0 +1,123 @@
+{
+ "article_id": 51111,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som styrer og kontrollerer en teknisk innretning automatisk",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "i ord som $, $ og $",
+      "items": [
+       {
+        "article_id": 51112,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 58804,
+          "lemma": "servobrems",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 58805,
+          "lemma": "servobremse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 51114,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 58807,
+          "lemma": "servostyring",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 51115,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 58808,
+          "lemma": "servoteknikk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘passe på’, av $ ‘slave’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "servare",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "servus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "servo-",
+   "hgno": 0,
+   "id": 58803,
+   "lemma": "servo-",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "servo-"
+      }
+     ],
+     "inflection_group": "PFX",
+     "paradigm_id": 41,
+     "standardisation": "STANDARD",
+     "tags": [
+      "PFX"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2018-11-22 14:38:09",
+ "suggest": [
+  "servo-"
+ ]
+}

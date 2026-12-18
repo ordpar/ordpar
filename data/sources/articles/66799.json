@@ -58,8 +58,35 @@
        },
        {
         "attest": [],
-        "content": "sludder, vås",
-        "items": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 54550,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 62860,
+            "lemma": "sludder",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 69399,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 80000,
+            "lemma": "vås",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
         "type_": "explanation"
        },
        {
@@ -147,12 +174,13 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "vas",
    "hgno": 0,
    "id": 76802,
    "inflection_class": "n1",
+   "is_standard": true,
    "lemma": "vas",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -240,8 +268,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-09-05 07:43:29",
- "suggest": [
-  "vas"
- ]
+ "submitted": "2026-08-25 11:21:59"
 }

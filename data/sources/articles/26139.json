@@ -1,0 +1,272 @@
+{
+ "article_id": 26139,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "i $: form av verb som ikke er $, og som uttrykker betydningen av verbet uten å angi $ eller $",
+      "items": [
+       {
+        "id": "gramm",
+        "type_": "entity"
+       },
+       {
+        "article_id": 8560,
+        "definition_id": 10,
+        "definition_order": 4,
+        "lemmas": [
+         {
+          "hgno": 3,
+          "id": 10248,
+          "lemma": "bøye",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "bøyd"
+       },
+       {
+        "article_id": 60578,
+        "definition_id": 8,
+        "definition_order": 7,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 69271,
+          "lemma": "tid",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 38883,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 45610,
+          "lemma": "modus",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "‘gripe’ og ‘elske’ er $",
+       "items": [
+        {
+         "items": [],
+         "text": "infinitiver",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 103105,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "mønster for infinitivsformer av verb i østnorske dialekter, der infinitivsformene kan ende på $ eller $ avhengig av om ordet er et $ eller $",
+            "items": [
+             {
+              "text": "-e",
+              "type_": "usage"
+             },
+             {
+              "text": "-a",
+              "type_": "usage"
+             },
+             {
+              "article_id": 118360,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 110891,
+                "lemma": "jamvektsord",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             },
+             {
+              "article_id": 120777,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 168540,
+                "lemma": "overvektsord",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "i dialekter med kløyvd infinitiv vil en si $, men $",
+             "items": [
+              {
+               "text": "‘å væra’",
+               "type_": "usage"
+              },
+              {
+               "text": "‘å skrive’",
+               "type_": "usage"
+              }
+             ]
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1146647,
+         "lemma": "kløyvd infinitiv",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 103105,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "kløyvd infinitiv"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ ($) $",
+    "items": [
+     {
+      "id": "senlat.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "modus",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "infinitivus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "av $ $ ‘uavgrenset’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "infinitus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "infinitiv",
+   "hgno": 0,
+   "id": 31121,
+   "inflection_class": "m1",
+   "lemma": "infinitiv",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "infinitiv"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "infinitiven"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "infinitiver"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "infinitivene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-12-19 10:06:54",
+ "suggest": [
+  "infinitiv"
+ ]
+}

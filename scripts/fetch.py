@@ -85,9 +85,29 @@ def ssl_context():
 
 _SSL = ssl_context()
 
+# A benchmark checkout (a throwaway worktree whose library the benchmark build has replaced,
+# `docs/proposals/planned/authoring-benchmark.md` § 2.1) carries this marker at the repo
+# root; the build writes it, gitignored. Inside one, every network call is an error.
+BENCHMARK_MARKER = ".benchmark-checkout"
+
+
+class OfflineError(RuntimeError):
+    """A network call attempted in a benchmark checkout (B0, the offline guard)."""
+
+
+def offline_guard(what):
+    """Raise ``OfflineError`` if this checkout is a benchmark checkout; otherwise nothing.
+    ``what`` names the attempt (a URL or an article id). Called before every request, here
+    and in ``mirror.py``; ``ROOT`` is read at call time so a test can patch it."""
+    if os.path.exists(os.path.join(ROOT, BENCHMARK_MARKER)):
+        raise OfflineError("benchmark checkout: no network. The benchmark's scratch library "
+                           "is missing %s; rebuild it (the build checks every link) — never "
+                           "fetch." % what)
+
 
 def _get(url):
     """Network GET → parsed JSON, throttled. The only place a request is made."""
+    offline_guard(url)
     req = urllib.request.Request(url, headers=_UA)
     raw = urllib.request.urlopen(req, timeout=30, context=_SSL).read()
     time.sleep(0.4)
@@ -153,8 +173,9 @@ def cache_sources():
     A cache keyed by article id collapses the repeats. **A writer process must not
     enable this**: a capture edit mid-run (a source normalization) would be invisible
     to every later derivation, which is exactly the staleness guardrail 4 exists to
-    catch. There is deliberately no "off" switch — enable it only in a process that
-    ends when the pass does."""
+    catch. (`a8.py ack` enables it: that process writes only the acks registry, never a
+    capture or the library; tool-efficiency decisions 16.) There is deliberately no "off"
+    switch — enable it only in a process that ends when the pass does."""
     global _SOURCE_CACHE
     _SOURCE_CACHE = {}
 
@@ -327,6 +348,8 @@ def uib_index():
     if _UIB_INDEX is None:
         try:
             _UIB_INDEX = _load_uib_index() or {}
+        # An OfflineError lands here too, deliberately: "no index" sends the caller to its
+        # network step, and that step (`_get`) is itself guarded, so it still surfaces.
         except Exception as e:
             _UIB_INDEX = {}
             if not _UIB_INDEX_WARNED:
@@ -535,14 +558,27 @@ def assess_advisory(check, key, note):
     """Record ``(check, key)`` as acked-and-fine (``note`` + ``date``). Raises if already acked —
     a one-time act. Validation that the advisory *currently fires* is the caller's job
     (``scripts/a8.py ack``), mirroring the confirm/dangling front doors."""
+    assess_advisories([(check, key, note)])
+
+
+def assess_advisories(acks):
+    """Record several ``(check, key, note)`` acks with ONE read and ONE write of the registry
+    (``a8.py ack --from``, 2026-11-28), each entry as `assess_advisory` writes it. Raises,
+    writing nothing, if any is already acked or repeated in ``acks``."""
     data = store.read_jsonl(ADVISORY_ACKS_PATH)
-    if any(e["check"] == check and e["key"] == key for e in data):
-        raise ValueError("%s|%s already acked" % (check, key))
-    data.append({"check": check, "key": key, "note": note,
-                 "date": datetime.date.today().isoformat()})
+    have = {(e["check"], e["key"]) for e in data}
+    today = datetime.date.today().isoformat()
+    new = []
+    for check, key, note in acks:
+        if (check, key) in have:
+            raise ValueError("%s|%s already acked" % (check, key))
+        have.add((check, key))
+        new.append({"check": check, "key": key, "note": note, "date": today})
+    data.extend(new)
     store.write_jsonl(ADVISORY_ACKS_PATH, data, key=lambda e: (e["check"], e["key"]))
     if _ADVISORY_ACKS is not None:
-        _ADVISORY_ACKS[(check, key)] = data[-1]
+        for e in new:
+            _ADVISORY_ACKS[(e["check"], e["key"])] = e
 
 
 def fetch_article(aid, force=False):

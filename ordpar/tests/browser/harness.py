@@ -37,9 +37,26 @@ from it, every other path from the built folder; `404.html` too. So a few pages 
 scratch folder (with that render's `site/` and `index/`) can be tested against the whole built
 site without copying it. The overlay's entries are matched case-sensitively, as the rest.
 
+**The site's own origin** (site decisions 156, the installed copies across the move): a test that
+needs the browser on `https://ordpar.no` serves it itself (`hosts.py`, a local HTTPS server) and
+opens `Site(serve=False, edge_args=...)`: no server of the harness's own, Edge started with the
+switches that send the host names there and accept its certificate; it sets `base` itself and
+runs its checks with `mapped=False`, so nothing here asks the real host name for the class map.
+
 **Skipped, not failed**, with the reason printed, when Edge, `bun` or `ordpar/out/` is missing
 (`skip_reason()`; `ORDPAR_EDGE` names another Chromium-family browser). A check script that
 throws prints `{"error": ...}` and the harness raises it as an AssertionError.
+
+**The class names** (site decisions 156, part B). A build writes every class in its short name
+(`ordpar/sitegen/classes.py`). The check scripts name classes in their long names, as the code
+does; when the site served publishes the map (`/site/classmap.json`), `check` runs a copy of the
+scripts with the names in their string literals made short by that same map (`classes.js`), in a
+folder of this harness's own, so a selector or a class in a check (or in the arguments a test
+passes it) means what it says; and each read
+of an element's `.className` there reads `.ordparLongClassName`, and each `[...el.classList]`
+`[...el.ordparLongClassList]`, which `cdp.js` defines on every page as the class names in the long
+form, so a check that reports or tests a class string gets the
+names it was written with. Other markup a check reads off the page (`outerHTML`) comes back short.
 
 **Adding a check:** write `ordpar/tests/browser/<name>.js` (import `open`, `base`, `args`, `run`,
 `done` from `./cdp.js`; end with `done({...})`), and call it from a `test_ordpar_browser_*.py`
@@ -52,6 +69,7 @@ import atexit
 import functools
 import http.server
 import json
+import re
 import os
 import shutil
 import socket
@@ -199,7 +217,9 @@ def _kill(pids):
                 pass
 
 
-def _remove(folder, tries=40):
+def _remove(folder, tries=120):
+    # up to 30 s: under heavy load (2026-11-23, a file indexer busy after three full builds) Edge
+    # held its profile's files for longer than the earlier 10 s, and cleanup100 failed in the gate
     for _ in range(tries):
         shutil.rmtree(folder, ignore_errors=True)
         if not os.path.exists(folder):
@@ -286,6 +306,14 @@ def _names(folder):
 @functools.lru_cache(maxsize=4096)
 def names_lower(folder):
     return frozenset(n.lower() for n in _names(folder))
+
+
+#: A read (not an assignment) of `.className` in a check script (`Site.scripts_dir`)
+_CLASSNAME_READ = re.compile(r"\.className\b(?!\s*(?:=(?!=)|\+=))")
+
+
+#: An element's class list spread into an array (`[...el.classList]`), read in the long names too
+_CLASSLIST_SPREAD = re.compile(r"(\[\.\.\.[^\[\]]*?)\.classList\]")
 
 
 class _Handler(http.server.SimpleHTTPRequestHandler):
@@ -375,12 +403,19 @@ def _free_port():
 class Site:
     """The served site and one headless Edge. Use once per test file."""
 
-    def __init__(self):
+    def __init__(self, serve=True, edge_args=()):
+        """`serve` False: no server of the harness's own (`base` None; the test serves what it
+        needs); `edge_args`, more command-line switches for Edge (site decisions 156's installed
+        copies: `--host-resolver-rules` and `--ignore-certificate-errors-spki-list`, so a local
+        HTTPS server answers as the site's own origin)."""
         self.server = None
+        self.edge_args = list(edge_args)
         self.edge = None
         self.job = None
         self.profile = None
         self.port = None
+        self._scripts = None
+        self._long = None
         # registered before anything that can fail: run even when setUpModule/setUpClass raises
         # (unittest then skips tearDownModule/tearDownClass) and at interpreter exit
         unittest.addModuleCleanup(self.close)
@@ -390,6 +425,8 @@ class Site:
         try:
             if override:
                 self.base = override
+            elif not serve:
+                self.base = None
             else:
                 self.server = _Server(("127.0.0.1", 0), functools.partial(_Handler, directory=OUT))
                 threading.Thread(target=self.server.serve_forever, daemon=True).start()
@@ -404,10 +441,13 @@ class Site:
         with open(os.path.join(self.profile, OWNER_FILE), "w", encoding="utf-8") as f:
             json.dump({"pid": os.getpid(), "start": _my_start()}, f)
         self.port = _free_port()
-        cmd = [edge_path(), "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
-               "--disable-extensions", "--disable-sync", "--mute-audio",
+        # site decisions 104: `--enable-automation` makes the browser report that it is driven by
+        # automation (`navigator.webdriver` true), so the site's counting (`events.js`) sends
+        # nothing from our own tests, also when they run against ordpar.no after a push
+        cmd = [edge_path(), "--headless=new", "--enable-automation", "--disable-gpu", "--no-first-run",
+               "--no-default-browser-check", "--disable-extensions", "--disable-sync", "--mute-audio",
                "--remote-debugging-address=127.0.0.1", "--remote-debugging-port=%d" % self.port,
-               "--user-data-dir=" + self.profile, "about:blank"]
+               "--user-data-dir=" + self.profile] + getattr(self, "edge_args", []) + ["about:blank"]
         if os.name == "nt":
             # suspended until it is in the kill-on-close job, so every process it starts is in it too
             self.job = _kill_on_close_job()
@@ -425,16 +465,69 @@ class Site:
                 with urllib.request.urlopen("http://127.0.0.1:%d/json/version" % self.port, timeout=1):
                     return
             except Exception:
-                if self.edge.poll() is not None:
+                # Edge's launcher may hand off to the browser and exit 0 before the port answers
+                # (under load, 2026-11-23): keep waiting then; give up early only on a failed exit.
+                if self.edge.poll() not in (None, 0):
                     break
                 time.sleep(0.25)
-        raise RuntimeError("headless Edge did not answer on port %d" % self.port)
+        raise RuntimeError("headless Edge did not answer on port %d (launcher exit code %s)"
+                           % (self.port, self.edge.poll()))
 
-    def check(self, script, args=None, timeout=300):
-        """Run `ordpar/tests/browser/<script>` under bun; return its JSON result (a dict)."""
+    def scripts_dir(self):
+        """The folder the check scripts run from: this one, or — where the site served writes its
+        classes short (it serves `/site/classmap.json`) — a copy of its scripts with the classes in
+        their string literals in short names (the module doc), made once per `Site`."""
+        if self._scripts is None:
+            self._scripts = HERE
+            try:
+                with urllib.request.urlopen(self.base.rstrip("/") + "/site/classmap.json", timeout=10) as r:
+                    data = json.loads(r.read().decode("utf-8"))
+            except Exception:
+                data = None
+            if data and data.get("map"):
+                sys.path.insert(0, os.path.dirname(ORDPAR))
+                from ordpar.sitegen import classes
+                cmap = classes.ClassMap({"map": sorted(data["map"].items()), "ids_too": data.get("ids_too", ())})
+                self._long = json.dumps(cmap.long)
+                self._scripts = tempfile.mkdtemp(prefix="ordpar-test-checks-")
+                for n in os.listdir(HERE):
+                    if n.endswith(".js"):
+                        with open(os.path.join(HERE, n), encoding="utf-8") as f:
+                            text = f.read()
+                        with open(os.path.join(self._scripts, n), "w", encoding="utf-8", newline="\n") as f:
+                            text = classes.js(text, cmap=cmap, where=n, strict=False)
+                            # a read of an element's class names gives the long ones (`cdp.js`)
+                            if n != "cdp.js":           # which defines the two
+                                text = _CLASSLIST_SPREAD.sub(r"\1.ordparLongClassList]", text)
+                                text = _CLASSNAME_READ.sub(".ordparLongClassName", text)
+                            f.write(text)
+        return self._scripts
+
+    def _short_args(self, value):
+        """The check's arguments with every class name in their strings made short, as in its
+        script (a selector or a piece of code a test passes in)."""
+        from ordpar.sitegen import classes
+        short = {l: s for s, l in json.loads(self._long).items()}
+        if isinstance(value, str):
+            return classes._rename_runs(value, short)
+        if isinstance(value, list):
+            return [self._short_args(v) for v in value]
+        if isinstance(value, dict):
+            return {k: self._short_args(v) for k, v in value.items()}
+        return value
+
+    def check(self, script, args=None, timeout=300, mapped=True):
+        """Run `ordpar/tests/browser/<script>` under bun (its copy in the served site's class names,
+        `scripts_dir`; `mapped` False: the script as written, for a check that reads both sets of
+        names itself); return its JSON result (a dict)."""
+        folder = self.scripts_dir() if mapped else HERE
+        if folder != HERE and self._long:
+            args = self._short_args(args or {})
         env = dict(os.environ, ORDPAR_CDP_PORT=str(self.port), ORDPAR_BASE=self.base,
                    ORDPAR_ARGS=json.dumps(args or {}))
-        p = subprocess.run(["bun", os.path.join(HERE, script)], cwd=HERE, env=env, capture_output=True,
+        if folder != HERE and self._long:
+            env["ORDPAR_CLASS_LONG"] = self._long
+        p = subprocess.run(["bun", os.path.join(folder, script)], cwd=HERE, env=env, capture_output=True,
                            text=True, encoding="utf-8", errors="replace", timeout=timeout)
         lines = [l for l in p.stdout.splitlines() if l.strip()]
         try:
@@ -468,6 +561,10 @@ class Site:
                 except subprocess.TimeoutExpired:
                     self.edge.kill()
             self.edge = None
+        scripts = getattr(self, "_scripts", None)       # a test may make a Site without __init__
+        if scripts and scripts != HERE:
+            shutil.rmtree(scripts, ignore_errors=True)
+            self._scripts = None
         if self.profile:
             if not _remove(self.profile):
                 print("harness: could not delete the browser profile %s" % self.profile, file=sys.stderr)

@@ -3,10 +3,12 @@
 //
 // For one viewport (args.mobile: a phone, pressed by touch; else a computer), in a fresh context
 // with the storage cleared, on pages rendered with the levels (the test's overlay):
-//   settings  the setting right after "What the eye at the headword hides", its title, Off then On,
-//             Off checked, its "?" whose box links to Help's #cefr-levels; On stores `levels`;
-//   presets   For learners turns it on, Default off;
-//   off       no box drawn on the article page, none in the accessibility tree;
+//   settings  the setting right after "What the eye at the headword hides", its title, On then Off,
+//             On checked (the default since site decisions 226), its "?" whose box links to Help's
+//             #cefr-levels; Off stores `levels` off, On again on;
+//   presets   For learners turns it on, Default on (226), Plain off (227);
+//   off       `levels` off stored (with the one-time move's mark, so it stays off): no box drawn on
+//             the article page, none in the accessibility tree;
 //   on        hus (24627): the box the last thing in the h1, after the sound icon where there is one,
 //             on the headword's line; its letters, tooltip and the heading's name ", level A1"
 //             (the letters themselves not read); the Quiet box's computed look, light and night;
@@ -14,7 +16,7 @@
 //             bein, ben (5026) after the second spelling; omkjøring (42134, Norwegian only) and
 //             uteområde (128786, no definition) theirs;
 //   paint     the class on <html> before the first box is parsed, so nothing moves on load;
-//   address   `#levels=on` shows it for the visit, nothing stored;
+//   address   `levels` off stored: `#levels=on` shows it for the visit, the stored off kept;
 //   whole     a word page (vindu), each full result of fisk (list view off), an article opened in a
 //             list row (none on the rows);
 //   mini      a small article (hjem I on hus) carries none.
@@ -104,6 +106,19 @@ async function press(p, sel) {
   return true;
 }
 
+// site decisions 199: Article's groups on /settings/ are folded and closed when the page opens, so a
+// control inside one is reached as a reader reaches it: its group opened first by a press on the
+// group's heading. Nothing happens on a build without the folds, or with the group already open.
+async function openGroup(p, sel) {
+  const fold = await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)});
+    const d = e && e.closest('details.ordpar-settings-subfold');
+    return d && !d.open ? d.getAttribute('data-fold') : null; })()`);
+  if (!fold) return false;
+  await press(p, `details[data-fold="${fold}"] > summary`);
+  await sleep(150);
+  return true;
+}
+
 run(async () => {
   const p = await open(args.mobile ? { w: 390, h: 844, mobile: true } : { w: 1280, h: 900 });
   const cases = {};
@@ -121,22 +136,33 @@ run(async () => {
       shown: !!f && f.getClientRects().length > 0, hint: !!f && !!f.querySelector('.ordpar-hint-button'),
       choices: radios.map(r => document.querySelector('label[for="' + r.id + '"]').textContent.trim()),
       checked: radios.filter(r => r.checked).map(r => r.value) }; })()`);
+  await openGroup(p, 'fieldset[data-setting="levels"]');
   await press(p, 'fieldset[data-setting="levels"] .ordpar-hint-button');
   cases.hintBox = await p.eval(`(() => { const b = document.querySelector('fieldset[data-setting="levels"] .ordpar-hint-box');
     const a = b && b.querySelector('a'); return b ? { text: b.textContent, href: a && a.getAttribute('href'), link: a && a.textContent } : null; })()`);
   await p.eval(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); true`);
   await sleep(150);
+  // site decisions 226: On checked already; Off, then On again
+  await p.eval(`(() => { const r = document.querySelector('fieldset[data-setting="levels"] input[value="off"]'); r.click(); return true; })()`);
+  await sleep(150);
+  cases.storedOff = await p.eval(`localStorage.getItem('levels')`);
   await p.eval(`(() => { const r = document.querySelector('fieldset[data-setting="levels"] input[value="on"]'); r.click(); return true; })()`);
   await sleep(150);
   cases.storedOn = await p.eval(`localStorage.getItem('levels')`);
-  // the presets: Default (off), then For learners (on)
+  // the presets: Plain (off, 227), Default (on since 226), then For learners (on)
+  await p.eval(`document.querySelector('button[data-preset="plain"]').click(); true`);
+  await sleep(200);
+  cases.presetPlain = await p.eval(`localStorage.getItem('levels')`);
   await p.eval(`document.querySelector('button[data-preset="default"]').click(); true`);
   await sleep(200);
-  cases.presetDefault = await p.eval(`localStorage.getItem('levels') || 'off'`);
+  cases.presetDefault = await p.eval(`localStorage.getItem('levels') || 'on'`);
   await p.eval(`document.querySelector('button[data-preset="learners"]').click(); true`);
   await sleep(200);
   cases.presetLearners = await p.eval(`localStorage.getItem('levels')`);
-  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); true`);
+  // site decisions 226: off is no longer the default, so it is stored, with the one-time move's
+  // mark (`shell.js` `moveOldDefaults`) so it stays off
+  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); localStorage.setItem('levels', 'off');
+    localStorage.setItem('ordpar-moved-226', '1'); true`);
 
   // off: nothing drawn, nothing read
   await p.goto(base + '/bm-en/24627/', 800);
@@ -216,7 +242,8 @@ run(async () => {
 
   // the address: shown for the visit, nothing stored
   await p.goto(base + '/bm-en/', 400);       // a page load, not a jump within the article's page
-  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); sessionStorage.clear(); true`);
+  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); localStorage.setItem('levels', 'off');
+    localStorage.setItem('ordpar-moved-226', '1'); sessionStorage.clear(); true`);
   await p.goto(base + '/bm-en/24627/#levels=on', 900);
   cases.address = await p.eval(BOXES('main .ordpar-article'));
   cases.addressStored = await p.eval(`localStorage.getItem('levels')`);

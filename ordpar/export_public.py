@@ -20,7 +20,7 @@ What goes in (the MANIFEST below, nothing else):
 * **code and tests**: every file git tracks under ordpar/ except the three working docs (the site
   plan, its decision log, the ideas list; they go out later as rewritten texts), the divergences
   record (it goes out as its public edition, below) and ordpar/out/;
-  `ordbok_gen.py` and the nine pipeline modules the site imports (`PIPELINE`; the export refuses
+  `ordbok_gen.py` and the pipeline modules the site imports (`PIPELINE`; the export refuses
   when the site imports another at module level); and, read from branch `main` by `git show`,
   `handover/checks/` (the checks behind the corrections sent to ordbokene) with its test. The
   private layout is kept, so no import changes;
@@ -100,10 +100,13 @@ WORKING_DOCS = ("ordpar/docs/dictionary-site.md", "ordpar/docs/dictionary-site-d
                 "ordpar/docs/ideas.md", "ordpar/docs/divergences.md")
 #: never exported, whatever else says so
 NEVER = ("ordpar/out/", "ordpar/.build/", "ordpar/local-paths.json", "ordpar/public/")
-#: the deck renderer and the pipeline modules the site imports (decisions 184: nine modules)
+#: the deck renderer and the pipeline modules the site imports (decisions 184: nine modules;
+#: `scripts/gloss.py` added at the merge with main, 2026-11-20: main's `markup.py` and
+#: `ordbok_gen.py` import it lazily, and the site reads the summary gloss through it;
+#: `scripts/setphrase.py` added 2026-12-18: `ordbok_gen.py` imports it lazily for a card's set phrase)
 PIPELINE = ("ordbok_gen.py", "scripts/markup.py", "scripts/mini.py", "scripts/derive.py",
             "scripts/fetch.py", "scripts/coverage.py", "scripts/postags.py", "scripts/store.py",
-            "scripts/headwords.py")
+            "scripts/headwords.py", "scripts/gloss.py", "scripts/setphrase.py")
 #: read from branch `main`: the check scripts and their test
 MAIN_BRANCH = "main"
 MAIN_PATHS = ("handover/checks/", "tests/test_handover_checks.py")
@@ -205,12 +208,33 @@ ALLOWED_TOKENS = ("local-reports-token-0000",)
 DECISION_CITE = re.compile(
     r"(?<![\w-])(?<!audio )(?<!provenance )(?<!context-cost )(?:site |site-review )?decisions?"
     r"(?: entry| entries)? (\d+)\b", re.I)
+#: another log's numbering (2026-12-18): a "decisions N" right after a hyphenated name
+#: ("brief-revisions decisions 7", "source-gaps decisions 8"; "site-review" is the site's own), or
+#: followed by "of the" ("decisions 11 of the summary-gloss re-authoring session")
+OTHER_LOG_BEFORE = re.compile(r"(?<![\w-])(?!site-review )\w+(?:-\w+)+ $", re.I)
+OTHER_LOG_AFTER = re.compile(r" of the\b", re.I)
+#: pipeline modules whose bare "decisions N" are the library's logs, never the site's (gloss.py's
+#: docstring names lexicographical-principles-decisions.md; the others are named where cited)
+OTHER_LOG_FILES = ("scripts/gloss.py",)
+#: the site's page sources (`ordpar/<page>.md`: About, Help, the front page's announcement), which
+#: link to another page by its site address (`/help/`), not by a repository path
+SITE_PAGE_SOURCE = re.compile(r"^ordpar/(?!README)[^/]+\.md$")
 MD_LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 BACKTICK_PATH = re.compile(r"`((?:\.{1,2}/)?[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.*<>-]+)+/?)`")
 TEXT_EXT = (".py", ".js", ".mjs", ".css", ".html", ".md", ".json", ".jsonl", ".jsonc", ".tsv",
             ".txt", ".sql", ".sh", ".webmanifest", ".frk", ".gitignore", ".yml", "")
 #: Bokmålsordboka's data: an address in it is counted, never refused (it is theirs, as served)
 THEIR_DATA = (MIRROR_OUT + "/", CAPTURES_OUT, FREQ_OUT)
+
+
+def other_log(rel, line, m):
+    """Is the match ``m`` of `DECISION_CITE` in ``line`` of ``rel`` another log's number, not
+    the public log's? Never when it is written "site decisions N" or "site-review decisions N"."""
+    if re.match(r"site", m.group(0), re.I):
+        return False
+    if OTHER_LOG_BEFORE.search(line[:m.start()]) or OTHER_LOG_AFTER.match(line, m.end()):
+        return True
+    return rel in OTHER_LOG_FILES
 
 
 class Refused(SystemExit):
@@ -284,6 +308,8 @@ class Guard(object):
                         self.add(True, rel, n, "token-shaped", run[:12] + "… (%d characters)" % len(run))
             if code and "ecision" in line:
                 for m in DECISION_CITE.finditer(line):
+                    if other_log(rel, line, m):
+                        continue
                     self.cites.append((rel, n, int(m.group(1))))
 
     def links(self, rel, data, exists):
@@ -302,6 +328,8 @@ class Guard(object):
                 target = m.group(1)
                 if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith(("#", "<")):
                     continue
+                if SITE_PAGE_SOURCE.match(rel) and target.startswith("/") and not target.startswith("//"):
+                    continue          # a site address in a page source, not a repository path
                 path = target.split("#")[0]
                 if path and not exists(os.path.normpath(os.path.join(base, path)).replace("\\", "/")):
                     self.add(self.release, rel, n, "link", target)
@@ -487,11 +515,13 @@ def strip_added(row):
     return n
 
 
-#: what of a row's `summary` goes out: the summary gloss the site shows, and the senses each
-#: entry renders. The learner notes (`note`, `trap`) and the flashcards' `cue` and `ex` stay
-#: private (decisions 184, Robin 2026-11-13: not of the quality to offer others; the site never
-#: reads them)
-SUMMARY_KEYS = ("gloss", "gloss_senses")
+#: what of a row's `summary` goes out: the summary gloss the site shows, the senses each
+#: entry renders, and the headline marker `gloss_headline` (how many leading entries are the
+#: headline; without it every entry reads as headline, `scripts/gloss.py` `headline_count`, so
+#: a site built from the public folder would show the inventory too). The learner notes (`note`,
+#: `trap`) and the flashcards' `cue` and `ex` stay private (decisions 184, Robin 2026-11-13: not
+#: of the quality to offer others; the site never reads them)
+SUMMARY_KEYS = ("gloss", "gloss_senses", "gloss_headline")
 
 
 def strip_summary(row):

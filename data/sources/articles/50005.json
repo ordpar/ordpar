@@ -1,0 +1,126 @@
+{
+ "article_id": 50005,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "eldre betegnelse for en sammenslutning av fagforeninger innenfor et distrikt",
+        "items": [],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "$ samarbeidsorgan for $ hovedorganisasjoner",
+        "items": [
+         {
+          "article_id": 43700,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 50614,
+            "lemma": "overnasjonal",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "overnasjonalt"
+         },
+         {
+          "article_id": 13582,
+          "definition_id": 4,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 15774,
+            "lemma": "faglig",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "faglige"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "organisasjon",
+   "hgno": 0,
+   "id": 57380,
+   "inflection_class": "m1",
+   "initial_lexeme": "sam",
+   "lemma": "samorganisasjon",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "samorganisasjon"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "samorganisasjonen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "samorganisasjoner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "samorganisasjonene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-04-19 12:21:54",
+ "suggest": [
+  "samorganisasjon"
+ ]
+}

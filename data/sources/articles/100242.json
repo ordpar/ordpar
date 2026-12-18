@@ -1,0 +1,101 @@
+{
+ "article_id": 100242,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "sterk, rød kryddersaus med $ paprika og chilipepper",
+      "items": [
+       {
+        "id": "bl_a",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 106886,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68129,
+          "lemma": "tabasko",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "saus",
+   "hgno": 0,
+   "id": 158884,
+   "inflection_class": "m1",
+   "initial_lexeme": "tabasko",
+   "lemma": "tabaskosaus",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "tabaskosaus"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "tabaskosausen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "tabaskosauser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "tabaskosausene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-02-09 12:31:35",
+ "suggest": [
+  "tabaskosaus"
+ ]
+}

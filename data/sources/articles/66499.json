@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ på vannrør",
       "items": [
        {
@@ -25,6 +26,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -42,10 +44,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -54,49 +56,9 @@
    "id": 76385,
    "inflection_class": "m1, f1",
    "initial_lexeme": "vann",
+   "is_standard": true,
    "lemma": "vannkran",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vannkran"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vannkranen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vannkraner"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vannkranene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -137,18 +99,7 @@
       "Fem"
      ],
      "to": null
-    }
-   ],
-   "split_inf": false
-  },
-  {
-   "final_lexeme": "kran",
-   "hgno": 0,
-   "id": 77082,
-   "inflection_class": "m1, f1",
-   "initial_lexeme": "vass",
-   "lemma": "vasskran",
-   "paradigm_info": [
+    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -157,28 +108,28 @@
         "Sing",
         "Ind"
        ],
-       "word_form": "vasskran"
+       "word_form": "vannkran"
       },
       {
        "tags": [
         "Sing",
         "Def"
        ],
-       "word_form": "vasskranen"
+       "word_form": "vannkranen"
       },
       {
        "tags": [
         "Plur",
         "Ind"
        ],
-       "word_form": "vasskraner"
+       "word_form": "vannkraner"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "vasskranene"
+       "word_form": "vannkranene"
       }
      ],
      "inflection_group": "NOUN_regular",
@@ -189,55 +140,10 @@
       "Masc"
      ],
      "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vasskran"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vasskrana"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vasskraner"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vasskranene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 760,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Fem"
-     ],
-     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:28",
- "suggest": [
-  "vannkran",
-  "vasskran"
- ]
+ "submitted": "2026-11-26 10:31:47"
 }

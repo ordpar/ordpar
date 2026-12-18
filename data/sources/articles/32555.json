@@ -1,0 +1,262 @@
+{
+ "article_id": 32555,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "kortform av en rekke $ med $ som førsteledd",
+        "items": [
+         {
+          "id": "sms_er",
+          "type_": "entity"
+         },
+         {
+          "items": [],
+          "text": "kubikk-",
+          "type_": "usage"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "kassa tar fem $",
+         "items": [
+          {
+           "items": [],
+           "text": "kubikk",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "kjøpe sand for 500 kr $",
+         "items": [
+          {
+           "items": [],
+           "text": "kubikken",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "motoren er på 500 $",
+         "items": [
+          {
+           "items": [],
+           "text": "kubikk",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "regne $",
+         "items": [
+          {
+           "items": [],
+           "text": "kubikk",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 5,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "førsteledd i ord som angir rommål $ har med tredje $ å gjøre",
+        "items": [
+         {
+          "id": "el",
+          "type_": "entity"
+         },
+         {
+          "article_id": 45802,
+          "definition_id": 5,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 52806,
+            "lemma": "potens",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ i $, $ og $",
+        "items": [
+         {
+          "id": "f_eks",
+          "type_": "entity"
+         },
+         {
+          "article_id": 32556,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 38193,
+            "lemma": "kubikkcentimeter",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 32560,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 38197,
+            "lemma": "kubikkinnhold",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 32562,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 38198,
+            "lemma": "kubikkrot",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 6,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "jamfør $",
+    "items": [
+     {
+      "article_id": 32571,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 38209,
+        "lemma": "kubus",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kubikk",
+   "hgno": 0,
+   "id": 38192,
+   "inflection_class": "m.",
+   "lemma": "kubikk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kubikk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kubikken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kubikk"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kubikkene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 579,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-05-29 11:03:42",
+ "suggest": [
+  "kubikk"
+ ]
+}

@@ -5,20 +5,21 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "malerfarge som er utrørt i vann",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$ $",
       "items": [
        {
         "id": "t_forsk_f",
-        "type_": "relation"
+        "type_": "entity"
        },
        {
         "article_id": 41993,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -34,10 +35,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -46,6 +47,7 @@
    "id": 76309,
    "inflection_class": "m1",
    "initial_lexeme": "vann",
+   "is_standard": true,
    "lemma": "vannfarge",
    "paradigm_info": [
     {
@@ -91,63 +93,7 @@
     }
    ],
    "split_inf": false
-  },
-  {
-   "final_lexeme": "farge",
-   "hgno": 0,
-   "id": 76979,
-   "inflection_class": "m1",
-   "initial_lexeme": "vass",
-   "lemma": "vassfarge",
-   "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vassfarge"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vassfargen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vassfarger"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vassfargene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 566,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    }
-   ],
-   "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:28",
- "suggest": [
-  "vannfarge",
-  "vassfarge"
- ]
+ "submitted": "2026-11-26 09:57:13"
 }

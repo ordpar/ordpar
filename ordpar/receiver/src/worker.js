@@ -1,7 +1,9 @@
 // The Ordpar event receiver: a Cloudflare Worker on its workers.dev address (site decisions 26),
-// taking page views with the daily scrambled code (104), offline-app installs (104) and the
-// search events (62). One endpoint, POST /e, one small JSON event per request. A request that
-// carries `Sec-GPC: 1` is answered and nothing kept (decisions 104).
+// counting daily readers by the daily scrambled code and offline-app installs (104). One endpoint,
+// POST /e, one small JSON event per request: a visit, which carries nothing but its kind, or an
+// install. No search, suggestion or page address is taken (site decisions 104, narrowed
+// 2026-11-30: daily readers only). A request that carries `Sec-GPC: 1` is answered and nothing
+// kept (decisions 104).
 //
 // THE COUNTING'S SWITCH (site decisions 166, 2026-11-05): the Worker variable COUNTING
 // (wrangler.jsonc `vars`). Not "1", as configured: `/e` is not served (400, as any unknown path,
@@ -20,11 +22,19 @@
 // and answers together); GET /surveys and POST /surveys/<id>/done for Robin, behind the same token.
 // Rules: survey.js.
 //
+// Robin's numbers (site decisions 229, 2026-12-18): GET /stats, behind the same token — the
+// counting's daily readers, page views and installs as counts, for the Statistics tab of his
+// /reports page; it only reads (`stats`, the STATS_ statements in sql.js).
+//
 // It never logs: no console call anywhere, and Workers Logs are off in wrangler.jsonc. Nothing
 // here stores or logs the address or the browser name; for the counting (`/e`) they enter the
 // daily code's hash and the two bot checks, and nothing else; for a report, nothing at all.
+// A visit is stored as one line per reader per day, the day and the code only, and one more in the
+// UTC hour's count of page views (`hourly_views`: no code, no path); the daily run counts a
+// finished day's lines and deletes them, and leaves the hourly counts alone (site decisions 104,
+// `store`, `daily`; migrations/0004_readers_only.sql).
 // What is stored and for how long: ordpar/docs/receiver.md.
-import { allowedOrigin, dayOf, minuteOf, daysBefore, parseEvent, MAX_BODY, RETAIN_DAYS, VIEW_DAYS } from './rules.js';
+import { allowedOrigin, dayOf, daysBefore, parseEvent, MAX_BODY } from './rules.js';
 import { isCrawler, isDataCentre } from './bots.js';
 import { dailyCode } from './code.js';
 import { keyFor, rotate, PREFIX } from './secret.js';
@@ -71,14 +81,6 @@ export function optedOut(request) {
   return request.headers.get('Sec-GPC') === '1';
 }
 
-/** 32 random hex digits: a search line's key, so `searches` keeps no order of arrival (decisions 104). */
-export function randomKey() {
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  let s = '';
-  for (const x of b) s += (x < 16 ? '0' : '') + x.toString(16);
-  return s;
-}
-
 /** Store one event received at `now`. */
 export async function store(env, event, request, now) {
   const day = dayOf(now);
@@ -86,13 +88,15 @@ export async function store(env, event, request, now) {
     const key = await keyFor(env.SECRETS, day);
     const code = await dailyCode(key, request.headers.get('CF-Connecting-IP') || '',
       request.headers.get('User-Agent') || '');
-    await env.DB.prepare(SQL.INSERT_VIEW).bind(day, minuteOf(now), event.path, code).run();
+    // one line per reader per day (the day and the code; a second visit that day stores nothing
+    // new), and one more in the hour's count of page views (no code, no path): one batch, so a
+    // visit is stored whole or not at all (site decisions 104)
+    await env.DB.batch([
+      env.DB.prepare(SQL.INSERT_READER).bind(day, code),
+      env.DB.prepare(SQL.COUNT_HOUR_VIEW).bind(hourOf(now)),
+    ]);
   } else if (event.type === 'install') {
     await env.DB.prepare(SQL.INSERT_INSTALL).bind(day).run();
-  } else {
-    await env.DB.prepare(SQL.INSERT_SEARCH)
-      .bind(randomKey(), day, event.type, event.lang || 'nb', event.query, event.word ?? null,
-        event.position ?? null).run();
   }
 }
 
@@ -232,6 +236,70 @@ export async function handleSurveys(request, env, now) {
   return new Response(null, { status: 404 });
 }
 
+/** The days `GET /stats` lists by default, and at most (site decisions 229). */
+export const STATS_DAYS = 30;
+export const STATS_DAYS_MAX = 400;
+
+/** The counting's numbers, as `GET /stats` answers them (site decisions 229): counts only, read
+ *  with the STATS_ statements (sql.js), nothing written. `days` (from `?days=`, else STATS_DAYS)
+ *  is how many calendar days to list, newest first, today the first and none before the first day
+ *  the counting has anything for. Readers: for today null in `days` (not counted until the daily
+ *  run; `today.readers` has the count so far), for a past day the stored count plus any lines the
+ *  daily run has not counted yet, 0 for a day with none. Views: the sum of the day's hours. */
+export async function stats(env, now, days) {
+  const today = dayOf(now);
+  const want = Number.isInteger(days) ? Math.min(Math.max(days, 1), STATS_DAYS_MAX) : STATS_DAYS;
+  const first = ((await env.DB.prepare(SQL.STATS_FIRST_DAY).first()) || {}).first || today;
+  let from = daysBefore(today, want - 1);
+  if (first > from) from = first <= today ? first : today;
+  const rows = async (sql, ...a) => ((await env.DB.prepare(sql).bind(...a).all()).results || []);
+  const [stored, lines, views, mReaders, mViews, mInstalls] = await Promise.all([
+    rows(SQL.STATS_DAY_READERS, from), rows(SQL.STATS_DAY_LINES, from), rows(SQL.STATS_DAY_VIEWS, from),
+    rows(SQL.STATS_MONTH_READERS), rows(SQL.STATS_MONTH_VIEWS), rows(SQL.STATS_MONTH_INSTALLS),
+  ]);
+  const by = (list, key) => new Map(list.map((r) => [r.day, Number(r[key]) || 0]));
+  const storedBy = by(stored, 'readers'), linesBy = by(lines, 'readers'), viewsBy = by(views, 'views');
+  const list = [];
+  for (let day = today; day >= from; day = daysBefore(day, 1)) {
+    list.push({ day, readers: day === today ? null : (storedBy.get(day) || 0) + (linesBy.get(day) || 0),
+      views: viewsBy.get(day) || 0 });
+  }
+  const months = new Map();
+  const month = (m) => {
+    if (!months.has(m)) months.set(m, { month: m, avg_daily_readers: null, days_counted: 0, views: 0, installs: 0 });
+    return months.get(m);
+  };
+  for (const r of mReaders) Object.assign(month(r.month), { avg_daily_readers: Number(r.avg_daily_readers), days_counted: r.days_counted });
+  for (const r of mViews) month(r.month).views = Number(r.views) || 0;
+  for (const r of mInstalls) month(r.month).installs = Number(r.installs) || 0;
+  const monthList = [...months.values()].sort((a, b) => (a.month < b.month ? 1 : -1));
+  return {
+    generated: now.toISOString(),
+    today: { day: today, readers: linesBy.get(today) || 0, views: viewsBy.get(today) || 0 },
+    days: list,
+    months: monthList,
+    installs_total: monthList.reduce((n, m) => n + m.installs, 0),
+  };
+}
+
+/** Robin's numbers (site decisions 229): GET /stats, the counting's daily and monthly totals as
+ *  JSON (`stats`; page views per day, never per hour: Robin, 2026-12-18), behind the same token as
+ *  reports (401 without it). Reads only; counts
+ *  only, never a code. No CORS: a browser page cannot read it. Any other method or path: 404. */
+export async function handleStats(request, env, now) {
+  if (!authorised(request.headers.get('Authorization'), env.REPORTS_TOKEN)) {
+    return new Response(null, { status: 401 });
+  }
+  const url = new URL(request.url);
+  if (url.pathname !== '/stats' || request.method !== 'GET') return new Response(null, { status: 404 });
+  const q = url.searchParams.get('days');
+  const days = q !== null && /^\d{1,9}$/.test(q) ? Number(q) : null;
+  return new Response(JSON.stringify(await stats(env, now, days)), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
 /** The answer to one request; `waitUntil` takes the write, so the answer does not wait for it. */
 export async function handle(request, env, waitUntil, now) {
   const origin = request.headers.get('Origin');
@@ -243,6 +311,9 @@ export async function handle(request, env, waitUntil, now) {
   }
   if (url.pathname === '/reports' || url.pathname.startsWith('/reports/')) {
     return handleReports(request, env, now || new Date());
+  }
+  if (url.pathname === '/stats' || url.pathname.startsWith('/stats/')) {
+    return handleStats(request, env, now || new Date());
   }
   if (url.pathname !== '/e' || !counting(env) || !allowedOrigin(origin, env.ALLOW_LOCAL === '1')) return bad(null);
   if (request.method === 'OPTIONS') return preflight(origin);
@@ -260,38 +331,31 @@ export async function handle(request, env, waitUntil, now) {
 }
 
 /** The daily run (Cron Trigger, 00:05 UTC): the reports' counts of past hours deleted; with the
- *  counting on (COUNTING = "1"), also: rotate the secret; total every finished day not yet
- *  totalled, the pace rule applied; then delete the view lines past VIEW_DAYS, and fold and
- *  delete the search lines past RETAIN_DAYS. */
+ *  counting on (COUNTING = "1"), also: rotate the secret; then, for every finished day, the number
+ *  of readers is the number of its lines, stored in `daily_readers`, and the day's lines are
+ *  deleted in the same batch (site decisions 104, 2026-11-30): nothing needs them again. */
 export async function daily(env, now) {
   const today = dayOf(now);
   // the total cap's counts of past hours (site decisions 166), whether or not the counting is on
   await env.DB.prepare(SQL.CLEAR_HOURS).bind(hourOf(now)).run();
   if (!counting(env)) {
-    // the counting off: no totals, no secret made or read (reports use none; KV may not even be
+    // the counting off: nothing counted, no secret made or read (reports use none; KV may not even be
     // bound, wrangler.jsonc). A secret left from a time the counting was on expires by itself
     // (secret.js), and is deleted here too when KV is bound.
     if (env.SECRETS) await env.SECRETS.delete(PREFIX + daysBefore(today, 1));
-    return { today, counting: false, totalled: [] };
+    return { today, counting: false, counted: [] };
   }
   await rotate(env.SECRETS, today);
-  const rows = (await env.DB.prepare(SQL.DAYS_TO_TOTAL).bind(today).all()).results || [];
+  const rows = (await env.DB.prepare(SQL.DAYS_TO_COUNT).bind(today).all()).results || [];
   const days = rows.map((r) => r.day);
-  for (const day of days) {
+  if (days.length) {
+    // counted and deleted together: a batch is one transaction on D1
     await env.DB.batch([
-      env.DB.prepare(SQL.TOTAL_DAY).bind(day),
-      env.DB.prepare(SQL.CLEAR_PATHS).bind(day),
-      env.DB.prepare(SQL.TOTAL_PATHS).bind(day),
+      env.DB.prepare(SQL.COUNT_READERS).bind(today),
+      env.DB.prepare(SQL.DELETE_COUNTED).bind(today),
     ]);
   }
-  const first = daysBefore(today, RETAIN_DAYS);        // the first day whose search lines are kept
-  const firstView = daysBefore(today, VIEW_DAYS);      // ... and whose view lines are
-  await env.DB.batch([
-    env.DB.prepare(SQL.FOLD_SEARCHES).bind(first),
-    env.DB.prepare(SQL.DELETE_SEARCHES).bind(first),
-    env.DB.prepare(SQL.DELETE_VIEWS).bind(firstView),
-  ]);
-  return { today, totalled: days, first, firstView };
+  return { today, counted: days };
 }
 
 export default {

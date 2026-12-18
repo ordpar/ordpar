@@ -21,12 +21,12 @@ Ordpar's aim is to help people learn Norwegian. Translating Bokmålsordboka into
 [readme]
 ## This repository
 
-This is the built site that GitHub Pages serves at ordpar.no: generated pages, styles, scripts and search files. It is replaced in full each time the site is updated and keeps no history, so changes made here would be lost. The code that builds the site will be published in a repository of its own, with its own licence; until then, no licence is given for the scripts and styles here.
+This is the built site that GitHub Pages serves at ordpar.no: generated pages, styles, scripts and search files. It is replaced in full each time the site is updated and keeps no history, so changes made here would be lost. The scripts and styles here are built from the code in [ordpar/ordpar](https://github.com/ordpar/ordpar) and, to the extent we have any rights in them, are given under the same licence as that code, MIT-0.
 [/readme]
 
 ## How far it has come
 
-Bokmålsordboka has about {articles} articles, and {translated} of them have been translated so far[if no_summary]: {complete} complete, with the short summary at the top, and the rest with every definition and example in English, their summary still to come[/if]. The translated articles are mostly the common, longer ones, so they hold a larger share of the dictionary's text: about {words_share} of it, counted in running words across all its definitions, examples and etymologies. We intend to translate the whole of Bokmålsordboka into English, and then to add other languages. What we have decided to build next: [Coming to Ordpar](https://ordpar.no/coming/).
+Bokmålsordboka has about {articles} articles, and {translated} of them have been translated so far: {headword} articles for single words and {expression} for set phrases. We intend to translate the whole of Bokmålsordboka into English, and then to add other languages. What we have decided to build next: [Coming to Ordpar](https://ordpar.no/coming/).
 
 ## Where the dictionary comes from
 
@@ -34,13 +34,14 @@ The Norwegian text is Bokmålsordboka, © Språkrådet (the Language Council of 
 
 ## The English
 
-The English is written with AI (Claude, by Anthropic) under Robin Fauskanger's direction and review. Whatever rights exist in it are given on the same terms as the Norwegian, CC BY 4.0: credit the English to Ordpar (ordpar.no), and the Norwegian to Bokmålsordboka.
+The English is written with AI (Claude, by Anthropic) under Robin Fauskanger's direction and review. Each article is checked by further AI passes and by automatic checks; not every article has been read by a person. Whatever rights exist in it are given on the same terms as the Norwegian, CC BY 4.0: credit the English to Ordpar (ordpar.no), and the Norwegian to Bokmålsordboka.
 
 ## Our changes to the Norwegian
 
 We show Bokmålsordboka's articles in a layout close to ordbokene.no's, with these changes of ours[if snapshot_date], as of its data of {snapshot_date}[/if]:
 
 [if corr_xref]- Cross-references that pointed to the wrong sense, homograph or article, corrected: {corr_xref} in {corr_xref_articles}
+[/if][if corr_xreflink]- Words mentioned without a link, now linked to their own article: {corr_xreflink} in {corr_xreflink_articles}
 [/if][if corr_spelling]- Typos, punctuation and formatting corrected: {corr_spelling} in {corr_spelling_articles}
 [/if][if corr_headorder]- The more common spelling of the headword put first, where Bokmålsordboka lists it second: {corr_headorder}
 [/if][if corr_other]- Other corrections ({corr_other_kinds}): {corr_other} in {corr_other_articles}
@@ -72,10 +73,14 @@ What the site sends, what it keeps and for how long, and what stays on your devi
 
 Ordpar is an independent project. It is not made, endorsed or checked by Språkrådet, the University of Bergen or ordbokene.no.
 
+## The code
+
+The code that builds the site, with its tests and technical docs, is published at [github.com/ordpar/ordpar](https://github.com/ordpar/ordpar) under the MIT-0 licence.
+
 ## No warranty
 
 The dictionary is offered as it is, without warranties of any kind; see the licence's [disclaimer of warranties (section 5)](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5).
 
 ## Contact
 
-Write to us at [post@ordpar.no](mailto:post@ordpar.no) about a mistake in an article, the Anki deck, or anything else about Ordpar. If you would like the dictionary's data as files, the articles or the recordings, write to us there too.
+To report a mistake in an article, use the "Suggest a correction" button at its foot. Write to us at [post@ordpar.no](mailto:post@ordpar.no) about the Anki deck or anything else about Ordpar. If you would like the dictionary's data as files, the articles or the recordings, write to us there too.

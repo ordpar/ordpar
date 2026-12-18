@@ -5,12 +5,14 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "tau eller trosse som noe slepes i",
       "items": [],
       "type_": "explanation"
      },
      {
-      "content": "$",
+      "attest": [],
+      "content": "$, $",
       "items": [
        {
         "article_id": 54399,
@@ -21,6 +23,18 @@
           "hgno": 0,
           "id": 62687,
           "lemma": "sleper",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 132973,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 140138,
+          "lemma": "slepetrosse",
           "type_": "lemma"
          }
         ],
@@ -38,7 +52,6 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "tau",
    "hgno": 0,
    "id": 62689,
@@ -213,9 +226,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2023-10-31 11:42:22"
+ "submitted": "2026-03-17 14:33:29"
 }

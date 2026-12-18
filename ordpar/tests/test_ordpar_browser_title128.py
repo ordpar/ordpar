@@ -9,7 +9,8 @@ Through `browser/title128.js`: the search page opened at `/bm-en/#q=vindu` (one 
 article) and at `/bm-en/#q=abstrakt` (three). Asserted:
 
 * *vindu*: one article lifted; the page's title equals that article page's own `<title>` and has
-  the new form ("vindu (noun) — Norwegian–English dictionary");
+  the new form ("vindu (noun) — Norwegian–English dictionary"; since site decisions 214, which
+  amended 128's title, "vindu (noun): window — Norwegian–English dictionary");
 * *abstrakt*: several articles (list rows, the default view of several hits); the title stayed
   "abstrakt — Ordpar" until site decisions 117 (2026-10-25), since when the search is answered on
   the word's own page, `/bm-en/abstrakt/`, whose title is "abstrakt — Norwegian–English
@@ -55,7 +56,7 @@ class LiftedTitle(unittest.TestCase):
         r = self.row("vindu")
         self.assertEqual(r["articles"], 1, r)
         self.assertEqual(r["title"], r["pageTitle"], r)
-        self.assertEqual(r["title"], "vindu (noun)" + DICT, r)
+        self.assertEqual(r["title"], "vindu (noun): window" + DICT, r)   # site decisions 214
 
     def test_b_several_keep_the_query_title(self):
         r = self.row("abstrakt")

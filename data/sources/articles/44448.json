@@ -1,0 +1,156 @@
+{
+ "article_id": 44448,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "navn som er dannet av fornavnet til faren og ordet for ‘sønn’ eller ‘datter’, som i $, $ og $",
+      "items": [
+       {
+        "items": [],
+        "text": "Haraldsson",
+        "type_": "usage"
+       },
+       {
+        "items": [],
+        "text": "Sverresdatter",
+        "type_": "usage"
+       },
+       {
+        "items": [],
+        "text": "Sjursdotter",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 44446,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 51412,
+          "lemma": "patronym",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "mots",
+        "type_": "entity"
+       },
+       {
+        "article_id": 38178,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 44788,
+          "lemma": "metronymikon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $, av $ ‘far’ og $ ‘navn’",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "pater",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "onyma",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "patronymikon",
+   "hgno": 0,
+   "id": 51413,
+   "inflection_class": "n.",
+   "lemma": "patronymikon",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "patronymikon"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "patronymikonet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "patronymika"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "patronymikaene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 738,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-10-10 11:05:42",
+ "suggest": [
+  "patronymikon"
+ ]
+}

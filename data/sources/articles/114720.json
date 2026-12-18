@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
@@ -47,11 +48,11 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "som har $",
         "items": [
          {
           "article_id": 101130,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -67,6 +68,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -78,6 +80,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -89,6 +92,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -101,16 +105,19 @@
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "om planter og dyr: som før har vært tamme eller dyrket, men som nå fins vilt i naturen",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -122,6 +129,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -133,6 +141,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -145,14 +154,15 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -161,65 +171,9 @@
    "id": 165093,
    "inflection_class": "a4",
    "initial_lexeme": "for",
+   "is_standard": true,
    "lemma": "forvillet",
    "paradigm_info": [
-    {
-     "from": "2020-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Pos",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "forvillet"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Plur"
-       ],
-       "word_form": "forvillete"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Def",
-        "Sing"
-       ],
-       "word_form": "forvillete"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Neuter",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "forvillet"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      }
-     ],
-     "inflection_group": "ADJ_regular",
-     "paradigm_id": 452,
-     "standardisation": "STANDARD",
-     "tags": [
-      "ADJ"
-     ],
-     "to": null
-    },
     {
      "from": "2020-01-01",
      "inflection": [
@@ -276,13 +230,135 @@
       "ADJ"
      ],
      "to": null
+    },
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "forvillet"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "forvillete"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "forvillete"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "forvillet"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "forvilla",
+   "hgno": 0,
+   "id": 3097925,
+   "inflection_class": "a3",
+   "is_standard": true,
+   "lemma": "forvilla",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "forvilla"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "forvilla"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "forvilla"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "forvilla"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 447,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2021-10-27 16:58:01",
- "suggest": [
-  "forvillet"
- ]
+ "submitted": "2026-10-30 08:52:10"
 }

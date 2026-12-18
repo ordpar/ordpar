@@ -1,0 +1,127 @@
+{
+ "article_id": 46085,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som representerer en oppdragsgiver i mediesammenheng",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 125232,
+        "definition_id": 3,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 131312,
+          "lemma": "pressekontakt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 98508,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 145028,
+          "lemma": "talsperson",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "presidentens $ ville ikke kommentere saken",
+       "items": [
+        {
+         "items": [],
+         "text": "pressesekretær",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "sekretær",
+   "hgno": 0,
+   "id": 53093,
+   "inflection_class": "m1",
+   "initial_lexeme": "presse",
+   "lemma": "pressesekretær",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "pressesekretær"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "pressesekretæren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "pressesekretærer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "pressesekretærene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-11-30 09:14:58",
+ "suggest": [
+  "pressesekretær"
+ ]
+}

@@ -7,54 +7,76 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "fengsling av en som er mistenkt for lovbrudd for at han $ hun ikke skal forspille bevis før dommen er avsagt",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 66667,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 76642,
+            "lemma": "varetektsarrest",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
         "type_": "explanation"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "fengsel for varetektsfanger",
         "items": [],
         "type_": "explanation"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "annotated_lemma": null,
    "final_lexeme": "fengsel",
    "hgno": 0,
    "id": 76644,
    "inflection_class": "n.",
    "initial_lexeme": "varetekt",
+   "is_standard": true,
    "junction": "s",
    "lemma": "varetektsfengsel",
-   "markdown_lemma": "varetektsfengsel",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
      "inflection": [
       {
-       "markdown_word_form": "varetektsfengsel",
        "tags": [
         "Sing",
         "Ind"
@@ -62,7 +84,6 @@
        "word_form": "varetektsfengsel"
       },
       {
-       "markdown_word_form": "varetektsfengselet",
        "tags": [
         "Sing",
         "Def"
@@ -70,7 +91,6 @@
        "word_form": "varetektsfengselet"
       },
       {
-       "markdown_word_form": "varetektsfengsel",
        "tags": [
         "Plur",
         "Ind"
@@ -78,7 +98,6 @@
        "word_form": "varetektsfengsel"
       },
       {
-       "markdown_word_form": "varetektsfengsla",
        "tags": [
         "Plur",
         "Def"
@@ -99,7 +118,6 @@
      "from": "1996-01-01",
      "inflection": [
       {
-       "markdown_word_form": "varetektsfengsel",
        "tags": [
         "Sing",
         "Ind"
@@ -107,7 +125,6 @@
        "word_form": "varetektsfengsel"
       },
       {
-       "markdown_word_form": "varetektsfengselet",
        "tags": [
         "Sing",
         "Def"
@@ -115,7 +132,6 @@
        "word_form": "varetektsfengselet"
       },
       {
-       "markdown_word_form": "varetektsfengsel",
        "tags": [
         "Plur",
         "Ind"
@@ -123,7 +139,6 @@
        "word_form": "varetektsfengsel"
       },
       {
-       "markdown_word_form": "varetektsfengslene",
        "tags": [
         "Plur",
         "Def"
@@ -144,7 +159,6 @@
      "from": "2023-09-26",
      "inflection": [
       {
-       "markdown_word_form": "varetektsfengsel",
        "tags": [
         "Sing",
         "Ind"
@@ -152,7 +166,6 @@
        "word_form": "varetektsfengsel"
       },
       {
-       "markdown_word_form": "varetektsfengselet",
        "tags": [
         "Sing",
         "Def"
@@ -160,7 +173,6 @@
        "word_form": "varetektsfengselet"
       },
       {
-       "markdown_word_form": "varetektsfengsler",
        "tags": [
         "Plur",
         "Ind"
@@ -168,7 +180,6 @@
        "word_form": "varetektsfengsler"
       },
       {
-       "markdown_word_form": "varetektsfengsla",
        "tags": [
         "Plur",
         "Def"
@@ -189,7 +200,6 @@
      "from": "2023-09-26",
      "inflection": [
       {
-       "markdown_word_form": "varetektsfengsel",
        "tags": [
         "Sing",
         "Ind"
@@ -197,7 +207,6 @@
        "word_form": "varetektsfengsel"
       },
       {
-       "markdown_word_form": "varetektsfengselet",
        "tags": [
         "Sing",
         "Def"
@@ -205,7 +214,6 @@
        "word_form": "varetektsfengselet"
       },
       {
-       "markdown_word_form": "varetektsfengsler",
        "tags": [
         "Plur",
         "Ind"
@@ -213,7 +221,6 @@
        "word_form": "varetektsfengsler"
       },
       {
-       "markdown_word_form": "varetektsfengslene",
        "tags": [
         "Plur",
         "Def"
@@ -234,8 +241,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:32",
- "suggest": [
-  "varetektsfengsel"
- ]
+ "submitted": "2026-08-24 12:52:26"
 }

@@ -6,8 +6,29 @@
     "elements": [
      {
       "attest": [],
-      "content": "omfang, størrelse",
+      "content": "utstrekning på tvers av lengde eller høyde",
       "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, omfang, størrelse",
+      "items": [
+       {
+        "article_id": 7354,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 8640,
+          "lemma": "bredde",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      },
      {
@@ -119,11 +140,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "vidde",
    "hgno": 2,
    "id": 78692,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "vidde",
    "paradigm_info": [
     {
@@ -212,8 +233,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-12-04 13:39:30",
- "suggest": [
-  "vidde"
- ]
+ "submitted": "2026-10-15 10:39:09"
 }

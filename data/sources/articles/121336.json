@@ -5,11 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "gjøre klar til bruk",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -26,6 +28,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -42,6 +45,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -59,10 +63,30 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
-  "pronunciation": []
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 119503,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 35311,
+        "lemma": "klar",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
  },
  "lemmas": [
   {
@@ -71,6 +95,7 @@
    "id": 35317,
    "inflection_class": "verb",
    "initial_lexeme": "klar",
+   "is_standard": true,
    "lemma": "klargjøre",
    "paradigm_info": [
     {
@@ -193,8 +218,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-11-16 00:00:00",
- "suggest": [
-  "klargjøre"
- ]
+ "submitted": "2026-11-13 11:19:40"
 }

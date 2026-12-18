@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$ (`), brukt for eksempel over franske e-er for å betegne åpen uttale ($)",
         "items": [
          {
           "article_id": 521,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -30,11 +30,11 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 110,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -50,16 +50,17 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i fonologi: fallende $",
         "items": [
          {
           "article_id": 43294,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -75,10 +76,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -88,25 +91,24 @@
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "gravis",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ $",
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "article_id": 110,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -120,8 +122,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -129,6 +130,7 @@
    "hgno": 0,
    "id": 24288,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "gravis",
    "paradigm_info": [
     {
@@ -176,8 +178,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-02-16 07:25:33",
- "suggest": [
-  "gravis"
- ]
+ "submitted": "2026-11-16 14:04:07"
 }

@@ -5,11 +5,17 @@
    {
     "elements": [
      {
+      "attest": [],
+      "content": "apparat som mottar og viser tv",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 15062,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -37,8 +43,10 @@
    "id": 72136,
    "inflection_class": "n3",
    "initial_lexeme": "tv",
+   "is_standard": true,
    "junction": "-",
    "lemma": "tv-apparat",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -103,18 +111,18 @@
         "Plur",
         "Ind"
        ],
-       "word_form": "tv-apparater"
+       "word_form": "tv-apparat"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "tv-apparata"
+       "word_form": "tv-apparatene"
       }
      ],
      "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
+     "paradigm_id": 679,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -144,18 +152,18 @@
         "Plur",
         "Ind"
        ],
-       "word_form": "tv-apparat"
+       "word_form": "tv-apparater"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "tv-apparatene"
+       "word_form": "tv-apparata"
       }
      ],
      "inflection_group": "NOUN_regular",
-     "paradigm_id": 679,
+     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -213,8 +221,10 @@
    "id": 710,
    "inflection_class": "n3",
    "initial_lexeme": "TV",
+   "is_standard": true,
    "junction": "-",
    "lemma": "TV-apparat",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -250,47 +260,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "TV-apparat"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "TV-apparatet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "TV-apparater"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "TV-apparata"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -368,6 +337,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "TV-apparata"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "TV-apparat"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "TV-apparatet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "TV-apparater"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "TV-apparatene"
       }
      ],
@@ -384,9 +394,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-08-25 15:44:17",
- "suggest": [
-  "tv-apparat",
-  "TV-apparat"
- ]
+ "submitted": "2024-06-06 14:59:20"
 }

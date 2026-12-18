@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$ med bevilling til å lage og selge medisiner i smått",
         "items": [
          {
@@ -27,6 +28,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -45,6 +47,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$ i $er: mindre forråd av medisin",
         "items": [
          {
@@ -111,7 +114,6 @@
       "type_": "entity"
      },
      {
-      "items": [],
       "text": "apotheke",
       "type_": "usage"
      }
@@ -133,6 +135,7 @@
    "hgno": 0,
    "id": 2900,
    "inflection_class": "n3",
+   "is_standard": true,
    "lemma": "apotek",
    "paradigm_info": [
     {
@@ -169,47 +172,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "apotek"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "apoteket"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "apoteker"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "apoteka"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -287,6 +249,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "apoteka"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "apotek"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "apoteket"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "apoteker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "apotekene"
       }
      ],
@@ -303,8 +306,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-09-28 07:28:25",
- "suggest": [
-  "apotek"
- ]
+ "submitted": "2026-11-17 07:27:20"
 }

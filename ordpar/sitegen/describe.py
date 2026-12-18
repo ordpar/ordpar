@@ -2,7 +2,10 @@
 """An article page's `<title>` and `<meta name="description">` for search engines and link
 previews (site decisions 128, Robin's picks of 2026-10-25 from the preview lab).
 
-**The title** (`page_title`): "word (class) — Norwegian–English dictionary".
+**The title** (`page_title`): "word (class): gloss — Norwegian–English dictionary" on a
+translated page ("bru, bro (noun): bridge — …"; "fra A til Å: from beginning to end — …"), so that
+a search result says what the word means; "word (class) — Norwegian–English dictionary" on an
+untranslated page and on a translated page with no English to name (below).
 
 * *word* is the headword line as the page's headline shows it (`build_site.head_lemmas`: every
   spelling, ", " between), WITHOUT the homograph numerals — except where another article with a
@@ -11,6 +14,17 @@ previews (site decisions 128, Robin's picks of 2026-10-25 from the preview lab).
   decides it.
 * *(class)* is the page's own word-class label, the class only (`pos_class`: "noun", not
   "noun (neuter)"); a page with no class (a set phrase as its own page) gets no brackets.
+* *gloss* is the FIRST item of the page's summary glosses (the glosses the description opens
+  with), plain, after ": " (`WORD_SEP`); on a translated page with no summary gloss (most of
+  them set phrases), the page's list-view snippet instead (`article.snippet`, uncut: its first
+  English definition line). An item that ends in a QUALIFIER loses it and the space before it
+  ("bridge (of a ship)" -> "bridge"), unless nothing would be left. A qualifier is what the gloss
+  marks as one (the page draws it in the qualifier span; `glossmarks`), never a bracket read by
+  its wording: a bracket that is part of the English stays ("to smell (of)", "to tidy (up)"), as
+  does every bracket of a snippet, which carries no marks. A comma inside the item stays ("type,
+  kind"); nothing else is cut, and the title has no length cap (`title_gloss`). A headword found only in set phrases names none (its "only in set phrases" is
+  a label, not an English equivalent), nor does a page whose snippet is empty or Norwegian: the
+  shape without a gloss. `build_site.title_english` picks the text.
 * the second half is the language pair's dictionary name, `strings["dictionary_name"]` — never a
   fixed string here, so a second pair names its own dictionary (Robin, decisions 128).
 
@@ -89,13 +103,39 @@ def headword(lemmas, numerals):
                      for l in lemmas)
 
 
-def page_title(lemmas, cls, numerals, strings, aid=None):
-    """"word (class) — <dictionary name>" (module doc). `lemmas` the headline's `{form,
-    homograph}` dicts; `cls` `pos_class`'s answer; `numerals` `shared_class`'s."""
+def page_title(lemmas, cls, numerals, strings, aid=None, gloss=None, gloss_marks=()):
+    """"word (class): gloss — <dictionary name>" (module doc). `lemmas` the headline's `{form,
+    homograph}` dicts; `cls` `pos_class`'s answer; `numerals` `shared_class`'s; `gloss` the
+    page's first summary gloss item, plain (`title_gloss` reads it), or None for a page with no
+    summary gloss, which keeps "word (class) — <dictionary name>"; `gloss_marks` its qualifier
+    marks (`title_gloss`)."""
     word = headword(lemmas, numerals) or (str(aid) if aid is not None else "")
     if cls:
         word = "%s (%s)" % (word, cls)
+    gloss = title_gloss(gloss, gloss_marks)
+    if gloss:
+        word = "%s%s%s" % (word, WORD_SEP, gloss)
     return "%s — %s" % (word, strings["dictionary_name"])
+
+
+def title_gloss(item, marks=()):
+    """The title's English (module doc): `item`, a summary gloss item as plain text, without its
+    closing QUALIFIER and the space before it ("bridge (of a ship)" -> "bridge"). A qualifier is
+    known by its mark, never by its wording: `marks` are the item's `glossmarks` ranges
+    (`(kind, start, end)` into `item`, as `glossmarks.plain_marks` gives them for the snippet),
+    and only a `p` range that ends the item, opens after a space and leaves something before it
+    is dropped. A bracket that is part of the English ("to smell (of)", "to tidy (up)"), an item
+    with no marks (a legacy gloss, an English definition line), and an item that is only a
+    qualifier are kept whole. Nothing else is cut. "" for no item."""
+    raw = item or ""
+    lead = len(raw) - len(raw.lstrip())
+    item = raw.strip()
+    for kind, s, e in marks:
+        s, e = s - lead, e - lead
+        if kind == "p" and e == len(item) and 0 < s < e and item[s] == "(" \
+                and item[s - 1] == " " and item[:s].strip():
+            return item[:s].rstrip()
+    return item
 
 
 def shared_class(aid, forms, cls, others_of, class_of):

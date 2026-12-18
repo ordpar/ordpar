@@ -1,0 +1,197 @@
+{
+ "article_id": 9850,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ der $ er en $ av 10, og der $ blir skrevet etter et komma",
+      "items": [
+       {
+        "article_id": 7901,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 9421,
+          "lemma": "brøk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 40766,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 47707,
+          "lemma": "nevner",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "nevneren"
+       },
+       {
+        "article_id": 45802,
+        "definition_id": 5,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 52806,
+          "lemma": "potens",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 60240,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68904,
+          "lemma": "teller",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "telleren"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ skrives 0,7 som $",
+       "items": [
+        {
+         "denominator": 10,
+         "numerator": 7,
+         "type_": "fraction"
+        },
+        {
+         "text": "desimalbrøk",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ skrives 0,67 som $",
+       "items": [
+        {
+         "denominator": 100,
+         "numerator": 67,
+         "type_": "fraction"
+        },
+        {
+         "text": "desimalbrøk",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ skrives 0,001 som $",
+       "items": [
+        {
+         "denominator": 1000,
+         "numerator": 1,
+         "type_": "fraction"
+        },
+        {
+         "text": "desimalbrøk",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "brøk",
+   "hgno": 0,
+   "id": 11575,
+   "inflection_class": "m1",
+   "initial_lexeme": "desimal",
+   "lemma": "desimalbrøk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "desimalbrøk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "desimalbrøken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "desimalbrøker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "desimalbrøkene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-01-19 12:18:32",
+ "suggest": [
+  "desimalbrøk"
+ ]
+}

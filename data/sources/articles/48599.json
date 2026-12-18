@@ -1,0 +1,207 @@
+{
+ "article_id": 48599,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: $ som levde mot nord i is og snø",
+      "items": [
+       {
+        "id": "i_norr_myt",
+        "type_": "entity"
+       },
+       {
+        "article_id": 27894,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33081,
+          "lemma": "jotun",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "norr.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "hrímþurs",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "$ $ og $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 48587,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 55808,
+        "lemma": "rim",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 63009,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 72089,
+        "lemma": "tuss",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 1,
+        "id": 81999,
+        "lemma": "tusse",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "tuss",
+   "hgno": 0,
+   "id": 55820,
+   "inflection_class": "m1",
+   "initial_lexeme": "rim",
+   "lemma": "rimtuss",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "rimtuss"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "rimtussen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "rimtusser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "rimtussene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "tusse",
+   "hgno": 0,
+   "id": 55821,
+   "inflection_class": "m1",
+   "initial_lexeme": "rim",
+   "lemma": "rimtusse",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "rimtusse"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "rimtussen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "rimtusser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "rimtussene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-02-28 11:51:45",
+ "suggest": [
+  "rimtuss",
+  "rimtusse"
+ ]
+}

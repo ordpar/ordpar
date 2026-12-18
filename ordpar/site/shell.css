@@ -72,8 +72,9 @@ html:not(.ordpar-js) .ordpar-needs-js { display: none !important; }
    when it comes. The header's Favourites and Settings sit beside the name, which is taller,
    and the footer's links between Home and About, on the same line. Random word
    does: beside the search box (which it narrows) and on a phone on a row of its own. Its
-   stand-in is a box of its size in this browser (Edge, Windows: 119 x 35 px, the button's own
-   font, 0.95rem Arial, line-height normal); another font may differ by a pixel or two. The
+   stand-in is a box of its size in this browser (Edge, Windows: 119 x 35 px, 0.95rem Arial, the
+   buttons' one font since decisions 222, line-height normal); where Arial is missing the fallback
+   may differ by a pixel or two. The
    card's foot keeps the 1rem the controls' row brought with it, script or none (its top margin,
    which collapses with the article's last margin: without it the card ended 0.8px higher with
    script off, found in the screenshots), and with script holds the heart's row (2rem,
@@ -235,7 +236,21 @@ a { color: var(--ordpar-accent); }
 /* on a phone the box takes the whole row (its dropdown with it); Random word under it, right */
 @media (max-width: 32rem) {
   .ordpar-search { flex-basis: 100%; }
-  .ordpar-random { margin-left: auto; padding: 0.3rem 0.7rem; font-size: 0.9rem; }
+  .ordpar-random { margin-left: auto; padding: 0.3rem 0.7rem; }
+  /* Favourites and Settings at 0.7rem sides: in Arial (decisions 222) they are 4 px wider than in
+     the page's font, and with the tagline under the name a 375 px phone had no room for them
+     beside it at 0.7rem (0.6rem from the colours build until the tagline went, below) */
+  .ordpar-header-nav a { padding-left: 0.7rem; padding-right: 0.7rem; }
+  /* SITE DECISIONS 222, the tagline off on a phone (2026-12-18): "Norwegian–English dictionary"
+     under the name is hidden here (it stays in the page), so the name's row has room for
+     Favourites and Settings again at their full 0.7rem sides, down to a 320 px phone (from the
+     colours build until this, 0.6rem, and at 360 px and narrower they wrapped to a row of their
+     own). Without the tagline the name (32 px) is lower than the two links (40.8 px: 0.95rem at
+     line-height 1.5, 0.5rem padding above and below, a 1px border), which come with the chrome; so
+     where the script runs the name's box holds their height from the first paint, its words
+     centred as the row centres them, and nothing moves when they come */
+  .ordpar-brand-tagline { display: none; }
+  html.ordpar-js .ordpar-brand { min-height: calc(0.95rem * 1.5 + 1rem + 2px); justify-content: center; }
 }
 /* SITE DECISIONS 148 (Robin, 2026-10-29, picked in the lab): the English switch under the search
    box, a switch with a label ("Search English words"), drawn by shell.js `addSwitch` before
@@ -295,18 +310,24 @@ html.ordpar-js:not(.ordpar-chrome) .ordpar-header-inner::before {
 .ordpar-switch input:checked + .ordpar-switch-track .ordpar-switch-knob { left: 1.05rem; }
 .ordpar-switch input:focus-visible + .ordpar-switch-track { outline: 2px solid var(--ordpar-accent); outline-offset: 2px; }
 .ordpar-switch-text { white-space: nowrap; }
+/* SITE DECISIONS 222 (2026-12-18): below 360 px the switch's label is "English search", so it and
+   Random word share one row; "Search English words" with Random word needs about 332 px on Windows
+   (Segoe UI, Arial), and the step is set at 360 px, where the full label was checked to fit, to
+   leave room for other systems' fonts. The hidden span is out of the label's accessible name. */
+.ordpar-switch-short { display: none; }
+@media (max-width: 22.4375rem) {
+  .ordpar-switch-full { display: none; }
+  .ordpar-switch-short { display: inline; }
+}
 
 /* SITE DECISIONS 152 (Robin, 2026-10-30): Norwegian only's icon in the header (`shell.js` `nbIcon`),
    drawn as the examples' eye (a round outline in the muted grey, filled with the accent while on).
-   Two copies: beside Favourites and Settings on a computer, at the links' height; on a phone on
-   the switch's row, after the switch, smaller (the top row would need ~413 px of 375, the lab's
-   header report). The setting `nbicon` off hides both (`ordpar-nbicon-off`). */
+   One copy, beside Favourites and Settings at the links' height, on a computer only: a phone's
+   header has no room for it (site decisions 217; the top row would need ~413 px of 375, the lab's
+   header report). The setting `nbicon`, off by default (217), hides it (`ordpar-nbicon-off`). */
 .ordpar-nbo-icon { display: inline-flex; align-items: center; flex: none; }
-.ordpar-nbo-row { margin: -0.3rem 0 -0.3rem 0.6rem; }
-.ordpar-nbo-row { display: none; }
 @media (max-width: 32rem) {
   .ordpar-nbo-nav { display: none; }
-  .ordpar-nbo-row { display: inline-flex; margin-left: 0.5rem; }
 }
 html.ordpar-nbicon-off .ordpar-nbo-icon { display: none !important; }
 .ordpar-nbo-btn {
@@ -315,7 +336,6 @@ html.ordpar-nbicon-off .ordpar-nbo-icon { display: none !important; }
   cursor: pointer; user-select: none; padding: 0.4em; margin: 0;
   border: 1px solid #c4bcbd; border-radius: 999px; background: none;
 }
-.ordpar-nbo-row .ordpar-nbo-btn { font-size: 0.8rem; padding: 0.25em; }
 .nightMode .ordpar-nbo-btn { border-color: #656161; }
 .ordpar-nbo-btn svg { display: block; width: 1.35em; height: 1.35em; }
 .ordpar-nbo-btn[aria-pressed="true"] {
@@ -329,15 +349,12 @@ html.ordpar-nbicon-off .ordpar-nbo-icon { display: none !important; }
   left: min(0px, calc(50% - 22px)); right: min(0px, calc(50% - 22px));
 }
 /* the English equivalents hidden (`ordpar-nbo-noeq`): the "Search English words" switch goes (the
-   search is then Norwegian, the stored direction untouched, `shell.js` `direction`); on a computer
-   its row with it, and the room held for it before the chrome comes; on a phone the row stays for
-   the icon, unless the icon is off too */
+   search is then Norwegian, the stored direction untouched, `shell.js` `direction`), and its row
+   with it, nothing else being on it (site decisions 217), and the room held for it before the
+   chrome comes */
 html.ordpar-nbo-noeq .ordpar-switch { display: none !important; }
-@media (min-width: 32.0625rem) {
-  html.ordpar-nbo-noeq .ordpar-direction { display: none !important; }
-  html.ordpar-nbo-noeq.ordpar-js:not(.ordpar-chrome) .ordpar-header-inner::before { content: none; }
-}
-html.ordpar-nbo-noeq.ordpar-nbicon-off .ordpar-direction { display: none !important; }
+html.ordpar-nbo-noeq .ordpar-direction { display: none !important; }
+html.ordpar-nbo-noeq.ordpar-js:not(.ordpar-chrome) .ordpar-header-inner::before { content: none; }
 
 .ordpar-submit, .ordpar-button {
   padding: 0.5rem 0.9rem;
@@ -460,17 +477,10 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
 .ordpar-history-link.ordpar-option-en .ordpar-option-word { color: var(--ordpar-text); }
 .ordpar-en-nb { font-weight: 600; color: var(--ordpar-accent); }
 .ordpar-option-nblist .ordpar-pos { margin-left: 0; }
-/* decisions 86: the Norwegian-only headwords grouped under a label box "Norwegian only" — the
-   tag's grey look, its text at the gloss's size — a thin rule above it (not where it would open
-   the list) and one after the section where rows follow (shell.js open) */
+/* decisions 86: the Norwegian-only headwords grouped (and since 209 the inflected forms at the
+   bottom); since site decisions 210 a plain list, no visible label and no rule: each group's
+   label is visually hidden (`.ordpar-visually-hidden`), its name for a screen reader (shell.js open) */
 .ordpar-option-section, .ordpar-option-sublist { list-style: none; margin: 0; padding: 0; }
-.ordpar-option-label {
-  padding: 0.45rem 0.6rem 0.1rem;
-  font-size: var(--ordpar-gloss-size);
-  cursor: default;
-}
-.ordpar-option-label .ordpar-tag { font-size: inherit; display: inline-block; }
-.ordpar-option-sep { list-style: none; border-top: 1px solid var(--ordpar-border); margin: 0.3rem 0.6rem; }
 /* 59b item 11: the word and, for one article, its word class on the left; on the right the
    first gloss unit cut to the row, or "Norwegian only", or "N articles" */
 .ordpar-option-main {
@@ -559,6 +569,11 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
   color: var(--ordpar-accent);
   margin: 1.5rem 0 0.5rem;
 }
+/* the searched word in an inflected-form section's heading, in place of quotation marks: italic,
+   in the heading's own weight and colour (site decisions 219) */
+.ordpar-searched {
+  font-style: italic;
+}
 
 .ordpar-hits-list, .ordpar-similar-list {
   list-style: none;
@@ -581,6 +596,32 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
   text-decoration: none;
 }
 .ordpar-hit-link:hover { text-decoration: underline; }
+/* SITE DECISIONS 225 (picked in the style lab, 2026-12-18): the rows under the heading ending
+   "is an inflected form of:" look clickable — that section's rows only, not the dictionary's result rows above (fold-out
+   buttons) nor a fallback row elsewhere. The headword underlined always, as the articles' cross-
+   references are (`sitegen/page.py` `.ordbok-xword`: solid, 1.5 px, 3 px below), in the accent at
+   45% (`--ordpar-link-line`: the day accent, by night the scheme's night line or its tint); the
+   WHOLE ROW the link (the link's box stretched over the row by its ::after, so the word class,
+   the form, the tag and the snippet click through to it; the row holds no other link), its focus
+   ring drawn on the row; the row under the pointer or with focus in the list rows' hover colour
+   (`--ordpar-pill`, as `.ordpar-row-button:hover`). No arrow. */
+:root { --ordpar-link-line: var(--ordpar-maroon); }
+html.nightMode { --ordpar-link-line: var(--ordpar-night-line, var(--ordpar-tint, #e3b7c9)); }
+.ordpar-inflected .ordpar-hit .ordpar-hit-link,
+.ordpar-inflected .ordpar-hit .ordpar-hit-link:hover,
+.ordpar-inflected .ordpar-hit .ordpar-hit-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in srgb, var(--ordpar-link-line) 45%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.ordpar-inflected .ordpar-hit { position: relative; }
+.ordpar-inflected .ordpar-hit .ordpar-hit-link::after { content: ""; position: absolute; inset: 0; }
+.ordpar-inflected .ordpar-hit .ordpar-hit-link:focus-visible { outline: none; }
+.ordpar-inflected .ordpar-hit:has(.ordpar-hit-link:focus-visible) { outline: 2px solid var(--ordpar-accent); outline-offset: -2px; }
+.ordpar-inflected .ordpar-hit:hover,
+.ordpar-inflected .ordpar-hit:focus-within { background: var(--ordpar-pill); }
 
 /* a homograph numeral in a row (the list view, favourites, inflected-form rows, the suggestions'
    and history's numbered glosses): the article's own look — the deck's `.ordbok-homograph`, which
@@ -704,6 +745,13 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
    in the weight of the text around it — here, in the article head and in the mini's header. */
 .ordpar-sgloss { font-weight: 600; }
 .ordpar-gsep { color: var(--ordpar-muted); }
+/* SITE DECISIONS 196: inside a summary gloss, wherever it shows (the article head, the rows and
+   suggestions, a hover peek, the small article's header), a qualifier's words (`ordpar-gq`) and
+   its brackets (`ordpar-gb`) in normal weight, the gloss's own colour and size; an explanation
+   entry (`ordpar-gexpl`) in normal weight and upright, a mention inside it still in italics (its
+   own `em`). Marked by the build (`sitegen/glossmarks.py`) and by lookup.js `appendGlossText`. */
+.ordpar-gq, .ordpar-gb { font-weight: 400; }
+.ordpar-gexpl { font-weight: 400; font-style: normal; }
 
 /* the heading over the hits, after ordbokene's "Bokmål dictionary" and its count badge */
 .ordpar-dict-title {
@@ -748,6 +796,23 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
   cursor: pointer;
 }
 .ordpar-result-btn:hover { background: var(--ordpar-pill); }
+
+/* ONE FONT FOR EVERY BUTTON (site decisions 222): the header's Random word, Favourites and
+   Settings, every `.ordpar-button` (the settings page's, the favourites and history pages', the
+   offline and install lines'), the pill buttons (`.ordpar-result-btn`: the foot's Copy link,
+   Share and Suggest a correction, the report form's Send and Cancel, the survey's Send, a
+   favourite's Remove), all in Arial, the font a `<button>`
+   takes from a Windows browser. The family is named here rather than left to the browser, whose
+   button font differs by system (Arial on Windows, the system font on a Mac or an iPhone), so the
+   links and the buttons match everywhere; where Arial is missing (Android) all of them fall to
+   the same sans-serif. Size, weight and line-height stay each control's own. After the rules
+   above, so it wins over `.ordpar-result-btn`'s `font: inherit`. Icon buttons (search, ×, the
+   heart, the sound buttons, the news line's close, the "?" hints) and the word page's rows, whose
+   text is the entry itself, keep the page's font, and so does the article's Inflection button
+   (decisions 222: it reads better there in the page's font). */
+.ordpar-button,
+.ordpar-settings-button,
+.ordpar-result-btn { font-family: Arial, Helvetica, sans-serif; }
 .ordpar-result-copied { color: var(--ordpar-muted); font-size: 0.85rem; }
 .ordpar-result-copied:empty { display: none; }
 
@@ -981,8 +1046,16 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
   font-size: var(--ordpar-gloss-size);
 }
 .ordpar-similar-rows .ordpar-option-side:empty::before { content: none; }
-/* a similar word that is only an inflected form: "inflected form of" muted, the headwords plain */
+/* an inflected form's row, one style everywhere (site decisions 209: the suggestions' form rows,
+   the similar word that is only an inflected form, a History entry for a form): "inflected form
+   of" muted, then the headwords semibold, each in the accent where translated (shell.js `formOf`),
+   joined by the gloss lists' muted " · " */
 .ordpar-option-formof { color: var(--ordpar-muted); }
+.ordpar-option-formhead { font-weight: 600; }
+.ordpar-option-formhead.is-translated { color: var(--ordpar-accent); }
+/* site decisions 209: a suggestion that is an inflected form shows the form in the text colour,
+   as the "Norwegian only" rows' words, whether or not its articles are translated */
+.ordpar-option.ordpar-option-form.is-translated .ordpar-option-word { color: var(--ordpar-text); }
 
 .ordpar-note, .ordpar-empty {
   color: var(--ordpar-muted);
@@ -1003,6 +1076,31 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
   font-size: 0.9rem;
 }
 .ordpar-main.ordpar-idle > .ordpar-more-line { display: block; }
+
+/* The front page's announcement box (site decisions 194, 206): directly under the search box, at
+   the header's content width, a tinted box with a thin border, an "i" in a circle before a semibold
+   heading, the text at the body size in the text colour, a close x at the top right. Drawn by the
+   build from `ordpar/news.md` (`sitegen/news.py`), on the front page only. A search drawn on the
+   page hides it, and so does the compact layout for a pop-up. */
+.ordpar-news { position: relative; display: flex; align-items: flex-start; gap: 0.6rem;
+  font-size: 1rem; line-height: 1.5; color: var(--ordpar-text); }
+.ordpar-news-body { flex: 1 1 auto; min-width: 0; }
+.ordpar-news-title { margin: 0 0 0.15rem; font-size: inherit; font-weight: 600; color: var(--ordpar-text); }
+.ordpar-news-text { margin: 0; }
+/* site decisions 206: a small gap between two paragraphs of one announcement */
+.ordpar-news-text + .ordpar-news-text { margin-top: 0.4rem; }
+.ordpar-news { padding: 0.7rem 1rem; background: color-mix(in srgb, var(--ordpar-accent) 6%, var(--ordpar-bg));
+  border: 1px solid var(--ordpar-border); border-radius: var(--ordpar-radius); }
+.ordpar-news-sign { flex: none; width: 1.25em; height: 1.25em; margin-top: 0.125em; color: var(--ordpar-accent); }
+.ordpar-news { padding-right: 2.75rem; }
+.ordpar-news-close { position: absolute; top: 0.45rem; right: 0.45rem; display: grid; place-items: center;
+  width: 2rem; height: 2rem; padding: 0; border: 0; border-radius: 50%; background: transparent;
+  color: var(--ordpar-muted); cursor: pointer; }
+.ordpar-news-close svg { width: 0.9rem; height: 0.9rem; }
+.ordpar-news-close:hover { background: var(--ordpar-pill); color: var(--ordpar-text); }
+.ordpar-main > .ordpar-news { max-width: calc(var(--ordpar-max) - 2rem); margin: 0 auto 1rem; }
+body:has([data-ordpar-results]:not(:empty)) .ordpar-news { display: none; }
+html.ordpar-compact .ordpar-news { display: none; }
 
 .ordpar-actions {
   display: flex;
@@ -1060,6 +1158,19 @@ html.ordpar-suggestrows-roomy .ordpar-option { padding-top: 0.625rem; padding-bo
   color: var(--ordpar-accent);
 }
 .ordpar-settings-section > h2 + .ordpar-settings-sub > h3 { border-top: 0; padding-top: 0; }
+/* Article's groups folded under their headings (site decisions 199, `settings.js` `fold`): each a
+   closed <details> whose <summary> is the group's h3, so the heading rules above stop matching and
+   are restated here for it; the browser's own triangle marks it, as on the Help page (decisions
+   198). Nothing hides a closed fold's body but the browser, so Find still reaches it */
+.ordpar-settings-fold > summary { cursor: pointer; }
+.ordpar-settings-subfold { margin: .4rem 0 0; padding: .5rem 0 0; border-top: 1px solid var(--ordpar-border); }
+.ordpar-settings-subfold > summary h3 { font-size: 1rem; margin: 0; padding: 0; border-top: 0; color: var(--ordpar-accent); }
+.ordpar-settings-subfold:not([open]) { padding-bottom: .1rem; }
+.ordpar-settings-subfold[open] > summary { margin-bottom: .3rem; }
+.ordpar-settings-section > h2 + .ordpar-settings-sub > .ordpar-settings-subfold { margin-top: 0; padding-top: 0; border-top: 0; }
+.ordpar-settings-subfold > summary + .ordpar-field { border-top: 0; padding-top: 0; }
+.ordpar-settings-fold > summary h2, .ordpar-settings-fold > summary h3 { display: inline; }
+.ordpar-settings-fold > summary::marker { color: var(--ordpar-accent); }
 /* a subsection's line under its heading (decisions 126): the page's grey note, close under the
    heading; the first setting after it keeps no rule, as after a heading */
 .ordpar-settings-intro { margin: 0 0 0.5rem; }
@@ -1253,6 +1364,13 @@ html:not(.nightMode) .ordpar-footer { --ordpar-muted: #686363; }
    muted grey itself (8.2:1). The accent schemes do not touch either. */
 .ordpar-devnote { margin: 0.7rem 0 0; font-style: italic; color: #625d5d; }
 html.nightMode .ordpar-devnote { color: var(--ordpar-muted); }
+/* Site decisions 191: the compact mode for a pop-up (`popup=on` in the address, `ordpar-compact` on
+   <html> from the head script, for the visit): no header, no footer, no development note — what the
+   CSS line Definer's setup used drew; the headword's Norwegian-only button is shown by the article
+   sheet (`page.SITE_CSS` `.ordpar-nbhw`, in `article.css`) */
+html.ordpar-compact .ordpar-header,
+html.ordpar-compact .ordpar-footer,
+html.ordpar-compact .ordpar-devnote { display: none !important; }
 /* decisions 72: the feedback link after the note, upright and semibold (`shell.js` `addChrome`);
    since site decisions 173 it links our survey and stays after launch, then in a line of its own
    where the note was (`.ordpar-feedback-line`, the note's margin) */
@@ -1277,7 +1395,7 @@ html.nightMode .ordpar-devnote { color: var(--ordpar-muted); }
 /* decisions 68 (site/install.js). The once-only offer and the note after it: a band along the
    bottom of the window, fixed, so the page never moves; install.js gives <html> a bottom
    padding of the band's height while it shows, so the footer can be scrolled clear of it. */
-.ordpar-install-bar, .ordpar-install-note, .ordpar-update-note {
+.ordpar-install-bar, .ordpar-install-note {
   position: fixed;
   left: 0;
   right: 0;
@@ -1289,8 +1407,7 @@ html.nightMode .ordpar-devnote { color: var(--ordpar-muted); }
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
   padding-bottom: env(safe-area-inset-bottom, 0);
 }
-html.nightMode .ordpar-install-bar, html.nightMode .ordpar-install-note,
-html.nightMode .ordpar-update-note {
+html.nightMode .ordpar-install-bar, html.nightMode .ordpar-install-note {
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
 }
 .ordpar-install-inner {
@@ -1313,31 +1430,11 @@ html.nightMode .ordpar-update-note {
   font-size: 0.95rem;
 }
 .ordpar-install-note:empty, .ordpar-install-note p:empty { padding: 0; }
-@media print { .ordpar-install-bar, .ordpar-install-note, .ordpar-update-note { display: none; } }
+@media print { .ordpar-install-bar, .ordpar-install-note { display: none; } }
 
-/* decisions 94 (site/offline.js `showNote`): "Ordpar has been updated, reload to see it", once
-   after an update's switch, in the offer's band; install.js `room` stacks it above the offer's
-   bar or note when one shows. Hidden while the search suggestions are open, which it would
-   otherwise cover on a phone (the dropdown reaches 60vh) — and since decisions 92 (G, a fault
-   the 94 build found) the install offer's bar and note too, which drew over the list. */
-.ordpar-update-text { flex: 1 1 14rem; min-width: 0; margin: 0; font-weight: 600; color: var(--ordpar-accent); }
-/* site decisions 175: "What's new", the site's change list, between the words and the buttons */
-.ordpar-update-link { flex: 0 0 auto; }
-.ordpar-update-close {
-  font: inherit;
-  font-size: 1.4rem;
-  line-height: 1;
-  min-width: 2.25rem;
-  min-height: 2.25rem;
-  padding: 0;
-  border: 0;
-  border-radius: var(--ordpar-radius);
-  background: transparent;
-  color: var(--ordpar-muted);
-  cursor: pointer;
-}
-.ordpar-update-close:hover, .ordpar-update-close:focus-visible { color: var(--ordpar-text); background: var(--ordpar-pill); }
-html:has(.ordpar-popup:not([hidden])) .ordpar-update-note,
+/* decisions 92 (G, a fault found then): the install offer's bar and note hidden while the
+   search suggestions are open, which they would otherwise cover on a phone (the dropdown reaches
+   60vh). */
 html:has(.ordpar-popup:not([hidden])) .ordpar-install-bar,
 html:has(.ordpar-popup:not([hidden])) .ordpar-install-note { visibility: hidden; }
 

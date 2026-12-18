@@ -1,0 +1,129 @@
+{
+ "article_id": 124867,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "leder av $ i $",
+      "items": [
+       {
+        "article_id": 9608,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 11320,
+          "lemma": "delegasjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 15728,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 509,
+          "lemma": "FN",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 1469,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1941,
+          "lemma": "ambassadør",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "ambassadør",
+   "hgno": 0,
+   "id": 99001,
+   "inflection_class": "m1",
+   "initial_lexeme": "FN",
+   "junction": "-",
+   "lemma": "FN-ambassadør",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "FN-ambassadør"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "FN-ambassadøren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "FN-ambassadører"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "FN-ambassadørene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-10-19 04:48:49",
+ "suggest": [
+  "FN-ambassadør"
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "article_id": 115693,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "enhet på én $ i én time",
+      "items": [
+       {
+        "article_id": 19623,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 22905,
+          "lemma": "gigawatt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "symbol $ eller $",
+      "items": [
+       {
+        "text": "GWh",
+        "type_": "usage"
+       },
+       {
+        "text": "GWt",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "time",
+   "hgno": 0,
+   "id": 102506,
+   "inflection_class": "m1",
+   "initial_lexeme": "gigawatt",
+   "lemma": "gigawattime",
+   "neg_junction": "t",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "gigawattime"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "gigawattimen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "gigawattimer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "gigawattimene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "time",
+   "hgno": 0,
+   "id": 102505,
+   "inflection_class": "m1",
+   "initial_lexeme": "gigawatt",
+   "junction": "-",
+   "lemma": "gigawatt-time",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "gigawatt-time"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "gigawatt-timen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "gigawatt-timer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "gigawatt-timene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-07-02 07:27:40",
+ "suggest": [
+  "gigawattime",
+  "gigawatt-time"
+ ]
+}

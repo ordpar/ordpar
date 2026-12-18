@@ -1,0 +1,101 @@
+{
+ "article_id": 109426,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "utendørs parkeringsplass",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 107300,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 90343,
+          "lemma": "biloppstillingsplass",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "plass",
+   "hgno": 0,
+   "id": 128258,
+   "inflection_class": "m1",
+   "initial_lexeme": "oppstilling",
+   "junction": "s",
+   "lemma": "oppstillingsplass",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "oppstillingsplass"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "oppstillingsplassen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "oppstillingsplasser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "oppstillingsplassene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-11-01 10:02:48",
+ "suggest": [
+  "oppstillingsplass"
+ ]
+}

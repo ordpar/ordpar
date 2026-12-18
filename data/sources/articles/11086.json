@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "fugl i familien Columbidae med kort nebb og $",
         "items": [
          {
           "article_id": 51759,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -26,6 +26,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -37,6 +38,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -51,6 +53,44 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 101460,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "lek der én deltaker skal prøve å fange de andre",
+              "items": [],
+              "type_": "explanation"
+             }
+            ],
+            "id": 2,
+            "type_": "definition"
+           }
+          ],
+          "pronunciation": []
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1141779,
+           "lemma": "hauk og due",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 101460,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "hauk og due"
+        ],
+        "type_": "sub_article"
        },
        {
         "elements": [
@@ -96,57 +136,20 @@
          "items": []
         },
         "type_": "compound_list"
-       },
-       {
-        "article": {
-         "article_id": 101460,
-         "body": {
-          "definitions": [
-           {
-            "elements": [
-             {
-              "content": "lek der én deltaker skal prøve å fange de andre",
-              "items": [],
-              "type_": "explanation"
-             }
-            ],
-            "id": 2,
-            "type_": "definition"
-           }
-          ],
-          "pronunciation": []
-         },
-         "lemmas": [
-          {
-           "hgno": 0,
-           "id": 1141779,
-           "lemma": "hauk og due",
-           "type_": "lemma"
-          }
-         ]
-        },
-        "article_id": 101460,
-        "intro": {
-         "content": "",
-         "items": []
-        },
-        "lemmas": [
-         "hauk og due"
-        ],
-        "type_": "sub_article"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i overført betydning: fredsvennlig, medgjørlig $, særlig politiker",
         "items": [
          {
           "article_id": 98508,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -161,6 +164,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "til forskjell fra $",
         "items": [
          {
@@ -203,11 +207,13 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "skyteskive som slynges opp i lufta",
         "items": [],
         "type_": "explanation"
@@ -235,10 +241,12 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -248,7 +256,7 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "dúfa",
@@ -256,25 +264,24 @@
      },
      {
       "id": "bet",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "eng",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "due",
    "hgno": 0,
    "id": 12926,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "due",
    "paradigm_info": [
     {
@@ -363,8 +370,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-11-20 09:21:36",
- "suggest": [
-  "due"
- ]
+ "submitted": "2026-11-17 08:23:48"
 }

@@ -9,8 +9,9 @@ article the article's own title (as before, 128); a search with no page of its o
 
 * **In place, from three pages** — the search page (`/bm-en/`), a word page (`/bm-en/hus/`) and the
   404 shell (`/bm-en/ingenslikside`): *så* (several entries) "så — Norwegian–English dictionary",
-  *tær* (a form page) "tær — …", *vindu* (one article) its article's title, each equal to the built
-  page's own `<title>` and at its address; the miss *husx* "husx — Ordpar" at `/bm-en/#q=husx`.
+  *tær* (a form page) "tær — …", *vindu* (one article) its article's title ("vindu (noun): window
+  — …" since site decisions 214, which amended 128's title), each equal to the built page's own
+  `<title>` and at its address; the miss *husx* "husx — Ordpar" at `/bm-en/#q=husx`.
 * **The list view on** (`listview` = on): *vindu* in one row still takes its article's title.
 * **A sample of the built pages**: about forty word and form pages with a several-entry title (every
   capitalised one among them), each searched in place on the search page — the tab's title equals
@@ -91,7 +92,8 @@ class TabTitle(unittest.TestCase):
                 "husx": "husx — Ordpar"}
         self.assertEqual(want["så"], "så" + DICT)
         self.assertEqual(want["tær"], "tær" + DICT)
-        self.assertEqual(want["vindu"], "vindu (noun)" + DICT)
+        # site decisions 214 (amended 128's title): the article's first summary gloss
+        self.assertEqual(want["vindu"], "vindu (noun): window" + DICT)
         paths = {"så": "/bm-en/så/", "tær": "/bm-en/tær/", "vindu": "/bm-en/vindu/", "husx": "/bm-en/"}
         got = R["main"]["inplace"]
         self.assertEqual(len(got), len(STARTS) * len(QUERIES))
@@ -102,7 +104,7 @@ class TabTitle(unittest.TestCase):
 
     def test_b_list_view_one_article(self):
         r = R["list"]["inplace"][0]
-        self.assertEqual(r["title"], "vindu (noun)" + DICT, r)
+        self.assertEqual(r["title"], "vindu (noun): window" + DICT, r)   # site decisions 214
 
     def test_c_the_built_pages_sample(self):
         got = R["main"]["sample"]

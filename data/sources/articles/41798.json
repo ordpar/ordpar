@@ -1,0 +1,141 @@
+{
+ "article_id": 41798,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "gutt med $",
+      "items": [
+       {
+        "article_id": 41802,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 48892,
+          "lemma": "odelsrett",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 19113,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 166282,
+          "lemma": "gårdgutt",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 22344,
+          "lemma": "gardgutt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 41800,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 48890,
+          "lemma": "odelsjente",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "gutt",
+   "hgno": 0,
+   "id": 48887,
+   "inflection_class": "m1",
+   "initial_lexeme": "odel",
+   "junction": "s",
+   "lemma": "odelsgutt",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "odelsgutt"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "odelsgutten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "odelsgutter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "odelsguttene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-22 12:53:39",
+ "suggest": [
+  "odelsgutt"
+ ]
+}

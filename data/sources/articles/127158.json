@@ -1,0 +1,127 @@
+{
+ "article_id": 127158,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "fellesbetegnelse på sportsgrener med hest, $ $ og $",
+      "items": [
+       {
+        "id": "f_eks",
+        "type_": "entity"
+       },
+       {
+        "article_id": 10833,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12665,
+          "lemma": "dressurridning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 56313,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 64804,
+          "lemma": "sprangridning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 117020,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 134144,
+          "lemma": "ridesport",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "sport",
+   "hgno": 0,
+   "id": 135037,
+   "inflection_class": "m1",
+   "initial_lexeme": "rytter",
+   "lemma": "ryttersport",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ryttersport"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ryttersporten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ryttersporter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ryttersportene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-03-22 13:01:48",
+ "suggest": [
+  "ryttersport"
+ ]
+}

@@ -11,11 +11,11 @@
 //                requests before the press; then the file of a second link loaded as a search would
 //                (`ordparLookup.loadSnippets`), and a rest on that link: its Norwegian peek.
 //   faultpeek  — the same under `peek` nb with the layer off.
-//   nb         — `peek` nb, the default loading: on hus a translated link; on elastisk (args.untr.page)
+//   nb         — `peek` nb, the default loading: on hus a translated link; on vrangstrikket (args.untr.page; akromegali until 2026-12-17, elastisk until 2026-12-11)
 //                an untranslated link (args.untr.href) and a translated one (args.untr.tr); with
-//                Definitions on English, hus's English partner word; a small article of elastisk
+//                Definitions on English, hus's English partner word; a small article of vrangstrikket
 //                opened on args.mini.page, both links rested on inside it; the search page for
-//                elastisk (`listview` off), both links in its article; the word page args.word.
+//                vrangstrikket (`listview` off), both links in its article; the word page args.word.
 //   nbo        — the Norwegian-only view's own hover (`nbhover` nbdef, the default loading) on hus.
 //                Each Norwegian peek's computed look (`look`), to compare with this one.
 //   off        — `peek` off: hus's link, no peek.
@@ -201,6 +201,13 @@ run(async () => {
     return { title: t ? t.textContent : null,
       choices: rs.map(r => [r.value, (document.querySelector('label[for="' + r.id + '"]') || {}).textContent || '', r.checked]),
       notes: rs.map(r => { const n = r.getAttribute('aria-describedby'); return n ? document.getElementById(n).textContent : ''; }) }; })()`);
+  // site decisions 199: Cross-references is folded and closed when the page opens; opened first by a
+  // click on its heading, as a reader would (nothing on a build without the folds)
+  const sum = await p.eval(`(() => { const d = document.querySelector('input[data-key="peek"]');
+    const s = d && d.closest('details.ordpar-settings-subfold:not([open])'); if (!s) return null;
+    const h = s.querySelector(':scope > summary'); h.scrollIntoView({ block: 'center' }); const b = h.getBoundingClientRect();
+    return { x: b.left + Math.min(b.width / 2, 40), y: b.top + b.height / 2 }; })()`);
+  if (sum) { await p.click(sum.x, sum.y); await sleep(250); }
   const at = await p.eval(`(() => { const r = document.querySelector('input[data-key="peek"][value="nb"]'); if (!r) return null;
     r.scrollIntoView({ block: 'center' }); const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
   if (at) { await p.click(at.x, at.y); await sleep(300); }

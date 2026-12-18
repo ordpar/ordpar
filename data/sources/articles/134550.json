@@ -1,0 +1,98 @@
+{
+ "article_id": 134550,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "grad av effekt varmen har",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "produsert eller forbrukt varmeenergi per tidsenhet (målt i $)",
+      "items": [
+       {
+        "article_id": 69439,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 80122,
+          "lemma": "watt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "effekt",
+   "hgno": 0,
+   "id": 152685,
+   "inflection_class": "m1",
+   "initial_lexeme": "varme",
+   "lemma": "varmeeffekt",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "varmeeffekt"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "varmeeffekten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "varmeeffekter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "varmeeffektene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-08-30 05:11:31",
+ "suggest": [
+  "varmeeffekt"
+ ]
+}

@@ -8,7 +8,7 @@
 // * the suggestions typed with it on, for each of args.suggest (hou, run, phone): each row's English
 //   word, its colour and weight, its side's Norwegian headwords (each one spelling, no ", "), their
 //   colour and weight, the word classes shown, "+ N more", the row's `data-cut`;
-// * the address `/bm-en/#en=<q>` for args.results (go, house, candle, swimming, hoose, smartphone):
+// * the address `/bm-en/#en=<q>` for args.results (go, house, settle, candle, swimming, hoose, wombat):
 //   the switch on, the heading, the view (rows, or one article in full), each row's headword line
 //   and its snippet line — its text, the bold pieces and their weight, the rest's weight, wrapping
 //   — the miss's heading and line, the similar English words (rows or the bare list), the title;
@@ -119,7 +119,9 @@ run(async () => {
     const rnd = document.querySelector('.ordpar-random').getBoundingClientRect();
     const cb = document.getElementById('ordpar-en-switch'), i = document.getElementById('ordpar-q');
     const tr = sw.querySelector('.ordpar-switch-track').getBoundingClientRect();
-    return { text: sw.textContent, role: cb.getAttribute('role'), checked: cb.checked,
+    // the label as shown (since site decisions 222 the switch holds a full and a short label,
+    // the sheet showing one)
+    return { text: sw.innerText.trim(), role: cb.getAttribute('role'), checked: cb.checked,
       belowBox: Math.round(r.top - box.bottom), left: Math.round(r.left - box.left),
       sameRowAsRandom: Math.abs((r.top + r.bottom) / 2 - (rnd.top + rnd.bottom) / 2) < 12,
       placeholder: i.placeholder, lang: i.getAttribute('lang'),
@@ -209,7 +211,7 @@ run(async () => {
   await p.eval(`true`);
   await p.goto(base + '/bm-en/', 500);
   await p.eval(`localStorage.removeItem('history'); true`);
-  for (const q of ['house', 'smartphone', 'swim']) {
+  for (const q of ['house', 'wombat', 'swim']) {
     await p.goto('about:blank', 50);
     await p.goto(base + '/bm-en/#en=' + q, 700);
     await until(p, SETTLED);

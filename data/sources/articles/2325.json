@@ -7,11 +7,11 @@
      {
       "elements": [
        {
-        "content": "menneskelignende, hårkledt $ som er dyktig til å klatre, av underordenen $",
+        "attest": [],
+        "content": "menneskelignende, hårkledd $ som er dyktig til å klatre, av underordenen $",
         "items": [
          {
           "article_id": 46173,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 1,
@@ -31,26 +31,28 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$: uselvstendig person",
         "items": [
          {
           "id": "neds",
-          "type_": "rhetoric"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 61603,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -66,10 +68,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -79,17 +83,16 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "api",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -97,49 +100,9 @@
    "hgno": 1,
    "id": 2857,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "ape",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "ape"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "apen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "aper"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "apene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 566,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -180,13 +143,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ape"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "apen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "aper"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "apene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2021-10-08 12:35:37",
- "suggest": [
-  "ape"
- ]
+ "submitted": "2026-11-13 13:55:33"
 }

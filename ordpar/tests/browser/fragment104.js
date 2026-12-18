@@ -71,7 +71,8 @@ run(async () => {
 
   // 0. the header's search submitted before the page's own script has taken the form (here: the
   //    article page's script blocked): the head script sends it to #q=, never the form's GET
-  await p.send('Network.setBlockedURLs', { urls: ['*/site/ordpar.js*'] });
+  // the page's one script, at its long address or at the address of its short copy (site decisions 156)
+  await p.send('Network.setBlockedURLs', { urls: ['*/site/ordpar.js*', '*/site/c/ordpar.js*'] });
   await p.goto(base + '/bm-en/' + args.article + '/', 400);
   steps.earlyShell = await p.eval('!!window.ordparShell');
   let loaded = p.waitEvent('Page.loadEventFired', 10000);

@@ -1,0 +1,253 @@
+{
+ "article_id": 36295,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "ball $ som blir sendt i en bueformet bane gjennom lufta",
+      "items": [
+       {
+        "id": "e_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "slå $",
+       "items": [
+        {
+         "items": [],
+         "text": "lyr",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 123258,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "ta en ball $ fra lufta med hendene",
+            "items": [
+             {
+              "id": "e_l",
+              "type_": "entity"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2007132,
+         "lemma": "ta lyr",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 123258,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "ta lyr"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 123259,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "kaste en ball til værs til en medspiller (som slår den med et balltre)",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2007133,
+         "lemma": "gi lyr",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 123259,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "gi lyr"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "gjennom $ $",
+    "items": [
+     {
+      "id": "sv.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "lyra",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "fra $ $ ‘vri, veive’",
+    "items": [
+     {
+      "id": "ty.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "liren",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "lyr",
+   "hgno": 2,
+   "id": 81712,
+   "inflection_class": "m1, f1",
+   "lemma": "lyr",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lyr"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lyra"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lyrer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lyrene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 760,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Fem"
+     ],
+     "to": null
+    },
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lyr"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lyren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lyrer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lyrene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-09-23 08:57:12",
+ "suggest": [
+  "lyr"
+ ]
+}

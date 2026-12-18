@@ -1,0 +1,114 @@
+{
+ "article_id": 39609,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som utfører $",
+      "items": [
+       {
+        "article_id": 39610,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46409,
+          "lemma": "musikkterapi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 60365,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 69032,
+          "lemma": "terapeut",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "terapeut",
+   "hgno": 0,
+   "id": 46408,
+   "inflection_class": "m1",
+   "initial_lexeme": "musikk",
+   "lemma": "musikkterapeut",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "musikkterapeut"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "musikkterapeuten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "musikkterapeuter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "musikkterapeutene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-04-27 08:38:02",
+ "suggest": [
+  "musikkterapeut"
+ ]
+}

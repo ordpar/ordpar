@@ -7,26 +7,156 @@
      {
       "elements": [
        {
-        "content": "i folketroen: underjordisk vesen",
+        "attest": [],
+        "content": "i folketro: underjordisk vesen",
         "items": [],
         "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $, $",
+        "items": [
+         {
+          "article_id": 116278,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 165861,
+            "lemma": "haugbu",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 40856,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 1,
+            "id": 47813,
+            "lemma": "nisse",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 68111,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 78638,
+            "lemma": "vette",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "tro på tusser og troll",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "en liten, grå tuss",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "være plaget av tussene",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 133414,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2981353,
+            "lemma": "bergtuss",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 2981354,
+            "lemma": "bergtusse",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 22552,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 26422,
+            "lemma": "haugtuss",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 1,
+            "id": 26423,
+            "lemma": "haugtusse",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "som etterledd i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$: $, $",
         "items": [
          {
           "id": "i_norr_myt",
-          "type_": "domain"
+          "type_": "entity"
          },
          {
           "article_id": 62357,
-          "definition_id": null,
+          "definition_id": 2,
+          "definition_order": 1,
           "lemmas": [
            {
             "hgno": 0,
@@ -39,7 +169,6 @@
          },
          {
           "article_id": 27894,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -52,41 +181,130 @@
          }
         ],
         "type_": "explanation"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 48599,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 55820,
+            "lemma": "rimtuss",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 55821,
+            "lemma": "rimtusse",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "som etterledd i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
        }
       ],
       "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "lite, svakt menneske",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 46951,
+          "lemmas": [
+           {
+            "hgno": 3,
+            "id": 53995,
+            "lemma": "pusling",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 63016,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72095,
+            "lemma": "tusseladd",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 56592,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 65099,
+            "lemma": "stakkar",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "$ $ $ $",
+    "content": "$ $og $",
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "þurs",
       "type_": "usage"
      },
      {
-      "id": "el",
-      "type_": "relation"
-     },
-     {
       "text": "þuss",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -94,7 +312,9 @@
    "hgno": 0,
    "id": 72089,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "tuss",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -145,7 +365,9 @@
    "hgno": 1,
    "id": 81999,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "tusse",
+   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -192,9 +414,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:24",
- "suggest": [
-  "tuss",
-  "tusse"
- ]
+ "submitted": "2025-08-20 09:30:56"
 }

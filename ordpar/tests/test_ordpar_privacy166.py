@@ -15,7 +15,7 @@ What it pins:
 * **The page's text follows the switches** (`privacy.md` `[if counting]`, `[if reports]`,
   `[if receiver]` and their `no_`, `about.privacy_text`), in all four cases: it renders without
   `draft` (no `[[`), no `[if` or `[/if]` left; with the counting off no passage on the counting (its
-  setting, the daily code, robots, page views, searches kept, the right to object …); with reports
+  setting, the daily code, robots, visits, the reader lines kept, the right to object …); with reports
   off nothing on reports (nor Anthropic); no section left empty; every `(see "…" above/below)`
   names a section that is there, on the side it says; the companies named in the opening (GitHub,
   Cloudflare; Anthropic only with reports; Google no longer, since site decisions 173). Blocks may nest; an unknown name or an
@@ -36,7 +36,11 @@ Shown to fail on the code before it (a `git archive` export of a613861de with th
 **Lookups kept on the device** (site decisions 170, 2026-11-06, `test_lookups_kept_on_device_in_every_build`):
 the approved paragraph after the opening, the two sentences in "What GitHub sees" and "Audio"'s new
 first sentence, each once and in its place, in all four switch cases; failing on the page of the
-deployed build 9b50a8b8d9c3375d (`privacy.md` at dfb57c1a4).
+deployed build 9b50a8b8d9c3375d (`privacy.md` at dfb57c1a4). Since site decisions 104's corrections
+(2026-11-29) the counting-on page has its own paragraph in the same place (the offline copy and
+"Send usage statistics" off together), and the counting-on cases render with a day for the page's
+dated line (`SINCE`), which the build needs. Since site decisions 104's narrowing (2026-11-30:
+daily readers only, no word sent either way) the paragraph is one text in every case again.
 """
 import io
 import json
@@ -58,23 +62,32 @@ from ordpar.sitegen import about, chrome, page  # noqa: E402
 CASES = [(c, r) for c in (True, False) for r in (True, False)]
 LIVE = "https://ordpar-receiver.ordpar.workers.dev/report"
 LOOK = "http://192.168.0.100:8787/report"
+#: A day the counting began, for the pages with the counting on: the build refuses that page while
+#: `chrome.COUNTING_SINCE` is empty (site decisions 104, 2026-11-29: the page's dated line)
+SINCE = "2026-12-01"
 #: Words that only the counting's passages use (lower case)
+#: (site decisions 104, 2026-11-30: the page views, searches and suggestions of the earlier
+#: design gone from the counting-on page too, so their words are no longer here)
 COUNTING_WORDS = ("send usage statistics", "scrambled code", "daily code", "day's secret",
-                  "daily secret", "how we count readers", "counting people, not robots",
-                  "page views", "a page view", "suggestion chosen", "searches and suggestions",
+                  "daily secret", "how we count readers",
+                  "a visit:", "one line per code per day", "number of readers", "number of page views",
                   "installs are kept", "global privacy control", "do not track", "your right to object",
-                  "offline and the installed app", "count of readers", "after the day they arrived",
-                  "40 characters", "data centres and hosting companies", "article 11",
+                  "until their day is counted",
+                  "work out your code from your ip address",
                   "counting the readers")
 #: Words that only the reports' passages use (lower case)
 REPORT_WORDS = ("reporting a mistake", "report of a mistake", "report you send",
                 "suggest a correction", "anthropic", "claude", "name to credit",
-                "thanks to our readers", "thanks page", "30 reports")
+                "thanks to our readers", "thanks page")
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
 
 
 def _read(*parts):
     with io.open(os.path.join(*parts), encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 def _plain(body):
@@ -99,7 +112,7 @@ class PageCases(unittest.TestCase):
         # clauses ("a report or survey answers you send") and all 8 switch cases are
         # test_ordpar_survey173's. Until 2026-11-07 this followed chrome.SURVEY and failed
         # once the switch went on (site decisions 173).
-        return about.privacy_page(counting=c, reports=r, survey=False)   # no draft: refused on a [[
+        return about.privacy_page(counting=c, reports=r, survey=False, since=SINCE)   # no draft: refused on a [[
 
     def test_renders_whole_in_every_case(self):
         for c, r in CASES:
@@ -213,23 +226,23 @@ class PageCases(unittest.TestCase):
         # up unseen, near the top (after the opening, before "What stays on your device"); the
         # offline copy and fetching ahead in "What GitHub sees", after "…roughly what was looked
         # up." and before the JavaScript and version-check sentences; "Audio"'s first sentence
+        # site decisions 104 (2026-11-30): one paragraph in every case, the counting on or off — no
+        # word is sent to us either way (from 2026-11-29 to 2026-11-30 the counting-on page had its
+        # own, with "Send usage statistics" off beside the offline copy)
+        top_on = '**To look words up without anyone else seeing which:**'
         top = ('**To look words up without anyone seeing which:** download the offline copy, in Settings '
                'under "Loading, offline and your data". Your searches and the articles you open are then '
                'answered from your device, so neither GitHub nor anyone else sees which words you look up; '
                'only a recording you play, and the list of recordings it is found in, is still fetched (see "Audio"). Setting "When a linked article or '
                'page is loaded" to "When its link is clicked" also stops the site fetching anything before '
                'you open it.')
-        github = ('If you keep the offline copy, your searches and the articles you open are answered from '
-                  'your device instead, so GitHub does not see them; a recording you play is still fetched '
-                  'from our audio server, and the list of recordings it is found in from GitHub (see "Audio" below). By default the site also fetches an article, '
-                  'page or search when your pointer rests on its link, on a suggestion under the search box '
-                  'or on Random word, before you open it, and a recording when it rests '   # 180, 2026-11-09
-                  'on a sound icon; under Settings, "When a linked article or page is loaded" set to "When its '
-                  'link is clicked" fetches nothing before you click. '
-                  # 185, 2026-11-12: the Norwegian hover's fetch (the session's call at Robin's delegation)
-                  "If you have chosen to see a linked word's first Norwegian definition when the pointer "
-                  'rests on it, the site fetches the part of the index that holds it as soon as your pointer '
-                  'reaches the link, unless you have chosen "When its link is clicked".')
+        # site decisions 203 (2026-12-02): the offline copy no longer said twice (the paragraph at the
+        # top says it), and the fetching before a click in one shorter paragraph
+        github = ('By default the site also fetches what a link, a suggestion or Random word leads to when '
+                  'your pointer comes to rest on it, before you open it, and a recording when it rests on a '
+                  'sound icon; an article with a sound icon also connects to our audio server as it opens; '
+                  'some settings fetch more. Under Settings, "When a linked article or page is loaded" set '
+                  'to "When its link is clicked" fetches nothing before you click.')
         audio = ('When you press a sound icon, or rest the pointer on one (unless you have chosen to load '
                  'nothing before you click, see "What GitHub sees" above), your browser fetches the recording '
                  "from Ordpar's audio server, a small program on Cloudflare's network.")
@@ -240,44 +253,45 @@ class PageCases(unittest.TestCase):
                 t = " ".join(raw.split())
                 for words in (github, audio):
                     self.assertEqual(t.count(words), 1, words[:40])
-                # the top paragraph only while the counting is off (170's second part, 2026-11-06):
-                # with it live, searches go to the receiver, so "nor anyone else" would be untrue;
-                # with it off its own paragraph, the second after the title, before the first section
+                # the top paragraph in every case: its own paragraph, the second after the title,
+                # before the first section (site decisions 170; 104, 2026-11-30)
                 self.assertTrue(paras[0].startswith("# Privacy"), paras[0])
-                self.assertNotIn("without anyone seeing which", t if c else "")
-                if c:
-                    self.assertEqual(paras[2], "## What stays on your device", paras[:4])
-                else:
-                    self.assertEqual(t.count(top), 1, top[:40])
-                    at = paras.index(top)
-                    self.assertEqual(at, 2, paras[:4])
-                    self.assertEqual(paras[at + 1], "## What stays on your device")
+                self.assertNotIn(top_on, t)
+                self.assertNotIn("Send usage statistics\", both in Settings", t)
+                self.assertEqual(t.count(top), 1, top[:40])
+                at = paras.index(top)
+                self.assertEqual(at, 2, paras[:4])
+                self.assertEqual(paras[at + 1], "## What stays on your device")
                 gh = t[t.index("## What GitHub sees"):]
                 gh = gh[:gh.index("##", 3)]
                 # site decisions 170, approved 2026-11-06: the "#" sentence gone, what GitHub can tell said plainly
                 self.assertNotIn("after \"#\", which your browser never sends", t)
+                # site decisions 203 (2026-12-02): the paragraph ends with the setting; the JavaScript
+                # and version-check sentences gone
                 self.assertIn("So unless you keep the offline copy, GitHub can tell which words and articles you look up. " + github
-                              + " With JavaScript turned off", gh)
-                self.assertIn(" If you keep the offline copy, your browser asks GitHub whether there is a "
-                              "newer version", gh)
+                              + " ##", gh + "##")
+                self.assertNotIn("With JavaScript turned off, the search does not work", gh)
+                self.assertNotIn("whether there is a newer version", gh)
                 au = t[t.index("## Audio"):]
                 self.assertTrue(au.startswith("## Audio " + audio), au[:200])
                 # bold in the page's Markdown subset
-                html = about.privacy_page(counting=c, reports=r)[1]
-                self.assertEqual("<strong>To look words up without anyone seeing which:</strong>" in html, not c)
+                html = about.privacy_page(counting=c, reports=r, since=SINCE)[1]
+                self.assertIn("<strong>To look words up without anyone seeing which:</strong>", html)
+                self.assertNotIn("<strong>To look words up without anyone else seeing which:</strong>", html)
 
     def test_by_default_the_switches(self):
-        # as committed since 2026-11-05 (166's go-live): the page on, reports on (the live
-        # receiver), the counting off (events.js RECEIVER empty); before that all three were off
-        self.assertIs(chrome.counting(), False)
+        # as committed since 2026-12-02 (site decisions 104's go-live): the page on, reports on (the
+        # live receiver), the counting on (events.js RECEIVER set); from 2026-11-05 the counting was
+        # off, and before that all three were off
+        self.assertIs(chrome.counting(), True)
         self.assertEqual(chrome.REPORT_RECEIVER, LIVE)
         self.assertIs(chrome.PRIVACY, True)
-        self.assertEqual(about.privacy_page(), about.privacy_page(counting=False, reports=True))
+        self.assertEqual(about.privacy_page(), about.privacy_page(counting=True, reports=True))
         # the page still follows each switch, by default
         with mock.patch.object(chrome, "REPORT_RECEIVER", ""):
-            self.assertEqual(about.privacy_page(), about.privacy_page(counting=False, reports=False))
-        with mock.patch.object(chrome, "counting", lambda path=None: True):
-            self.assertEqual(about.privacy_page(), about.privacy_page(counting=True, reports=True))
+            self.assertEqual(about.privacy_page(), about.privacy_page(counting=True, reports=False))
+        with mock.patch.object(chrome, "counting", lambda path=None: False):
+            self.assertEqual(about.privacy_page(), about.privacy_page(counting=False, reports=True))
 
 
 class Conditions(unittest.TestCase):
@@ -319,7 +333,8 @@ class Counting(unittest.TestCase):
                 chrome.counting(p)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        self.assertIn("\n  var RECEIVER = '';\n", _read(ORDPAR, "site", "events.js"))
+        # site decisions 104 (2026-12-02): the counting on
+        self.assertIn("\n  var RECEIVER = 'https://ordpar-receiver.ordpar.workers.dev/e';\n", _read(ORDPAR, "site", "events.js"))
 
     def test_settings_with_the_page_on_and_the_counting_off(self):
         # the brief's case: Settings must show no statistics setting. Until 2026-11-05 PRIVACY on

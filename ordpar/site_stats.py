@@ -18,11 +18,11 @@ codes mean is not documented; the rule rests on those samples.)
 
 * **articles** — every shown article, fixed expressions included;
 * **translated** — those whose id has a row in the library (`articles.jsonl`): the row is the
-  English (the library's rows are authored whole); split into **complete** (the row has a
-  summary gloss, `summary.gloss`) and **without a summary** — the backlog the new authoring
-  workflow brings to zero (decisions 63: every translated article is made complete).
-  The About page may name the split while the backlog lasts (decisions 63: it goes the day
-  the library is up to date);
+  English (the library's rows are authored whole); split into **headword** and **expression**
+  articles (the row's `pos_en` "fixed expression"), the split the About page names (site
+  decisions 202); and, apart from that, into **complete** (the row has a summary gloss,
+  `summary.gloss`) and **without a summary**, which counts every fixed expression without one,
+  since an expression has no summary gloss by design;
 * **lines** — the dictionary's own text in the units it is written in, the same units as
   `scripts/coverage.py` (its "slots"): one etymology segment, one explanation of a sense or a
   subsense, one example (its quote and its explanation together), one item of a compound list.
@@ -173,18 +173,25 @@ def added_examples(row):
     return n, units
 
 
+#: The library's `pos_en` of a fixed expression (as `sitegen/sitegloss.py` reads it)
+FIXED_EXPRESSION = "fixed expression"
+
+
 def library_ids(rows):
-    """{id: (has a summary gloss, added sentences, senses holding them)} over the library's
-    rows (a path to `articles.jsonl`, or the rows themselves)."""
+    """{id: (has a summary gloss, added sentences, senses holding them, is a fixed expression)}
+    over the library's rows (a path to `articles.jsonl`, or the rows themselves)."""
     if isinstance(rows, str):
         rows = read_rows(rows)
-    return {row["id"]: (bool((row.get("summary") or {}).get("gloss")),) + added_examples(row)
+    return {row["id"]: ((bool((row.get("summary") or {}).get("gloss")),) + added_examples(row)
+                        + (row.get("pos_en") == FIXED_EXPRESSION,))
             for row in rows}
 
 
 def measure(mirror, library=None, rows=None, overlay=None):
     """The counts as a dict: `articles`, `lines`, `words`, each `{"all", "translated", "share"}`
-    (share a fraction, 0-1); `articles` also `complete` and `no_summary` (of the translated);
+    (share a fraction, 0-1); `articles` also `headword` and `expression` (the translated split
+    into headword articles and fixed-expression articles, site decisions 202) and `complete` and
+    `no_summary` (the translated with and without a summary gloss);
     `added` `{"sentences", "articles", "senses"}`. The library is a path (`library`) or the rows
     themselves (`rows`, as the build passes them). `overlay` (site decisions 182, the build's
     resolved `sitegen.overlay.Overlay`): the handover's corrections, applied to each article
@@ -193,7 +200,7 @@ def measure(mirror, library=None, rows=None, overlay=None):
     added = {"sentences": 0, "articles": 0, "senses": 0}
     tot = {"articles": 0, "lines": 0, "words": 0}
     done = dict.fromkeys(tot, 0)
-    complete = 0
+    complete = expression = 0
     with io.open(mirror, encoding="utf-8") as f:
         for line in f:
             rec = json.loads(line)
@@ -210,8 +217,9 @@ def measure(mirror, library=None, rows=None, overlay=None):
             aid = rec.get("id", d.get("article_id"))
             hit = aid in lib
             if hit:
-                summary, n_added, n_units = lib[aid]
+                summary, n_added, n_units, is_expr = lib[aid]
                 complete += summary
+                expression += is_expr
                 if n_added:
                     added["sentences"] += n_added
                     added["articles"] += 1
@@ -222,7 +230,8 @@ def measure(mirror, library=None, rows=None, overlay=None):
                     done[k] += v
     out = {k: {"all": tot[k], "translated": done[k],
                "share": (done[k] / tot[k]) if tot[k] else 0.0} for k in tot}
-    out["articles"].update(complete=complete, no_summary=done["articles"] - complete)
+    out["articles"].update(headword=done["articles"] - expression, expression=expression,
+                           complete=complete, no_summary=done["articles"] - complete)
     out["added"] = added
     return out
 
@@ -251,6 +260,8 @@ def main(argv=None):
         print("%-20s %9d translated of %9d  (%.1f %%)" % (label, s["translated"], s["all"],
                                                            100 * s["share"]))
     art = stats["articles"]
+    print("%-20s %9d headword articles, %d expression articles"
+          % ("  of the translated", art["headword"], art["expression"]))
     print("%-20s %9d complete (with a summary gloss), %d without one"
           % ("  of the translated", art["complete"], art["no_summary"]))
     ad = stats["added"]

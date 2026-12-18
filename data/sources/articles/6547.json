@@ -1,0 +1,169 @@
+{
+ "article_id": 6547,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "kålplante med rund, hvitaktig $",
+        "items": [
+         {
+          "article_id": 6570,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 7740,
+            "lemma": "blomsterstand",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ var. $",
+        "items": [
+         {
+          "items": [],
+          "text": "Brassica oleracea",
+          "type_": "usage"
+         },
+         {
+          "items": [],
+          "text": "botrytis",
+          "type_": "usage"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "grønnsak av planten $",
+        "items": [
+         {
+          "article_id": 6547,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 7714,
+            "lemma": "blomkål",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "kokt blomkål",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $, av ‘blomst’ og ‘kål’",
+    "items": [
+     {
+      "id": "nederl.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "bloemkool",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kål",
+   "hgno": 0,
+   "id": 7714,
+   "inflection_class": "m1",
+   "initial_lexeme": "blom",
+   "lemma": "blomkål",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "blomkål"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "blomkålen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "blomkåler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "blomkålene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-05 08:28:26",
+ "suggest": [
+  "blomkål"
+ ]
+}

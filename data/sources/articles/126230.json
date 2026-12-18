@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ som går gjennom en $",
       "items": [
        {
@@ -23,7 +24,6 @@
        },
        {
         "article_id": 47267,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -51,49 +51,9 @@
    "id": 132390,
    "inflection_class": "n1",
    "initial_lexeme": "radio",
+   "is_standard": true,
    "lemma": "radiosamband",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "radiosamband"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "radiosambandet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "radiosamband"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "radiosambanda"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -134,13 +94,51 @@
       "Neuter"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "radiosamband"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "radiosambandet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "radiosamband"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "radiosambanda"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2023-01-25 13:54:48",
- "suggest": [
-  "radiosamband"
- ]
+ "submitted": "2026-11-13 09:33:06"
 }

@@ -7,31 +7,19 @@
      {
       "elements": [
        {
-        "content": "$",
-        "items": [
-         {
-          "article_id": 64083,
-          "definition_id": null,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 73407,
-            "lemma": "ule",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
+        "attest": [],
+        "content": "lage lange, høye lyder",
+        "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "ulven, ugla, vinden $",
+         "content": "ulven $",
          "items": [
           {
            "text": "tuter",
@@ -42,48 +30,26 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
-         "content": "en får gjøre som dem en omgås ; se $",
-         "items": [
-          {
-           "article_id": 64146,
-           "definition_id": null,
-           "lemmas": [
-            {
-             "hgno": 0,
-             "id": 73472,
-             "lemma": "ulv",
-             "type_": "lemma"
-            }
-           ],
-           "type_": "article_ref"
-          }
-         ]
-        },
-        "quote": {
-         "content": "en får $ med de ulvene en er blant",
-         "items": [
-          {
-           "text": "tute",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "gir fra seg et (langtrukkent) signal",
+         "content": "",
          "items": []
         },
         "quote": {
-         "content": "bilen, båten, toget $",
-         "items": [
-          {
-           "text": "tuter",
-           "type_": "usage"
-          }
-         ]
+         "content": "ugla tutet i tretoppen",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "vinden tuter mellom husene",
+         "items": []
         },
         "type_": "example"
        },
@@ -149,19 +115,159 @@
          "tute ørene fulle med"
         ],
         "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 133512,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "gjøre som de en omgås med gjør",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "en må tute med de ulvene en er sammen med",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "de tutet med de store ulvene",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 2981446,
+           "lemma": "tute med ulvene",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 133512,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "tute med ulvene"
+        ],
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 133513,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "det å gjøre noe hodestups, uten å tenke på konsekvensene",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "content": "det å gjøre noe uplanlagt",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "kampen var tut og kjør",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "utbyggingen av bydelen var bare tut og kjør",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 2981424,
+           "lemma": "tut og kjør",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 133513,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "tut og kjør"
+        ],
+        "type_": "sub_article"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "blåse (i lange støt) i et musikkinstrument",
-        "items": [],
+        "attest": [],
+        "content": "lage (lange) toner med et musikkinstrument, signalinstrument $",
+        "items": [
+         {
+          "id": "e_l",
+          "type_": "entity"
+         }
+        ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -176,19 +282,62 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "bilen tutet på fotgjengeren",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "båten tutet da den la fra kai",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "bilistene tuter utålmodig",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "$, $",
+        "attest": [],
+        "content": "gråte kraftig og intenst",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
         "items": [
          {
           "article_id": 57652,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -204,10 +353,18 @@
            }
           ],
           "type_": "article_ref"
-         },
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
          {
           "article_id": 53614,
-          "definition_id": null,
+          "definition_id": 1,
+          "definition_order": 2,
           "lemmas": [
            {
             "hgno": 2,
@@ -217,11 +374,24 @@
            }
           ],
           "type_": "article_ref"
+         },
+         {
+          "article_id": 24948,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 29462,
+            "lemma": "hyle",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -239,55 +409,25 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "etymology": [
-   {
-    "content": "lydord, $ $ av $ $ ‘hyle’ og $ $ ‘blåse på horn’",
-    "items": [
-     {
-      "id": "trol",
-      "type_": "entity"
-     },
-     {
-      "id": "smbl",
-      "type_": "relation"
-     },
-     {
-      "id": "norr",
-      "type_": "language"
-     },
-     {
-      "text": "þjóta",
-      "type_": "usage"
-     },
-     {
-      "id": "ty",
-      "type_": "language"
-     },
-     {
-      "text": "tuten",
-      "type_": "usage"
-     }
-    ],
-    "type_": "etymology_litt"
-   }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "tute",
-   "hgno": 0,
+   "hgno": 2,
    "id": 72110,
    "inflection_class": "v1",
+   "is_standard": true,
    "lemma": "tute",
+   "mo_link": 2,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -641,8 +781,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2019-01-08 07:54:27",
- "suggest": [
-  "tute"
- ]
+ "submitted": "2026-09-01 08:19:17"
 }

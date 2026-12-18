@@ -17,38 +17,40 @@
          "items": []
         },
         "quote": {
-         "content": "$$1000) kroner, meter, kilo, år",
+         "content": "$ kroner",
          "items": [
           {
            "text": "tusen",
            "type_": "usage"
-          },
-          {
-           "content": " ($ ",
-           "items": [
-            {
-             "id": "el",
-             "type_": "relation"
-            }
-           ],
-           "type_": "quote_inset"
           }
          ]
+        },
+        "type_": "example"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "kirken er over tusen år",
+         "items": []
         },
         "type_": "example"
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "$ om ubestemmelig stort tall:",
+        "content": "$: om et ubestemmelig stort tall",
         "items": [
          {
           "id": "overf",
-          "type_": "rhetoric"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
@@ -59,7 +61,7 @@
          "items": []
         },
         "quote": {
-         "content": "rundt om i de $ hjem",
+         "content": "$ takk",
          "items": [
           {
            "text": "tusen",
@@ -91,13 +93,8 @@
          "items": []
         },
         "quote": {
-         "content": "$ takk",
-         "items": [
-          {
-           "text": "tusen",
-           "type_": "usage"
-          }
-         ]
+         "content": "hun har tusen ting å tenke på",
+         "items": []
         },
         "type_": "example"
        },
@@ -138,25 +135,146 @@
          "de tusen sjøers land"
         ],
         "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 133107,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "helt og fullt",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "content": "i høy grad",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "hun er patriot til tusen",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 2981049,
+           "lemma": "til tusen",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 133107,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "til tusen"
+        ],
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 133108,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "hjemme hos folk flest",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "content": "overalt (i Norge)",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "bildet henger på veggen i de tusen hjem",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "maskinen er produsert for de tusen hjem",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 2981051,
+           "lemma": "de tusen hjem",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 133108,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "de tusen hjem"
+        ],
+        "type_": "sub_article"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "tusen",
    "hgno": 2,
    "id": 72046,
+   "is_standard": true,
    "lemma": "tusen",
+   "mo_link": 2,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -193,8 +311,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:23",
- "suggest": [
-  "tusen"
- ]
+ "submitted": "2024-05-07 13:39:00"
 }

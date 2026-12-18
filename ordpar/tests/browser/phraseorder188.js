@@ -9,9 +9,12 @@
 // (by their place on the screen), with the section's height; the Python side works out the order
 // level gives and compares.
 //   settings  the setting right after "CEFR level after the headword", hidden while it is off and
-//             shown once it is on, its title, choices and "?", alpha checked; level stored; Default
-//             gives alpha, For learners level;
-//   alpha     hus (24627) with nothing stored: drawn in the page's order;
+//             shown once it is on, its title, choices and "?", level checked (the default since site
+//             decisions 226); alpha, then level stored; Default gives level with the boxes on (226),
+//             Plain alpha with them off (227), For learners level;
+//   alpha     hus (24627) with alpha stored: drawn in the page's order;
+//   (every storage this check clears gets the one-time move's mark, `shell.js` `moveOldDefaults`,
+//   so the values it stores are kept)
 //   boxesOff  phraseorder level stored, levels off: still the page's order;
 //   on        both on: the classes on <html> before the first block is parsed (nothing moves on
 //             load), hus drawn by level, the section the height it has alphabetically; set back to
@@ -21,10 +24,13 @@
 //   features  the sound icons (as many in each order), the eye's whole-article mode (186), "Show N
 //             more examples" (exlimit 1, a line pressed in a block that moved), Norwegian only (152),
 //             print: each by level, each the same height in both orders;
-//   groups    5516 (one translated phrase, the rest untranslated): each group by level, the
-//             untranslated heading and its group after the translated one; under Norwegian only too;
-//   nbonly    46031, a Norwegian-only article;
-//   address   `#levels=on&phraseorder=level`: by level for the visit, nothing stored;
+//   groups    24158 (hop: one translated phrase, the rest untranslated; 5516 until 2026-12-09, when
+//             all its set phrases were translated): each group by level, the untranslated heading
+//             and its group after the translated one; under Norwegian only too;
+//   nbonly    67698 (verb), a Norwegian-only article (46031, presens, until 2026-11-27, when it was
+//             translated);
+//   address   levels off and alpha stored: `#levels=on&phraseorder=level` by level for the visit,
+//             the stored alpha kept;
 //   whole     the word page hus (list view off), each full result of fisk (list view off), an article opened in a
 //             list row.
 // args: { mobile }   Result: { base, cases }
@@ -171,12 +177,27 @@ async function both(p, url, sel, extra) {
   return { alpha, level };
 }
 
+// site decisions 199: Article's groups on /settings/ are folded and closed when the page opens, so a
+// control inside one is reached as a reader reaches it: its group opened first by a press on the
+// group's heading. Nothing happens on a build without the folds, or with the group already open.
+async function openGroup(p, sel) {
+  const fold = await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)});
+    const d = e && e.closest('details.ordpar-settings-subfold');
+    return d && !d.open ? d.getAttribute('data-fold') : null; })()`);
+  if (!fold) return false;
+  await press(p, `details[data-fold="${fold}"] > summary`);
+  await sleep(150);
+  return true;
+}
+
 run(async () => {
   const p = await open(args.mobile ? { w: 390, h: 844, mobile: true } : { w: 1280, h: 900 });
   const cases = {};
   const ART = 'main .ordpar-article';
   await p.goto(base + '/bm-en/', 400);
-  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); true`);
+  // the boxes off (on by default since site decisions 226), so the setting starts hidden
+  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); localStorage.setItem('ordpar-moved-226', '1');
+    localStorage.setItem('levels', 'off'); true`);
 
   // the settings page
   await p.goto(base + '/settings/', 400);
@@ -193,28 +214,38 @@ run(async () => {
   await p.eval(`document.querySelector('fieldset[data-setting="levels"] input[value="on"]').click(); true`);
   await sleep(200);
   cases.fieldOn = await p.eval(FIELD);
+  await openGroup(p, 'fieldset[data-setting="phraseorder"]');
   await press(p, 'fieldset[data-setting="phraseorder"] .ordpar-hint-button');
   cases.hintBox = await p.eval(`(() => { const b = document.querySelector('fieldset[data-setting="phraseorder"] .ordpar-hint-box');
     return b ? b.textContent : null; })()`);
   await p.eval(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); true`);
   await sleep(150);
+  // level checked already (226): alpha, then level
+  await p.eval(`document.querySelector('fieldset[data-setting="phraseorder"] input[value="alpha"]').click(); true`);
+  await sleep(150);
+  cases.storedAlpha = await p.eval(`localStorage.getItem('phraseorder')`);
   await p.eval(`document.querySelector('fieldset[data-setting="phraseorder"] input[value="level"]').click(); true`);
   await sleep(150);
   cases.stored = await p.eval(`localStorage.getItem('phraseorder')`);
+  await p.eval(`document.querySelector('button[data-preset="plain"]').click(); true`);
+  await sleep(200);
+  cases.presetPlain = await p.eval(`({ order: localStorage.getItem('phraseorder'), levels: localStorage.getItem('levels') })`);
+  cases.fieldAfterPlain = await p.eval(FIELD);
   await p.eval(`document.querySelector('button[data-preset="default"]').click(); true`);
   await sleep(200);
-  cases.presetDefault = await p.eval(`({ order: localStorage.getItem('phraseorder') || 'alpha', levels: localStorage.getItem('levels') || 'off' })`);
+  cases.presetDefault = await p.eval(`({ order: localStorage.getItem('phraseorder') || 'level', levels: localStorage.getItem('levels') || 'on' })`);
   cases.fieldAfterDefault = await p.eval(FIELD);
   await p.eval(`document.querySelector('button[data-preset="learners"]').click(); true`);
   await sleep(200);
   cases.presetLearners = await p.eval(`({ order: localStorage.getItem('phraseorder'), levels: localStorage.getItem('levels') })`);
-  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); true`);
+  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); localStorage.setItem('ordpar-moved-226', '1'); true`);
 
-  // alphabetical, nothing stored
+  // alphabetical, stored (by level the default since site decisions 226)
+  await set(p, { phraseorder: 'alpha' });
   await p.goto(base + '/bm-en/24627/', 900);
   cases.alpha = await p.eval(SECS(ART));
-  // the level order stored with the boxes off: not applied
-  await set(p, { phraseorder: 'level' });
+  // the level order with the boxes off: not applied
+  await set(p, { levels: 'off', phraseorder: 'level' });
   await p.goto(base + '/bm-en/24627/', 900);
   cases.boxesOff = { secs: await p.eval(SECS(ART)), cls: await p.eval(CLS) };
 
@@ -268,10 +299,10 @@ run(async () => {
   await set(p, { levels: 'off', phraseorder: 'level' });
   await p.goto(base + '/bm-en/24627/', 900);
   cases.tabBoxesOff = await tabs(p, ART);
-  // the focus on a link in a block that moves (46031, presens partisipp: B2, the fourth as built and
-  // the third by level), kept through a change of the order in place both ways
+  // the focus on a link in a block that moves (67698, sterke verb: B1, the fifth as built and the
+  // second by level), kept through a change of the order in place both ways
   await set(p, { levels: 'on', phraseorder: 'level' });
-  await p.goto(base + '/bm-en/46031/', 900);
+  await p.goto(base + '/bm-en/67698/', 900);
   cases.focusKept = await p.eval(`(async () => {
     const a = document.querySelector('main .ordpar-article'), s = a.querySelector('.ordpar-exprs'), own = ${OWN}, term = ${TERM};
     const built = (await (${BUILT})(a))[0].map(b => b[0]), bs = own(s);
@@ -285,9 +316,9 @@ run(async () => {
     ordparShell.setSetting('phraseorder', 'level');
     return { kept: [k1, document.activeElement === l], moved: at1 !== at0, back: own(s).indexOf(x) === at0,
       scrolled: scrollY !== y0 }; })()`);
-  // a small article open inside a block that moves (46031 again): still open, and in place against
+  // a small article open inside a block that moves (67698 again): still open, and in place against
   // its link, through a change of the order in place both ways
-  await p.goto(base + '/bm-en/46031/', 900);
+  await p.goto(base + '/bm-en/67698/', 900);
   cases.mini = await (async () => {
     const found = await p.eval(`(async () => {
       const a = document.querySelector('main .ordpar-article'), s = a.querySelector('.ordpar-exprs'), own = ${OWN}, term = ${TERM};
@@ -351,7 +382,7 @@ run(async () => {
       grew: x.getBoundingClientRect().height > h, sameOrder: drawn().every((b, i) => b === order[i]) }; })()`);
   await set(p, { exlimit: null });
   cases.nbo = await both(p, '/bm-en/24627/', ART, { nbonly: 'on' });
-  cases.nboGroups = await both(p, '/bm-en/5516/', ART, { nbonly: 'on' });
+  cases.nboGroups = await both(p, '/bm-en/24158/', ART, { nbonly: 'on' });
   await set(p, { nbonly: null });
   cases.print = await (async () => {
     await set(p, { levels: 'on', phraseorder: 'level' });
@@ -364,12 +395,13 @@ run(async () => {
   })();
 
   // the two groups, and a Norwegian-only article
-  cases.groups = await both(p, '/bm-en/5516/', ART);
-  cases.nbArticle = await both(p, '/bm-en/46031/', ART);
+  cases.groups = await both(p, '/bm-en/24158/', ART);
+  cases.nbArticle = await both(p, '/bm-en/67698/', ART);
 
   // the address: by level for the visit, nothing stored
   await p.goto(base + '/bm-en/', 400);
-  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); sessionStorage.clear(); true`);
+  await p.eval(`localStorage.clear(); localStorage.setItem('theme', 'light'); localStorage.setItem('ordpar-moved-226', '1');
+    localStorage.setItem('levels', 'off'); localStorage.setItem('phraseorder', 'alpha'); sessionStorage.clear(); true`);
   await p.goto(base + '/bm-en/24627/#levels=on&phraseorder=level', 900);
   cases.address = { secs: await p.eval(SECS(ART)), stored: await p.eval(`localStorage.getItem('phraseorder')`),
     hash: await p.eval(`location.hash`) };

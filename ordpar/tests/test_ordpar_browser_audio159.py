@@ -12,7 +12,9 @@ night, playing Ida's clips from the live Worker (`https://ordpar-audio.ordpar.wo
 * on a computer the pointer crossing four icons asks the Worker for nothing, resting on one asks for
   its clip once, and the press then plays it with no second request; the hover colour is the text
   colour (darker by day, lighter at night);
-* the speed set to 90 %: `playbackRate` 0.9, the pitch kept;
+* the speed set to `90` ("Slower" since site decisions 204): the clip and the `playbackRate` the
+  speed calls for (`ordparAudio.which`: the 80% clip, else the 90%, both at 1 since site decisions
+  213), the pitch kept;
 * a small article (*hjem*, opened on *hus*) carries its icons, and one plays inside the box, which
   stays open;
 * *være* (69211): the set phrase *være eller ikke være*'s icon inside its term, at its end, on the
@@ -137,8 +139,12 @@ class Audio(unittest.TestCase):
         for n, c in RESULTS.items():
             with self.subTest(n):
                 s = c["speed"]
-                self.assertEqual(s["rate"], 0.9, s)
-                self.assertAlmostEqual(s["last"]["playbackRate"], 0.9, places=3)
+                # site decisions 204: Slower plays the 80% clip, else the 90% clip (was 0.9 on the
+                # 90% clip); 213: both at 1, so `rate()`, a 90%-only text's rate, is 1 too
+                self.assertEqual(s["rate"], 1, s)
+                self.assertEqual(s["which"]["rate"], 1, s)
+                self.assertEqual(s["last"]["src"], s["which"]["src"], s)
+                self.assertAlmostEqual(s["last"]["playbackRate"], s["which"]["rate"], places=4)
                 self.assertTrue(s["last"]["preservesPitch"], s)
 
     def test_g_a_small_article_plays(self):

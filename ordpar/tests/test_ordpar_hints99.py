@@ -74,6 +74,7 @@ WITH_HINT = ["colour", "layout", "defs", "examples", "exeye", "exeyewhat", "exli
              "mini", "minicontent", "nestminis", "minitext", "minihw", "listview", "minifetch", "stats",
              "labels", "nbonly", "nbequiv", "nbrows", "nbicon",   # site decisions 152
              "audiospeed",   # site decisions 159
+             "audio",   # site decisions 201
              "levels",   # site decisions 187
              "phraseorder"]   # site decisions 188   # minitext: decisions 114; mini, listview: 126; exeye: 131; nestminis: 139 (nestlimit, 139, went in 147); exeyewhat: 186
 
@@ -162,9 +163,11 @@ class TheWords(unittest.TestCase):
     def test_b_the_old_notes_keep_their_words(self):
         for k, v in KEPT.items():
             self.assertEqual(STRINGS[k], v, k)
-        maroon = [c for c in json.loads(colours.settings_json()) if c.get("note")]
-        self.assertEqual(len(maroon), 1)
-        self.assertEqual(maroon[0]["note"], "The colour ordbokene.no uses. Ordpar is independent of ordbokene.no.")
+        # the schemes with a note: norsk-ordbok.no's orange (site decisions 221) and ordbokene.no's maroon
+        noted = [c for c in json.loads(colours.settings_json()) if c.get("note")]
+        self.assertEqual([c["note"] for c in noted],
+                         ["The colour norsk-ordbok.no uses. Ordpar is independent of norsk-ordbok.no.",
+                          "The colour ordbokene.no uses. Ordpar is independent of ordbokene.no."])
 
     def test_c_the_participle_line(self):
         line = STRINGS["settings.pframes.hint"]
@@ -185,7 +188,8 @@ class TheWords(unittest.TestCase):
         # since 2026-10-26 the eye's line (decisions 131); since 2026-11-15 what the eye hides (186); since 2026-11-16 the set
         # phrases' order (188)
         self.assertEqual(sorted(k for k in STRINGS if re.match(r"settings\.\w+\.hint$", k)),
-                         ["settings.audiospeed.hint",   # site decisions 159
+                         ["settings.audio.hint",        # site decisions 201
+                          "settings.audiospeed.hint",   # site decisions 159
                           "settings.colour.hint", "settings.emph.hint", "settings.exeye.hint",
                           "settings.exeyewhat.hint",     # site decisions 186
                           "settings.exlimit.hint",
@@ -221,7 +225,8 @@ class TheQuestionMark(unittest.TestCase):
             ("When its link is clicked", HINTS["settings.minifetch.click.note"]),
             ("With the page", HINTS["settings.minifetch.page.note"])])
         self.assertEqual(self.r["hints"]["pframes"], {"hint": STRINGS["settings.pframes.hint"], "lines": []})
-        self.assertEqual(self.r["hints"]["colour"]["lines"][0]["label"], "ordbokene.no's maroon")
+        self.assertEqual([x["label"] for x in self.r["hints"]["colour"]["lines"]],
+                         ["norsk-ordbok.no's orange", "ordbokene.no's maroon"])   # 221: the orange's note first
 
     def test_h_the_button(self):
         f = self.r["fields"]["minifetch"]
@@ -252,7 +257,7 @@ class TheQuestionMark(unittest.TestCase):
         for n in f["notes"]:
             self.assertTrue(n["hidden"], n)                  # no grey line under a choice any more
         n = sum(len(f["notes"]) for f in self.r["fields"].values())
-        self.assertEqual(n, 24)                              # 152: nbequiv's two, nbrows.none's; the nine old lines, six new ones, examples.no's (111), minitext.smaller's (114), mini.article's, mini.en's, listview.multi's (126); listview.forms's (site decisions 158)
+        self.assertEqual(n, 25)                              # 221: norsk-ordbok.no's orange's note; 152: nbequiv's two, nbrows.none's; the nine old lines, six new ones, examples.no's (111), minitext.smaller's (114), mini.article's, mini.en's, listview.multi's (126); listview.forms's (site decisions 158)
         self.assertEqual(self.r["fields"]["pframes"]["notes"], [])
 
 

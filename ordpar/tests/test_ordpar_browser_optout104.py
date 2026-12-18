@@ -57,10 +57,12 @@ def tearDownModule():
 class OptOut(unittest.TestCase):
 
     def test_no_trace_as_built(self):
+        # site decisions 104 (2026-12-02): the counting on as built, so the setting is drawn (the
+        # name kept from when the counting was off and the page showed no trace of it)
         for vp in VIEWPORTS:
             with self.subTest(vp=vp):
                 b = RESULT[vp]["built"]
-                self.assertEqual((b["field"], b["text"], b["flag"]), (False, False, False), b)
+                self.assertEqual((b["field"], b["text"], b["flag"]), (True, True, True), b)
 
     def test_not_drawn_with_the_page_on_and_the_counting_off(self):
         # site decisions 166 (2026-11-05): the privacy page's switch no longer draws the setting
@@ -68,10 +70,16 @@ class OptOut(unittest.TestCase):
             with self.subTest(vp=vp):
                 s = RESULT[vp]["pageOnly"]
                 self.assertTrue(s["oldFlag"], s)
-                self.assertEqual((s["field"], s["text"], s["flag"]), (False, False, False), s)
                 b = RESULT[vp]["built"]
-                if b["privacyLink"]:                # an overlay built with chrome.PRIVACY on
-                    self.assertEqual((b["field"], b["text"], b["oldFlag"]), (False, False, False), b)
+                if b["flag"]:
+                    # site decisions 104 (2026-12-02): a build with the counting on draws the setting
+                    # by its own flag; the old flag adds nothing and takes nothing away
+                    self.assertEqual((s["field"], s["text"], s["flag"]), (True, True, True), s)
+                    self.assertFalse(b["oldFlag"], b)
+                else:
+                    self.assertEqual((s["field"], s["text"], s["flag"]), (False, False, False), s)
+                    if b["privacyLink"]:                # an overlay built with chrome.PRIVACY on
+                        self.assertEqual((b["field"], b["text"], b["oldFlag"]), (False, False, False), b)
 
     def test_drawn_with_the_switch(self):
         for vp in VIEWPORTS:

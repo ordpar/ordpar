@@ -1,0 +1,228 @@
+{
+ "article_id": 11208,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ $ på fiskesnøre",
+      "items": [
+       {
+        "article_id": 111755,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 163494,
+          "lemma": "flytekule",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "e_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "jamfør $",
+      "items": [
+       {
+        "article_id": 10464,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 12228,
+          "lemma": "dobbe",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "barna fisket med dupp og agn",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 111756,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "svært $",
+            "items": [
+             {
+              "article_id": 18351,
+              "definition_id": 8,
+              "definition_order": 3,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 21463,
+                "lemma": "full",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1144427,
+         "lemma": "full som en dupp",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 111756,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "full som en dupp"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 11211,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 13073,
+        "lemma": "duppe",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "$ med $",
+    "items": [
+     {
+      "id": "besl",
+      "type_": "relation"
+     },
+     {
+      "article_id": 10463,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 94193,
+        "lemma": "dobb",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 1,
+        "id": 12229,
+        "lemma": "dobbe",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "dupp",
+   "hgno": 1,
+   "id": 13071,
+   "inflection_class": "m1",
+   "lemma": "dupp",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "dupp"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "duppen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "dupper"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "duppene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-11-20 09:21:34",
+ "suggest": [
+  "dupp"
+ ]
+}

@@ -5,20 +5,100 @@
    {
     "elements": [
      {
-      "content": "gjøre avstand større",
-      "items": [],
-      "type_": "explanation"
+      "elements": [
+       {
+        "attest": [],
+        "content": "reise fra",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 16460,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 19091,
+            "lemma": "forlate",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det er tungt å dra fra barna sine",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "laget dro fra konkurrentene",
-       "items": []
-      },
-      "type_": "example"
+      "elements": [
+       {
+        "attest": [],
+        "content": "gjøre avstand større",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "laget dro fra konkurrentene",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "trekke noe til side",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hun dro fra gardinene og kjente varmen fra morgensolen",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
       "content": "Se: $",
@@ -36,17 +116,18 @@
       "type_": "explanation"
      }
     ],
-    "id": 2,
+    "id": 1,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "dra fra",
    "hgno": 0,
    "id": 1141391,
+   "is_standard": true,
    "lemma": "dra fra",
    "mo_link": 0,
    "paradigm_info": [
@@ -67,12 +148,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2021-03-04 13:31:15",
- "suggest": [
-  "dra fra"
- ]
+ "submitted": "2026-05-11 12:46:52"
 }

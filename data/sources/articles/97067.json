@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "redskap til å $ lin $ hamp med",
       "items": [
        {
         "article_id": 7934,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 1,
@@ -22,13 +22,14 @@
        },
        {
         "id": "el",
-        "type_": "relation"
+        "type_": "entity"
        }
       ],
       "type_": "explanation"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -38,17 +39,16 @@
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "brake",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -56,49 +56,9 @@
    "hgno": 1,
    "id": 9382,
    "inflection_class": "m., f.",
+   "is_standard": true,
    "lemma": "bråk",
    "paradigm_info": [
-    {
-     "from": "2005-07-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "bråk"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "bråken"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "bræker"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "brækene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 626,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -139,13 +99,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "bråk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "bråken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "bræker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "brækene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 626,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2021-02-19 10:12:55",
- "suggest": [
-  "bråk"
- ]
+ "submitted": "2026-11-13 09:42:46"
 }

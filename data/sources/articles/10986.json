@@ -1,0 +1,139 @@
+{
+ "article_id": 10986,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "(tittel for) person med doktorgrad i tekniske fag eller $",
+      "items": [
+       {
+        "article_id": 111922,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 109304,
+          "lemma": "ingeniørfag",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 10903,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12491,
+          "lemma": "dr.ing.",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ for $ $",
+    "items": [
+     {
+      "id": "fork_ing",
+      "type_": "entity"
+     },
+     {
+      "id": "lat.",
+      "type_": "language"
+     },
+     {
+      "text": "doctor technicae",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "dåktor tekn",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "dr.techn.",
+   "hgno": 0,
+   "id": 12499,
+   "inflection_class": "m.",
+   "lemma": "dr.techn.",
+   "paradigm_info": [
+    {
+     "from": "2020-03-27",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "dr.techn."
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "dr.techn.-en"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "dr.techn.-er"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "dr.techn.-ene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 565,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ABBR",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-12-10 11:11:02",
+ "suggest": [
+  "dr.techn."
+ ]
+}

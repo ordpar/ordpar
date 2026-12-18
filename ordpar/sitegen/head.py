@@ -13,7 +13,8 @@ settings pages). `ordpar/docs/offline-app.md` is the spec of the app's part.
   which (`head_tags(indexed=…)`), so a page loses its `noindex` by the build when its article
   becomes translated, with no list kept by hand. `robots.txt` (`ordpar/root/`) blocks nothing —
   a crawler that may not fetch a page never sees its `noindex` (Google's block-indexing doc) —
-  and names the sitemap the article build writes (`build_site.write_sitemap`);
+  and names the sitemap index both builds write (`sitegen/sitemap.py`: `/sitemap.xml` and the
+  sitemap files it lists);
 * the link-preview tags (site decisions 127, `social_tags`): Open Graph and `twitter:card`, with
   one picture for the whole site (`OG_IMAGE_HREF`, Robin's PNG as he made it in the lab);
 * the site's icon (`ICON_HREF`, found missing 2026-10-26 when Robin saw Google list ordpar.no with
@@ -162,17 +163,21 @@ THEME_JS_HREF = "/site/theme.js"
 #:   examples' English behind a reveal, default both) -> `ordpar-examples-no`; `exeye` = off | on
 #:   (decisions 131: the eye beside the headword, default off) -> `ordpar-exeye-on`; `exeyewhat` =
 #:   examples | all (decisions 186: what the eye hides, default examples) -> `ordpar-exeye-all`; `levels` =
-#:   off | on (decisions 187: the CEFR level box after the headword and on each embedded set phrase,
-#:   default off) -> `ordpar-levels-on`, so the box shows from the first paint; `phraseorder` =
-#:   alpha | level (decisions 188: the set phrases' order, default alpha) ->
-#:   `ordpar-phraseorder-level`, which orders them by level only beside `ordpar-levels-on` (the
-#:   sheet), so the order is in place at the first paint; `exlimit` = all |
+#:   on | off (decisions 187: the CEFR level box after the headword and on each embedded set phrase,
+#:   default on since site decisions 226, off before) -> `ordpar-levels-on` for any value but off,
+#:   so the box shows from the first paint; `phraseorder` = level | alpha (decisions 188: the set
+#:   phrases' order, default level since 226, alpha before; 208: the search results' order too,
+#:   which lookup.js reads from the setting itself, so no class) -> `ordpar-phraseorder-level` for
+#:   any value but alpha, which orders them by level only beside `ordpar-levels-on` (the sheet), so
+#:   the order is in place at the first paint; `exlimit` = all |
 #:   1 … 10 (decisions 112: the examples shown under each sense, default all) ->
 #:   `ordpar-exlimit-<n>`, so the sheet cuts the lists before the first paint; `exmore` = on | off
 #:   (the "Show N more examples" line, default on) -> `ordpar-exmore-off`. Each default is the
 #:   state with no class, but for `emph` and `formulas` since site decisions 174 (Robin, 2026-11-07):
 #:   their new defaults keep the classes they had as choices, so the state with no class — what a
-#:   page shows with JavaScript off — is still English emphasized, formula lines in English.
+#:   page shows with JavaScript off — is still English emphasized, formula lines in English; and
+#:   for `levels` and `phraseorder` since site decisions 226 (2026-12-17) the same way: with
+#:   JavaScript off a page shows no level box, its set phrases alphabetical.
 #: * site decisions 152, NORWEGIAN ONLY (`nbonly` = off | on, default off) -> `ordpar-nbo`: a
 #:   layer over the reader's settings — while on, `defs`, `mini`, `examples`, `formulas`, `ety` and
 #:   `subsenses` draw the layer's classes (`ordpar-defs-no`, both lines in a mini, `ordpar-examples-no`,
@@ -181,7 +186,7 @@ THEME_JS_HREF = "/site/theme.js"
 #:   (default hidden, only under the layer) -> `ordpar-nbo-noeq`, and then the hover from `nbhover`
 #:   = none | nbdef (default none: `ordpar-peek-off`; nbdef: `ordpar-nbo-hovnb`, the English peeks
 #:   hidden by the sheet; it lies over `peek` there) and the rows from `nbrows` = nbdef | none (none: `ordpar-nbo-rows0`);
-#:   `nbicon` = on | off (default on) -> `ordpar-nbicon-off`; `labels` = en | no (the labels inside
+#:   `nbicon` = off | on (default off since site decisions 217) -> `ordpar-nbicon-off` unless on; `labels` = en | no (the labels inside
 #:   the article frame, default en) -> `ordpar-labels-no` (the reader's own choice: under the layer
 #:   the sheet shows the Norwegian labels from `ordpar-nbo`, 152's follow-up).
 #: Any other stored value is the default. `shell.js` toggles the same classes on a change.
@@ -205,9 +210,24 @@ THEME_JS_HREF = "/site/theme.js"
 #: setting itself (`shell.js` `read`, `mini.js`, `ahead.js`, `events.js`, `page.PAGE_JS`);
 #: `window.ordparVisit` = {table, colour (the default scheme's id), settings (the visit, or null)}.
 #: Every other read below goes through it (`s`).
+#
+#: Site decisions 191 (Robin, 2026-11-18): **the compact mode**, for a pop-up (Definer now, Ordpar's
+#: own extension later), so that a pop-up needs no CSS of its own. `popup=on` in the fragment, beside
+#: the settings or alone, puts `ordpar-compact` on `<html>` before the first paint; the sheets then
+#: hide the header, the footer and the development note (`shell.css`) and show the headword's
+#: Norwegian-only button (`page.SITE_CSS` `.ordpar-nbhw`, site decisions 152) — what Definer's CSS
+#: line drew. Not a setting (no row in `SETTINGS`, none on the Settings page): a flag of the visit,
+#: kept in `sessionStorage` (`POPUP_KEY`) for every page the tab or pop-up opens after, never in
+#: `localStorage`, never drawn on `/settings/`; `popup=off` ends it. It comes off the address with the
+#: settings (`history.replaceState`), and starts no settings visit of its own: an address with the
+#: flag alone leaves the tab's visit as it was. The pop-up address carries it (`shell.js`
+#: `popupAddress`). Its class is not `ordpar-popup`, the search dropdown's.
 
 #: Where the visit is kept (site decisions 146): `sessionStorage`, this tab or pop-up only
 VISIT_KEY = "ordpar-visit"
+#: Where the compact mode's flag is kept for the visit (site decisions 191): `sessionStorage`,
+#: "on" while it holds, beside the visit's settings and never inside them (Reset settings leaves it)
+POPUP_KEY = "ordpar-popup"
 _SHELL_JS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "shell.js")
 _SETTING_ROW = re.compile(r"^\s*\{ key: '([a-z]+)', values: (\[[^\]]*\]|null|LANGS),", re.M)
 
@@ -243,24 +263,31 @@ def _visit_js():
     `ordparRead` (see the comment above `THEME_JS`)."""
     table = json.dumps(dict(settings_table()), separators=(",", ":"))
     return (
-        "var W=window,T=%s,K=%s,V=null,O=Object.prototype.hasOwnProperty;"
-        # the fragment's pairs: a table key starts the visit with its valid values; the rest stay
-        "try{var H=location.hash.slice(1).split('&'),o={},n=0,k=[],i,p;"
+        "var W=window,T=%s,K=%s,Q=%s,V=null,P=null,O=Object.prototype.hasOwnProperty;"
+        # the fragment's pairs: a table key starts the visit with its valid values; `popup` (site
+        # decisions 191) on or off sets the compact mode's flag, any value taken off — only as a
+        # pair, so a bare `#popup` (/more/'s section) stays an anchor; the rest stay
+        "try{var H=location.hash.slice(1).split('&'),o={},n=0,r=0,k=[],i,p;"
         "for(i=0;i<H.length;i++){p=H[i].split('=');"
-        "if(O.call(T,p[0])){n=1;if(T[p[0]].indexOf(p[1])>=0)o[p[0]]=p[1]}else if(H[i])k.push(H[i])}"
-        "if(n){V=o;try{sessionStorage.setItem(K,JSON.stringify(o))}catch(x){}"
-        "try{history.replaceState(history.state,'',location.pathname+location.search+(k.length?'#'+k.join('&'):''))}catch(x){}}"
+        "if(p[0]==='popup'&&p.length>1){r=1;if(p[1]==='on'||p[1]==='off')P=p[1]}"
+        "else if(O.call(T,p[0])){n=1;if(T[p[0]].indexOf(p[1])>=0)o[p[0]]=p[1]}else if(H[i])k.push(H[i])}"
+        "if(n){V=o;try{sessionStorage.setItem(K,JSON.stringify(o))}catch(x){}}"
+        "if(P)try{P==='on'?sessionStorage.setItem(Q,P):sessionStorage.removeItem(Q)}catch(x){}"
+        "if(n||r)try{history.replaceState(history.state,'',location.pathname+location.search+(k.length?'#'+k.join('&'):''))}catch(x){}"
         "}catch(x){}"
-        # else the tab's visit; either checked against the table again
+        # else the tab's visit; either checked against the table again; the flag likewise
         "if(!V)try{V=JSON.parse(sessionStorage.getItem(K))}catch(x){}"
         "if(V&&typeof V==='object'){p={};for(i in V)if(O.call(V,i)&&O.call(T,i)&&T[i].indexOf(V[i])>=0)p[i]=V[i];V=p}else V=null;"
-        # never on the settings page (the session's call, 2026-10-28)
-        "try{if(/\\/settings\\/(?:index\\.html)?$/.test(location.pathname))V=null}catch(x){}"
+        "if(!P)try{P=sessionStorage.getItem(Q)}catch(x){}"
+        # never on the settings page (the session's call, 2026-10-28; the compact mode neither, 191)
+        "try{if(/\\/settings\\/(?:index\\.html)?$/.test(location.pathname))V=P=null}catch(x){}"
+        # site decisions 191: the compact mode's class (`c`: THEME_JS's classList of <html>)
+        "P==='on'&&c.add('ordpar-compact');"
         "W.ordparVisit={table:T,colour:%s,settings:V};"
         # site decisions 152: the visit read where it is now, so a setting written into it later
         # (the headword's Norwegian-only icon in a pop-up, shell.js `visitSetting`) is read too
         "W.ordparRead=function(y){var v=W.ordparVisit.settings;if(v&&O.call(v,y))return v[y];try{return localStorage.getItem(y)}catch(x){return null}};"
-        % (table, json.dumps(VISIT_KEY), json.dumps(colours.DEFAULT)))
+        % (table, json.dumps(VISIT_KEY), json.dumps(POPUP_KEY), json.dumps(colours.DEFAULT)))
 
 
 THEME_JS = ("(function(){var E=document.documentElement,c=E.classList;c.add('ordpar-js');"
@@ -283,7 +310,7 @@ THEME_JS = ("(function(){var E=document.documentElement,c=E.classList;c.add('ord
             # site decisions 185: the Norwegian definition as the hover, from `nbhover` under
             # the layer with the equivalents hidden, else from `peek` = nb
             "(H?s.getItem('nbhover')==='nbdef':s.getItem('peek')==='nb')&&c.add('ordpar-nbo-hovnb');"
-            "s.getItem('nbicon')==='off'&&c.add('ordpar-nbicon-off');"
+            "s.getItem('nbicon')!=='on'&&c.add('ordpar-nbicon-off');"
             "s.getItem('labels')==='no'&&c.add('ordpar-labels-no');"
             "s.getItem('pframes')==='off'&&c.add('ordpar-pframes-off');"
             "s.getItem('minihw')==='article'&&c.add('ordpar-minihw-article');"
@@ -304,10 +331,12 @@ THEME_JS = ("(function(){var E=document.documentElement,c=E.classList;c.add('ord
             "s.getItem('exeye')==='on'&&c.add('ordpar-exeye-on');"
             # decisions 186: what the eye hides, all of its article's English
             "s.getItem('exeyewhat')==='all'&&c.add('ordpar-exeye-all');"
-            # decisions 187: the CEFR level box, shown while the setting is on
-            "s.getItem('levels')==='on'&&c.add('ordpar-levels-on');"
-            # decisions 188: the set phrases by level (the sheet orders them only with the boxes on)
-            "s.getItem('phraseorder')==='level'&&c.add('ordpar-phraseorder-level');"
+            # decisions 187: the CEFR level box, shown while the setting is on — the default since
+            # site decisions 226, so its class unless off is stored
+            "s.getItem('levels')!=='off'&&c.add('ordpar-levels-on');"
+            # decisions 188: the set phrases by level (the sheet orders them only with the boxes
+            # on) — the default since site decisions 226, so its class unless alpha is stored
+            "s.getItem('phraseorder')!=='alpha'&&c.add('ordpar-phraseorder-level');"
             "f=s.getItem('exlimit');/^(?:[1-9]|10)$/.test(f)&&c.add('ordpar-exlimit-'+f);"
             "s.getItem('exmore')==='off'&&c.add('ordpar-exmore-off')"
             "}catch(x){}"

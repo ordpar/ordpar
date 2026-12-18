@@ -1,0 +1,198 @@
+{
+ "article_id": 42867,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: $ for $ mot øst",
+      "items": [
+       {
+        "id": "o_norr_forh",
+        "type_": "domain"
+       },
+       {
+        "article_id": 70181,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 40354,
+          "lemma": "lei",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 40150,
+          "lemma": "led",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 68276,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 78815,
+          "lemma": "vikingferd",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 3247,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3843,
+          "lemma": "austerveg",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "fare i $",
+       "items": [
+        {
+         "text": "østerled",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "sisteleddet av $",
+    "items": [
+     {
+      "article_id": 70181,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 40354,
+        "lemma": "lei",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 1,
+        "id": 40150,
+        "lemma": "led",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "samme opprinnelse som $",
+    "items": [
+     {
+      "article_id": 34316,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 40354,
+        "lemma": "lei",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "led",
+   "hgno": 0,
+   "id": 81148,
+   "inflection_class": "m1",
+   "initial_lexeme": "øster",
+   "is_standard": true,
+   "lemma": "østerled",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "østerled"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "østerleden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "østerleder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "østerledene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-17 09:50:34"
+}

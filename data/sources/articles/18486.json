@@ -5,16 +5,18 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "brukt til å uttrykke avsky $ bebreidelse",
       "items": [
        {
         "id": "el",
-        "type_": "relation"
+        "type_": "entity"
        }
       ],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -26,6 +28,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -37,6 +40,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -349,27 +353,29 @@
          {
           "elements": [
            {
+            "attest": [],
             "content": "brukt for å uttrykke beundring, avsky eller annen reaksjon",
             "items": [],
             "type_": "explanation"
            },
            {
+            "attest": [],
             "explanation": {
              "content": "",
              "items": []
             },
             "quote": {
-             "content": "fy til helvte som det stinker!",
+             "content": "fy til helvete som det stinker!",
              "items": []
             },
             "type_": "example"
            }
           ],
           "id": 2,
+          "sub_definition": false,
           "type_": "definition"
          }
-        ],
-        "pronunciation": []
+        ]
        },
        "lemmas": [
         {
@@ -392,6 +398,7 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -401,34 +408,33 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fy",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ som opprinnelig gjengir en spyttelyd",
     "items": [
      {
       "id": "lydord",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "fy",
    "hgno": 0,
    "id": 21610,
+   "is_standard": true,
    "lemma": "fy",
    "paradigm_info": [
     {
@@ -451,8 +457,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-07 12:42:49",
- "suggest": [
-  "fy"
- ]
+ "submitted": "2026-11-17 12:31:38"
 }

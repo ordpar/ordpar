@@ -1,0 +1,213 @@
+{
+ "article_id": 49439,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "ovn brukt til røyking av matvarer",
+        "items": [],
+        "type_": "explanation"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "om $ $: murt ovn uten skorsteinspipe i hjørnet av $ $ $",
+        "items": [
+         {
+          "id": "e",
+          "type_": "entity"
+         },
+         {
+          "id": "forh",
+          "type_": "entity"
+         },
+         {
+          "article_id": 49443,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 56862,
+            "lemma": "røykstue",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 83134,
+            "lemma": "røkstue",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 56861,
+            "lemma": "røykstove",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 3045036,
+            "lemma": "røkstove",
+            "markdown_lemma": "røkstove",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "id": "el",
+          "type_": "entity"
+         },
+         {
+          "article_id": 35570,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 41345,
+            "lemma": "ljorestue",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 41344,
+            "lemma": "ljorestove",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "ovn",
+   "hgno": 0,
+   "id": 56858,
+   "inflection_class": "m1",
+   "initial_lexeme": "røyk",
+   "lemma": "røykovn",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "røykovn"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "røykovnen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "røykovner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "røykovnene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "ovn",
+   "hgno": 0,
+   "id": 83131,
+   "inflection_class": "m1",
+   "initial_lexeme": "røk",
+   "lemma": "røkovn",
+   "paradigm_info": [
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "røkovn"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "røkovnen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "røkovner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "røkovnene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-03-20 14:00:53",
+ "suggest": [
+  "røykovn",
+  "røkovn"
+ ]
+}

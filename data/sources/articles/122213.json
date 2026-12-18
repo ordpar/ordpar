@@ -1,0 +1,115 @@
+{
+ "article_id": 122213,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er overhode for en $",
+      "items": [
+       {
+        "article_id": 36503,
+        "definition_id": 4,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 42849,
+          "lemma": "mafia",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 7133,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 8375,
+          "lemma": "boss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "boss",
+   "hgno": 0,
+   "id": 169264,
+   "inflection_class": "m1",
+   "initial_lexeme": "mafia",
+   "lemma": "mafiaboss",
+   "paradigm_info": [
+    {
+     "from": "2022-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "mafiaboss"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "mafiabossen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "mafiabosser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "mafiabossene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-02-03 16:06:21",
+ "suggest": [
+  "mafiaboss"
+ ]
+}

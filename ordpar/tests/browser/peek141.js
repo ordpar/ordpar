@@ -52,7 +52,8 @@ run(async () => {
   const cases = {};
   await p.goto(base + '/bm-en/', 300);
   for (const c of args.cases) {
-    await p.eval(`localStorage.clear(); localStorage.setItem('theme', '${c.theme || 'light'}');
+    // the one-time move's mark (site decisions 224/226) stored, so a `second` saved here is kept
+    await p.eval(`localStorage.clear(); localStorage.setItem('theme', '${c.theme || 'light'}'); localStorage.setItem('ordpar-moved-226', '1');
       ${c.nest ? `localStorage.setItem('nestminis', '${c.nest}');` : ''}
       ${Object.entries(c.settings || {}).map(([k, v]) => `localStorage.setItem('${k}', '${v}');`).join(' ')} true`);
     await p.goto(base + '/bm-en/' + c.page + '/', 700);

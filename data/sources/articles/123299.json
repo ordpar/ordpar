@@ -1,0 +1,173 @@
+{
+ "article_id": 123299,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som deltar på $",
+      "items": [
+       {
+        "article_id": 32867,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 38546,
+          "lemma": "kurs",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 9659,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 11376,
+          "lemma": "deltaker",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 83605,
+          "lemma": "deltager",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "deltaker",
+   "hgno": 0,
+   "id": 117993,
+   "inflection_class": "m2",
+   "initial_lexeme": "kurs",
+   "lemma": "kursdeltaker",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kursdeltaker"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kursdeltakeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kursdeltakere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kursdeltakerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "deltager",
+   "hgno": 0,
+   "id": 2007201,
+   "inflection_class": "m2",
+   "initial_lexeme": "kurs",
+   "lemma": "kursdeltager",
+   "paradigm_info": [
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kursdeltager"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kursdeltageren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kursdeltagere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kursdeltagerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-05-25 13:51:12",
+ "suggest": [
+  "kursdeltaker",
+  "kursdeltager"
+ ]
+}

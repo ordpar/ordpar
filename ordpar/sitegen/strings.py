@@ -156,5 +156,11 @@ NB = {
     "change.sentence.headorder": "Vi har satt den vanligste skrivemåten av oppslagsordet først.",  # draft
     "change.sentence.headorder_and": ("Vi har satt den vanligste skrivemåten av oppslagsordet "
                                       "først og rettet feil i denne artikkelen."),             # draft
+    # an added link is not a correction: the sentence built from clauses (`corrections.sentence`)
+    "change.sentence.clauses": "Vi har {clauses} i denne artikkelen.",                      # draft
+    "change.clause.headorder": "satt den vanligste skrivemåten av oppslagsordet først",     # draft
+    "change.clause.xreflink": "lagt til manglende henvisninger",                            # draft
+    "change.clause.corrected": "rettet feil",                                               # draft
+    "change.and": "og",
     "change.link": "Bokmålsordbokas artikkel på ordbokene.no",       # draft
 }

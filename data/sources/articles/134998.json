@@ -1,0 +1,131 @@
+{
+ "article_id": 134998,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "maskin med vibrerende plate brukt til å komprimere underlaget, for eksempel pakke sammen grus",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 134976,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3022975,
+          "lemma": "vibroplate",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 134975,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3022973,
+          "lemma": "hoppetusse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 68156,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 78681,
+        "lemma": "vibrator",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "vibrator",
+   "hgno": 0,
+   "id": 2033348,
+   "inflection_class": "m1",
+   "initial_lexeme": "plate",
+   "is_standard": true,
+   "lemma": "platevibrator",
+   "paradigm_info": [
+    {
+     "from": "1998-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "platevibrator"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "platevibratoren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "platevibratorer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "platevibratorene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-10-13 07:45:44"
+}

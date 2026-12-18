@@ -110,18 +110,14 @@ def _en_line(en, xexpand, no=None, side="en"):
         en_html = _en_line(en, xexpand, no, "en")
         return _pair(_en_line(en, xexpand, no, "no") if no else "", en_html) if en_html else ""
     if side == "no":
-        segs = no or []
-        # the English still decides the order where the two sides are index-paired, exactly
-        # as `ordbok_gen._def_line(side='no')` does, so both views read alike
-        order = (ordbok_gen.collapse_order(en)
-                 if isinstance(en, list) and len(en) == len(segs) else range(len(segs)))
-        return ";<br>".join(xexpand(segs[i], norwegian=True) for i in order)
+        # stored order, as `ordbok_gen._def_line(side='no')` and the English face: the
+        # collapse's reordering went with the collapse on 2026-11-17 (decisions 121)
+        return ";<br>".join(xexpand(seg, norwegian=True) for seg in (no or []))
     if en is None:
         return '<span class="ordbok-flag">unauthored</span>'
-    # Same segment order as the card (`ordbok_gen.collapse_order`): a compare-collapse reads
-    # as a trailing pointer, and a mini is a view over the same row.
-    order = ordbok_gen.collapse_order(en)
-    return ";<br>".join(xexpand(en[i], norwegian=False) for i in order)
+    # Stored order, as on the card: the reordering of a leading collapse
+    # (`ordbok_gen.collapse_order`) went with the collapse on 2026-11-17 (decisions 121).
+    return ";<br>".join(xexpand(seg, norwegian=False) for seg in en)
 
 
 def _pair(no_html, en_html):
@@ -134,10 +130,14 @@ def _pair(no_html, en_html):
 
 
 def _idiom_line(unit, side="en"):
-    """An authored ``idiom`` slot, rendered with the card's own markup (one owner,
-    ``ordbok_gen.idiom``) right after the unit's English line; empty when null — and on a
-    Norwegian-faced mini (``side='no'``), where the slot's English has no place."""
-    return ordbok_gen.idiom(unit["idiom"]) if unit.get("idiom") and side != "no" else ""
+    """The unit's set phrase, rendered with the card's own markup (one owner,
+    ``ordbok_gen.idiom``) right after the unit's English line; empty when it has none — and on
+    a Norwegian-faced mini (``side='no'``), where the phrase's English has no place. The phrase
+    is ``ordbok_gen.unit_phrase`` (the stored ``idiom``; the owning row it once took is no
+    longer read, 2026-11-18) — ``None`` for a box that repeats the unit's English, which is not
+    drawn (``setphrase.box_repeats_line``; Robin, 2026-11-29)."""
+    phrase = ordbok_gen.unit_phrase(unit) if side != "no" else None
+    return ordbok_gen.idiom(phrase) if phrase else ""
 
 
 def _comp_line(unit, xexpand):

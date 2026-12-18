@@ -5,13 +5,26 @@
    {
     "elements": [
      {
-      "content": "aften, dag før allehelgensdag",
-      "items": [],
-      "type_": "explanation"
-     },
-     {
-      "content": "31. oktober",
-      "items": [],
+      "content": "aften $ dag før $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 860,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1707,
+          "lemma": "allehelgensdag",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      }
     ],
@@ -28,6 +41,7 @@
    "id": 160424,
    "inflection_class": "m1",
    "initial_lexeme": "allehelgen",
+   "is_standard": true,
    "junction": "s",
    "lemma": "allehelgensaften",
    "paradigm_info": [
@@ -76,8 +90,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2017-10-27 00:23:52",
- "suggest": [
-  "allehelgensaften"
- ]
+ "submitted": "2021-09-17 13:31:57"
 }

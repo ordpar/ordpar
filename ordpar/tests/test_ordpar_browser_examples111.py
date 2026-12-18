@@ -24,9 +24,15 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import examplepins  # noqa: E402  (the untranslated example still untranslated)
 
 EXPR = 10214            # direkte: set phrases with translated examples
-UNTRANSLATED = 41441    # an untranslated article with examples (none has English)
+# an untranslated article with examples (none has English): *tics* (137164), five examples, cited by
+# no article and outside the admission order, so no batch reaches it soon (2026-12-17); until
+# 2026-11-27 *nytteløs* (41441), until 2026-12-09 *nærkontakt* (41520), until 2026-12-11 *ilter*
+# (25860), then until 2026-12-17 *røkkel* (49352), each translated in the next update
+UNTRANSLATED = 137164
 VIEWPORTS = ("computer", "phone")
 
 SITE = None
@@ -39,6 +45,7 @@ def setUpModule():
     if SKIP:
         print("test_ordpar_browser_examples111: skipped —", SKIP)
         return
+    examplepins.untranslated(__file__, (UNTRANSLATED, "tics"))
     SITE = harness.Site()
     for vp in VIEWPORTS:
         RESULT[vp] = SITE.check("examples111.js", dict(mobile=vp == "phone", expr=EXPR, untranslated=UNTRANSLATED))

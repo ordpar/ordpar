@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "det å $ noe",
         "items": [
          {
@@ -27,11 +28,13 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "framvisning, framstilling",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -50,6 +53,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "det å $ noen",
         "items": [
          {
@@ -70,6 +74,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -98,49 +103,9 @@
    "hgno": 0,
    "id": 53046,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "presentering",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "presentering"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "presenteringen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "presenteringer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "presenteringene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -181,13 +146,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "presentering"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "presenteringen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "presenteringer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "presenteringene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2024-03-12 12:58:20",
- "suggest": [
-  "presentering"
- ]
+ "submitted": "2026-11-13 14:08:35"
 }

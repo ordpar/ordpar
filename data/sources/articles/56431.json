@@ -1,0 +1,122 @@
+{
+ "article_id": 56431,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "gruppe av språk som har utviklet seg fra et felles opphavsspråk",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 136684,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2175376,
+          "lemma": "språkgren",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 2114394,
+          "lemma": "språkgrein",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "norsk hører til den indoeuropeiske $",
+       "items": [
+        {
+         "text": "språkfamilien",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "familie",
+   "hgno": 0,
+   "id": 64918,
+   "inflection_class": "m1",
+   "initial_lexeme": "språk",
+   "is_standard": true,
+   "lemma": "språkfamilie",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "språkfamilie"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "språkfamilien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "språkfamilier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "språkfamiliene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-12-04 11:44:50"
+}

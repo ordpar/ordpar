@@ -1,0 +1,95 @@
+{
+ "article_id": 98265,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som studerer $ er utdannet i $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 97639,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 145382,
+          "lemma": "teatervitenskap",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "viter",
+   "hgno": 0,
+   "id": 158548,
+   "inflection_class": "m2",
+   "initial_lexeme": "teater",
+   "lemma": "teaterviter",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "teaterviter"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "teaterviteren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "teatervitere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "teaterviterne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-02-21 09:36:29",
+ "suggest": [
+  "teaterviter"
+ ]
+}

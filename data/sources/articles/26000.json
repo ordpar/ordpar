@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 42622,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -26,6 +26,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
@@ -60,6 +61,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -76,6 +78,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -93,17 +96,20 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "brukt som adverb: veldig",
         "items": [],
         "type_": "explanation"
        },
        {
-        "content": "$,",
+        "attest": [],
+        "content": "$",
         "items": [
          {
           "article_id": 43233,
@@ -123,6 +129,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -139,6 +146,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -151,10 +159,12 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -164,46 +174,43 @@
     "items": [
      {
       "id": "da.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "inderlig",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ $ $ ‘langt inne’",
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "innarliga",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "inderlig",
    "hgno": 0,
    "id": 30981,
    "inflection_class": "a2",
    "is_standard": true,
    "lemma": "inderlig",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -271,9 +278,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2021-09-17 10:45:21"
+ "submitted": "2026-11-13 09:24:45"
 }

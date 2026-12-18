@@ -1,0 +1,153 @@
+{
+ "article_id": 44052,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "skuespill uten ord der en bare uttrykker seg ved bevegelser og $",
+      "items": [
+       {
+        "article_id": 38442,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 45094,
+          "lemma": "mimikk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 38439,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 45092,
+          "lemma": "mime",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘alt’, $ $, og $ ‘etterligner, skuespiller’, opprinnelig ‘som etterligner alt’",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "panto-",
+      "type_": "usage"
+     },
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 43972,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 50927,
+        "lemma": "pan-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "items": [],
+      "text": "mimos",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "pantomime",
+   "hgno": 0,
+   "id": 51009,
+   "inflection_class": "m1",
+   "lemma": "pantomime",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "pantomime"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "pantomimen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "pantomimer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "pantomimene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-03-17 12:33:51",
+ "suggest": [
+  "pantomime"
+ ]
+}

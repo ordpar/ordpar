@@ -56,12 +56,16 @@ class Source(unittest.TestCase):
         self.assertEqual("%dx%d" % (w, h), H.ICON_SIZES)
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 @unittest.skipUnless(os.path.isdir(OUT), "no built site at %s" % OUT)
 class Built(unittest.TestCase):
     def test_every_kind_of_page_links_the_icon(self):
         for rel in PAGES:
             with open(os.path.join(OUT, rel.replace("/", os.sep)), encoding="utf-8") as f:
-                head = f.read().split("</head>")[0]
+                head = builtpage.full(f.read()).split("</head>")[0]
             m = ICON_RE.search(head)
             self.assertTrue(m, "%s: no icon link in <head>" % rel)
             self.assertEqual(m.group(3), H.ICON_HREF, rel)

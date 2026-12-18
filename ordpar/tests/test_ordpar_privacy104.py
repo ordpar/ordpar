@@ -15,20 +15,25 @@ What it pins:
   the decisions-104 review saw; the other cases are `test_ordpar_privacy166.py`'s. No placeholder is
   left since the receiver's address was filled (2026-11-05), so the refusal is shown on a copy
   with one put back.
-* **Its numbers are the code's**: 40 characters (the receiver's and the page script's
-  `MAX_QUERY`), two seconds (`VISIBLE_MS`), one day for page views (`VIEW_DAYS`, 104 as revised
-  2026-11-08, from 7) and 30 for searches (`RETAIN_DAYS`, from 90), three times (`KEEP_MIN`), 100 pages within 10
-  minutes (`PACE_MAX`, `PACE_MINUTES`), five minutes after the day (`GRACE`), 15 minutes between
-  the offline copy's update checks (`offline.js` `EVERY`); and the Settings buttons it names are
-  the strings the settings page shows.
+* **Its numbers are the code's**: two seconds (`VISIBLE_MS`), five minutes after the day
+  (`GRACE`), 15 minutes between the offline copy's update checks (`offline.js` `EVERY`); and the
+  Settings buttons it names are the strings the settings page shows. The numbers of the earlier
+  design (40 characters, 30 days, three times, 100 pages within 10 minutes) are gone from the page
+  and from the code (site decisions 104, 2026-11-30).
 * **The redraft of 2026-10-23** (the independent review, decisions 104): no placeholder is left
   (Robin's name and contact filled 2026-10-23, the receiver's address 2026-11-05), no `[[CHECK` or
   `[[LEGAL`; the
   sentences that rest on a code change stand on it — the search in the fragment (`lookup.js`
-  `searchUrl`), the mistyped address sent as /other (`events.js` `cleanPath`), the searches in
-  small letters (`rules.js`), in a random order (`searches` WITHOUT ROWID), nothing kept under
-  Global Privacy Control (`worker.js` `optedOut`); the page claims no exemption from consent; and
-  the Settings and personal pages' lines say the stored items are not sent, not "nothing sent".
+  `searchUrl`), a visit that carries nothing but its kind (`events.js` `message`), nothing kept
+  under Global Privacy Control (`worker.js` `optedOut`); the page claims no exemption from consent;
+  and the Settings and personal pages' lines say the stored items are not sent, not "nothing sent".
+* **Daily readers only** (site decisions 104, 2026-11-30, before the counting goes live): the page
+  names two messages, a visit and an install, and no search, suggestion, language or page address;
+  one line per code per day, deleted when the day is counted, as the receiver's
+  `0004_readers_only.sql` and `sql.js` make it; no 100-in-10-minutes rule; the legal basis without
+  "what they look for"; "Reset settings" and "Delete stored data" both turning the sending back on;
+  and the dated line: with the counting on, the day it began (`chrome.COUNTING_SINCE`) in words,
+  without the searches, the page refused while it is empty.
 * **The switch** (off as shipped): off — no footer link, no About section, no README line; on — the
   link after About in every footer, the About section and the README line (absolute link); the
   build writes `/privacy/` only while it is on, and the offline copy takes it only where it was
@@ -81,6 +86,9 @@ EVENTS = os.path.join(ORDPAR, "site", "events.js")
 WORDS = {1: "one", 2: "two", 3: "three", 5: "five", 10: "10"}
 #: The page as the decisions-104 review saw it: the counting and reports both on (site decisions 166)
 ALL_ON = dict(counting=True, reports=True)
+#: A day the counting began, for the renders with the counting on (`chrome.COUNTING_SINCE` is empty
+#: while the counting is off, and the build refuses the counting-on page without one)
+SINCE = "2026-12-01"
 
 
 class Draft(unittest.TestCase):
@@ -93,11 +101,13 @@ class Draft(unittest.TestCase):
     def test_renders_with_the_briefs_sections(self):
         self.assertEqual(self.title, "Privacy")
         for h in ("What stays on your device", "What your browser sends us", "How we count readers",
-                  "Counting people, not robots", "Where it is kept, and for how long",
-                  "What GitHub sees", "Offline and the installed app",
+                  "Where it is kept, and for how long", "What GitHub sees",
                   "Who is responsible, and the legal basis", "Your right to object",
                   "Your other rights", "Questions"):
             self.assertIn('<h2 id="%s">%s</h2>' % (about.slug(h), h), self.body)
+        # site decisions 203 (2026-12-02): two sections removed
+        for h in ("Counting people, not robots", "Offline and the installed app"):
+            self.assertNotIn(h, self.body)
         self.assertIn("<ul>", self.body)
         self.assertNotIn("<!--", self.body)
 
@@ -106,7 +116,7 @@ class Draft(unittest.TestCase):
         # placeholder put back is refused, by the page builder too
         address = "https://ordpar-receiver.ordpar.workers.dev"
         self.assertIn("at %s." % address, self.text)
-        title, body = about.privacy_page(**ALL_ON)
+        title, body = about.privacy_page(since=SINCE, **ALL_ON)
         self.assertEqual(title, "Privacy")
         self.assertNotIn("[[", body)
         unfilled = self.raw.replace(address, "[[ADDRESS: the receiver's address]]")
@@ -118,28 +128,20 @@ class Draft(unittest.TestCase):
 
     def test_its_numbers_are_the_codes(self):
         t = " ".join(self.text.split())
-        self.assertEqual(_js_const(RULES, "MAX_QUERY"), _js_const(EVENTS, "MAX_QUERY"))
-        self.assertIn("longer than %d characters" % _js_const(RULES, "MAX_QUERY"), t)
         self.assertIn("on screen for %s seconds" % WORDS[_js_const(EVENTS, "VISIBLE_MS") // 1000], t)
-        self.assertEqual(_js_const(RULES, "VIEW_DAYS"), 1)
-        n = _js_const(RULES, "VIEW_DAYS")
-        self.assertIn("**Page views** are kept as they arrived (the page's address, the day and minute, "
-                      "the day's code) for %s %s after the day they arrived"
-                      % (WORDS[n], "day" if n == 1 else "days"), t)
-        self.assertIn("**Searches and suggestions chosen** are kept as they arrived", t)
-        self.assertIn("for %d days after the day they arrived. After that, a search is kept only"
-                      % _js_const(RULES, "RETAIN_DAYS"), t)
-        self.assertIn("after %d days, the count kept" % _js_const(RULES, "RETAIN_DAYS"), t)
-        n = _js_const(RULES, "RETAIN_DAYS")
-        rest = t.replace("for %d days after" % n, "").replace("after %d days, the" % n, "")
-        rest = rest.replace("keeps the conversation for 30 days", "")    # Anthropic's, not ours
-        self.assertNotIn("%d days" % n, rest)
         m = re.search(r"var EVERY = (\d+) \* 60 \* 1000;", _read(ORDPAR, "site", "offline.js"))
-        self.assertIn("at most once every %s minutes" % m.group(1), t)
-        self.assertIn("at least %s times" % WORDS[_js_const(RULES, "KEEP_MIN")], t)
-        self.assertIn("viewed %d pages or more within %d minutes"
-                      % (_js_const(RULES, "PACE_MAX"), _js_const(RULES, "PACE_MINUTES")), t)
+        # site decisions 203 (2026-12-02): the offline copy's check for a newer version is no longer
+        # described (GitHub sees the IP address whenever the site is used); the number stays in the code
+        self.assertTrue(m)
+        self.assertNotIn("at most once every", t)
         self.assertIn("deleted %s minutes after its day ends" % WORDS[_js_const(SECRET, "GRACE") // 60], t)
+        # site decisions 104 (2026-11-30): the earlier design's numbers, gone from the page and the code
+        for gone in ("40 characters", "30 days after", "three times", "100 pages", "10 minutes"):
+            self.assertNotIn(gone, t)
+        rules = _read(RULES)
+        for gone in ("MAX_QUERY", "RETAIN_DAYS", "VIEW_DAYS", "KEEP_MIN", "PACE_MAX", "PACE_MINUTES"):
+            self.assertNotIn(gone, rules)
+            self.assertNotIn(gone, _read(EVENTS))
 
     def test_only_robins_placeholders_left(self):
         # the controller's name and contact filled in (2026-10-23: his name, post@ordpar.no); the
@@ -154,25 +156,103 @@ class Draft(unittest.TestCase):
     def test_the_claims_that_rest_on_the_code(self):
         t = " ".join(self.text.split())
         lookup = _read(ORDPAR, "site", "lookup.js")
-        rules = _read(ORDPAR, "receiver", "src", "rules.js")
         worker = _read(ORDPAR, "receiver", "src", "worker.js")
-        sql = _read(ORDPAR, "receiver", "migrations", "0001_init.sql")
         # the search in the fragment: the page no longer says it "never" reaches a server, since the
         # word's own page and the shown articles do (site decisions 170)
         self.assertIn("GitHub can tell which words and articles you look up", t)
         self.assertIn("function searchUrl(q) { return config.base + 'bm-en/#q=' + encodeURIComponent(q); }", lookup)
-        # a mistyped address sent as /other
-        self.assertIn("an address the site does not have is sent as /other", t)
-        self.assertIn("return { type: 'view', path: cleanPath(f.path) };", _read(EVENTS))
-        # in small letters, in a random order
-        self.assertIn("its words in small letters", t)
-        self.assertEqual(rules.count("return s.toLowerCase();"), 2)
-        self.assertIn("no time of day and in a random order", t)
-        self.assertIn(") WITHOUT ROWID;", sql)
+        # a visit carries nothing but its kind (site decisions 104, 2026-11-30), and the receiver
+        # drops anything else sent with it
+        self.assertIn("**A visit:** that a page of the site was opened, and nothing more: not which page, "
+                      "and not what you searched for.", t)
+        self.assertIn("return type === 'view' || type === 'install' ? { type: type } : null;", _read(EVENTS))
+        self.assertIn("return { status: 'ok', event: { type: o.type } };", _read(RULES))
         # Global Privacy Control refused on the receiver too
         self.assertIn("the receiver keeps nothing from a browser that sends Global Privacy Control", t)
         self.assertIn("&& !optedOut(request)", worker)
         self.assertIn("request.headers.get('Sec-GPC') === '1'", worker)
+
+    def test_daily_readers_only(self):
+        # site decisions 104 (2026-11-30): two messages, a visit and an install; one line per code
+        # per day, the day and the code, deleted when the day is counted — as the page says and the
+        # receiver's newest migration and statements make it
+        t = " ".join(self.text.split())
+        sends = t.split("## What your browser sends us")[1].split("## ")[0]
+        self.assertEqual(re.findall(r"^- \*\*([^*]+)\*\*", sends.replace(" - **", "\n- **"), re.M),
+                         ["A visit:", "An install:"])
+        for gone in ("**A search:**", "**A suggestion chosen:**", "**A page view:**", "/other",
+                     "made in English or in Norwegian", "Searches and suggestions chosen", "in a random order",
+                     "learning what they look for", "and to receive what they search for",
+                     "Each page view is stored in two parts"):
+            self.assertNotIn(gone, t)
+        self.assertIn("The receiver keeps one line per code per day: the day and the code, with no time and "
+                      "no page. A second visit on the same day adds nothing.", t)
+        self.assertIn("**The lines with the day's code** (the day and the code) are kept until their day is "
+                      "counted, shortly after midnight (UTC) at the end of the day, and are then deleted.", t)
+        self.assertIn("**The number of readers** for each day is kept with no end date.", t)
+        self.assertIn("**Installs** are kept as a count per day, with no end date.", t)
+        # page views per UTC hour (site decisions 104, 2026-11-30): a number with nothing about who or
+        # which page, kept with no end date, not corrected for robots
+        self.assertIn("The receiver also counts how many pages were opened in each hour (UTC): every visit adds "
+                      "one to that hour's number. The number holds nothing about who opened the pages or which "
+                      "pages they were.", t)
+        self.assertIn("**The number of page views** in each hour (the hour and the number) is kept with no end "
+                      "date.", t)
+        # site decisions 203 (2026-12-02): the robots' section and the counts' accuracy are not about
+        # anyone's data and left the page; the purpose ("to recognise robots") stays
+        self.assertNotIn("Counting people, not robots", t)
+        self.assertNotIn("A robot that presents itself as an ordinary browser", t)
+        self.assertNotIn("It is not exact", t)
+        self.assertIn("The receiver uses these only to make the daily code described below and to recognise "
+                      "robots, and does not store them.", t)
+        self.assertIn("which would show the minute a line was stored or a number went up. Set beside each other, "
+                      "the two could tie a day's code to an IP address for those 7 days.", t)
+        sql = _read(ORDPAR, "receiver", "migrations", "0004_readers_only.sql")
+        self.assertFalse(os.path.exists(os.path.join(ORDPAR, "receiver", "migrations", "0004_views_apart.sql")))
+        for table in ("views", "view_codes", "daily_views", "daily_paths", "searches", "search_kept"):
+            self.assertIn("DROP TABLE IF EXISTS %s;" % table, sql)
+        tables = dict(re.findall(r"CREATE TABLE (?:IF NOT EXISTS )?(\w+) \((.*?)\n\)", sql, re.S))
+        self.assertEqual(sorted(tables), ["daily_readers", "hourly_views", "reader_codes"])
+        self.assertEqual(re.findall(r"^  (\w+) ", tables["hourly_views"], re.M), ["hour", "views"])
+        self.assertIn(") WITHOUT ROWID;", sql.split("CREATE TABLE IF NOT EXISTS hourly_views")[1])
+        self.assertEqual(re.findall(r"^  (\w+) TEXT", tables["reader_codes"], re.M), ["day", "code"])
+        self.assertIn("PRIMARY KEY (day, code)", tables["reader_codes"])
+        sqljs = _read(ORDPAR, "receiver", "src", "sql.js")
+        self.assertIn("'INSERT INTO reader_codes (day, code) VALUES (?1, ?2) ON CONFLICT (day, code) DO NOTHING'", sqljs)
+        self.assertIn("export const DELETE_COUNTED = 'DELETE FROM reader_codes WHERE day < ?1';", sqljs)
+        self.assertIn("'INSERT INTO hourly_views (hour, views) VALUES (?1, 1) ON CONFLICT (hour) DO UPDATE SET "
+                      "views = views + 1'", sqljs)
+        self.assertNotIn("hourly_views", sqljs.split("export const COUNT_READERS")[1].split("export const ")[0])   # the daily run leaves them
+        for gone in ("INSERT INTO views", "view_codes", "daily_paths", "INSERT INTO searches", "search_kept", "minuteOf"):
+            self.assertNotIn(gone, sqljs)
+
+    def test_the_dated_line(self):
+        # site decisions 104 (2026-11-29): the page promises the date of a change, so with the
+        # counting on it carries the day it began (`chrome.COUNTING_SINCE`), and is refused without it
+        self.assertEqual(about.since_words("2026-12-05"), "5 December 2026")
+        for bad in ("2026-13-01", "5 December 2026", "2026-12-5", None):
+            with self.assertRaises(ValueError):
+                about.since_words(bad)
+        line = "**Changed on 1 December 2026:** Ordpar began to count its readers, as this page describes."
+        self.assertIn(line, about.privacy_text(since=SINCE, **ALL_ON))
+        self.assertIn(about.SINCE_MISSING, about.privacy_text(since="", **ALL_ON))
+        with self.assertRaises(ValueError) as e:
+            about.privacy_page(since="", **ALL_ON)
+        self.assertIn("COUNTING_SINCE", str(e.exception))
+        with mock.patch.object(chrome, "COUNTING_SINCE", ""):
+            with self.assertRaises(ValueError):
+                about.privacy_page(**ALL_ON)
+            with self.assertRaises(ValueError):
+                page.privacy_page("ordpar build: t", page.EN, **ALL_ON)
+            # the counting off: no dated line, nothing to refuse
+            self.assertNotIn("Changed on", about.privacy_text(counting=False, reports=True))
+            about.privacy_page(counting=False, reports=True)
+        with mock.patch.object(chrome, "COUNTING_SINCE", SINCE):
+            html = page.privacy_page("ordpar build: t", page.EN, **ALL_ON)
+            self.assertIn("<strong>Changed on 1 December 2026:</strong> Ordpar began to count its readers", html)
+        # as committed since 2026-12-02: the counting on, and the day it began
+        self.assertIs(chrome.counting(), True)
+        self.assertEqual(chrome.COUNTING_SINCE, "2026-12-02")
 
     def test_it_claims_no_exemption(self):
         t = " ".join(self.body.split()).lower()                 # the page as rendered: no comment
@@ -188,10 +268,10 @@ class Draft(unittest.TestCase):
 
     def test_the_sites_own_lines_about_sending(self):
         strings = json.loads(_read(ORDPAR, "site", "strings", "en.json"))
-        # true once the receiver is live — the stored items are never sent; page views and
-        # searches are, so "nothing sent anywhere" would not be
+        # true once the receiver is live — the stored items are never sent; visits and installs
+        # are, so "nothing sent anywhere" would not be
         for key, says in (("settings.stored", "none of it is sent anywhere"),
-                          ("personal.device", "are not sent anywhere")):
+                          ("personal.device", "the lists themselves are never sent anywhere")):
             self.assertNotIn("nothing sent", strings[key].lower(), key)
             self.assertNotIn("nothing is sent", strings[key].lower(), key)
             self.assertIn(says, strings[key], key)
@@ -202,13 +282,14 @@ class Draft(unittest.TestCase):
             self.assertIn('"%s"' % strings[key], self.text, key)
         # site decisions 170: the section, the setting and its choice the page names are the
         # settings page's own words (the section's heading holds the offline copy: settings.js);
-        # the top paragraph that names the section is the counting-off page's only (170's second
-        # part, 2026-11-06: `[if no_counting]`), so it is read there
+        # the top paragraph that names the section is one text with the counting on or off since
+        # site decisions 104 (2026-11-30: no word is sent either way), so it is read in both
         t = " ".join(self.text.split())
         off = " ".join(about.privacy_text(counting=False, reports=True).split())
         for key in ("settings.minifetch", "settings.minifetch.click"):
             self.assertIn('"%s"' % strings[key], t, key)
         self.assertIn('in Settings under "%s"' % strings["settings.section.data"], off)
+        self.assertIn('in Settings under "%s"' % strings["settings.section.data"], t)
         self.assertIn('"%s" set to "%s"' % (strings["settings.minifetch"], strings["settings.minifetch.click"]), t)
         self.assertIn('Setting "%s" to "%s"' % (strings["settings.minifetch"], strings["settings.minifetch.click"]), off)
         self.assertIn("var SECTIONS = ['style', 'article', 'search', 'data'];", _read(ORDPAR, "site", "settings.js"))
@@ -228,7 +309,15 @@ class Draft(unittest.TestCase):
         label = strings["settings.stats"]
         t = " ".join(self.text.split())
         self.assertIn('turn off "%s" in Settings' % label, t)
-        self.assertIn('"%s" turns it back on' % strings["settings.delete"], t)
+        # both buttons reset the setting (shell.js `resetSettings`, `deleteStoredData`), and the
+        # Settings hint says the same
+        both = '"%s" and "%s" turn it back on' % (strings["settings.reset"], strings["settings.delete"])
+        self.assertIn(both, t)
+        self.assertIn(both, strings["settings.stats.hint"])
+        # the hint names the messages that exist (site decisions 104, 2026-11-30: a visit, an install)
+        self.assertIn("(visits and installs)", strings["settings.stats.hint"])
+        for gone in ("page views", "searches", "suggestions"):
+            self.assertNotIn(gone, strings["settings.stats.hint"])
         # the setting the label names: on | off, On first, the events' key
         js = _read(ORDPAR, "site", "shell.js")
         self.assertIn("{ key: 'stats', values: ['on', 'off'], def: 'on', section: 'data', gate: 'counting' }", js)
@@ -321,7 +410,7 @@ class Switch(unittest.TestCase):
         src = _read(ORDPAR, "build_site.py")
         # site decisions 166: `privacy_build` is the switch, or a look build with reports on
         # (`build_site.privacy_for_build`, pinned in test_ordpar_privacy166.py)
-        self.assertIn("if privacy_build:\n        write(privacy_out, page_mod.privacy_page(stamp, EN))", src)
+        self.assertIn("if privacy_build:\n        write_page(privacy_out, page_mod.privacy_page(stamp, EN))", src)
         self.assertIn("elif os.path.exists(privacy_out):\n        os.remove(privacy_out)", src)
 
     def test_the_offline_copy_takes_it_only_where_written(self):

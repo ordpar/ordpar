@@ -10,15 +10,17 @@ marked [live] also run against a served site over HTTP with `ORDPAR_TEST_BASE=ht
   `inflection.js` (group, then the narrow qualifier), "passive infinitive" / "passive present",
   "perfect participle" for a bare participle; several analyses in one label.
 * **The irregular test** against each form's own word (*tær* against *tå*, *bøker* against *bok*).
-* [live] **A word page** with several entries (*så*): its rows, "så — Norwegian–English
-  dictionary", "6 entries in the Norwegian–English dictionary: …" in the suggestions' order, its
+* [live] **A word page** with several entries (*røst*; *råke* until 2026-12-11, *så* until 2026-12-09): its rows, "røst —
+  Norwegian–English dictionary", "3 entries in the Norwegian–English dictionary: …" in the suggestions' order, its
   own canonical, indexed; **with one article** (*hus*): the article page's own title and
-  description, the canonical page (the article page's canonical points to it); **a variant
-  spelling** (*bru*, *bro*: one article): both pages and the article point to *bru*'s page; **a
-  form page** (*tær*): the rows with their labels, the proposed title and description, its own
-  canonical; *bøker* has one, *husene* (regular) and the unrepresentable searches none.
-* [live] **The sitemap**: the word pages, the form pages, the articles that kept their canonical;
-  [built] exactly those, every address a page, under 50,000.
+  description (since site decisions 214, which amended 128's title, "hus (noun): house — …"); **a variant spelling** (*bru*, *bro*: one article): both pages share it; **a
+  form page** (*sabler*; *medier* until 2026-12-17, *radier* until 2026-12-11, *tær* until 2026-11-29): the rows with their labels, the proposed title and description, its own
+  canonical, `noindex` since site decisions 214; *bøker* has one, *husene* (regular) and the unrepresentable searches none.
+* [live] **The canonical and the sitemap** — site decisions 190 (2026-11-17) amended 117's: a
+  one-article word page (*hus*, *bru*, *bro*) names its article's page as canonical, and the
+  article page names itself (under 117 the article pointed to the word page); the sitemap holds
+  every translated article, no word page and (since site decisions 214, which amended 190's
+  sitemap) no form page; [built] exactly those, every address a page, under 50,000. `test_ordpar_canonical190.py` holds the rule over every page.
 * [live] **The browser and the build agree** over every search: `lookup.js` `pageFor` over the
   served index (bun) names exactly the pages the build wrote — no search sent to a missing page,
   no word with a page left a `#q=` search — and the similar headwords' flags too.
@@ -29,6 +31,12 @@ marked [live] also run against a served site over HTTP with `ORDPAR_TEST_BASE=ht
   **`/test-æøå/` is gone** (decisions 117's check page).
 * [built] **The index carries the labels**: `labels.json`, and each shard's `t` aligned with its
   `forms`.
+
+The untranslated items of *reile*'s word page and *sabler*'s form page are read through an index
+fixture (`fixturepages.render(..., index=True)`, `fixtureindex`): *reile* I and III and *sablere*
+withheld, as they had no library row on 2026-12-17, so both pages keep their shapes when a batch
+reaches them; while those articles still have no row the pages are the build's own. Under
+`ORDPAR_TEST_BASE` no fixture is laid and the served copy's pages are read, as before.
 
 Skipped without a build (the [built] ones) or without bun (the agreement).
 """
@@ -54,6 +62,7 @@ from ordpar.sitegen import face as F  # noqa: E402
 from ordpar.sitegen import slim  # noqa: E402
 from ordpar.sitegen import head as H  # noqa: E402
 from ordpar import build_index as BI  # noqa: E402
+from ordpar.sitegen import sitemap as SM  # noqa: E402
 
 OUT = os.environ.get("ORDPAR_TEST_OUT") or os.path.join(ROOT, "ordpar", "out")
 BASE = (os.environ.get("ORDPAR_TEST_BASE") or "").rstrip("/")
@@ -64,23 +73,31 @@ CANON_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
 OGURL_RE = re.compile(r'<meta property="og:url" content="([^"]*)">')
 
 
-def get(path):
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import fixturepages  # noqa: E402  (the index side of a fixture: the untranslated examples)
+
+
+def get(path, fx=None):
     """(status, text) of a site path: over HTTP from `ORDPAR_TEST_BASE`, else from the built
-    folder (a folder's `index.html`; 404 for a missing file)."""
+    folder (a folder's `index.html`; 404 for a missing file), with the fixture `fx` laid over it
+    where one is given (`Fixture.site_path`)."""
     if BASE:
         try:
             with urllib.request.urlopen(BASE + quote(path, safe="/%#?=&"), timeout=30) as r:
-                return r.status, r.read().decode("utf-8", "replace")
+                return r.status, builtpage.full(r.read().decode("utf-8", "replace"))
         except urllib.error.HTTPError as e:
-            return e.code, e.read().decode("utf-8", "replace")
+            return e.code, builtpage.full(e.read().decode("utf-8", "replace"))
     rel = unquote(path).lstrip("/")
     p = os.path.join(OUT, rel)
     if path.endswith("/"):
         p = os.path.join(p, "index.html")
+    if fx is not None:
+        p = fx.site_path(path)
     if not os.path.isfile(p):
         return 404, ""
     with open(p, encoding="utf-8") as f:
-        return 200, f.read()
+        return 200, builtpage.text(p, f.read())
 
 
 def head(t):
@@ -108,6 +125,44 @@ def built_pages():
     bm = os.path.join(OUT, "bm-en")
     return {e.name for e in os.scandir(bm) if e.is_dir() and not e.name.isdigit()
             and os.path.isfile(os.path.join(e.path, "index.html"))}
+
+
+# Each built page is read once for the whole file: three checks read every word page or every
+# article page, and by the library of 2026-12-15 each such pass took about two minutes, so the
+# file ran past the test runner's limit under load when each check read the build again.
+_WORD_TEXT = {}
+_ARTICLE_HEAD = {}
+
+
+def word_texts(names):
+    """{folder name: the word or form page's full text} for `names`, read once per run."""
+    bm = os.path.join(OUT, "bm-en")
+
+    def read(name):
+        with open(os.path.join(bm, name, "index.html"), encoding="utf-8") as f:
+            return name, builtpage.full(f.read())       # written packed (site decisions 156)
+    missing = [n for n in names if n not in _WORD_TEXT]
+    if missing:
+        with ThreadPoolExecutor(8) as ex:
+            _WORD_TEXT.update(ex.map(read, missing, chunksize=256))
+    return {n: _WORD_TEXT[n] for n in names}
+
+
+def article_heads(aids):
+    """{article id: (its canonical, whether it carries noindex)}, or None for an id with no
+    page, read once per run from the page's first 6,000 characters."""
+    def one(aid):
+        p = os.path.join(OUT, "bm-en", aid, "index.html")
+        if not os.path.isfile(p):
+            return aid, None
+        with open(p, encoding="utf-8") as f:
+            t = builtpage.full(f.read(6000))
+        return aid, (canon(t), H.ROBOTS_NOINDEX in head(t))
+    missing = sorted({a for a in aids if a not in _ARTICLE_HEAD})
+    if missing:
+        with ThreadPoolExecutor(8) as ex:
+            _ARTICLE_HEAD.update(ex.map(one, missing, chunksize=128))
+    return {a: _ARTICLE_HEAD[a] for a in aids}
 
 
 # --- the code ------------------------------------------------------------------------
@@ -186,13 +241,15 @@ class Code(unittest.TestCase):
                 '<p class="ordpar-viewline"><a href="/">Home</a><a href="/bm-en/#q=Norge">2 more '
                 'entries for Norge</a></p><a href="/bm-en/8/">x</a>')
         new = W.patch_article(page, 7, "/bm-en/norge/", {"norge"}.__contains__)
-        self.assertIn('rel="canonical" href="https://ordpar.no/bm-en/norge/"', new)
+        # written as the build writes a page (`slim.pack`, site decisions 156): the quotes a value
+        # needs none for left out, the link-preview tags as they were
+        self.assertIn('rel=canonical href=https://ordpar.no/bm-en/norge/>', new)
         self.assertIn('og:url" content="https://ordpar.no/bm-en/norge/"', new)
-        self.assertIn('<a href="/bm-en/norge/">2 more entries', new)
-        self.assertIn('<a href="/bm-en/8/">x</a>', new)                      # a cross-reference
+        self.assertIn('<a href=/bm-en/norge/>2 more entries', new)
+        self.assertIn('<a href=/bm-en/8/>x</a>', new)                        # a cross-reference
         back = W.patch_article(new, 7, "/bm-en/7/", set().__contains__)      # the page went away
         self.assertIn('<a href="/bm-en/#q=norge">2 more', back)
-        self.assertIn('canonical" href="https://ordpar.no/bm-en/7/"', back)
+        self.assertIn('canonical href=https://ordpar.no/bm-en/7/>', back)
         self.assertIsNone(W.patch_article(back, 7, "/bm-en/7/", set().__contains__))
 
     def test_strip_html(self):
@@ -227,30 +284,71 @@ def _need_site(test):
 @_need_site
 class Site(unittest.TestCase):
 
+    fx = None
+
+    @classmethod
+    def setUpClass(cls):
+        # the untranslated examples on an index fixture (`fixturepages.render(..., index=True)`):
+        # reile I and III (126161, 126164) and sablere (135637) withheld, as they had no library
+        # row on 2026-12-17, so reile's word page and sabler's form page keep their shapes when a
+        # batch reaches them (the build's own pages while they still have none); the build only
+        if not BASE:
+            cls.fx = fixturepages.render(__file__, untranslated=[126161, 126164, 135637], index=True,
+                                         words=["reile", "sabler"])
+
+    @classmethod
+    def tearDownClass(cls):
+        if cls.fx is not None:
+            cls.fx.close()
+
     def page(self, path):
-        st, t = get(path)
+        st, t = get(path, self.fx)
         self.assertEqual(st, 200, "%s answered %s" % (path, st))
         return t
 
+    def sitemap(self):
+        """The sitemap's files, read through the index (site decisions 156), over the same
+        `get`: [(name, text, [urls])]."""
+        def read(name):
+            st, t = get("/" + name)
+            return t if st == 200 else None
+        return SM.read_files(read)
+
+    def locs(self):
+        return [u for _n, _t, urls in self.sitemap() for u in urls]
+
     def test_a_several_entries(self):
-        t = self.page("/bm-en/s%C3%A5/")
-        self.assertEqual(title(t), "så" + DICT)
+        # *røst* since the library of 2026-12-11, which translated råke's other three articles
+        # (*så* until 2026-12-09, when all six of its articles were translated): the same shape (a
+        # letter outside a-z in the address, I "voice"); since the library of 2026-12-15 all three
+        # are translated, so the untranslated items' "Norwegian only" is checked on *reile* below
+        t = self.page("/bm-en/r%C3%B8st/")
+        self.assertEqual(title(t), "røst" + DICT)
         d = desc(t)
         # site decisions 154: the word first, 117's colon turned into a full stop
-        self.assertTrue(d.startswith("så: 6 entries in the Norwegian–English dictionary. "), d)
+        self.assertTrue(d.startswith("røst: 3 entries in the Norwegian–English dictionary. "), d)
         items = d.split("dictionary. ", 1)[1].split(" · ")
-        self.assertEqual(len(items), 6, d)
-        # the suggestions' order: the translated first (the verb first among them), each with its
+        self.assertEqual(len(items), 3, d)
+        # the suggestions' order: the translated first (the verb first among them, if any), each with its
         # numeral and first summary gloss; the untranslated "Norwegian only"
-        self.assertTrue(items[0].startswith("VI "), items)
-        self.assertEqual(items[-1], "II Norwegian only")
-        self.assertEqual(canon(t), "https://ordpar.no/bm-en/s%C3%A5/")
+        self.assertTrue(items[0].startswith("I "), items)
+        self.assertTrue(items[-1].startswith("III "), items)
+        # *reile* (2026-12-17: the only word page of three or more entries with an untranslated one):
+        # II "bolt" translated and first; I and III "Norwegian only" after it (*smale*, I "sheep"
+        # first and II and III after it, from 2026-12-15 until 2026-12-17, when all three were
+        # translated)
+        sd = desc(self.page("/bm-en/reile/"))
+        sitems = sd.split("dictionary. ", 1)[1].split(" · ")
+        self.assertEqual(len(sitems), 3, sd)
+        self.assertTrue(sitems[0].startswith("II ") and "Norwegian only" not in sitems[0], sitems)
+        self.assertEqual(sorted(sitems[1:]), ["I Norwegian only", "III Norwegian only"])
+        self.assertEqual(canon(t), "https://ordpar.no/bm-en/r%C3%B8st/")
         self.assertNotIn(H.ROBOTS_NOINDEX, head(t))
-        self.assertIn('<meta property="og:title" content="så — Norwegian–English dictionary">', t)
+        self.assertIn('<meta property="og:title" content="røst — Norwegian–English dictionary">', t)
         self.assertEqual(OGURL_RE.search(t).group(1), canon(t))
-        self.assertEqual(t.count('class="ordpar-row"'), 6)
-        self.assertIn('<h1 class="ordpar-word-title" lang="nb">så</h1>', t)
-        self.assertIn('data-ordpar-word="så"', t)
+        self.assertEqual(t.count('class="ordpar-row"'), 3)
+        self.assertIn('<h1 class="ordpar-word-title" lang="nb">røst</h1>', t)
+        self.assertIn('data-ordpar-word="røst"', t)
         # each article keeps its own canonical: no page points to another
         for aid in re.findall(r'<div class="ordpar-row" data-id="(\d+)"', t):
             a = self.page("/bm-en/%s/" % aid)
@@ -262,11 +360,14 @@ class Site(unittest.TestCase):
         self.assertEqual(t.count('class="ordpar-row"'), 1)
         a = self.page("/bm-en/%s/" % aid)
         self.assertEqual(title(t), title(a))
-        self.assertEqual(title(t), "hus (noun)" + DICT)
+        self.assertEqual(title(t), "hus (noun): house" + DICT)   # site decisions 214: the first gloss
         self.assertEqual(desc(t), desc(a))
-        self.assertEqual(canon(t), "https://ordpar.no/bm-en/hus/")
-        self.assertEqual(canon(a), "https://ordpar.no/bm-en/hus/")       # the word page is canonical
-        self.assertEqual(OGURL_RE.search(a).group(1), "https://ordpar.no/bm-en/hus/")
+        # site decisions 190: the article page is canonical (under 117 the word page was)
+        art = "https://ordpar.no/bm-en/%s/" % aid
+        self.assertEqual(canon(t), art)
+        self.assertEqual(OGURL_RE.search(t).group(1), art)
+        self.assertEqual(canon(a), art)
+        self.assertEqual(OGURL_RE.search(a).group(1), art)
         # the word's own capitals in the headline
         n = self.page("/bm-en/norge/")
         self.assertIn('<h1 class="ordpar-word-title" lang="nb">Norge</h1>', n)
@@ -276,22 +377,31 @@ class Site(unittest.TestCase):
         bru, bro = self.page("/bm-en/bru/"), self.page("/bm-en/bro/")
         aid = re.search(r'data-id="(\d+)"', bru).group(1)
         self.assertEqual(re.search(r'data-id="(\d+)"', bro).group(1), aid)
-        self.assertEqual(canon(bru), "https://ordpar.no/bm-en/bru/")
-        self.assertEqual(canon(bro), "https://ordpar.no/bm-en/bru/")    # the first spelling's page
-        self.assertEqual(canon(self.page("/bm-en/%s/" % aid)), "https://ordpar.no/bm-en/bru/")
-        sm = self.page("/sitemap.xml")
-        self.assertIn("<loc>https://ordpar.no/bm-en/bru/</loc>", sm)
-        self.assertNotIn("<loc>https://ordpar.no/bm-en/bro/</loc>", sm)
-        self.assertNotIn("<loc>https://ordpar.no/bm-en/%s/</loc>" % aid, sm)
+        # site decisions 190: both spellings and the article name the article's page (under 117
+        # all three named the first spelling's page, bru's)
+        art = "https://ordpar.no/bm-en/%s/" % aid
+        self.assertEqual(canon(bru), art)
+        self.assertEqual(canon(bro), art)
+        self.assertEqual(canon(self.page("/bm-en/%s/" % aid)), art)
+        locs = self.locs()
+        self.assertNotIn("https://ordpar.no/bm-en/bru/", locs)
+        self.assertNotIn("https://ordpar.no/bm-en/bro/", locs)
+        self.assertIn(art, locs)
 
     def test_d_form_page(self):
-        t = self.page("/bm-en/t%C3%A6r/")
-        self.assertEqual(title(t), "tær" + DICT)
+        # *sabler* since 2026-12-17, when *mediere* was translated (*medier* from 2026-12-11, *radier*
+        # from 2026-11-29, *tær* before): the same shape (a noun's plural, a verb's imperative
+        # Norwegian only), with a third row between them (*sable*, translated, "only in set phrases");
+        # *sablere* (135637) is untranslated, and with *nøyt* (a verb's past beside one) it was one
+        # of the only two form pages with an imperative Norwegian only in the build of 2026-12-17
+        t = self.page("/bm-en/sabler/")
+        self.assertEqual(title(t), "sabler" + DICT)
         # site decisions 154: the form first
-        self.assertEqual(desc(t), "tær: an inflected form of tå, noun (plural indefinite): toe · "
-                                  "tære, verb (imperative): Norwegian only.")
-        self.assertEqual(canon(t), "https://ordpar.no/bm-en/t%C3%A6r/")
-        self.assertNotIn(H.ROBOTS_NOINDEX, head(t))
+        self.assertEqual(desc(t), "sabler: an inflected form of sabel, noun (plural indefinite): sabre · "
+                                  "sable, verb (present): only in set phrases · "
+                                  "sablere, verb (imperative): Norwegian only.")
+        self.assertEqual(canon(t), "https://ordpar.no/bm-en/sabler/")
+        self.assertIn(H.ROBOTS_NOINDEX, head(t))          # site decisions 214 (until then indexed)
         # \s*: site decisions 154 puts a newline between a row's pieces
         # site decisions 152: the word class and the form label in both languages, the Norwegian
         # copy hidden by default (`data-nosnippet`)
@@ -304,28 +414,35 @@ class Site(unittest.TestCase):
                             r'lang="nb" data-nosnippet>verb</span></span>\s*<span class="ordpar-form-label">'
                             r'<span class="ordpar-w-en">\(imperative\)</span><span class="ordpar-w-nb" lang="nb" '
                             r'data-nosnippet>\(imperativ\)</span></span>')
-        self.assertIn("“tær” is an inflected form of:", t)
+        # site decisions 219: the word in italics, no quotation marks; no "also" on a form page
+        self.assertIn('<i class="ordpar-searched" lang="nb">sabler</i> is an inflected form of:', t)
         self.assertEqual(self.page("/bm-en/b%C3%B8ker/").count('class="ordpar-hit"'), 2)
-        self.assertIn("<loc>https://ordpar.no/bm-en/t%C3%A6r/</loc>", self.page("/sitemap.xml"))
+        self.assertNotIn("https://ordpar.no/bm-en/sabler/", self.locs())   # site decisions 214
 
     def test_e_no_page(self):
-        for path in ("/bm-en/husene/", "/bm-en/stirres/", "/bm-en/km%2Fh/", "/bm-en/ca./"):
+        # *adm.* for a trailing full stop since 2026-12-15: *ca.* until then, when the symbol *Ca*
+        # got a word page `/bm-en/ca/`, which Windows opens for `ca./` (it drops a folder name's
+        # trailing full stop), so the check over the built folder failed though the site has no page
+        for path in ("/bm-en/husene/", "/bm-en/stirres/", "/bm-en/km%2Fh/", "/bm-en/adm./"):
             st, t = get(path)
             self.assertFalse(st == 200 and "data-ordpar-word" in t, path)
 
     def test_f_sitemap(self):
-        sm = self.page("/sitemap.xml")
-        locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+        files = self.sitemap()
+        locs = [u for _n, _t, urls in files for u in urls]
         self.assertEqual(len(locs), len(set(locs)))
-        self.assertLess(len(locs), 50000)
+        for name, _t, urls in files:              # site decisions 156: the limit is per file
+            self.assertLessEqual(len(urls), 50000, name)
         # since site decisions 131 (2026-10-26) "Coming to Ordpar" after Help
         self.assertEqual(locs[:4], ["https://ordpar.no/", "https://ordpar.no/about/",
                                     "https://ordpar.no/help/", "https://ordpar.no/coming/"])
-        words = [u for u in locs if not re.search(r"/bm-en/\d+/$", u) and "/bm-en/" in u]
-        self.assertGreater(len(words), 20000, "no word pages in the sitemap")
-        for u in ("https://ordpar.no/bm-en/s%C3%A5/", "https://ordpar.no/bm-en/hus/",
-                  "https://ordpar.no/bm-en/gikk/"):
-            self.assertIn(u, locs)
+        # site decisions 190: no word page (under 117 the word pages too); site decisions 214: no
+        # form page either (from 117 to 214 every form page)
+        pages = [u for u in locs if not re.search(r"/bm-en/\d+/$", u) and "/bm-en/" in u]
+        self.assertEqual(pages, [], "word or form pages in the sitemap")
+        self.assertNotIn("https://ordpar.no/bm-en/gikk/", locs)
+        for u in ("https://ordpar.no/bm-en/s%C3%A5/", "https://ordpar.no/bm-en/hus/"):
+            self.assertNotIn(u, locs)
 
     def test_g_shell_pages_without_comments(self):
         for path in ("/", "/404.html", "/bm-en/", "/favourites/", "/history/", "/settings/",
@@ -448,13 +565,13 @@ class Agree(unittest.TestCase):
                          % sorted(built - named)[:20])
         sim = {unquote(u.split("/")[2]) for u in self.got["similar"].values()}
         self.assertFalse(sim - built, sorted(sim - built)[:20])
-        words = {f for f in built if "word" in self.kind(f)}
+        texts = word_texts(built)           # the classes in their long names (site decisions 156)
+        words = {f for f in built if "word" in self.kind(texts[f])}
         self.assertFalse(words - sim, "word pages a similar headword would not link: %r"
                          % sorted(words - sim)[:20])
 
-    def kind(self, name):
-        with open(os.path.join(OUT, "bm-en", name, "index.html"), encoding="utf-8") as f:
-            t = f.read()
+    @staticmethod
+    def kind(t):
         return "form" if 'class="ordpar-row"' not in t and "ordpar-inflected" in t else "word"
 
 
@@ -466,13 +583,7 @@ class Built(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pages = sorted(built_pages())
-        bm = os.path.join(OUT, "bm-en")
-
-        def read(name):
-            with open(os.path.join(bm, name, "index.html"), encoding="utf-8") as f:
-                return name, f.read()
-        with ThreadPoolExecutor(8) as ex:
-            cls.text = dict(ex.map(read, cls.pages, chunksize=256))
+        cls.text = word_texts(cls.pages)
         with open(os.path.join(OUT, "index", "index.json"), encoding="utf-8") as f:
             cls.manifest = json.load(f)
 
@@ -487,39 +598,49 @@ class Built(unittest.TestCase):
         self.assertFalse(bad, bad[:10])
 
     def test_c_sitemap_exactly(self):
-        with open(os.path.join(OUT, "sitemap.xml"), encoding="utf-8") as f:
-            locs = re.findall(r"<loc>([^<]+)</loc>", f.read())
-        self.assertLess(len(locs), 50000)
+        files = SM.read_files(SM.from_folder(OUT))   # site decisions 156: through the index
+        locs = [u for _n, _t, urls in files for u in urls]
+        for name, _t, urls in files:
+            self.assertLessEqual(len(urls), 50000, name)
         self.assertEqual(len(locs), len(set(locs)))
-        want = set()
+        # site decisions 190: the form pages each their own canonical; no word page. Site decisions
+        # 214: every form page `noindex` and unlisted (from 117 to 214 listed), every word page indexed
         for n, t in self.text.items():
-            if canon(t) == "https://ordpar.no" + W.word_path(n):
-                want.add(canon(t))
-            self.assertNotIn(H.ROBOTS_NOINDEX, head(t), n)
+            if 'class="ordpar-row"' not in t and "ordpar-inflected" in t:
+                self.assertEqual(canon(t), "https://ordpar.no" + W.word_path(n), n)
+                self.assertIn(H.ROBOTS_NOINDEX, head(t), n)
+            else:
+                self.assertNotIn(H.ROBOTS_NOINDEX, head(t), n)
         got_words = {u for u in locs if "/bm-en/" in u and not re.search(r"/bm-en/\d+/$", u)}
-        self.assertEqual(got_words, want)
+        self.assertEqual(got_words, set())
         # every listed article is indexed and its own canonical
         arts = [re.search(r"/bm-en/(\d+)/$", u).group(1) for u in locs if re.search(r"/bm-en/\d+/$", u)]
-
-        def one(aid):
-            with open(os.path.join(OUT, "bm-en", aid, "index.html"), encoding="utf-8") as f:
-                t = f.read(6000)
-            return aid, canon(t), H.ROBOTS_NOINDEX in head(t)
-        with ThreadPoolExecutor(8) as ex:
-            rows = list(ex.map(one, arts, chunksize=128))
-        bad = [r for r in rows if r[1] != "https://ordpar.no/bm-en/%s/" % r[0] or r[2]]
+        heads = article_heads(arts)
+        bad = [(a, heads[a]) for a in arts
+               if heads[a] is None or heads[a][0] != "https://ordpar.no/bm-en/%s/" % a or heads[a][1]]
         self.assertFalse(bad, bad[:10])
-        # and every article page pointing to a word page is out of it, its word page in it
         self.assertEqual(self.manifest["pages"]["sitemap_articles"], len(arts))
+        self.assertEqual(self.manifest["pages"]["sitemap_word_pages"], 0)
 
     def test_d_canonical_targets_exist(self):
+        # site decisions 190: a word page's canonical may be an article page `/bm-en/<id>/`
         bad = []
-        for n, t in self.text.items():
-            c = canon(t)
-            target = unquote(c[len("https://ordpar.no/bm-en/"):].rstrip("/"))
-            if target not in self.text:
+        canons = {n: canon(t) for n, t in self.text.items()}
+        targets = {n: unquote(c[len("https://ordpar.no/bm-en/"):].rstrip("/")) for n, c in canons.items()}
+        heads = article_heads([t for t in targets.values() if t.isdigit()])
+        for n, c in canons.items():
+            target = targets[n]
+            if target.isdigit():
+                if heads[target] is None:
+                    bad.append((n, c))
+                    continue
+                tc = heads[target][0]
+            elif target in self.text:
+                tc = canons[target]
+            else:
                 bad.append((n, c))
-            elif canon(self.text[target]) != c:
+                continue
+            if tc != c:
                 bad.append((n, c, "the target points on"))
         self.assertFalse(bad, bad[:10])
 

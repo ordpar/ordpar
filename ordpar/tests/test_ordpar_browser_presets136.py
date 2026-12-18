@@ -4,20 +4,25 @@ Edge).
 Through `browser/presets136.js`, at 1280 px (clicked) and 390 px (a phone, tapped), in a fresh
 browser context:
 
-* **the box** — "Presets" above the first section, its line in the page's intro style, four buttons
-  (Default, English emphasized, Concise, For learners; the second since site decisions 174,
-  2026-11-07) of the page's own button class, inside the window; the line
+* **the box** — "Presets" above the first section, its line in the page's intro style, five buttons
+  (Default, Plain, English emphasized, Concise, For learners; English emphasized since site
+  decisions 174, 2026-11-07, Plain, second, since 227, 2026-12-17) of the page's own button class,
+  inside the window; the line
   under "Reset settings", right under its two buttons;
 * **what each does** (site decisions 161) — one "?" after the heading, named "About the presets"
   (the section named by the title alone): pressed, a line per preset in the ruled words and "More
   about the presets in Help" to `/help/#settings`, inside the window; a second press closes it;
 * **a reader on the defaults before 174** (`emph` en and `formulas` en stored, nothing else): English
   emphasized pressed, and nothing stored a fresh Default (174);
-* **each preset pressed** (Concise, Default, English emphasized, For learners, Concise, after a dark
-  theme was chosen) —
+* **each preset pressed** (Concise, Default, Plain, English emphasized, For learners, Concise, after
+  a dark theme was chosen) —
   every Article setting stored as the preset's full set (`test_ordpar_presets136.full`), that preset
   alone pressed, the status line "Article settings set to <name>.", the theme still dark, every radio
   and the drop-down in step; Default after Concise brings every Article setting back to its default;
+  Plain stores the spoken words off (`audio`, a layer setting it names, 227), and the next preset
+  turns them back on (227, 2026-12-18: a sound a preset turned off comes back with the next preset);
+  the sound turned off by hand stays off through Plain and Default (201: no preset overrides the
+  reader's own choice);
 * **the pressed look** — filled with the accent as the page's primary button, the others not;
 * **not locked** — one Article setting changed afterwards (Definitions back to both, by its radio): no
   preset pressed, the rest of Concise kept; **a reload** keeps For learners pressed; **another tab** (a
@@ -47,7 +52,8 @@ GA = 21740                      # gå: 15 examples under its first sense
 FULL = {p["id"]: P.full(p["values"]) for p in P.presets_table()}
 DEFAULTS = FULL["default"]
 KEYS = sorted(DEFAULTS)
-NAMES = {"default": "Default", "english": "English emphasized", "concise": "Concise", "learners": "For learners"}
+NAMES = {"default": "Default", "plain": "Plain", "english": "English emphasized", "concise": "Concise",
+         "learners": "For learners"}
 
 SITE = None
 RESULT = {}
@@ -86,7 +92,8 @@ class Presets(unittest.TestCase):
             self.assertEqual(L["intro"], P.WORDS["settings.presets.intro"], where)
             self.assertIn("ordpar-settings-intro", L["introCls"].split(), where)
             self.assertIn("ordpar-note", L["introCls"].split(), where)
-            self.assertEqual(L["labels"], ["Default", "English emphasized", "Concise", "For learners"], where)   # 174
+            self.assertEqual(L["labels"], ["Default", "Plain", "English emphasized", "Concise", "For learners"],
+                             where)   # 174; 227: Plain second
             for c in L["cls"]:
                 self.assertIn("ordpar-button", c.split(), where)
             self.assertEqual(L["named"], "presets-title", where)       # the title, not the "?"
@@ -95,8 +102,8 @@ class Presets(unittest.TestCase):
             self.assertTrue(h["open"], (where, h))
             self.assertEqual((h["expanded"], h["label"]), ("true", "About the presets"), where)
             self.assertEqual([x["name"] for x in h["lines"]],
-                             ["Default:", "English emphasized:", "Concise:", "For learners:"], where)   # 174
-            for x, pid in zip(h["lines"], ("default", "english", "concise", "learners")):
+                             ["Default:", "Plain:", "English emphasized:", "Concise:", "For learners:"], where)   # 174, 227
+            for x, pid in zip(h["lines"], ("default", "plain", "english", "concise", "learners")):
                 self.assertIn(P.STRINGS["settings.presets.%s.note" % pid], x["text"], where)
             self.assertEqual(h["link"], {"text": "More about the presets in Help", "href": "/help/#settings"}, where)
             self.assertTrue(h["inside"], where)
@@ -123,7 +130,8 @@ class Presets(unittest.TestCase):
     def test_c_each_preset_pressed(self):
         for w, r in RESULT.items():
             self.assertEqual(r["darkChosen"]["theme"], "dark")
-            self.assertEqual([s["preset"] for s in r["steps"]], ["concise", "default", "english", "learners", "concise"])
+            self.assertEqual([s["preset"] for s in r["steps"]],
+                             ["concise", "default", "plain", "english", "learners", "concise"])
             for s in r["steps"]:
                 where = "%s at %d px" % (s["preset"], w)
                 self.assertEqual(s["stored"], FULL[s["preset"]], where)
@@ -135,6 +143,13 @@ class Presets(unittest.TestCase):
                 self.assertTrue(s["radiosInStep"], where)
             # Default after Concise: every Article setting back to its default
             self.assertEqual(r["steps"][1]["effective"], DEFAULTS)
+            # site decisions 227: Plain turns the spoken words off; nothing before it had stored
+            # them; the next preset turns them back on, as they were before Plain (2026-12-18)
+            self.assertEqual([s["audio"] for s in r["steps"]], [None, None, "off", "on", "on", "on"], w)
+            # the sound turned off by hand stays off through Plain and Default (201)
+            self.assertEqual(r["byHandPlain"]["audio"], "off", w)
+            self.assertEqual(r["byHandDefault"]["audio"], "off", w)
+            self.assertEqual(r["byHandDefault"]["pressed"], ["default"], w)
 
     def test_d_the_pressed_look(self):
         for w, r in RESULT.items():

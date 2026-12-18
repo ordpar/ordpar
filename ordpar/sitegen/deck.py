@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Import the deck's renderer and pipeline modules from the repo root.
 
-Same two `sys.path` inserts `scripts/build_cards.py` uses (the root, then `scripts/`), so the
-site build gets the *same* modules the deck build does — one renderer, no copy
+Two `sys.path` inserts (the root, then `scripts/`, as `scripts/build_cards.py` made them until
+article-first piece 3 retired it, 2026-12-01), so the site build gets the *same* modules the
+deck build does — one renderer, no copy
 (site decisions 30, recommended (1): import as-is at the prototype).
 
 `ROOT` is the repo root; `ORDPAR` the site folder. Import order matters: `ordbok_gen` must be
@@ -26,6 +27,7 @@ import coverage    # noqa: E402  -- complete_strict: the dictionary's completion
 import fetch       # noqa: E402  -- prune_article
 import postags     # noqa: E402  -- the paradigm-tag -> pos_en table (one source of truth)
 import store       # noqa: E402  -- read_jsonl
+import gloss       # noqa: E402  -- the summary gloss's one reader (main, 2026-11-10)
 
-__all__ = ["ROOT", "ORDPAR", "ordbok_gen", "markup", "mini", "derive", "coverage",
+__all__ = ["ROOT", "ORDPAR", "ordbok_gen", "markup", "mini", "derive", "coverage", "gloss",
            "fetch", "postags", "store"]

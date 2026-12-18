@@ -1,0 +1,200 @@
+{
+ "article_id": 62484,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person med samme religiøse tro",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 62483,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71450,
+          "lemma": "trosbror",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 71564,
+          "lemma": "trusbror",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 114166,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 164773,
+          "lemma": "trosfrende",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 2221474,
+          "lemma": "trusfrende",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 14190,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 16442,
+        "lemma": "felle",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "felle",
+   "hgno": 0,
+   "id": 71452,
+   "inflection_class": "m1",
+   "initial_lexeme": "tro",
+   "junction": "s",
+   "lemma": "trosfelle",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "trosfelle"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "trosfellen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "trosfeller"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "trosfellene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "felle",
+   "hgno": 0,
+   "id": 71567,
+   "inflection_class": "m1",
+   "initial_lexeme": "tru",
+   "junction": "s",
+   "lemma": "trusfelle",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "trusfelle"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "trusfellen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "trusfeller"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "trusfellene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-04-26 11:38:39",
+ "suggest": [
+  "trosfelle",
+  "trusfelle"
+ ]
+}

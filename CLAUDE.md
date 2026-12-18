@@ -3,7 +3,7 @@
 This repository builds Ordpar (<https://ordpar.no>), a static Norwegian–English dictionary site:
 every article of Bokmålsordboka, with English added to the translated ones. It holds the site's code
 and every file the build reads. This file is for an AI coding assistant working in a clone. It
-routes into the docs written for people rather than repeating them; read the doc a task needs
+routes into the docs rather than repeating them; read the doc a task needs
 before changing what it describes.
 
 Start with [`README.md`](README.md) (build, tests, licences, hosting a copy) and
@@ -21,6 +21,16 @@ language or another dictionary).
 | `handover/checks/` | scripts that find errors in Bokmålsordboka's data; `agent-review/` sorts one check's findings with AI agents | [`handover/checks/README.md`](handover/checks/README.md) |
 | `docs/` | the overview, the decision log, the divergences from ordbokene.no, the plan, the ideas; [`docs/where-in-the-code.md`](docs/where-in-the-code.md) answers "where does feature X live" for each divergence, and [`docs/glossary.md`](docs/glossary.md) explains the project's own words and the shorthand in the code's comments | — |
 | `tests/` | the test of the check scripts | — |
+
+## Where to look for a task
+
+| To change | Read first | The code |
+|---|---|---|
+| the search, its suggestions and its index | [`ordpar/docs/lookup-index.md`](ordpar/docs/lookup-index.md) | `ordpar/site/lookup.js`, `ordpar/build_index.py` |
+| the article page | [`ordpar/docs/build-site.md`](ordpar/docs/build-site.md) | `ordpar/sitegen/`, `ordpar/build_site.py` |
+| the small article a link opens | [`ordpar/docs/build-site.md`](ordpar/docs/build-site.md) | `ordpar/site/mini.js` |
+| a setting, or a word the site shows | [`ordpar/docs/build-site.md`](ordpar/docs/build-site.md) | `ordpar/site/settings.js`, `ordpar/site/strings/en.json` |
+| the offline copy | [`ordpar/docs/offline-app.md`](ordpar/docs/offline-app.md) | `ordpar/build_offline.py`, `ordpar/root/` |
 
 ## Commands
 
@@ -69,6 +79,13 @@ says what each file checks.
   changed first (the README's "If you host a copy").
 - **Some code is written twice and must agree**: the search's folding, sharding and spelling rules
   in `ordpar/build_index.py` and `ordpar/site/lookup.js` (each says so where it applies).
+- **One look everywhere.** A change to how something shows (a headword line, a gloss, a label, a
+  colour) reaches every place the site shows the same thing: the article, the small article, the
+  search results, the suggestions, the history, the favourites and the offline copy.
+- **Never copy ordbokene.no's code.** It carries no licence, so all rights in it are reserved, and
+  copying, translating or paraphrasing its scripts or style sheets would put whoever publishes the
+  copy at risk. Follow what ordbokene.no shows, its rendered pages and its API's answers, as Ordpar
+  does (the README's "For ordbokene.no's editors and developers").
 - **"decisions N" in a comment** is entry N of [`docs/decisions.md`](docs/decisions.md): read it
   before changing what it explains.
 

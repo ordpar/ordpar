@@ -14,7 +14,8 @@
 //   drawSearch   — Random word pressed on the search page (answered in place)
 //   reload       — that address reloaded
 //   backForward  — Back, then Forward
-//   typed        — a search typed in the box and submitted (`args.typed`): recorded and sent as usual
+//   typed        — a search typed in the box and submitted (`args.typed`): recorded as usual, and
+//                  sent nowhere, as no search is since site decisions 104 (2026-11-30)
 //   drawArticle  — Random word pressed on an article page (args.article): the page is left
 //   reload2      — that address reloaded
 //

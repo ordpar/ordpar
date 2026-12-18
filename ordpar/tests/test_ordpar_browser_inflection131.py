@@ -34,10 +34,16 @@ def _script_path():
     base = harness.base_override()
     if base:
         fd, path = tempfile.mkstemp(suffix=".js", prefix="ordpar-131-")
-        with os.fdopen(fd, "wb") as f, urllib.request.urlopen(base.rstrip("/") + "/site/inflection.js") as r:
-            f.write(r.read())
+        try:                        # the short copy where the site has one (site decisions 156, part B)
+            got = urllib.request.urlopen(base.rstrip("/") + "/site/c/inflection.js").read()
+        except Exception:
+            got = urllib.request.urlopen(base.rstrip("/") + "/site/inflection.js").read()
+        with os.fdopen(fd, "wb") as f:
+            f.write(got)
         return path
-    return os.path.join(harness.OUT, "site", "inflection.js")
+    # the copy the pages link: in short class names under `site/c/` (site decisions 156, part B)
+    short = os.path.join(harness.OUT, "site", "c", "inflection.js")
+    return short if os.path.exists(short) else os.path.join(harness.OUT, "site", "inflection.js")
 
 
 def setUpModule():

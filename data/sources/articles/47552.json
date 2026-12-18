@@ -7,25 +7,27 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "raskt, lett",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "greit",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "gå $ avgårde",
+         "content": "gå $ av gårde",
          "items": [
           {
-           "items": [],
            "text": "ratt",
            "type_": "usage"
           }
@@ -41,11 +43,11 @@
      {
       "elements": [
        {
-        "content": "$, $",
+        "attest": [],
+        "content": "$, rett",
         "items": [
          {
           "article_id": 35145,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 3,
@@ -55,32 +57,12 @@
            }
           ],
           "type_": "article_ref"
-         },
-         {
-          "article_id": 22945,
-          "definition_id": 10,
-          "definition_order": 6,
-          "lemmas": [
-           {
-            "hgno": 1,
-            "id": 27021,
-            "lemma": "hel",
-            "type_": "lemma"
-           },
-           {
-            "hgno": 1,
-            "id": 26628,
-            "lemma": "heil",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref",
-          "word_form": "helt"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -89,7 +71,6 @@
          "content": "dra $ til Amerika",
          "items": [
           {
-           "items": [],
            "text": "ratt",
            "type_": "usage"
           }
@@ -162,11 +143,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "gjerne",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -197,7 +180,6 @@
       "type_": "entity"
      },
      {
-      "items": [],
       "text": "hraðr",
       "type_": "usage"
      }
@@ -208,10 +190,10 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "ratt",
    "hgno": 2,
    "id": 54622,
+   "is_standard": true,
    "lemma": "ratt",
    "paradigm_info": [
     {
@@ -234,8 +216,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2023-01-26 12:45:17",
- "suggest": [
-  "ratt"
- ]
+ "submitted": "2026-11-16 13:58:10"
 }

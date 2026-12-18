@@ -6,11 +6,12 @@ article, a full search result, a list-view row, a favourites row and a set phras
 n examples in the page's order (Bokmålsordboka's, then our added "+" ones, which count); a list
 with no more than n shows them all and no line. While `exmore` is on (the default), a line "Show N
 more examples" (N the number hidden; "Show 1 more example") under a cut list opens the rest in
-place; with it off the rest are simply not shown. Checked on *gå* (21740: its first sense has 15
-examples), on a computer (the line clicked) and on a phone (tapped), through `browser/exlimit112.js`:
+place; with it off the rest are simply not shown. Checked on *gå* (21740: its first sense has 12
+examples since 2026-12-09, when Bokmålsordboka's refresh took three away; 15 until then), on a
+computer (the line clicked) and on a phone (tapped), through `browser/exlimit112.js`:
 
-* All: 15 under the first sense, no line; 3, set in place and after a reload: 3 and "Show 12 more
-  examples", which opens the other 12 in place and goes; every list on the page obeys the rule (a
+* All: 12 under the first sense, no line; 3, set in place and after a reload: 3 and "Show 9 more
+  examples", which opens the other 9 in place and goes; every list on the page obeys the rule (a
   short list whole, with no line); *aktiv*'s subsenses (602), each its own: 4 cut to 3, 1 whole; 10; 1, where the set phrases' lists are cut too ("Show
   1 more example"); a stored value that is not a choice reads as All;
 * the line off: 3 and no line;
@@ -32,7 +33,7 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
 
-GA = 21740              # gå: 15 examples under its first sense
+GA = 21740              # gå: 12 examples under its first sense (15 until 2026-12-09)
 AKTIV = 602             # aktiv: subsenses with 4 examples and with 1
 VIEWPORTS = ("computer", "phone")
 
@@ -86,7 +87,7 @@ class ExamplesLimit(unittest.TestCase):
         for vp in VIEWPORTS:
             with self.subTest(vp=vp):
                 s, _ = self._obeys(vp, "all", None)
-                self.assertEqual((s["first"]["n"], s["first"]["shown"]), (15, 15))
+                self.assertEqual((s["first"]["n"], s["first"]["shown"]), (12, 12))
                 self.assertIsNone(s["stored"])
                 self.assertEqual(s["cls"], [])
 
@@ -95,8 +96,8 @@ class ExamplesLimit(unittest.TestCase):
             for name in ("inPlace", "three"):
                 with self.subTest(vp=vp, case=name):
                     s, cut = self._obeys(vp, name, 3)
-                    self.assertEqual((s["first"]["n"], s["first"]["shown"]), (15, 3))
-                    self.assertEqual(s["first"]["line"], "Show 12 more examples")
+                    self.assertEqual((s["first"]["n"], s["first"]["shown"]), (12, 3))
+                    self.assertEqual(s["first"]["line"], "Show 9 more examples")
                     self.assertGreater(cut, 1)
                     self.assertEqual(s["stored"], "3")
                     self.assertIn("ordpar-exlimit-3", s["cls"])
@@ -117,15 +118,15 @@ class ExamplesLimit(unittest.TestCase):
             with self.subTest(vp=vp):
                 o = RESULT[vp]["cases"]["threeOpen"]
                 self.assertTrue(o["found"], o)
-                self.assertEqual(o["text"], "Show 12 more examples")
+                self.assertEqual(o["text"], "Show 9 more examples")
                 self.assertEqual(o["tag"], "BUTTON")
-                self.assertEqual((o["after"]["n"], o["after"]["shown"], o["after"]["line"]), (15, 15, False), o)
+                self.assertEqual((o["after"]["n"], o["after"]["shown"], o["after"]["line"]), (12, 12, False), o)
 
     def test_ten_and_a_value_that_is_no_choice(self):
         for vp in VIEWPORTS:
             with self.subTest(vp=vp):
                 s, _ = self._obeys(vp, "ten", 10)
-                self.assertEqual(s["first"]["line"], "Show 5 more examples")
+                self.assertEqual(s["first"]["line"], "Show 2 more examples")
                 s, _ = self._obeys(vp, "fourteenInvalid", None)
                 self.assertEqual(s["cls"], [])
 
@@ -150,7 +151,7 @@ class ExamplesLimit(unittest.TestCase):
                 s, _ = self._obeys(vp, "hidden", 3)
                 self.assertEqual((s["first"]["en"], s["first"]["cues"]), (0, 3))
                 o = RESULT[vp]["cases"]["hiddenOpen"]["after"]
-                self.assertEqual((o["shown"], o["en"], o["cues"]), (15, 0, 15), o)
+                self.assertEqual((o["shown"], o["en"], o["cues"]), (12, 0, 12), o)
 
     def test_a_full_result_a_list_row_and_a_favourite(self):
         for vp in VIEWPORTS:
@@ -191,7 +192,8 @@ class ExamplesLimit(unittest.TestCase):
                 self.assertEqual(s["hints"], [True, True])
                 self.assertFalse(s["moreShown"], "the line's setting shows with All")
                 self.assertEqual(s["moreTitle"], "A line to show the examples left out")   # 126
-                self.assertFalse(s["stats"] or s["statsText"], "the opt-out shows with the privacy switch off")
+                # site decisions 104 (2026-12-02): the counting on, so the opt-out shows
+                self.assertTrue(s["stats"] and s["statsText"], "the opt-out missing with the counting on")
                 t = c["settingsThree"]
                 self.assertEqual((t["stored"], t["value"], t["moreShown"]), ("3", "3", True))
                 self.assertIn("ordpar-exlimit-3", t["cls"])

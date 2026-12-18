@@ -7,16 +7,18 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "ytre kroppsdekke på enkelte dyr (hud, fjær- $ hårdrakt) som skifter til bestemte årstider",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -67,25 +69,28 @@
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$ om mennesker og institusjoner: ytre framtoning, form, vesen $ handlingsmåte",
         "items": [
          {
           "id": "overf",
-          "type_": "rhetoric"
+          "type_": "entity"
          },
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -97,6 +102,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -200,10 +206,12 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -213,25 +221,24 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "hamr",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "ham",
    "hgno": 1,
    "id": 25833,
    "inflection_class": "m.",
+   "is_standard": true,
    "lemma": "ham",
    "paradigm_info": [
     {
@@ -279,8 +286,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-17 09:47:28",
- "suggest": [
-  "ham"
- ]
+ "submitted": "2026-11-17 12:38:10"
 }

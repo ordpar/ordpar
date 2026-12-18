@@ -1,0 +1,168 @@
+{
+ "article_id": 130276,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som er framkalt av $",
+      "items": [
+       {
+        "article_id": 58928,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 67446,
+          "lemma": "sykdom",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 59752,
+          "lemma": "sjukdom",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 55634,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 64040,
+          "lemma": "sopp",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "sykdom",
+   "hgno": 0,
+   "id": 2030819,
+   "inflection_class": "m.",
+   "initial_lexeme": "sopp",
+   "lemma": "soppsykdom",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "soppsykdom"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "soppsykdommen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "soppsykdommer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "soppsykdommene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 589,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  },
+  {
+   "final_lexeme": "sjukdom",
+   "hgno": 0,
+   "id": 2137398,
+   "inflection_class": "m.",
+   "initial_lexeme": "sopp",
+   "lemma": "soppsjukdom",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "soppsjukdom"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "soppsjukdommen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "soppsjukdommer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "soppsjukdommene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 589,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2023-11-28 10:11:37",
+ "suggest": [
+  "soppsykdom",
+  "soppsjukdom"
+ ]
+}

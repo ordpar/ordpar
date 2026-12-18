@@ -135,9 +135,22 @@
          {
           "elements": [
            {
-            "content": "brukt for å uttrykke stor takknemlighet",
+            "attest": [],
+            "content": "brukt for å uttrykke takknemlighet",
             "items": [],
             "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "mange takk for hjelpen",
+             "items": []
+            },
+            "type_": "example"
            }
           ],
           "id": 2,
@@ -174,13 +187,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "mange",
    "hgno": 0,
    "id": 43236,
    "is_standard": true,
    "lemma": "mange",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2005-07-01",
@@ -285,8 +296,7 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
  "submitted": "2016-12-05 01:52:10"

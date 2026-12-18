@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $, $",
         "items": [
          {
           "article_id": 16234,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -30,7 +30,6 @@
          },
          {
           "article_id": 9880,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -59,6 +58,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -75,6 +75,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -86,6 +87,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -103,11 +105,13 @@
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
@@ -148,6 +152,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -165,18 +170,18 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "virret",
    "hgno": 0,
    "id": 20034,
@@ -184,7 +189,6 @@
    "initial_lexeme": "for",
    "is_standard": true,
    "lemma": "forvirret",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2014-01-01",
@@ -301,11 +305,9 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   },
   {
-   "added_norm": false,
    "final_lexeme": "virra",
    "hgno": 0,
    "id": 20031,
@@ -313,7 +315,6 @@
    "initial_lexeme": "for",
    "is_standard": true,
    "lemma": "forvirra",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -373,9 +374,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2021-05-06 15:57:11"
+ "submitted": "2026-11-13 09:21:52"
 }

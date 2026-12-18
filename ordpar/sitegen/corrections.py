@@ -29,7 +29,7 @@ two renderings of its article: the page's own Norwegian (the library row the pag
 with its expressions as the page shows them) and the same article derived from the mirror —
 ordbokene's text as of the snapshot (`Checker`). Per kind:
 
-* a cross-reference (`ref-anchor`, `ref-retarget`, `ref-unlink`): the page's link targets
+* a cross-reference (`ref-anchor`, `ref-retarget`, `ref-unlink`, `ref-drop`, and `ref-link`, its own group): the page's link targets
   differ from the mirror's; where they agree, the mirror already points where ours does;
 * the headword's order (`lemma-order` on the header): the mirror's spellings, in ordbokene's own
   order, are not already the logged order and can be put in it (as `lemma_order.reorder` does);
@@ -77,7 +77,8 @@ LOG = lemma_order.LOG
 
 #: kind -> notice group. Every kind the log carries that names a correction of an article.
 KIND_GROUP = {
-    "ref-anchor": "xref", "ref-retarget": "xref", "ref-unlink": "xref",
+    "ref-anchor": "xref", "ref-retarget": "xref", "ref-unlink": "xref", "ref-drop": "xref",
+    "ref-link": "xreflink",
     "lemma-order": "headorder",
     "typo": "typo", "wording": "typo",
     "wrong-form": "form",
@@ -87,19 +88,31 @@ KIND_GROUP = {
     "segment-drop": "fragment",
     "misplaced-element": "misplaced",
     "duplicate-expression-article": "setphrase",
-    "pos-tag": "wordclass",
+    "pos-tag": "wordclass", "word-class": "wordclass",
     "duplicate-def-id": "anchor",
     "capture-repair": "damage",
 }
-#: The groups in the notice's order: cross-references, the headword's order, spelling, the rest
-#: (the session's call, decisions 106).
-GROUPS = ["xref", "headorder", "typo", "form", "punct", "compounds", "fragment", "misplaced",
+
+def group_of(row):
+    """The notice group of a live row. A `lemma-order` row on the article's header is the
+    headword's order; one on a cross-reference's displayed form (its embedded lemma list, as on
+    *akva-* 70194) corrects that cross-reference, so it counts with them."""
+    if row.get("kind") == "lemma-order" and not str(row.get("where") or "").startswith(lemma_order.WHERE):
+        return "xref"
+    return KIND_GROUP[row["kind"]]
+
+#: The groups in the notice's order: cross-references, missing ones added, the headword's order,
+#: spelling, the rest (the session's call, decisions 106; `xreflink` 2026-11-27, the log's `ref-link`:
+#: a word named as plain text, made a link, which no "corrected cross-reference" sentence fits).
+GROUPS = ["xref", "xreflink", "headorder", "typo", "form", "punct", "compounds", "fragment", "misplaced",
           "setphrase", "wordclass", "anchor", "damage"]
 #: The About page's buckets (decisions 106: a concise bulleted list of every type of change
-#: with its count): cross-references; typos, punctuation and formatting; the headword's order;
-#: the rest, which the page names by these groups' own phrases (`about_other`).
-ABOUT_BUCKET = {"xref": "xref", "headorder": "headorder", "typo": "spelling", "punct": "spelling"}
-ABOUT_BUCKETS = ["xref", "spelling", "headorder", "other"]
+#: with its count): cross-references; words linked to their article; typos, punctuation and
+#: formatting; the headword's order; the rest, which the page names by these groups' own phrases
+#: (`about_other`).
+ABOUT_BUCKET = {"xref": "xref", "xreflink": "xreflink", "headorder": "headorder",
+                "typo": "spelling", "punct": "spelling"}
+ABOUT_BUCKETS = ["xref", "xreflink", "spelling", "headorder", "other"]
 
 SHOWN, UPSTREAM, NOT_SHOWN, INVISIBLE, UNCONFIRMED = (
     "shown", "upstream", "not_shown", "invisible", "unconfirmed")
@@ -235,7 +248,7 @@ def check_row(row, page, mirror, page_has_row, mirror_lemmas=None):
     data derives (None where there is none); `page_has_row` whether the page is built from a
     library row (so from the capture carrying the edit); `mirror_lemmas` the mirror's header
     spellings in its order, for a `lemma-order` row."""
-    group = KIND_GROUP[row["kind"]]
+    group = group_of(row)
     if row["kind"] == "lemma-order" and str(row.get("where") or "").startswith(lemma_order.WHERE):
         after = _squash(row.get("after"))
         forms = []
@@ -313,7 +326,7 @@ class Checker(object):
         counts = collections.defaultdict(collections.Counter)
         for r, v in self.verdicts:
             if v == SHOWN:
-                counts[r["article"]][KIND_GROUP[r["kind"]]] += 1
+                counts[r["article"]][group_of(r)] += 1
         for aid, c in counts.items():
             self.notice[aid] = [(g, c[g]) for g in GROUPS if c[g]]
 
@@ -367,7 +380,7 @@ class Checker(object):
         for r, v in self.verdicts:
             if v != SHOWN:
                 continue
-            g = KIND_GROUP[r["kind"]]
+            g = group_of(r)
             b = ABOUT_BUCKET.get(g, "other")
             groups[g] += 1
             g_articles[g].add(r["article"])
@@ -423,12 +436,37 @@ def sentence(groups, strings):
     has a sentence of its own, "We put the more common spelling of the headword first." (Robin,
     2026-10-23, decisions 106), joined to any other kinds: "… first and corrected a typo in this
     article." """
+    links = [n for g, n in groups if g == "xreflink"]
+    if links:
+        return clause_sentence(groups, strings)
     rest = [(g, n) for g, n in groups if g != "headorder"]
     if len(rest) < len(groups):
         if not rest:
             return strings["change.sentence.headorder"]
         return strings["change.sentence.headorder_and"].format(changes=join(phrases(rest, strings), strings))
     return strings["change.sentence"].format(changes=join(phrases(groups, strings), strings))
+
+
+def clause_sentence(groups, strings, kinds=True):
+    """The notice's sentence for an article with an added link (`xreflink`, the log's `ref-link`):
+    an added link is not a correction (site decisions 195's review, 2026-11-27), so the sentence is
+    built from clauses — the headword's order, the
+    link, the corrections — each with its own verb: "We added a missing cross-reference and
+    corrected a typo in this article." The Norwegian (`strings.NB`) the same way, without the
+    kinds of correction (`kinds=False`: its clauses are fixed words, "lagt til manglende henvisninger",
+    "rettet feil"). Only for groups with an `xreflink`; `sentence` keeps every other case."""
+    n = sum(k for g, k in groups if g == "xreflink")
+    rest = [(g, k) for g, k in groups if g not in ("headorder", "xreflink")]
+    clauses = []
+    if any(g == "headorder" for g, _k in groups):
+        clauses.append(strings["change.clause.headorder"])
+    clauses.append(strings["change.xreflink.%s" % ("one" if n == 1 else "many")] if kinds
+                   else strings["change.clause.xreflink"])
+    if rest:
+        clauses.append(strings["change.clause.corrected"].format(
+            changes=join(phrases(rest, strings), strings)) if kinds
+            else strings["change.clause.corrected"])
+    return strings["change.sentence.clauses"].format(clauses=join(clauses, strings))
 
 
 def notice_html(aid, groups, strings):
@@ -443,8 +481,12 @@ def notice_html(aid, groups, strings):
     from .article import label_pair
     from .strings import NB
     rest = [g for g, _n in groups if g != "headorder"]
-    nb = NB["change.sentence" if len(rest) == len(groups) else
-            "change.sentence.headorder_and" if rest else "change.sentence.headorder"]
+    if "xreflink" in rest:
+        # the Norwegian names no kind of correction, so its `rest` is one word, "rettet feil"
+        nb = clause_sentence(groups, NB, kinds=False)
+    else:
+        nb = NB["change.sentence" if len(rest) == len(groups) else
+                "change.sentence.headorder_and" if rest else "change.sentence.headorder"]
     # the link itself in both languages: the English link as it was (a copy inside the link moved
     # three pixels of its underline in the screenshots), the Norwegian one beside it in a span that
     # carries `data-nosnippet` (an `<a>` cannot)

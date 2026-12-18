@@ -1,0 +1,169 @@
+{
+ "article_id": 20555,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "brukt $: svært",
+      "items": [
+       {
+        "id": "forst",
+        "type_": "grammar"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 21732,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 3,
+          "id": 25460,
+          "lemma": "gørr",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 25463,
+          "lemma": "gørrende",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "være $ lat",
+       "items": [
+        {
+         "text": "gorr",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ våt",
+       "items": [
+        {
+         "text": "gorr",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "samme opprinnelse som $",
+    "items": [
+     {
+      "article_id": 21730,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 25462,
+        "lemma": "gørr",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 1,
+        "id": 24004,
+        "lemma": "gorr",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "gorr",
+   "hgno": 2,
+   "id": 24002,
+   "lemma": "gorr",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "gorr"
+      }
+     ],
+     "inflection_group": "ADV",
+     "paradigm_id": 560,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADV"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "gorrende",
+   "hgno": 0,
+   "id": 24005,
+   "lemma": "gorrende",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "gorrende"
+      }
+     ],
+     "inflection_group": "ADV",
+     "paradigm_id": 560,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADV"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-13 08:57:43",
+ "suggest": [
+  "gorr",
+  "gorrende"
+ ]
+}

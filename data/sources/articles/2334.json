@@ -1,0 +1,153 @@
+{
+ "article_id": 2334,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: $ laget med $",
+      "items": [
+       {
+        "id": "i_spraakv",
+        "type_": "domain"
+       },
+       {
+        "article_id": 36171,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 41988,
+          "lemma": "lyd",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 62842,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71909,
+          "lemma": "tungespiss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "tungespissen"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "‘t’ og ‘d’ er dentale $",
+       "items": [
+        {
+         "text": "apikaler",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "substantivering av $",
+    "items": [
+     {
+      "article_id": 2335,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 2865,
+        "lemma": "apikal",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "apikaˊl",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": true,
+   "final_lexeme": "apikal",
+   "hgno": 1,
+   "id": 2866,
+   "inflection_class": "m1",
+   "is_standard": true,
+   "lemma": "apikal",
+   "mo_link": 1,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "apikal"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "apikalen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "apikaler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "apikalene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 1
+  }
+ ],
+ "submitted": "2020-12-02 12:25:32"
+}

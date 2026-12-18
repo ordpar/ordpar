@@ -62,6 +62,7 @@ A flag on the command line always wins.
 | `--form-overrides` | the exceptions to the order of an inflected form's articles, default `ordpar/form-order-overrides.tsv` (§ 3); read with or without `--freq`; a malformed line stops the build |
 | `--freq-shared own\|each` | how a form shared by several articles counts towards their frequency (§ 4 (3)); `own` is the default |
 | `--snippets PATH` | the snippets file (default: `build-snippets.json` in the folder `.build` under `ordpar`). Give both builds the same path. Without the file the build warns and writes the `snip/` files empty |
+| `--levels PATH` | the CEFR levels, default `ordpar/levels.tsv`, the file the article build reads: the English files' order (§ 3b) and the shards' `l` (§ 3), which a Norwegian search orders by when the reader asks (§ 4 (1)); `""` builds without them |
 | `--snippet-max N` | the English snippets' cut, default 80 characters; 0 = uncut (a Norwegian snippet is always whole) |
 | `--limit N` | read only the first N articles: a quick partial build for a smoke test |
 | `--verify`, `--query Q` | answer the standard test queries (and any extra `--query`) against the built index |
@@ -108,7 +109,7 @@ Pages and other files the build writes:
 | `<out>/settings/index.html` | the settings page (`ordpar/site/settings.html`, the strings and colour schemes inlined), drawn by `settings.js` (§ 7) |
 | `<out>/index.html` | the front page, the search shell. Written only over a page that carries this build's own marker (`<!-- ordpar: placeholder front page, written by build_index.py -->`) or the article build's prototype marker (`<!-- ordpar: prototype front page, written by build_site.py -->`); a file with neither marker is never overwritten. The app's `start_url` is `/`, so this is the page an installed copy opens |
 | `<out>/bm-en/<word>/index.html` | a **word page** or **form page** (§ 9), its folder named by the search's fold in NFC (`på kryss og tvers/`) |
-| `<out>/sitemap.xml` | rewritten here: the article build writes it first, and this build replaces it with the word pages, the form pages and the article pages that are still their own canonical (§ 9) |
+| `<out>/sitemap.xml`, `<out>/sitemap-*.xml` | the sitemap index and its files, rewritten here: the article build writes them first, and this build replaces them with the site pages and every translated article page; no word page and no form page (§ 9) |
 
 **Which articles search covers** (decisions [46](../../docs/decisions.md#d46);
 `build_index.py` `search_scope` over `ordpar/sitegen/mirror.py` `Listing`, the same rule the
@@ -296,6 +297,19 @@ bytes.
   stored order: the code of the pair's form label in `labels.json` ("A" `plural indefinite`; "-"
   for an analysis with no label).
 
+**`l`** (decisions [208](../../docs/decisions.md#d208)): the **levels**, in the notation of
+the English files' `l` (§ 3b): one digit per article of the shard's `words`, in the order of their
+ids as numbers, ascending, the article's CEFR level as a step, A1 `0`, A2 `1`, B1 `2`, B2 `3`, C
+`4`, and `5` for an article with no level (`build_index.nb_level_digits`, from
+`ordpar/levels.tsv` through `--levels`). The *fly* articles 15540–15544 (*fly* I, II, III, IV and
+*fly, flyge*, levels C, C, A1, C, A2) are five consecutive digits of `f-l.json`'s `l`, `44041`.
+Omitted where no article of the shard has a level, and in a build with `--levels ""`. Only the
+shards carry it: the `-top` files, the similar-words files and the snippets order nothing by level.
+A reader that does not know `l` ignores it; a reader that knows it, over a shard without it, gives
+the articles no step, and the order by level (§ 4 (1)) is then the order without it. The
+manifest's `counts.shard_articles_levelled_208` counts the digits other than `5` over all shards
+(an article named by two shards counts twice).
+
 The shard and the similar-words files are the browser's ONLY source for "does this search have a
 page": `lookup.js` never works it out itself (`pageFor`, `similar`).
 
@@ -306,12 +320,14 @@ The key is `snippet_key` (`snipKey` in `lookup.js`): the `char_key` of the 1st, 
 characters joined by `-`, `misc` for a missing one. A query and every headword it can match share
 the key (the key is of the bare form, and an accent match needs equal bare forms). A file holds
 every article that has a HEADWORD under its key; an article that is only an inflected form there
-is not in it (*hus* is an inflected form of *ha*; *ha*'s snippet is in `h-a-misc`). Every key that
+is not in it (*gikk* is an inflected form of *gå*; *gå*'s snippet is in `g-aa-misc`). Every key that
 has a headword has its file, `{}` where none of its articles has a snippet, so a headword hit can
 ask for its file without first checking that it exists.
 
 **The snippet** (`ordpar/sitegen/article.py` `snippet`): a translated article's summary gloss, its
-items joined by ` · ` (`markup.HEADLINE_SEP`, as in the article head), else its first sense's
+items joined by ` · ` (`markup.HEADLINE_SEP`, as in the article head; for a headword with no senses
+of its own and at least one set phrase the label "only in set phrases",
+[193](../../docs/decisions.md#d193)), else its first sense's
 English; an untranslated article's first sense's Norwegian. Markers are reduced to the words a
 reader sees, and **on a Norwegian line each cross-reference's homograph numeral and sense number
 are dropped**: `article.drop_ref_numbers` takes the ` (III)`, ` (1)` or ` (II, 2)` off the end of
@@ -330,11 +346,13 @@ shows a one-line definition reads this snippet: the list view, the suggestions, 
 History, favourites, the similar rows, a word page's built rows and a page's `data-snip`.
 
 The article build writes the snippets to `build-snippets.json` as
-`{"<id>": [text, lang, drop|null, 0|1, nb]}`: the last three elements only where needed.
-`read_snippets` accepts two to five elements. Beside the snippets, each `snip/` file carries:
+`{"<id>": [text, lang, drop|null, 0|1, nb, marks]}`: the last four elements only where needed.
+`read_snippets` accepts two to six elements. Beside the snippets, each `snip/` file carries:
 
 * **`"_d"`**: `{"<id>": text}` for every TRANSLATED set phrase (`pos_en` "fixed expression")
-  with no summary gloss: its first authored set-phrase box (`idiom`, the first non-null in sense
+  with no summary gloss (which on the site is every one: a gloss a fixed expression's row stores
+  is the deck's and is never read here, [200](../../docs/decisions.md#d200)): its first
+  authored set-phrase box (`idiom`, the first non-null in sense
   order, a sense before its subsenses; `article.dropdown_text`), cut as the snippet, or `""` where
   it has none. Only the suggestions and the history and favourites rows read it, in place of the
   snippet's first unit. A `""` is read as no box, so such a set phrase shows the snippet's first
@@ -342,7 +360,8 @@ The article build writes the snippets to `build-snippets.json` as
   `dropText`; a page's `data-drop=""` is read the same way). Example, `f-y-misc.json`:
   `{"112657": "used to express admiration, disgust or some other reaction", …, "_d": {"112657": "bloody hell", …}}`.
 * **`"_g"`**: the ids, as integers, of the file's translated articles whose snippet is the summary
-  gloss (`article.snippet_is_gloss`); absent where there is none. Rows that show a snippet or its
+  gloss (`article.snippet_is_gloss`), the label "only in set phrases" included, which takes the
+  gloss's style; absent where there is none. Rows that show a snippet or its
   first unit set those in semibold and fade their ` · ` (`lookup.js` `isGloss` / `writeGloss`;
   `shell.js` `glossIs`, which also leaves a `"_d"` box regular). An English definition line, a
   Norwegian one and a set-phrase box stay at weight 400. A file without `"_g"` marks none.
@@ -363,6 +382,23 @@ The article build writes the snippets to `build-snippets.json` as
   (`lookup.js` `nbDef`), never a translated article's English in its place. The rows read a file
   through `lookup.js` `rowView`; what is STORED (a History entry's text) always reads the file
   itself.
+* **`"_q"`** (decisions [196](../../docs/decisions.md#d196)): `{"<id>": marks}` for each
+  article in `"_g"` whose summary gloss has something to mark, absent where none has. The snippet
+  stays the plain text it is; the marks say which characters of it are drawn otherwise, as the
+  article head draws them. They are one string of ranges, each a letter and the start and end of
+  the range in the snippet's characters (the end not included), separated by spaces:
+  `p` a bracketed qualifier from its "(" to its ")" (its words in normal weight, `ordpar-gq`, the
+  brackets in `ordpar-gb`), `x` an explanation entry (normal weight, upright, `ordpar-gexpl`),
+  `m` the word of a mention, a Norwegian word the gloss names (in italics, `em`). Example,
+  `a-misc-misc.json`: `"8": "particle used only in exclamations, before meg"` with
+  `"_q": {"8": "x0-46 m43-46"}`. The marks are made from the gloss's entries
+  (`ordpar/sitegen/glossmarks.py` `plain_marks`, `encode`; `article.snippet_marks`) and written only where
+  the text they give is the snippet exactly. A snippet cut to 80 characters keeps the ranges that
+  fall in what is kept, clipped to it (`glossmarks.clip`); the `…` is outside every range. The rows
+  draw them with `lookup.js` `glossMarks` and `appendGlossText` (the list view, the suggestions,
+  Recent, History, Favourites, the similar rows); a word page's built rows with
+  `glossmarks.marked_html`, which draws the same elements. The same notation, mentions only,
+  marks the English search's units (§ 3b).
 
 Readers that do not know a field ignore it, so an older cached or offline file still draws.
 
@@ -432,15 +468,44 @@ This is the format for `en/<letter>.json` (`build_index.py` `english_index`, `en
 makes the search look for English equivalents instead of Norwegian headwords
 (decisions [148](../../docs/decisions.md#d148)).
 
-**What is indexed.** The library rows that carry `summary.gloss`, are translated and are in search
-(`translated`, `words`). Each gloss unit is cut at "," and ";" outside ( ), [ ] and { }
-(`en_split_unit`). Each piece is an **equivalent** with a **key** (`en_key_of`, `en_norm`): lower
-case, bracketed text dropped, a `{…}` mention dropped with its contents, punctuation at the edges
-trimmed, and one leading "to ", "a ", "an " or "the " dropped. A piece that is all brackets is an
+**What is indexed.** The library rows that are translated and in search (`translated`, `words`),
+by one of two kinds of English:
+
+- **A summary gloss** (`summary.gloss`), for every row but a fixed expression. Its **units** are
+  the gloss's units. Each unit is cut at "," and ";" outside ( ), [ ] and { } (`en_split_unit`),
+  and each piece is one equivalent.
+- **The set phrases**, for a fixed expression (`pos_en` "fixed expression"). The site reads such a
+  row as having no summary gloss, whatever gloss it stores
+  ([200](../../docs/decisions.md#d200), `sitegloss.block`), so the stored gloss is never
+  indexed. Its units are instead the English phrases its page shows in the "Eng. phrase" boxes
+  (the row's `idiom` on a sense or a subsense, `build_index.set_phrases`): in sense order, each
+  sense's own before its subsenses', a repeated phrase once. **Each set phrase is one unit and
+  one equivalent, never cut**: *lock, stock and barrel* and *once bitten, twice shy* are one key
+  each. Every set phrase of a row is a key, so a fixed expression with two senses can be found
+  by either English. A fixed expression with no set phrase is not indexed (no article's
+  definitions are).
+
+The label "only in set phrases", which the pages show for a headword with no senses and at least
+one set phrase ([193](../../docs/decisions.md#d193)), is not indexed: it is no English
+equivalent. Each equivalent has a **key** (`en_key_of`, `en_norm`), made the same way for both
+kinds: lower case, bracketed text dropped, a `{…}` mention dropped with its contents, punctuation
+at the edges trimmed, and one leading "to ", "a ", "an " or "the " dropped. So "to have time for
+(someone)" has the key *have time for*, "(only) just enough time" *just enough time*, "to let
+oneself be ..." *let oneself be*; an ellipsis "…" inside a phrase stays ("the more …, the more …"
+is *more …, the more …*, "either … or …" is *either … or …*). A piece that is all brackets is an
 **explanation** ("(particle used only in exclamations …)") and is not indexed; a piece that is
 only a mention gives no key. A unit is drawn as the site draws a gloss
 (`sitegen.article._plain`), and each equivalent keeps its span in that text: what the list view
-marks bold.
+marks bold. A set phrase's span is its whole unit, brackets included.
+
+Everything that reads the keys treats a set phrase's key as any other: the search, the
+suggestions, the similar words (a key of two or more words is filed under each word's letter and
+offered for each word it holds between spaces or hyphens, so not for a word a comma follows:
+*lock* does not offer *lock, stock and barrel*), the tails files (a one-word set phrase, such as
+*goodbye*), the spelling map, the miss line's numbers and the English Random word's pool
+(`random-en.json`, § 1). A fixed expression's band is almost always 0, since the frequency list
+counts single words and its spellings are phrases, so in the results' order it comes after the
+headword articles of the same score that share its key.
 
 **One file per first letter of the key** (`en_letter`: the first character of `bare(key)`, a–z,
 else `misc`), so a search, its suggestions and an English History row each read ONE file. A file
@@ -452,27 +517,58 @@ the keys of an irregular verb pair or a spelling pair whose halves start with di
 | Field | What |
 |---|---|
 | `v`, `k` | the format version (1) and the letter |
-| `e` | `{key: [[id, unit, place, start, end], …]}`: every equivalent with that key: the article, the unit's number in the gloss (1, 2, …), the place in the unit (1, 2, …), its span in the unit's drawn text |
-| `a` | `{id: [headword text, hg, pos, band, rank, units]}`: each article the file names, once: the shard's `words[id]` text and numbers (§ 3), its word class, its **band** (the highest band among the spellings it shows), its **rank** (its place in `en_rank`'s order over every indexed article: the first spelling's length, folded, as spelled, then `homograph_order`, then the id), and its gloss's units as drawn |
+| `e` | `{key: [[id, unit, place, start, end], …]}`: every equivalent with that key: the article, the unit's number in the gloss or among the set phrases (1, 2, …), the place in the unit (1, 2, …; always 1 for a set phrase), its span in the unit's drawn text |
+| `a` | `{id: [headword text, hg, pos, band, rank, units]}` or `[…, units, marks]`: each article the file names, once: the shard's `words[id]` text and numbers (§ 3), its word class, its **band** (the highest band among the spellings it shows), its **rank** (its place in `en_rank`'s order over every indexed article: the first spelling's length, folded, as spelled, then `homograph_order`, then the id), its gloss's units or its set phrases as drawn, and, only where a unit names a Norwegian word, the **marks** (below) |
 | `d` | `{key: display}`: a key's display where every occurrence is written otherwise (*AIDS*, *House of Lords*) |
 | `sp` | `{american: british}`: the spelling map's entries of this letter (`en_spelling_map`: the glosses' -ise/-isation/-our words with their inflections, and the named pairs `EN_PAIRS`), applied to a query word by word. The glosses hold no American spelling, so it runs one way. Words ending in *-anise*, *-mise*, *-rise*, *-arise* are not blocked by it (`EN_ISE_WHOLE`) |
 | `ir` | `{form: base}`: the irregular verb forms (`EN_IRREGULAR`) of this letter or of a base of this letter, for the similar words' stem rule |
 | `c`, `p` | the number of articles indexed, and their share of the dictionary (the About page's article count, `site_stats` `articles.all`) as a whole percent: the figures in the line shown when nothing is found |
+| `l` | the **levels**: one digit per article of `a`, in the order of their ids as numbers, ascending (not the order of `a`'s keys as written, which sorts them as text): the article's CEFR level as a step, A1 `0`, A2 `1`, B1 `2`, B2 `3`, C `4`, and `5` for an article with no level (`build_index.en_level_digits`, from `ordpar/levels.tsv` through `--levels`; below) |
+
+**The marks** (decisions [196](../../docs/decisions.md#d196)): a gloss unit can name a
+Norwegian word, a `{…}` mention, which the unit's text holds without its braces. Where any unit of
+an article does, its entry in `a` has a seventh element, `{"<unit number>": marks}` for those units
+only, in the `snip/` files' notation (§ 3, `"_q"`) with `m` ranges alone: the mention's word as a
+range in the unit's text. `"846": ["all", 0, "DET", 11, 171, ["all", "everything (as alt)",
+"everyone, everybody (as alle)"], {"2": "m15-18", "3": "m24-28"}]` (the article *all*, whose
+units 2 and 3 name *alt* and *alle*). The result rows draw each in
+italics, an `em` with `lang="nb"` (`lookup.js` `enArticle`, `englishGloss`); a matched equivalent
+that holds or touches a mention keeps its bold span, the `em` inside it. Nothing else in the file
+changes with the marks: the units, the keys and the spans are the same, and an article whose units
+name no Norwegian word has six elements. A reader that does not know the seventh element ignores
+it and draws the units upright; a file without marks draws every row upright. The build writes
+marks only where the piece's text with its braces dropped is the drawn text exactly
+(`build_index.en_piece_mentions`), so a mark never falls on other characters. The manifest's
+`english.units_with_mentions` counts the units that carry marks.
+
+**The levels** (decisions [207](../../docs/decisions.md#d207)): `build_index.py` reads the
+CEFR levels file the article build reads (`--levels`, `ordpar/levels.tsv` by default,
+`sitegen.levels.read`) and each English file and English tails file carries its articles' steps
+as `l`, one character each. The articles of `h.json` 1, 2, 4 and 12 with the levels B1, A1, none
+and C give `"l": "2054"`. A file built without levels (`--levels ""`, or a build from before them)
+has no `l`, and a reader then counts every article as having no level, so the order (below) is
+the entry number, then the band. A reader that does not know `l` ignores it. The manifest's
+`english.levelled` counts the indexed articles with a level.
 
 The manifest carries `english`: the counts, `spelling_map`, `irregular_forms`, every file's keys,
-articles, raw and gzip size, the totals and the largest.
+articles, raw and gzip size, the totals and the largest. Among the counts, `glossed` and
+`glossed_not_on_site` count the rows indexed by a summary gloss and those left out because they
+are not translated or not in search; `phrased`, `phrased_not_on_site` and `phrase_units` the same
+for the fixed expressions indexed by their set phrases, and their units.
 
 **The search** (`lookup.js` `englishLookup`; Python twin `EnglishIndex.matches`): the query
 normalised as a key, with its British form where the map changes it; **exact equivalents only**;
-each article once, at its best place, with every matched span; in **order (c)** (`enOrder`): the
-equivalents in the gloss's units 1 and 2 as one tier, then those in unit 3 and later; within a
-tier the band, highest first; then the earlier unit, the place in the unit, the rank. *go*: *gå*
-(unit 2, band 12), *dra*, *fare* II, *kjøre*, *fart*, *lyde*, *ryke*.
+each article once, at its best place, with every matched span; in **the results' order**
+(`enOrder`, twin `EnglishIndex.order`): a **score**, lowest first, the number of the unit the
+equivalent is in less one plus the article's level step (`l`: A1 0, A2 1, B1 2, B2 3, C 4, no level
+5), so how early the word comes in the gloss and how early the article's level is count equally;
+then the band, highest first; then the earlier unit, the place in the unit, the rank. *hike*:
+*fottur* (A2, unit 1: 1), *tur* I (A1, unit 3: 2), *vandring* (B2, unit 1: 3).
 
 **The suggestions** (`englishSuggest`, twin `EnglishIndex.suggest`): one item per key continuing
 what was typed: the exact word (rank 0), the one-word continuations by the top band of their
 Norwegian words (1), then the phrases (2) by length, then the key; up to 20. Each item's articles
-in order (c).
+in the results' order.
 
 **The similar English words** (`englishSimilar`, twin `EnglishIndex.similar`): five, for a query
 of three letters or more. First the word matches, from the query's own file: a key of two or more
@@ -495,9 +591,10 @@ results keep their one request; on a cold miss the similar words add at most thr
 `loadEnglishTails`): every one-word key (no space, no hyphen) again, filed by the keys of its
 second and third bare characters (`tail_key`, the Norwegian `tails/` rule: *house* `o-u`, *loose*
 `o-o`, *choose* `h-o`). Each file carries only what a similar row needs, so a row needs no other
-letter's file: `v`, `t` (its key), `e` `{key: [[id, unit, place], …]}` (for order (c) of the
+letter's file: `v`, `t` (its key), `e` `{key: [[id, unit, place], …]}` (for the order of the
 row's headwords and for rule 149; no spans), `a` `{id: [first spelling, its numeral, pos, band,
-rank]}` (a row draws the first spelling alone; no gloss units), and `d`, the keys' display. The
+rank]}` (a row draws the first spelling alone; no gloss units), `d`, the keys' display, and `l`,
+the levels, as in the letter files. The
 manifest's `english.tails` carries each file's figures. Tails files with the keys alone would be a
 third of the size, but a miss whose rows come from other letters would then load one whole letter
 file per letter, so the rows' data ships in the tails files.
@@ -519,6 +616,17 @@ group, but **an article is listed once**: such a group keeps only the articles t
 So *en* lists *en / én* once, under "en"; *kafe* lists *kafé / kafe* once; *grunder* lists
 *gründer* beside "is an inflected form of *grunde*".
 
+**Two inflected-form groups that differ only in capitals** (*Essen* and *essen*, *A-en* and *a-en*)
+follow the spelling typed (decisions [219](../../docs/decisions.md#d219); `oneListing`,
+`build_index.py` `one_listing`). The group whose form is spelled exactly as typed (NFC) comes first;
+every other group keeps only the articles not already listed above it (a headword's, or an earlier
+group's) and is dropped when none are left. Where no group is spelled as typed (*ESSEN*), the
+groups keep the index's order, each article in the first group that holds it. So *essen* shows one
+group (*esse*, *ess I, Ess*); *Essen* shows "Essen" (*ess I, Ess*), then "essen" (*esse*); *a-en*
+lists *A, a* once. `lookup(q, typed)` takes the spelling to follow; by default it is the query
+itself. **The count** is the number of distinct articles over all the groups, headword and
+inflected-form alike, so an article that two groups reach is counted once.
+
 **The order within a group** is ordbokene's: **the verbs first, in homograph-number order, then
 every other article in number order, whatever its word class**: *fange* III (verb), I, II;
 *stille* IV, V (verbs), I, II, III; *fly* V (verb), I–IV. An unnumbered article keeps its place
@@ -532,6 +640,21 @@ articles come first and the untranslated after, each part in the order above (`r
 but **not in the inflected-form rows**: there the most common word comes first, translated or
 not, by the stored order of § 3 (`forms`), and `result_order` orders the homographs of one word
 and breaks a tie between words.
+
+**The order by level** (decisions [208](../../docs/decisions.md#d208)): while the level boxes
+are on (`levels`) and the setting *Order of set phrases and search results* (`phraseorder`, § 7) is
+at *By CEFR level* — both the defaults since decisions [226](../../docs/decisions.md#d226) — the results are ordered by the articles' level steps (§ 3, `l`), A1 first, then
+A2, B1, B2, C and an article with no level; a tie keeps the order above. The translated still come
+before the untranslated, each part ordered by level, and each "is an inflected form of" group's
+rows are ordered by level within the group, ties in their stored order (`lookup.js` `drawnOrder`,
+`levelSorted`, `levelOrder`; twin `build_index.shown_order`, `level_sorted`). *fly*: by default
+*fly, flyge* and *fly* III (translated), then *fly* I, II, IV; by level *fly* III (A1), *fly, flyge*
+(A2), then I, II, IV (all C). Otherwise (the boxes off, or the setting at *Same order as
+ordbokene.no*, as the preset *Plain* sets both) the order is exactly the one above. The
+similar headwords keep their own order, by how close the spelling is; the suggestions, Random word's
+pool (`first_shown`), a word page's built rows and its title keep the order without levels. A
+search that finds one article opens it as before. A change of either setting redraws a search on
+screen in the new order (`watchSetting`), as a change of the list view does.
 
 How the results are drawn (full articles, the list view, the inflected-form rows) is § 6.
 
@@ -620,8 +743,9 @@ more:
   first English sense, cut by CSS with an ellipsis (`shell.js` `optionSide`, `fillGlosses`). A
   translated set phrase with no summary gloss shows its first set-phrase box instead (the `"_d"`
   map, § 3: *fy faen* "bloody hell", *fy flate* "flipping heck"); one with no box either shows its
-  English line, like any other article (`glossText`). For one untranslated article: the *Norwegian
-  only* tag, or inside the "Norwegian only" section (below) its Norwegian definition.
+  English line, like any other article (`glossText`). For one untranslated article: inside the
+  "Norwegian only" section (below), and as the exact match, its Norwegian definition; elsewhere
+  (a set phrase) the *Norwegian only* tag.
 * **An "N articles" row** lists its translated articles' glosses in the results' order with their
   homograph numerals, "I it · III the" for *den*, as many as fit, then "+ N more" (`shell.js`
   `glossList`, `listedGlosses`, `fitGlosses`; the string `suggest.more`). An untranslated article,
@@ -675,25 +799,67 @@ device and for the Recent rows too (`html.ordpar-suggestrows-roomy`). 44 px foll
 target guidance (Material's is 48 dp; the WCAG 2.2 minimum is 24 px).
 
 **The "Norwegian only" section.** The rows keep their ranked order, and the run of one-word
-*Norwegian only* headwords (rank 2, after the translated ones) is drawn under a label box
-"Norwegian only": the tag's grey look, its text at the gloss's size and tied to it (`shell.css`
-`--ordpar-gloss-size`, one value for the right-hand text and the label), with a thin rule above it
-(not where it would open the list) and one after it where rows follow. Each one-article row in it
-shows its **first Norwegian definition** on the right (the whole `snip/` line), with no tag, and
-nothing where the article has no snippet; the row fit treats it as a gloss. An "N articles" row
-whose articles are all untranslated is in the section too and keeps its "N articles". **The exact
-match is always first**, and never in the section: a Norwegian-only exact match (*dann*, *ø*,
-*Ba*) keeps its tag at the top. **Set phrases stay below the headwords** where the ranking puts
-them (rank 3), not grouped, a Norwegian-only one with its tag, **except after a trailing space**:
-then the exact match comes first, every translated row next and every untranslated one after,
-under the label, each group in its ranked order. **Colours**: a translated row's word is in the
+*Norwegian only* headwords (rank 2, after the translated ones) is a section of its own. **The
+dropdown is a plain list** (site decisions [210](../../docs/decisions.md#d210)): the section
+has no visible label and no rule above or after it; its rows are told apart by their words in the
+text colour and their Norwegian on the right. Each one-article row in it shows its **first
+Norwegian definition** on the right (the whole `snip/` line), with no tag, and nothing where the
+article has no snippet; the row fit treats it as a gloss. An "N articles" row whose articles are
+all untranslated is in the section too and keeps what it shows. **The exact match is always
+first**, and never in the section: a Norwegian-only exact match of one article (*fontene*, *dann*)
+shows its first Norwegian definition on the right too, with no tag, at the top, in the text colour,
+and keeps the tag only where it has no snippet, so the row is never bare; an "N articles" exact
+match (*ø*, *Ba*) keeps what an "N articles" row shows. **Set phrases stay below the headwords**
+where the ranking puts them (rank 3), not grouped, a Norwegian-only one with its tag, **except
+after a trailing space**: then the exact match comes first, every translated row next and every
+untranslated one after, in the section, each group in its ranked order. **Colours**: a translated row's word is in the
 accent (`var(--ordpar-accent)`), an untranslated row's in the text colour, everywhere in the
 dropdown. This is a presentation step after `suggest` (`lookup.js` `suggestSections`, with no
 Python twin), so the 20 rows are the same 20. For a screen reader the section is a `role="group"`
-named by its label (`aria-labelledby`; the label itself `aria-hidden`, read once as the name), and
-the rules are `role="none"` / `aria-hidden`: none is an option, and the arrow keys, Home / End
-and `aria-activedescendant` move over the options only. The "Recent" rows are a history list, not
+named "Norwegian only" by a visually hidden label (`aria-labelledby`; the label itself
+`aria-hidden`, read once as the name), which is not an option: the arrow keys, Home / End and
+`aria-activedescendant` move over the options only. The "Recent" rows are a history list, not
 suggestions, so they have no section, but use the same colours.
+
+**Inflected forms** (site decisions [209](../../docs/decisions.md#d209)). After the headwords
+are ranked, merged and cut, `suggest` adds rows for inflected forms, read from the same shard's
+`forms`, so nothing more is fetched (`addFormRows`; `Index.suggest` / `form_rows` is the same):
+
+* **At the top**, where the text is spelled exactly as an inflected form (bare-equal, accents one
+  way, the exact-match test) and no headword is: the form's row stands first, where an exact
+  headword would (*gikk*; *menn* above the twenty *menneske…*; *grunderen* reaches *gründeren*
+  through the accent fold). It takes one of the 20 rows, so the last row goes.
+* **At the bottom**, the forms continuing the text, after the headwords, in the rows the headwords
+  leave free: a form never pushes a headword off (*hus* keeps its 20 headwords), and where no
+  headword continues the text the forms are the whole list (*husen*: *husene*, *husende*).
+* **Set phrases after the forms** when no space is typed: from the first row with a space on, the
+  headword rows (the set phrases, then the continuations reached only through the accent fold)
+  move below the form rows, and where not all fit the phrases give way (*bare*: *bare*, *barett*,
+  the forms *baren*, *barer* …, then *bare seg*, *bare ikke* …). After a trailing space the order
+  is as above (the word, its phrases, the rest), the forms after it.
+* **One row per article**, as the headwords: a form row whose one article already has a
+  one-article row is left out, the top row too (*tenk* gets no row beside *tenke*), and the forms
+  of one article come down to its first. A form of several articles keeps its row (*tær*: *tå*,
+  *tære*). A form spelled as a headword of the shard is never a form row, its headword's row
+  already searching it (*hus*, also a form of *huse*).
+* **Their order**, a form having no frequency of its own: the forms reached only through the
+  accent fold last, then the forms of a translated article first, then length, capitalisation
+  against the text as typed, the folded form and the form as spelled.
+
+A form row is `{word, ids, translated, pos: '', form: 'top' | 'bottom', heads: [{w, translated}]}`,
+`heads` the headwords it is a form of, each word once by its first spelling, in the stored order
+(the most common first, § 3). **What it shows**: on the left the form, semibold as a headword's
+word but always in the text colour, as the "Norwegian only" rows' words, whether or not its
+articles are translated, and no word class; on the right "inflected form of" (`similar.formOf`,
+muted), then the headwords, semibold, each in the accent where an article of it is translated and
+in the text colour where not, at most three, joined by the muted " · ", then " · …" if there are
+more (`shell.js` `formOf`, the one drawing of every form row: the similar words' form row of § 4
+(3) and a History entry for a form, § 6). Choosing it searches the form, as every suggestion
+searches its word, and that search shows the "is an inflected form of" rows (§ 6). The form rows
+at the bottom are their own section (`suggestSections`' `fstart` and `fend`), never inside the
+"Norwegian only" one, drawn as it is: no visible label and no rule (the plain list of site
+decisions 210), a `role="group"` named "Inflected forms" (`suggest.forms`) by a visually hidden
+label. A row at the top is in no section.
 
 ### (3) Similar headwords
 
@@ -751,8 +917,11 @@ the rows (§ 6). **A hit keeps the plain list of links**: under results, rows wo
 read (`count`, `translated`, `pos`; § 3), and the row's English comes from the word's own `snip/`
 file (`"_h"`), so a row loads no shard. A word that is only an inflected form (`count` 0, offered by
 a spelling rule landing on a form in the query's shard, which is loaded) reads "inflected form of"
-and its headwords (`formRow`; *kjøppte* → *kjøpte*, inflected form of *kjøpe*). The listener for a
-similar word chosen after a miss (decisions [62](../../docs/decisions.md#d62)) is on every row.
+and its headwords (`formRow`; *kjøppte* → *kjøpte*, inflected form of *kjøpe*), drawn as the
+suggestions' form rows are (§ 4 (2): the headwords semibold, in the accent where translated, joined
+by " · "; `shell.js` `formOf`); the form itself is in the text colour, as the suggestions' form
+rows (site decisions 210), whether or not its articles are translated. A similar word chosen
+is not reported anywhere (site decisions [104](../../docs/decisions.md#d104): no search is sent).
 
 `similar(q, n, wide)` widens by default (`Index.similar(q)`); `wide = false` is kept only to
 measure against. The candidates widen in two ways:
@@ -1006,9 +1175,21 @@ sets them under a small "Not yet translated" heading (`results.untranslated`, eq
 such heading: an untranslated row carries the *Norwegian only* tag instead. The headword groups'
 articles are shown **in full**, one after another, each on its own card (`<article
 class="ordpar-result" aria-labelledby="r<id>-hw">`), exactly as its page `/bm-en/<id>/` shows it.
-Then come the inflected-form groups ("*husene* is an inflected form of: hus, …", each row a link to
-`/bm-en/<id>/`, an untranslated one tagged *Norwegian only*, with its article's snippet beneath)
+Then come the inflected-form groups, each under its own heading, each row a link to
+`/bm-en/<id>/`, an untranslated one tagged *Norwegian only*, with its article's snippet beneath,
 and the similar words: plain links under a hit, rows after a miss (§ 4 (3)).
+
+**The inflected-form heading** (decisions [219](../../docs/decisions.md#d219); `lookup.js`
+`inflectedSection`, `wordpages.inflected_heading`) names the form in italics, without quotation
+marks: "*husene* is an inflected form of:" (`results.inflected`). It reads "*buffer* is also an
+inflected form of:" (`results.inflectedAlso`) when an article is listed above it on the page: a
+headword's article in the results' own section (a set phrase's or an untranslated one's included),
+or an earlier inflected-form section (§ 4 (1), two groups that differ in capitals). A results'
+heading with no article under it does not count. The word is an `<i class="ordpar-searched"
+lang="nb">`, in the heading's own weight and colour (`.ordpar-searched` sets only `font-style:
+italic`). The heading is the only sentence that sets the searched word so: the miss ("Could not
+find “*word*”."), the English search's miss and the screen reader's announcements keep their
+quotation marks.
 
 **Only an untranslated row is tagged** (decisions [137](../../docs/decisions.md#d137)). Every
 row that tags an article, a list-view row and an inflected-form row (`lookup.js` `listRows`,
@@ -1080,7 +1261,7 @@ translated or not, the list view's snippet line, the dropdown's set-phrase text 
 
 A **history entry** is `{q, n, t}`: the query as typed (trimmed), the number of DISTINCT articles
 whose own headword the search matched (the headword hits, an accent-folded group's included; not
-the inflected-form rows), and a timestamp. When `n` is 1 it also carries
+the inflected-form rows; 0 for a search that found only those), and a timestamp. When `n` is 1 it also carries
 `{word, hg, pos, translated, text}`, where `text` is the right-hand text by the dropdown's rule
 (§ 4 (2): the gloss unit; for a translated set phrase with no summary gloss, its set-phrase box, or
 '' for nothing; '' for an untranslated article). A missing or corrupt value reads as an empty list,
@@ -1092,8 +1273,12 @@ a malformed entry is dropped, and storage that is full or blocked fails silently
   for its word); a "Recent" entry chosen; the search page's first load from `#q=` (or an old
   `?q=`), which is how the article page's search box, a "Similar headwords" link from another page
   and a `/history/` row arrive; a "Similar headwords" link on the search page itself
-  (`wireFragmentLinks`). A miss is not recorded, **nor is a search that found only inflected
-  forms** (*gikk* → *gå*) until one of them is opened.
+  (`wireFragmentLinks`). A miss is not recorded. **A search that found only inflected forms**
+  (*gikk* → *gå*), such as a form row chosen from the suggestions (§ 4 (2)), is recorded as the
+  form typed, `{q, n: 0}`: no article's own headword matched. Its row, in History and Recent,
+  shows the form in the text colour and on the right what the suggestions' form row shows,
+  "inflected form of" and the headwords as the search finds them now (`shell.js` `fillFormSide`,
+  `formOf`).
 * **An inflected-form result opened is recorded as a search for its headword** (`lookup.js`
   `recordOpened`, wired to each "is an inflected form of" row's link by `recordOnOpen`, in both
   views): the headword (`lemmaOf`: *danne*, opened from *dann*) is looked up and recorded by
@@ -1277,6 +1462,20 @@ view reads `snip/` files only when there are inflected-form rows, only the keys 
 need, after the results have painted, and never a file that is not there. The rows hold their
 snippet line until it fills.
 
+**The inflected-form rows look clickable** (decisions [225](../../docs/decisions.md#d225),
+picked in the style lab, 2026-12-18). Under "… is an inflected form of:" only (`shell.css`, every
+rule under `.ordpar-inflected`; the results' own rows above are fold-out buttons and keep their
+look, as does a plain link row elsewhere): each row's headword is underlined always, as an
+article's cross-reference is (solid, 1.5 px thick, 3 px below the text), in the accent at 45%
+(`--ordpar-link-line`: the scheme's day accent, by night its night line or tint); the whole row is
+the link (the link's box stretched over the row by its `::after`, so the word class, the form, the
+tag and the snippet click through to the article; the row holds no other link); the row under the
+pointer, or holding the focus, takes the list rows' hover colour (`--ordpar-pill`), and a focus from
+the keyboard draws a 2 px ring in the accent on the row, not on the link. The built word and form
+pages (`wordpages.py` `form_rows`) and the rows `lookup.js` draws (the search page, the offline copy,
+the compact mode) share the markup, so the one sheet serves both. Tests:
+`test_ordpar_browser_inflinks225.py`.
+
 ### The 404 shell, indexing and the strings
 
 **`404.html` is the shell too.** A static host has no file at `/bm-en/<word>`, so the host's 404
@@ -1385,13 +1584,13 @@ table as it stands (the code is the authority if they differ):
 | `colour` | a colour scheme's id (`ordpar/sitegen/colours.py`) | the default scheme | Style | `data-accent="<id>"` on `<html>`; `colours.css()` styles each scheme, so an unknown value reads as the default |
 | `lang` | `en` | the browser's language if the site has it, else `en` | Style | the interface language |
 | `layout` | `ordpar` \| `ordbokene` | `ordpar` | Style | "Article layout": `ordbokene` ("Closer to ordbokene.no") puts an "Example" heading before each sense's own examples (the page script's `exheads`, and in a small article the mini script), the examples level with the sense's text, no quote bars; `ordpar-layout-ordbokene` (see [build-site.md](build-site.md)) |
-| `nbonly`, `nbequiv`, `nbrows`, `nbhover`, `nbicon` | `off`\|`on`; `hidden`\|`shown`; `nbdef`\|`none`; `none`\|`nbdef`; `on`\|`off` | `off`, `hidden`, `nbdef`, `none`, `on` | Article / `nbonly` (layer) | *Norwegian only* (decisions [152](../../docs/decisions.md#d152)): the articles in Norwegian only; the English equivalents hidden or shown; what the rows' right side and the hovers show with them hidden; the header icon (see [build-site.md](build-site.md), Norwegian only) |
+| `nbonly`, `nbequiv`, `nbrows`, `nbhover`, `nbicon` | `off`\|`on`; `hidden`\|`shown`; `nbdef`\|`none`; `none`\|`nbdef`; `off`\|`on` | `off`, `hidden`, `nbdef`, `none`, `off` | Article / `nbonly` (layer) | *Norwegian only* (decisions [152](../../docs/decisions.md#d152)): the articles in Norwegian only; the English equivalents hidden or shown; what the rows' right side and the hovers show with them hidden; the header icon, off by default and on a computer only ([217](../../docs/decisions.md#d217); see [build-site.md](build-site.md), Norwegian only) |
 | `defs` | `both` \| `en` \| `no` | `both` | Article / `language` | a translated article's definition pairs: the Norwegian and English (Norwegian first), the English alone, or the Norwegian with the English behind a "Show English" cue; `ordpar-defs-en` / `ordpar-defs-no` |
 | `examples` | `both` \| `no` | `both` | Article / `language` | the examples' English shown, or behind a reveal (decisions [111](../../docs/decisions.md#d111)) |
 | `exeye` | `off` \| `on` | `off` | Article / `language` | the eye beside the headword (decisions [131](../../docs/decisions.md#d131)) |
 | `exeyewhat` | `examples` \| `all` | `examples` | Article / `language` | what the eye hides: the examples' English, or every English line of its article but the etymology, each behind its own "Show English"; drawn only while `exeye` is on (decisions [186](../../docs/decisions.md#d186)) |
-| `levels` | `off` \| `on` | `off` | Article / `language` | the CEFR level box after the headword and on each embedded set phrase, `ordpar-levels-on` on `<html>` (decisions [187](../../docs/decisions.md#d187)); For learners turns it on |
-| `phraseorder` | `alpha` \| `level` | `alpha` | Article / `language` | the order of an article's embedded set phrases: alphabetical, as Bokmålsordboka has them, or by CEFR level, A1 first, each level alphabetical and a translated article's untranslated phrases still last; `ordpar-phraseorder-level` on `<html>`, which orders them only beside `ordpar-levels-on`, and drawn only while `levels` is on (decisions [188](../../docs/decisions.md#d188)); For learners chooses `level` |
+| `levels` | `on` \| `off` | `on` | Article / `language` | the CEFR level box after the headword and on each embedded set phrase, `ordpar-levels-on` on `<html>` (decisions [187](../../docs/decisions.md#d187)); on by default since decisions [226](../../docs/decisions.md#d226) (off until then, For learners turning it on); Plain turns it off |
+| `phraseorder` | `level` \| `alpha` | `level` | Article / `language` | "Order of set phrases and search results": the order of an article's embedded set phrases and of the articles a Norwegian search finds — by CEFR level, A1 first (the default since decisions [226](../../docs/decisions.md#d226)), or the same order as ordbokene.no (the phrases alphabetical, the results as § 4 (1)); by level, each level in that order, a translated article's untranslated phrases still last and the translated results still first; for the phrases `ordpar-phraseorder-level` on `<html>`, which orders them only beside `ordpar-levels-on` (decisions [188](../../docs/decisions.md#d188)), for the results `lookup.js` `levelOrder`, likewise only while `levels` is on (§ 4 (1), decisions [208](../../docs/decisions.md#d208)); drawn only while `levels` is on; For learners names `level`, Plain `alpha` |
 | `exlimit`, `exmore` | `all` \| `1`…`10`; `on` \| `off` | `all`, `on` | Article / `language` | how many examples show under each sense (a drop-down), and whether a "Show N more examples" line opens the rest (decisions [112](../../docs/decisions.md#d112)) |
 | `emph` | `no` \| `en` | `no` | Article / `language` | the emphasised line of a pair where both show ("Norwegian emphasized" / "English emphasized"): the main style and the links, the other line faded and plain; never under `defs = no`; `ordpar-emph-no` |
 | `subsenses` | `defs` \| `en` | `defs` | Article / `language` | "In English only": under `defs = both` a real subsense shows its English alone with the links; `ordpar-subsen-en` |
@@ -1404,12 +1603,13 @@ table as it stands (the code is the authority if they differ):
 | `peek` | `on` \| `nb` \| `off` | `on` | Article / `xref` | the hover peek: the translation, the first Norwegian definition (`ordpar-nbo-hovnb`, read from the target's `snip/` file), or none (`ordpar-peek-off`) |
 | `mini` | `article` \| `both` \| `en` | `article` | Article / `mini` | what a translated target's small article shows; `article` resolves to `en` when `defs` is `en`, else `both`; `ordpar-mini-en` when the RESOLVED value is `en` |
 | `minicontent` | `full` \| `slim` | `full` | Article / `mini` | how much a small article keeps of its target's senses (`mini.js` `cut`); `ordpar-minicontent-slim` |
-| `nestminis` | `second` \| `inplace` \| `stacked` \| `off` | `second` | Article / `mini` | a link inside a small article: its small article in a second box, in the same box, in a box of its own each time, or its whole article (`mini.js` reads it) |
+| `nestminis` | `inplace` \| `second` \| `stacked` \| `off` | `inplace` | Article / `mini` | a link inside a small article: its small article in the same box (the default since decisions [224](../../docs/decisions.md#d224); `second` until then), in a second box, in a box of its own each time, or its whole article (`mini.js` reads it) |
 | `minispacing` | `article` \| `compact` | `article` | Article / `mini` | the small article's spacing; `ordpar-minispacing-compact`. A stored value stays as stored |
 | `minitext` | `article` \| `smaller` | `article` | Article / `mini` | the small article's text sizes |
 | `miniscroll` | `on` \| `off` | `on` | Article / `mini` | a tall small article scrolls inside its box on a computer; `ordpar-miniscroll-off` |
 | `minihw` | `link` \| `article` | `link` | Article / `mini` | the small article's headword: the body's underlined link look, or the article headword's; `ordpar-minihw-article` |
-| `audiospeed` | `recorded` \| `90` | `recorded` | Article / `audio` | the speed of the sound icons' clips, the recordings' own or 90 % with the pitch kept (`audio.js`) |
+| `audio` | `on` \| `off` | `on` | Article / `audio` | the spoken words: `off` draws no sound icon anywhere and fetches nothing from the audio server (`audio.js` `off`); out of the presets but Plain, which turns it off (decisions [227](../../docs/decisions.md#d227)) |
+| `audiospeed` | `recorded` \| `90` | `recorded` | Article / `audio` | the speed of the sound icons' clips, "Normal" (the clips recorded at 90 % of the voice's usual pace) or "Slower" (those at 80 %), each clip played as recorded, so a text with one clip only has that pace under both (`audio.js`; site decisions 204, 213) |
 | `listview` | `forms` \| `multi` \| `on` \| `off` | `forms` | Search | the results: `forms`, the list when the search finds several articles as headwords or any article through an inflected form; `multi`, only for several headword hits; `on` always; `off` never (§ 6). `lookup.js` `useList(mode, n, f)` with `f` = `formHits(res)`, which `ahead.js` asks too; `listMode` falls back to `forms` |
 | `suggestrows` | `standard` \| `roomy` | `standard` | Search | the dropdown's row spacing, 35.2 px or 44 px; `ordpar-suggestrows-roomy` (§ 4 (2)) |
 | `minifetch` | `point` \| `click` \| `page` | `point` | Loading, offline and your data / `loading` | when a linked article or page is loaded ahead (`ahead.js`, see [build-site.md](build-site.md), loading ahead): `point` after the pointer rests `REST_MS` (150 ms) on the link, or at a touch; `click` on the click alone; `page` what the page shows (the small articles' targets, the list view's and the favourites page's articles), idle-queued, every other link as `point`; `page` acts as `click` under the browser's data saver. It covers every control that opens an article, a page or a search of the site (the front page, word and form pages, the about pages, English searches, the suggestion and Recent rows, a row selected by keyboard once the selection has rested `REST_MS`, Random word), never a link to another site, an action, a link with `target` or `download` or to a place on the same page, or the English / Norwegian switch; and the sound icon's clip (`audio.js` `preload`, through `ordparAhead.mode`; under `click` none before a press), and the `snip/` file of the hover's first Norwegian definition (`mini.js` `nbPeek`; under `click` none, only a file the page already has). Words: "When a linked article or page is loaded": "When the pointer rests on its link" / "When its link is clicked" / "With the page", with a hint and a note per choice behind the "?" (`settings.minifetch.hint`, `settings.minifetch.<value>.note`); `ordpar-minifetch-click` / `-page` |
@@ -1469,9 +1669,10 @@ opening. The notes are also kept as hidden copies (`.ordpar-choice-note`), each 
 
 **Colours.** The accent is the colour scheme's: `--ordpar-accent` is `var(--ordpar-maroon)` by day
 and `var(--ordpar-tint)` under `.nightMode`, both set by `colours.css()` in `article.css`, which
-every page links. The default scheme is Wine (`#6b0f2e` by day); the default's night colour is
-always the tint `#e3b7c9`, whichever scheme is the default. The other schemes: Burnt orange
-(`#b13a0b`, its own computed tint by night) and "ordbokene.no's maroon" (`#560027`, the only place
+every page links. The default scheme is "Ordpar's red" (id `wine`, `#6b0f2e` by day); the default's
+night colour is always the tint `#e3b7c9`, whichever scheme is the default. The other schemes:
+"norsk-ordbok.no's orange" (id `burnt-orange`, `#a92200`, its own computed tint `#e3c0b7` by night,
+with a note in Settings as ordbokene's has) and "ordbokene.no's maroon" (`#560027`, the only place
 that colour appears, with ordbokene's black-and-white night and `#880e4f` link underlines). Every
 other colour has a `.nightMode` partner from the project's night-mode palette. Apart from the
 article, the frame is **the site's own** (decisions [12](../../docs/decisions.md#d12)): it
@@ -1504,9 +1705,11 @@ makes an external request.
 
 ## 9. Word pages and form pages
 
-Decisions [117](../../docs/decisions.md#d117). The code: `build_index.py` `page_plan` (which
-searches get a page, and the canonicals), `write_index` (the browser's copy of the plan, § 3),
-`write_word_pages` (the pages, the article pages' canonical, the sitemap);
+Decisions [117](../../docs/decisions.md#d117), [190](../../docs/decisions.md#d190) and
+[214](../../docs/decisions.md#d214).
+The code: `build_index.py` `page_plan` (which searches get a page, and which articles each holds),
+`write_index` (the browser's copy of the plan, § 3), `write_word_pages` (the pages, every page's
+canonical, the sitemap);
 `ordpar/sitegen/wordpages.py` (the address, the labels, the page's markup, title and description);
 `lookup.js` `pagePath`, `pageFor`, `address`, `searchAddress`, `ordparSearch.wordPage`,
 `answerInPlace`.
@@ -1544,9 +1747,14 @@ the headline (`h1.ordpar-word-title`, in the word's own capitals: the stored spe
 holds the first article), the results' heading with the count, the headword rows as the list view
 draws them (headword with its numerals, word class, the *Norwegian only* tag on an untranslated
 article (`_tag`), the snippet; the panel
-holding the "Article page" link), and each "is an inflected form of" section with its rows and
-labels, the rows in the index's stored order (§ 3; `Index.lookup` keeps it, as `lookup.js` does
-when it redraws). The similar headwords are not built in; the script draws them. About 4 KB a page.
+holding the "Article page" link), and each "is an inflected form of" section with its heading
+(§ 6, "also" and the word in italics), its rows and labels, the rows in the index's stored order
+(§ 3; `Index.lookup` keeps it, as `lookup.js` does when it redraws). Pages are made per folded
+search, so *Essen* and *essen* share one page; its inflected-form sections follow the headline's
+spelling as if it were typed (`page_plan` looks the word up with `typed` set to the headline; a
+form page's headline is the first section's form in the index's order). In a browser a page
+opened without a search of its own does the same (`wordPage` passes the headline as `typed`); a
+search typed into the box follows the spelling typed. The similar headwords are not built in; the script draws them. About 4 KB a page.
 
 **In a browser** (`ordparSearch.wordPage`, started by `lookup.js` itself on any page whose `<main>`
 carries `data-ordpar-word`, and by the 404 shell for `/bm-en/<word>`): the search for the word is
@@ -1594,24 +1802,35 @@ every inflected form's fold) against the folders the build wrote;
 
 | The page | `<title>` | description | canonical | sitemap |
 |---|---|---|---|---|
-| one article (*hus*) | the article page's own ("hus (noun) — Norwegian–English dictionary"), read from its built page | the article page's own | itself; the ARTICLE page's canonical and `og:url` point to it (`patch_article`) | the word page; the article drops out |
-| one article reached by several searches (*bru* / *bro*) | as above | as above | for every such page and the article: the page of the article's first spelling (the one its title begins with), else of its first spelling that has a page | only that page |
-| several entries (*så*) | "så — Norwegian–English dictionary" (`strings["dictionary_name"]`) | "6 entries in the Norwegian–English dictionary: VI to sow · I the husk … · III so · IV so that · V then · II Norwegian only": each entry's numeral and what the suggestions show for it (the set-phrase box, else the snippet's first unit), "Norwegian only" for an untranslated one, in the suggestions' order (`result_order`) | itself; each article keeps its own | the word page and each translated article |
-| a form (*tær*) | "tær — Norwegian–English dictionary" | "“tær” is an inflected form of: tå, noun (plural indefinite): toe · tære, verb (imperative): Norwegian only." | itself | yes |
+| one article (*hus*) | the article page's own ("hus (noun): house — Norwegian–English dictionary", its first summary gloss after the class: `build-site.md` § The tab's title), read from its built page | the article page's own | the ARTICLE page `/bm-en/<id>/` (also its `og:url`); the article page is its own canonical | the article page, not the word page |
+| one article reached by several searches (*bru* / *bro*) | as above | as above | for every such page: the article page; the article page is its own | the article page, none of the word pages |
+| several entries (*så*) | "så — Norwegian–English dictionary" (`strings["dictionary_name"]`) | "6 entries in the Norwegian–English dictionary: VI to sow · I the husk … · III so · IV so that · V then · II Norwegian only": each entry's numeral and what the suggestions show for it (the set-phrase box, else the snippet's first unit), "Norwegian only" for an untranslated one, in the suggestions' order (`result_order`) | itself; each article page is its own | each translated article, not the word page |
+| a form (*tær*) | "tær — Norwegian–English dictionary" | "tær: an inflected form of tå, noun (plural indefinite): toe · tære, verb (imperative): Norwegian only." | itself | no: the page carries `noindex` |
 
-Every word and form page is indexed (no `noindex`: each has a translated first article or a
-translated word) and carries the link-preview tags (`head.social_tags`) with its own title and
-description. The article build writes each article page with its own canonical and its "N more
-entries for …" link to the word's SEARCH (`face.lemma_url`, `/bm-en/#q=<form>`); this build then
-sets the canonical and that link where the plan says (`wordpages.patch_article`), on every article
-page whose headword has a word page, in search or not. So **the order is fixed**: the article
-build, then this build, then the offline bundles. An article build run alone (`--ids`) leaves its
-pages self-canonical until this build runs again.
+So the article pages are the main version search engines are pointed to: every translated
+article page is its own canonical and is listed. A word page whose one article has no built page
+(not seen in a full build) keeps itself as canonical; the build counts such pages
+(`one_article_without_page`). Every word page stays indexable (no `noindex`: each has a
+translated first article). Every form page carries `noindex` (`wordpages.render`,
+`wordpages.is_form_page`: a page with no headword rows), which still lets a search engine follow
+its links: the form pages are the thinnest pages the site has, a few rows each, and are kept out of
+what a search engine judges the site by; `index.json` counts them (`form_pages_noindex`). Both kinds
+carry the link-preview tags (`head.social_tags`) with their own title and description; `og:url`
+follows the canonical. The
+article build writes each article page with its own canonical and its "N more entries for …" link
+to the word's SEARCH (`face.lemma_url`, `/bm-en/#q=<form>`); this build then sends that link to the
+word's page where there is one and sets the canonical back to the page itself
+(`wordpages.patch_article`), on every translated article page and every article page whose
+headword has a word page, in search or not. So **the order is fixed**: the article build, then
+this build, then the offline bundles.
 
-**The sitemap** (`write_word_pages`): home, About, Help, every word page that is its own canonical,
-every form page, and every translated article page that kept its canonical (the article build's
-list, `sitemap-articles.json` in the folder `.build` under `ordpar`): about 26,000 addresses, 1.6 MB. Past 50,000 the
-build stops: a sitemap index would then be needed.
+**The sitemap** (`write_word_pages`): the site pages (home, About, Help, Coming, More, the three
+change lists, Thanks where built: `wordpages.indexed_other`) and every translated article page
+(the article build's list, `sitemap-articles.json` in the folder `.build` under `ordpar`); no
+word page, whether it has one article or several, and no form page (`sitemap_form_pages` is 0 in
+`index.json`). `sitemap.xml` is a sitemap index over `sitemap-pages.xml` (the site pages) and one
+`sitemap-articles-<n>.xml` per band of 50,000 article ids; one file past 50,000 addresses or
+50,000,000 bytes stops the build (`build-site.md` § The sitemap).
 
 **Stale pages**: a word page an earlier build wrote that the plan no longer names (its first
 article no longer translated, say) is removed: a folder under `bm-en/` that is not an id and whose

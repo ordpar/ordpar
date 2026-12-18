@@ -7,11 +7,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "lite, enkelt hus",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -30,6 +32,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -47,18 +50,6 @@
        },
        {
         "elements": [
-         {
-          "article_id": 24708,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 29128,
-            "lemma": "husmannsstue",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         },
          {
           "article_id": 1087,
           "lemmas": [
@@ -86,11 +77,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "hytte brukt til overnatting eller servering",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -147,6 +140,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "oppholdsrom i bolighus",
         "items": [],
         "type_": "explanation"
@@ -228,6 +222,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "(større) rom eller lokale",
         "items": [],
         "type_": "explanation"
@@ -247,6 +242,18 @@
           "type_": "article_ref"
          },
          {
+          "article_id": 53381,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 61521,
+            "lemma": "skolestue",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
           "article_id": 58958,
           "lemmas": [
            {
@@ -259,18 +266,6 @@
             "hgno": 0,
             "id": 59820,
             "lemma": "sjukestue",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         },
-         {
-          "article_id": 53381,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 61521,
-            "lemma": "skolestue",
             "type_": "lemma"
            }
           ],
@@ -337,14 +332,12 @@
  },
  "lemmas": [
   {
-   "added_norm": true,
    "final_lexeme": "stue",
    "hgno": 1,
    "id": 66271,
    "inflection_class": "m1, f1",
    "is_standard": true,
    "lemma": "stue",
-   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -429,9 +422,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 1
+   "split_inf": false
   }
  ],
- "submitted": "2022-02-14 13:10:35"
+ "submitted": "2026-11-13 12:12:35"
 }

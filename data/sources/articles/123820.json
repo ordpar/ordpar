@@ -1,0 +1,184 @@
+{
+ "article_id": 123820,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som en kan se over $",
+      "items": [
+       {
+        "article_id": 63047,
+        "definition_id": 7,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 72134,
+          "lemma": "tv",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 708,
+          "lemma": "TV",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 100514,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 156621,
+          "lemma": "internett",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 156832,
+          "lemma": "Internett",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "filmen ligger ute på nett-tv",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "tv",
+   "hgno": 0,
+   "id": 2008119,
+   "inflection_class": "m.",
+   "initial_lexeme": "nett",
+   "junction": "-",
+   "lemma": "nett-tv",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nett-tv"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nett-tv-en"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nett-tv-er"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nett-tv-ene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 565,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "TV",
+   "hgno": 0,
+   "id": 2008118,
+   "inflection_class": "m.",
+   "initial_lexeme": "nett",
+   "junction": "-",
+   "lemma": "nett-TV",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nett-TV"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nett-TV-en"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nett-TV-er"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nett-TV-ene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 565,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-25 15:37:56",
+ "suggest": [
+  "nett-tv",
+  "nett-TV"
+ ]
+}

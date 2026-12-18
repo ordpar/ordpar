@@ -1,0 +1,129 @@
+{
+ "article_id": 47856,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "innretning som regulerer noe, $ en maskins hastighet, temperatur $",
+      "items": [
+       {
+        "id": "f_eks",
+        "type_": "entity"
+       },
+       {
+        "id": "o_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "elements": [
+       {
+        "article_id": 66740,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76723,
+          "lemma": "varmeregulator",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "intro": {
+       "content": "som etterledd i ord som",
+       "items": []
+      },
+      "type_": "compound_list"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "regulaˊtor, $ regulaˊtorer",
+    "items": [
+     {
+      "content": "i $",
+      "items": [
+       {
+        "id": "fl",
+        "type_": "grammar"
+       }
+      ],
+      "type_": "pronunciation_guide"
+     }
+    ],
+    "type_": "pronunciation"
+   },
+   {
+    "content": "regulatoˊrer",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "regulator",
+   "hgno": 0,
+   "id": 54973,
+   "inflection_class": "m1",
+   "lemma": "regulator",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "regulator"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "regulatoren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "regulatorer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "regulatorene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-02-15 13:31:06",
+ "suggest": [
+  "regulator"
+ ]
+}

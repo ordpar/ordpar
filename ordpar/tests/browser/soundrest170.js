@@ -13,7 +13,9 @@
 // the page made, and the live Worker's daily allowance is not touched (a press "plays" the
 // stand-in, which fails to decode; only the request is counted). The sound lists on our own host
 // are intercepted too (`/audio/*`), counted and let through; each count is checked against the
-// page's own resource timing, which a list served from the browser's cache still enters.
+// page's own resource timing, which a list served from the browser's cache still enters. On the site
+// itself the names in order come from the files Worker (site decisions 156), whose `/audio/*` is
+// intercepted and counted the same way; their names carry a content hash (`<k>.<hash>.json`).
 //
 // Result: { base, cases: { click|point|page: {...}, mini: {...} } }, per value:
 //   mode         `ordparAhead.mode()` as the page reads the setting
@@ -30,8 +32,11 @@
 import { open, base, run, done, sleep } from './cdp.js';
 
 const WORKER = 'https://ordpar-audio.ordpar.workers.dev/';
+// site decisions 156: the files Worker, where the site itself fetches the names in order from
+const FILES = 'https://ordpar-files.ordpar.workers.dev';
 const SEL = '.ordpar-article .ordbok-ex-list button.ordpar-play';
-const LIST = /\/audio\/\d+\.json(\?|$)/;
+// the names by text, or in order (`/audio/o/<k>.<hash>.json`, site decisions 156)
+const LIST = /\/audio\/(?:o\/)?\d+(?:\.[0-9a-f]{10})?\.json(\?|$)/;
 
 async function until(p, expr, ms = 15000) {
   for (let t = 0; t < ms; t += 100) {
@@ -75,7 +80,8 @@ run(async () => {
     if (LIST.test(url)) lists.push(url);
     p.send('Fetch.continueRequest', { requestId: m.params.requestId }).catch(() => {});
   });
-  await p.send('Fetch.enable', { patterns: [{ urlPattern: WORKER + '*' }, { urlPattern: base + '/audio/*' }] });
+  await p.send('Fetch.enable', { patterns: [{ urlPattern: WORKER + '*' }, { urlPattern: base + '/audio/*' },
+    { urlPattern: FILES + '/audio/*' }] });
   const count = async () => Math.max(lists.length, (await p.eval(TIMED)) || 0);
 
   const cases = {};

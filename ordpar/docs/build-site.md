@@ -28,6 +28,7 @@ Decisions are cited by number, linked to the decision log.
 - [Corrections to the Norwegian](#corrections-to-the-norwegian)
 - [The audio](#the-audio)
 - [The prose pages](#the-prose-pages)
+- [The front page's announcement](#the-front-pages-announcement)
 - [Report a mistake, the survey and the receiver's events](#report-a-mistake-the-survey-and-the-receivers-events)
 - [The frame and the colours](#the-frame-and-the-colours)
 - [Keeping the pages small](#keeping-the-pages-small)
@@ -204,6 +205,9 @@ out/site/ordpar.js          their one deferred script: the interface strings, th
 out/site/shell-pages.css    the shell pages' sheet (article.css, inflection.css, shell.css)
 out/site/shell-pages.js     the shell pages' script (page.SHELL_JS_PARTS), linked by build_index.copy_shell
 out/site/strings/en.json    sitegen/strings.py, merged into the shell's strings
+out/site/c/…                every script and sheet above in the short class names (§ Keeping the
+                            pages small, item 13): what the pages link
+out/site/classmap.json      the class map, long -> short, for the scripts (sitegen/classes.py)
 out/index.html              a minimal front page, written only when none is there and marked
                             (page.PROTOTYPE_FRONT) so that the index build replaces it with the search shell
 out/about/, help/, coming/, more/, changes/, dictionary-changes/, deck-changes/
@@ -214,8 +218,11 @@ out/sw.js, out/manifest.webmanifest, out/robots.txt
                             ordpar/root/ copied to the site's root: the service worker (scope /) and
                             the app manifest, its theme and background colours rewritten to the
                             default colour scheme's day accent (write_manifest_colours)
-out/sitemap.xml             home, About, Help and the other indexed prose pages, and every translated
-                            article (write_sitemap); the index build rewrites it with the word pages
+out/sitemap.xml             the sitemap index (write_sitemap; § The sitemap), over:
+out/sitemap-pages.xml       home, About, Help and the other indexed prose pages; the index build
+                            rewrites it, adding the form pages
+out/sitemap-articles-<n>.xml
+                            the translated articles, one file per band of 50,000 ids
 out/audio/<k>.json          the clip names, one file per 500 ids (§ The audio)
 out/build.json              the stamp and the counts (below); never published
 ```
@@ -235,10 +242,11 @@ never deletes, and the deploy publishes every entry of the output but its exclus
 icons are `ordpar/site/icons/icon-192.png` and `icon-512.png`, drawn once by
 `ordpar/build_icons.py` and committed.
 
-**Every script and stylesheet is linked with a content hash**, `/site/<file>?v=<hash>`
-(`page.asset`; `build_index.py` does the same for its pages), so a browser holding an old copy
-fetches the new one as soon as a page changes. The hash is of the file as served
-(`page.shipped`: without comments, the combined files joined). So **an edit to any script or
+**Every script and stylesheet is linked with a content hash**, `/site/c/<file>?v=<hash>`
+(`page.asset`, then `classes.page` at write time; `build_index.py` does the same for its pages), so a
+browser holding an old copy fetches the new one as soon as a page changes. The hash is of the file as
+served (`page.shipped`: without comments, the combined files joined; then its class names made short,
+`classes.ShortAssets`). So **an edit to any script or
 sheet changes every page**; the offline bundles store pages with these hashes blanked and the
 service worker puts them back ([`offline-app.md`](offline-app.md) § 2). Every `.js` and `.css`
 in the output's `site` folder, and `sw.js`, is written without its comments (`write_assets`;
@@ -247,12 +255,15 @@ their comments too (`slim.strip_html`); the sources keep theirs. `inflection.js`
 the site's table of paradigm shapes in it (§ Keeping the pages small).
 
 **The snippets file**: `{"<id>": [text, lang]}`, one entry per page built, uncut
-(`article.snippet`): the summary gloss on a translated page (its items joined by " · "), else its
+(`article.snippet`): the summary gloss on a translated page (its items joined by " · "; "only in set
+phrases" for a headword found only in set phrases, [193](../../docs/decisions.md#d193)), else its
 first English sense; on a Norwegian-only page its first Norwegian sense, with its
 cross-references' homograph and sense numbers dropped (`article.drop_ref_numbers`: *huske (III)*
 becomes *huske*; [144](../../docs/decisions.md#d144)). A third element, `[text, lang,
 drop]`, is written where the suggestion list's text is not the snippet's first unit (a translated
-set phrase with no gloss: `article.dropdown_text`). `build_index.py` reads it from the same default
+set phrase with no gloss: `article.dropdown_text`). A fourth element is 1 where the snippet is the
+summary gloss, a fifth a translated page's first Norwegian definition, and a sixth the summary
+gloss's marks ([196](../../docs/decisions.md#d196), `article.snippet_marks`). `build_index.py` reads it from the same default
 path (`SNIPPETS_PATH` in both), cuts each to one line and ships it in the index's `snip/` files
 ([`lookup-index.md`](lookup-index.md) § 3); every row with a one-line definition — the list view,
 the suggestions, History, the similar rows after a miss, a word page's rows — shows this line.
@@ -298,25 +309,46 @@ they apply `data-other-entries` (only above 0), `data-hg`, `data-hgs`, `data-pos
 - `<meta name="robots" content="noindex">` on a Norwegian-only page only, the manifest link,
   `<meta name="theme-color">` in the default scheme's day accent
   ([61](../../docs/decisions.md#d61); [`offline-app.md`](offline-app.md) § 7);
-- **the head script**, `<script src="/site/theme.js?v=…">` (`head.THEME_JS`), parser-blocking —
-  never `defer` or `async` — and before the stylesheet, so the theme, colour scheme and setting
-  classes are on `<html>` before the first paint;
-- **one stylesheet**, `/site/ordpar.css`.
+- **the head script**, `<script src="/site/c/theme.js?v=…">` (`head.THEME_JS`, its classes short,
+  § Keeping the pages small, item 13), parser-blocking — never `defer` or `async` — and before the
+  stylesheet, so the theme, colour scheme and setting classes are on `<html>` before the first paint;
+- **one stylesheet**, `/site/c/ordpar.css`.
 
 **The header** (`ordpar/sitegen/chrome.py` `header`, the same on every page;
 [63](../../docs/decisions.md#d63)): the skip link ("Skip to the article"), Ordpar and its
-tagline, the search box (a GET form to `/bm-en/` that searches on Enter; `shell.js` makes it a
+tagline (on a phone the tagline is hidden by the sheet, below), the search box (a GET form to `/bm-en/` that searches on Enter; `shell.js` makes it a
 combobox with suggestions while typing and "Recent" when empty), and Search (a magnifier drawn by
 `shell.css` at the box's right end; its word "Search" is the accessible name). What needs script
 is made by `shell.js` (`addChrome`), not written into the page: Random word, Favourites, Settings,
 the "Search English words" switch and the *Norwegian only* icon (§ Settings).
+
+**One font for every button** ([222](../../docs/decisions.md#d222)): Random word, Favourites and
+Settings, and every other control drawn as a button with words on it (the settings page's buttons,
+the card foot's Copy link, Share and Suggest a correction, the report form's Send and Cancel, the
+favourites, history, offline and install lines' buttons) are set in Arial
+(`Arial, Helvetica, sans-serif`), by one rule in `shell.css`; each keeps its own size and weight (the
+header's three 0.95rem, 400; on a phone Favourites and Settings have 0.7rem sides). The family is named rather than left to the browser's button font,
+which differs by system, so the header's links and its button match everywhere; on Android, which
+has no Arial, all of them fall to the system's sans-serif together. Icon buttons, the word page's
+rows and the article's Inflection button keep the page's font.
+
+**The tagline off on a phone** ([222](../../docs/decisions.md#d222), 2026-12-18). At the
+sheet's phone breakpoint (`max-width: 32rem`) the tagline under the name, "Norwegian–English
+dictionary" (`.ordpar-brand-tagline`, `site.tagline`), is hidden by `shell.css`; it stays in the
+page on every page, and shows on wider screens. With it gone the name's row has room for Favourites
+and Settings at their 0.7rem sides down to a 320 px screen. The name alone (32 px) is lower than the
+two links (40.8 px: 0.95rem at line-height 1.5, 0.5rem padding above and below, a 1 px border), which
+come with the chrome; so where the script runs (`ordpar-js`) the name's box holds their height from
+the first paint, its words centred, and nothing moves when they come. The compact mode for a pop-up
+hides the whole header, and the offline copy's pages share the sheet. Tests:
+`test_ordpar_browser_buttonfont222.py` (320, 360, 375 and 390 px, and a computer).
 
 **Random word** opens a random headword's search, `/bm-en/#q=<headword>`, showing every homograph
 as a typed search would ([115](../../docs/decisions.md#d115)); on a page that answers searches
 in place it is answered there. Its pool, the index's `random.json`, is the headwords whose search shows
 first an article that is translated, not a set phrase, and has a summary gloss
 (`build_index.random_headwords`; [`lookup-index.md`](lookup-index.md) § 3). **A draw is not a
-search**: it is not recorded in History or sent as a search event. Its history entry carries
+search**: it is not recorded in History. Its history entry carries
 `{q, random: true}`; from another page the address is `/bm-en/#q=<word>&random`, the mark taken
 into the history state and off the address at once (`ordparSearch.takeDrawn`), so a reload, Back or
 Forward keeps it a draw. With "Search English words" on it draws an English word (§ The search
@@ -441,7 +473,8 @@ class where ordbokene.no prints `tags.false`. In the mirror the build reads (the
 125458.
 
 **The CEFR level box** ([187](../../docs/decisions.md#d187)). With the setting `levels` on
-(Article › Language, off by default; the preset *For learners* turns it on), a small box at the end
+(Article › Language, on by default since [226](../../docs/decisions.md#d226); the preset *Plain*
+turns it off), a small box at the end
 of the first headword line, after the last spelling's sound icon, shows the article's level in the
 Common European Framework of Reference (CEFR): A1, A2, B1, B2, or C, which holds C1 and C2 together.
 Each set phrase embedded in the article has the same box, with its own level, at the end of its
@@ -463,11 +496,11 @@ copies). Tests: `test_ordpar_levels187.py`, `test_ordpar_browser_levels187.py`.
 
 **The set phrases by level** ([188](../../docs/decisions.md#d188)). The setting `phraseorder`
 (Article › Language, right below `levels`, shown only while it is on) orders an article's embedded
-set phrases alphabetically, as the page has them and as Bokmålsordboka does (`alpha`, the default),
-or by level (`level`): A1, A2, B1, B2, C, then any phrase with no level, each level in the
-alphabetical order. In a translated article the order applies within each group: the translated
-phrases first, then the untranslated ones under their own heading. The preset *For learners*
-chooses `level`. The level order applies only while the boxes are on, so it never shows without
+set phrases by level (`level`, the default since [226](../../docs/decisions.md#d226), listed
+first): A1, A2, B1, B2, C, then any phrase with no level, each level in the alphabetical order; or
+alphabetically, as the page has them and as Bokmålsordboka does (`alpha`). In a translated article
+the order applies within each group: the translated phrases first, then the untranslated ones under
+their own heading. The preset *Plain* chooses `alpha`; *For learners* names `level`. The level order applies only while the boxes are on, so it never shows without
 them. The pages are built in the alphabetical order; the sheet draws the other. Each levelled block carries
 its level (`<div class="ordbok-expr" data-level="B1">`, `article.py` `_expr_html`) and the section,
 where any block does, the class `ordpar-exprs`; while `<html>` carries both `ordpar-levels-on` and
@@ -491,9 +524,68 @@ blocks and its untranslated group's, so a small article, whose box copies the bl
 keeps the alphabetical order and the block layout's spacing even when it opens inside a block. A caller that passes no levels gets the markup
 as before. Tests: `test_ordpar_phraseorder188.py`, `test_ordpar_browser_phraseorder188.py`.
 
+**The search's results by level** ([208](../../docs/decisions.md#d208)). The same setting, in
+the settings page's words *Order of set phrases and search results*, with the choices *By CEFR
+level, A1 first* (`level`, the default since [226](../../docs/decisions.md#d226)) and *Same
+order as ordbokene.no* (`alpha`), also orders the articles a
+Norwegian search finds: at `level`, and only while the boxes are on, the results (both views) and
+each "is an inflected form of" group's rows are drawn by level, A1 first, a tie in the order they
+have without it, the translated results still first (`lookup.js` `levelOrder`, `drawnOrder`; the levels
+come in the shards' `l`, [lookup-index.md](lookup-index.md) § 3 and § 4 (1)). The similar
+headwords keep their order. No class and no sheet rule: the search page's script draws the rows,
+and redraws a search on screen when either setting changes. Tests:
+`test_ordpar_nborder208.py`, `test_ordpar_browser_nborder208.py`.
+
 **The summary gloss** sits under the headword groups in its authored order
 ([42](../../docs/decisions.md#d42)), semibold at 1.1 times the body size in the text colour;
 its sense marks stay regular.
+
+**The gloss's markup** ([196](../../docs/decisions.md#d196)) is the same wherever the gloss
+shows — the article head, the rows and suggestions (and History, Favourites, the similar rows, a word
+page's rows), a hover peek and the small article's header: a qualifier's words in `ordpar-gq` and each
+of its brackets in `ordpar-gb`, in normal weight, the gloss's colour and size (an entry's qualifier
+and a synonym's own alike, a variety label included: "little auk (British), dovekie (US)"); an
+explanation entry whole in `ordpar-gexpl`, normal weight and upright; a mention (`{meg}`) in italics,
+its braces dropped. The equivalents keep the weight of their line. The pieces come from
+`gloss.render_entry_parts` (the deck's join, cut by kind), so the markup adds tags and never a word:
+the head draws each piece through the mention expansion it always used (`glossmarks.head_entries`),
+a peek through `glossmarks.peek_html`. The rows have no HTML from the index: the snippet stays plain
+text and its `snip/` file carries the gloss's MARKS beside it (`"_q"`, `{"<id>": "p20-53 x0-46
+m43-46"}`: `p` a bracketed qualifier, "(" to ")"; `x` an explanation entry; `m` a mention's word —
+character ranges in the plain snippet, clipped to what the cut keeps, `glossmarks.clip`), which
+`lookup.js` `appendGlossText` draws as elements and text nodes (`writeGloss`, `glossMarks`). What is
+plain text stays plain: the meta description, `og:description`, the snippets' text, the English
+index and every stored History or Favourites entry. The rules are in `shell.css`.
+
+**A headword found only in set phrases** ([193](../../docs/decisions.md#d193)): a translated
+row with no senses of its own and at least one set phrase carries no summary gloss in the library;
+wherever the site would show its gloss it shows the library's label "only in set phrases"
+(`markup.only_in_set_phrases`, `markup.SET_PHRASE_LABEL`; on the site `article.gloss_items`), in
+the gloss's place and style, whatever gloss the row still stores: the meta description ("avhenge: only in set phrases"), the snippet (and with it the list
+view, the suggestions, History, and a word or form page's rows and description: "avhang: an
+inflected form of avhenge, verb (past): only in set phrases."), and the peek of a bare link to it
+from a Norwegian-only unit. A translated page's Norwegian-line peeks have it from the library
+(`markup.headline_gloss`). The English search index does not take it: it is no English equivalent
+of the headword. Nor does the article's
+own head: there such a headword has no gloss line at all, since the article itself shows its set
+phrases.
+
+**A fixed expression's summary gloss** ([200](../../docs/decisions.md#d200)) shows nowhere on
+the site. A library row whose `pos_en` is "fixed expression" may store a gloss, but it is the
+deck's (a card's prompt and answer key); the site reads such a row as having none, so it gets
+what a fixed expression with no gloss gets everywhere: no gloss line under the headword, a meta
+description without glosses, its first sense's English as its snippet in regular weight, its first
+set-phrase box as its suggestion text (`data-drop`, the `snip/` files' `"_d"`), no entry in the
+English search's index, and no gloss in the peek of a link to it or in the small article's header.
+Every site reader of `summary.gloss` asks one gate for the row's block, `sitegloss.block`
+(`ordpar/sitegen/sitegloss.py`): the article head (`glossmarks.head_entries`), a peek
+(`glossmarks.peek_html`, `face.SiteFace.target_english`), `article.gloss_items`,
+`meta_description`, `snippet_marks`, `snippet_is_gloss`, `dropdown_text`, and the English index
+(`build_index.library_pass`). The deck reads the same gloss through `scripts/gloss.py` and keeps
+it. The public export (`export_public.py`) carries the gloss as the library stores it. The site's
+numbers do not depend on it: the About page splits the translated articles into headword and
+expression articles (`site_stats.py`), and an expression article counts as translated whether or
+not its row holds a gloss.
 
 **The paradigm island and the Inflection toggle** ([43](../../docs/decisions.md#d43)): the
 paradigms as a compact JSON island ([`inflection-table.md`](inflection-table.md) § 1) and a mount
@@ -502,6 +594,32 @@ table rendered. Where no paradigm has a form to show, neither island nor toggle 
 the degrees-of-comparison table with no form in any cell (a paradigm without comparison beside one
 with it, *avsindig* 3768) is not drawn, as on ordbokene.no ([162](../../docs/decisions.md#d162);
 `inflection.js` `buildTable`).
+
+### Senses and subsenses: what is numbered
+
+([220](../../docs/decisions.md#d220)) The senses of an article with several are numbered
+(`ol.ordbok-senses`), and their subsenses are bullets (`div.ordbok-sub`). A single sense is drawn
+flush, with no number, and its subsenses are numbered only where ordbokene.no numbers them, which
+its data says: in the definition tree the page's Norwegian was derived from (`body.definitions`),
+only the **direct children of the root definition** can carry a number, a child marked
+`sub_definition: true` being a bullet and one marked false or not marked numbered; anything nested
+deeper is a bullet, whatever its mark; and a level with a single item has no number. So the
+subsenses under a set phrase's "Se: …" line are numbered (*aksle seg* 100615), and those under a
+word's one definition, marked true, are bullets (*spotte* 56300). The same holds for an embedded
+set phrase with one sense, read from its own tree.
+
+The library row keeps a sense's subsenses as one flat list, a deeper one flattened up into it, so
+the build reads the tree again for a row with one sense and two or more subsenses
+(`library.Store.sub_marks`): the committed capture for a library row, else the mirror's row, else
+the copy a parent embeds. `ordpar/sitegen/subsenses.py` matches the row to the tree position by position
+and gives each subsense its mark, numbered or not, and the subsense it was flattened up from, under
+which `article._subs_html` draws it as a bullet (*hva* 24759: three numbered subsenses, one bullet
+under the third). A row its tree does not match keeps the deck's numbering (every subsense of a
+single sense numbered when there are two or more) and is listed in `build.json`
+(`subsense_marks_unmatched`). Every subsense keeps its `id="defN"` anchor, numbered or not. The
+Anki deck's cards pass no marks and number as before. The small article cut from a page
+(`mini.js`) keeps the page's markers, and shares out its examples to a nested bullet as to any
+other subsense.
 
 ### Definition lines and their settings
 
@@ -585,8 +703,10 @@ partner words the links; `no`: the Norwegian alone; `both`: both lines, followin
 `defs` = `both` and `en`, the English behind the cue under `defs` = `no`, both in a small article
 under `mini` = `en`. The sheet alone decides it: the etymology is the one inline section holding a
 line pair (`.ordbok-inline>.ordpar-pair`), and in a small article, which shows an etymology only for
-a page with no senses, the pair the small-article script copies to the body's top level
-(`.ordpar-mbody>.mini-pair`).
+a page with no senses, that section copied whole, its "Etymology" heading with it, as on the article
+(`.ordpar-mbody>.ordbok-inline>.mini-pair`; [211](../../docs/decisions.md#d211)). The
+small-article script parses the fetched page as a standards-mode document (the doctype first): in
+quirks mode a class selector ignores case, and the short class names differ by case alone.
 
 **Rules that must not reach into a small article.** A small article opened from a line sits inside
 that line's span. So every rule that reaches a link or a peek inside an article's line pair — the
@@ -785,12 +905,24 @@ JavaScript a click opens the target's page.
 - **A Norwegian-only unit's link takes its target's English** ([119](../../docs/decisions.md#d119)):
   on a Norwegian-only page and in a translated page's untranslated set phrases
   (`article.norwegian_only`), an untitled link to a translated target gets, from the target's library
-  row (`face.SiteFace.target_english`): for a bare link, the target's summary glosses joined " · ";
+  row (`face.SiteFace.target_english`): for a bare link, the target's summary glosses joined " · "
+  ("only in set phrases" for a target found only in set phrases, [193](../../docs/decisions.md#d193));
   for a `#def<N>` link, that sense's whole English definition line, broken at its `;<br>`, in `<span
   class="ordbok-xpeek ordpar-nbdef">` (regular weight, wrapping at 22rem) and left out of the small
   article's header. Nothing where the target is untranslated, has no summary (bare) or the sense has no
   English. `build.json` counts them (`cross_references.nb_target_english`). **So a Norwegian-only page
   depends on its targets' English and changes when one of them is translated.**
+- **A mention in a peek loses its braces** ([193](../../docs/decisions.md#d193)): a summary
+  gloss may mention a Norwegian word, stored as `{helt}`; a peek never shows the braces
+  (`face._link` and `face.SiteFace.xref_hover` drop them from every peek they draw, as `face.plain_en`
+  does for a sense's peek).
+- **A peek that is a summary gloss carries its markup** ([196](../../docs/decisions.md#d196)):
+  where a peek reads exactly as its target's headline summary gloss (a bare link's, from
+  `markup.headline_gloss`, or a Norwegian-only unit's, `target_english`), it is drawn as the article
+  head draws the gloss — qualifiers in normal weight, an explanation entry plain, a mention in
+  italics (`face.marked_peek`, `SiteFace.gloss_peek`); the separators stay plain " · ". Any other
+  peek is left as it was. The small article's header copies the marked peek (`mini.js` `header`,
+  `markedCopy`), its separators faded as before.
 - **Placing the peek** (`PAGE_JS` `place`, on `mouseover`; [69](../../docs/decisions.md#d69)):
   a peek that would pass the window's right edge is moved left, its width capped likewise, and its
   arrow moved back by as much (`--ordpar-peek-dx`) so it still points at the word. On a touch
@@ -892,8 +1024,9 @@ the search page's lifted articles and in an opened list row, one listener on the
   again on scroll while the word is hovered. Whether it shows is still the sheet's decision.
 
 **A small article inside a small article** ([139](../../docs/decisions.md#d139),
-[147](../../docs/decisions.md#d147)). `mini.js` reads the setting `nestminis` itself: `second`
-(default) | `inplace` | `stacked` | `off`. There is no depth limit. A link inside a box either opens
+[147](../../docs/decisions.md#d147), [224](../../docs/decisions.md#d224)). `mini.js`
+reads the setting `nestminis` itself: `inplace` (the default since 224, for smaller screens, where
+nested boxes do not work well; `second` from 147 until then) | `second` | `stacked` | `off`. There is no depth limit. A link inside a box either opens
 **a box** or is **a step** in the box it is in; the choice says from which box on it is a step
 (`inPlaceAt`): *In place* (`inplace`), one box, every link in it a step; *A second box* (`second`), a
 link in the first box opens a second, and a link in the second is a step there; *A box of its own*
@@ -966,8 +1099,8 @@ accessible name leads with its subsection heading (`aria-labelledby` = the `h3` 
 | Article › Language | `examples` | `both` \| `no` | the examples' English behind a cue |
 | Article › Language | `exeye` | `off` \| `on` | the eye |
 | Article › Language | `exeyewhat` | `examples` \| `all` | what the eye hides; drawn only while `exeye` is on |
-| Article › Language | `levels` | `off` \| `on` | the CEFR level box after the headword and on each set phrase (`ordpar-levels-on`; § The headword line) |
-| Article › Language | `phraseorder` | `alpha` \| `level` | the set phrases alphabetically or by CEFR level (`ordpar-phraseorder-level`, applied only beside `ordpar-levels-on`); drawn only while `levels` is on (§ The headword line) |
+| Article › Language | `levels` | `on` \| `off` | the CEFR level box after the headword and on each set phrase (`ordpar-levels-on`; § The headword line); on by default since [226](../../docs/decisions.md#d226) |
+| Article › Language | `phraseorder` | `level` \| `alpha` | "Order of set phrases and search results": the set phrases and a Norwegian search's results by CEFR level (the default since 226), or in ordbokene.no's order (the phrases by `ordpar-phraseorder-level`, the results by `lookup.js` `levelOrder`; either only beside `levels` on); drawn only while `levels` is on (§ The headword line) |
 | Article › Language | `exlimit`, `exmore` | `all` \| `1`…`10`; `on` \| `off` | the examples limit |
 | Article › Language | `emph` | `no` \| `en` | the emphasized line |
 | Article › Language | `subsenses` | `defs` \| `en` | subsenses in English only |
@@ -980,7 +1113,8 @@ accessible name leads with its subsection heading (`aria-labelledby` = the `h3` 
 | Article › Cross-references | `peek` | `on` \| `nb` \| `off` | `on` the translation; `nb` the first Norwegian definition (`ordpar-nbo-hovnb`); `off` (`ordpar-peek-off`) hides every peek |
 | Article › Small articles | `mini` | `article` \| `both` \| `en` | `article`: `en` when `defs` is `en`, else `both`; the head script puts `ordpar-mini-en` when the resolved value is `en` |
 | Article › Small articles | `minicontent`, `nestminis`, `minispacing`, `minitext`, `miniscroll`, `minihw` | as above | § Cross-references and the small article |
-| Article › Audio | `audiospeed` | `recorded` \| `90` | § The audio |
+| Article › Audio | `audio` | `on` \| `off` | `off`: no sound icon anywhere, no request to the audio server; out of the presets but *Plain*, which turns it off (§ The audio) |
+| Article › Audio | `audiospeed` | `recorded` \| `90` | "Normal" (default) and "Slower" (§ The audio); *For learners* sets `90` |
 | Search | `listview`, `suggestrows` | see [`lookup-index.md`](lookup-index.md) | |
 | Loading, offline and your data › Loading | `minifetch` | `point` \| `click` \| `page` | § Loading ahead |
 | Loading, offline and your data | `stats` | `on` \| `off` | drawn only while the counting is live (§ Report a mistake) |
@@ -988,23 +1122,65 @@ accessible name leads with its subsection heading (`aria-labelledby` = the `h3` 
 The classes follow one pattern, `ordpar-<key>-<value>` for a non-default value (`ordpar-defs-en`,
 `ordpar-formulas-both`), with the exceptions the sections above name.
 
-**Presets** ([136](../../docs/decisions.md#d136), [174](../../docs/decisions.md#d174)).
-Above the settings page's sections, after its jump links, a box "Presets" (`settings.js` `presets`; a
-"?" after its heading opens a line per preset, `settings.presets.<id>.note`, and a link to
-`/help/#settings`) holds four buttons, *Default*, *English emphasized*, *Concise* and *For
-learners*. The one table is `settings.js` `PRESETS`: English emphasized is `emph` en, `formulas` en;
-Concise is `defs` en, `exlimit` 2, `exmore` on, `minicontent` slim, `minispacing` article, `emph` en,
-`formulas` en; For learners is `exeye` on, `emph` no, `examples` both, `subsenses` defs, `formulas`
-both, `levels` on ([187](../../docs/decisions.md#d187)), `phraseorder` level
-([188](../../docs/decisions.md#d188)); Default names none. Pressing one writes **every** Article setting (`section: 'article'`) through
-`setSetting`, the ones it does not name at their default; nothing outside Article changes, and the
-layer settings (`layer: true`) are never set or matched. The button whose full set the stored settings
+**Article's groups fold** ([199](../../docs/decisions.md#d199)). On the settings page each of
+Article's six subsections is a `<details class="ordpar-settings-fold ordpar-settings-subfold"
+data-fold="article-<sub>">` inside its `<div class="ordpar-settings-sub">`, its `<summary>` the
+group's `h3` with its id unchanged (`article-<sub>-title`), and all six are closed when the page
+opens (`settings.js` `fold`). The four sections and the presets do not fold. An address naming
+anything inside a group (`/settings/#article-mini-title`, `/settings/#ordpar-audiospeed-legend`, any
+field's id) opens that group and scrolls to it, on load, on `hashchange` and on a click on a link to
+the address already in the bar, through the Help page's opener (`shell.js` `openFold`, the same
+function as `openHelpFold`); `/settings/#article` and `/settings/#data` land on their section, the
+groups closed. A preset changes settings inside closed groups and leaves the folds as they are; a
+redraw of the page (a change of interface language) keeps the groups the reader has opened. Which
+groups are open is held in the page only: nothing is stored, so the list of stored keys on the
+Privacy page is unchanged. The folds are plain `<details>`, so Find on the page reaches a closed
+group's settings; the styles are in `shell.css`, with the browser's own marker in the accent colour.
+
+**Presets** ([136](../../docs/decisions.md#d136), [174](../../docs/decisions.md#d174),
+[227](../../docs/decisions.md#d227)). Above the settings page's sections, after its jump links,
+a box "Presets" (`settings.js` `presets`; a "?" after its heading opens a line per preset,
+`settings.presets.<id>.note`, and a link to `/help/#settings`) holds five buttons, *Default*,
+*Plain*, *English emphasized*, *Concise* and *For learners*. The one table is `settings.js`
+`PRESETS`: Plain is `levels` off, `phraseorder` alpha and `audio` off (an ordinary dictionary:
+Default without the levels and the spoken words); English emphasized is `emph` en, `formulas` en;
+Concise is `defs` en, `exlimit` 2, `exmore` on, `minicontent` slim, `minispacing` article,
+`nestminis` inplace, `emph` en, `formulas` en; For learners is `exeye` on, `emph` no, `examples`
+both, `subsenses` defs, `formulas` both, `nestminis` inplace, `levels` on
+([187](../../docs/decisions.md#d187)), `phraseorder` level
+([188](../../docs/decisions.md#d188), [208](../../docs/decisions.md#d208)), `audiospeed`
+90; Default names none, so it gives every default, the levels on and by level since
+[226](../../docs/decisions.md#d226). Pressing one writes **every** Article setting (`section:
+'article'`) through `setSetting`, the ones it does not name at their default; nothing outside
+Article changes. The layer settings (`layer: true`) are set and matched only where a preset names
+one (`presetValues`): Plain alone names one, `audio` off ([201](../../docs/decisions.md#d201));
+the Norwegian-only settings are named by none. A layer setting a preset changed is given back by the
+next preset that does not name it, unless the reader chose it by hand in between: `localStorage`
+`ordpar-by-preset` (`settings.js` `BY_PRESET`) keeps, per key, the value before the preset and the
+value the preset set, and a later preset restores the first where the setting still holds the
+second; the reader's own choice of that setting, or "Reset settings", forgets it. So Plain and then
+Default turn the spoken words back on, while spoken words the reader turned off stay off
+([227](../../docs/decisions.md#d227)). The button whose full set the stored settings
 match is `aria-pressed="true"`, filled in the accent; it follows every change, including from another
 tab (the page's `storage` listener). The status line says "Article settings set to {name}." Under
 "Reset settings" a note (`settings.resetNote`) says it resets every setting, theme and colour too
 (`shell.js` `resetSettings` drops every key), and points to *Default* for the Article settings alone.
 The Help page (`ordpar/help.md`) opens with `## Settings` (`#settings`). Tests:
-`test_ordpar_presets136.py`, `test_ordpar_browser_presets136.py`, `test_ordpar_defaults174.py`.
+`test_ordpar_presets136.py`, `test_ordpar_browser_presets136.py`, `test_ordpar_defaults174.py`,
+`test_ordpar_defaults226.py`, `test_ordpar_browser_defaults226.py`.
+
+**The one-time move of old defaults** ([224](../../docs/decisions.md#d224),
+[226](../../docs/decisions.md#d226)). Pressing a preset stores every Article setting, so a
+reader who ever pressed one had the defaults of that day stored. Once per browser, when `shell.js`
+loads (every page, the offline copy and the compact mode included), `moveOldDefaults` changes a
+stored `nestminis` `second` to `inplace`, `levels` `off` to `on` and `phraseorder` `alpha` to `level`,
+leaves every other stored value, and stores the mark `ordpar-moved-226`; with the mark there it does
+nothing, so an old value chosen again afterwards is kept. Only the saved settings move, never a
+visit's (a value in a pop-up's address). The head script has drawn the page's classes from the
+values before the move, so when anything moved the shell draws them again; on that one page load
+the level boxes and the order by level come in after the first paint. "Reset settings" leaves the
+mark (it drops only the settings' keys); "Delete stored data" clears it with the rest, and the next
+load finds nothing to move. It is the site's first move of a stored setting.
 
 ### Settings in the address
 
@@ -1032,9 +1208,20 @@ for that tab's or pop-up's visit and are never saved.
 - **The search's address** takes settings before the search: `lookup.js` `hashQuery` (`#q=hus` or
   `#defs=en&q=hus`) serves every reader of the fragment, and `ahead.js`'s patterns accept it. Every
   writer writes the plain search; History stores the query, Favourites an article, never an address.
-- **The address to copy** is `shell.js` `popupAddress()`: `https://ordpar.no/bm-en/#`, every *saved*
-  setting that differs from its default, in the table's order, then `q={{str}}` (where Definer puts
-  the word). With every setting at its default it is exactly `https://ordpar.no/bm-en/#q={{str}}`; the
+- **The compact mode** ([191](../../docs/decisions.md#d191)): `popup=on` in the fragment, alone
+  or beside the settings, shows the pages as a pop-up wants them, with no CSS of its own: no header, no
+  footer, no development note, and the headword's *Norwegian only* button shown. The head script reads
+  it with the settings and puts `ordpar-compact` on `<html>` before the first paint; `shell.css` hides
+  the three under it and the article sheet (`page.SITE_CSS`) shows `.ordpar-nbhw`. It is a flag of the
+  visit, not a setting (no row in `SETTINGS`, none on the Settings page): kept in `sessionStorage`
+  (`ordpar-popup`, `head.POPUP_KEY`) apart from the visit's settings, so it holds for every page the tab
+  or pop-up opens after and "Reset settings" leaves it; never in `localStorage`, never drawn on
+  `/settings/`; `popup=off` ends it. It comes off the address with the settings and starts no settings
+  visit of its own. A pop-up set up with the CSS line the setup used before draws as it did.
+- **The address to copy** is `shell.js` `popupAddress()`: `https://ordpar.no/bm-en/#`, the compact
+  mode's flag `popup=on`, every *saved* setting that differs from its default, in the table's order,
+  then `q={{str}}` (where Definer puts the word). With every setting at its default it is exactly
+  `https://ordpar.no/bm-en/#popup=on&q={{str}}`; the
   colour travels when it is not the default, the language when it differs from the browser's. A visit
   in force does not change it. It is offered on `/more/` (step 4's line, the code line whose text is
   `about.POPUP_ADDRESS`, marked `data-ordpar-popup` by `about.py` and filled by `shell.js`
@@ -1042,7 +1229,7 @@ for that tab's or pop-up's visit and are never saved.
   Settings, at the bottom of "Loading, offline and your data" ("Copy the address for a pop-up
   dictionary", `settings.popup`, with a line linking `/more/#popup`, and "Address copied." in the
   status).
-- **Copy buttons**: both code lines on `/more/` get a Copy button made by the script (so a page
+- **Copy buttons**: every code line on `/more/` (one, the address) gets a Copy button made by the script (so a page
   without script has none that cannot work): the page's quiet button, `ordpar-code-copy`, with
   `has-copy` putting the line and its button in a row (`page.PAGE_CSS`). A click copies the line and
   the button says "Copied" for 2.5 s (`COPIED_MS`), then "Copy" again (`code.copy`, `code.copied`). Where the clipboard is refused (`shell.js` `copyText`), the line is selected and
@@ -1050,7 +1237,8 @@ for that tab's or pop-up's visit and are never saved.
   stays selected and nothing is said; in Settings the address first shows as a line of code under the
   button (`.ordpar-popup-line`).
 
-Tests: `test_ordpar_settingsaddr146.py`, `test_ordpar_browser_settingsaddr146.py`.
+Tests: `test_ordpar_settingsaddr146.py`, `test_ordpar_browser_settingsaddr146.py`,
+`test_ordpar_browser_popup191.py` (the compact mode).
 
 ### Norwegian only, and the labels in Norwegian
 
@@ -1065,7 +1253,7 @@ style.
 | `nbequiv` | `hidden` \| `shown` | the same; shown in Settings only while `nbonly` is on |
 | `nbrows` | `nbdef` \| `none` | the same; shown only while the equivalents are hidden |
 | `nbhover` | `none` \| `nbdef` | the same |
-| `nbicon` | `on` \| `off` | the same, always shown |
+| `nbicon` | `off` \| `on` | the same, always shown |
 
 These carry `layer: true`, so presets leave them alone. They travel in the address and in an export.
 
@@ -1105,12 +1293,16 @@ These carry `layer: true`, so presets leave them alone. They travel in the addre
   class and form label (`wordpages.pos_html`, `form_label_html`); rows drawn by script draw the language
   in force (`shell.js` `posWords`, `posSpan`; `lookup.js` `labelNb`).
 - **The icon** (`shell.js` `nbIcon`): a round button like the eye's, two speech bubbles, filled while
-  on; a press is `setSetting('nbonly', …)`, so icon and Settings are one state. On a computer first
-  beside Favourites and Settings; on a phone on the switch's row. `nbicon` = `off` hides it
-  (`ordpar-nbicon-off`). **Beside the headword** (`page.PAGE_JS` `nbhw`): made on every article shown
-  whole (never a small article) and hidden by the sheet unless the page's own CSS shows it; `/more/`'s
-  Definer CSS line has the rule `.ordpar-nbhw { display: inline-flex !important; }`, and a press there
-  switches the layer for that pop-up only (`shell.js` `visitSetting`: the visit, never `localStorage`).
+  on; a press is `setSetting('nbonly', …)`, so icon and Settings are one state. It is off by default:
+  only `nbicon` = `on` shows it, and without it the head script and the shell set `ordpar-nbicon-off`.
+  On a computer it sits first beside Favourites and Settings; a phone's header has no room for it,
+  so at the sheet's phone width (`max-width: 32rem`) it is never shown, whatever `nbicon` says. With
+  the English equivalents hidden the switch's row goes on every width, nothing being left on it, and
+  the header holds no room for it before the chrome comes. **Beside the headword** (`page.PAGE_JS` `nbhw`): made on every article shown
+  whole (never a small article) while `nbicon` is on (none while it is off, the default), and hidden by the sheet unless the compact mode shows it (`popup=on`,
+  which the pop-up address carries: § Settings in the address), or a page's own CSS does (the rule
+  `.ordpar-nbhw { display: inline-flex !important; }`, in the CSS line Definer's setup used before);
+  a press there switches the layer for that pop-up only (`shell.js` `visitSetting`: the visit, never `localStorage`).
 - **The labels setting** (`ordpar-labels-no`): the labels inside the article frame ship in both
   languages (`ordpar-l-en`, `ordpar-l-nb`), the Norwegian shown with `labels` = `no`; outside the frame
   ("Article view", "Home", header, footer, the results' heading) they stay English. **The layer turns
@@ -1278,7 +1470,9 @@ do, with no homograph numeral. Picking it searches that spelling.
 - **The switch** "Search English words" under the search box on every page with the box (`shell.js`
   `addSwitch`, `setDirection`, `applyDirection`), drawn by script, so no page's HTML depends on it. On a
   computer a row of its own; on a phone on Random word's row, its room held before the script runs (the
-  header's `::before`). On: the placeholder and label "Search an English word", the box `lang="en"`. It
+  header's `::before`). Below 360 px its label is the shorter "English search" (`search.englishShort`;
+  both labels are in the switch and the sheet shows one), so the switch and Random word share that row
+  down to a 320 px screen ([222](../../docs/decisions.md#d222)). On: the placeholder and label "Search an English word", the box `lang="en"`. It
   is **remembered** (`personal.js` `direction`, the key `direction` in `localStorage`; not a setting,
   not exported; "Delete stored data" removes it). Switched with a word in the box, the word is searched
   again the other way. A search run on the search page, or answered in place, sets the switch to its own
@@ -1323,8 +1517,8 @@ do, with no homograph numeral. Picking it searches that spelling.
   Random word stays Norwegian.
 - **The offline copy** ships the English files and tails files in packs of their own
   (`build_offline.file_group`: `en-<letter>`, `en-tails-<first key>`), about 1.2 MB of the download.
-- **Events**: an English search sends `hit`, `miss` and `pick` as a Norwegian one does, with `lang:
-  'en'` (§ Report a mistake).
+- **Events**: none. No search is sent to the receiver, English or Norwegian (§ The receiver's
+  events, [104](../../docs/decisions.md#d104)).
 
 Tests: `test_ordpar_random155.py`, `test_ordpar_browser_random155.py`, and the browser files for
 English search and similar words listed in [`tests.md`](tests.md).
@@ -1333,7 +1527,8 @@ English search and similar words listed in [`tests.md`](tests.md).
 
 | Where | Title |
 |---|---|
-| An article page (built) | "word (class) — Norwegian–English dictionary" (`describe.page_title`) |
+| An article page (built), translated | "word (class): gloss — Norwegian–English dictionary", the gloss its first summary gloss item, else its list-view snippet (`describe.page_title`; § What search engines read) |
+| An article page (built), untranslated, or with no English to name | "word (class) — Norwegian–English dictionary" (`describe.page_title`) |
 | A word page of one article (built) | that article's own title |
 | A word page of several entries, a form page (built) | "word — Norwegian–English dictionary" (`wordpages.several_title`) |
 | About, Help, Coming, More, the change pages, Privacy, Thanks (built) | "*page title* — Ordpar" (`_prose_page`) |
@@ -1352,6 +1547,40 @@ have it in `ordpar.js`'s strings, and `build_index.copy_shell` adds it to the sh
 strings. Never a fixed copy.
 
 ## What search engines read
+
+**The title of an article page** names its English equivalent, so that a search result says what
+the word means (`describe.page_title`, `describe.title_gloss`; the module's docstring is the
+reference):
+
+| page | `<title>` |
+|---|---|
+| translated, with a summary gloss | "bru, bro (noun): bridge — Norwegian–English dictionary" |
+| the same, the homograph numeral kept (another page shares a spelling and the class) | "skip II (noun): ship — Norwegian–English dictionary" |
+| translated, no summary gloss (most of them set phrases as their own page, no word class) | "fra A til Å: from beginning to end — Norwegian–English dictionary", the list-view snippet |
+| translated, a headword found only in set phrases, or no English snippet | "word (class) — Norwegian–English dictionary" |
+| untranslated (`noindex`) | "word (class) — Norwegian–English dictionary" |
+
+The gloss is the FIRST item of the page's summary glosses, the glosses the description opens with,
+as plain text; on a page with no summary gloss, the page's list-view snippet, uncut
+(`article.snippet`: its first English definition line; `build_site.title_english` picks). An
+item that ends in a QUALIFIER loses it ("bridge (of a ship)" becomes "bridge"), unless nothing
+would be left. A qualifier is what the gloss marks as one (`glossmarks`: the `p` mark, drawn on
+the page in the qualifier span), never a bracket judged by its words: a bracket that is part of
+the English stays ("to smell (of)", "to tidy (up)"), and so does every bracket of a snippet, which
+carries no marks. A synonym's own variety label at the end of an item is a marked qualifier and
+goes ("retirement flat (British), retirement apartment"). A comma inside the item stays; nothing
+else is cut, and the title has no length cap. The second half is `strings["dictionary_name"]`. `og:title` follows
+the title. A word page of one article takes its article page's title, and the tab title a search
+sets from an article is read from that article's page (`lookup.js` `extractArticle`), so both
+follow by themselves; a word page of several articles and a form page keep "word —
+Norwegian–English dictionary". `build.json` `search_128` counts the titles with a summary gloss
+(`titles_glossed`), those with the snippet instead (`titles_snippet`), those without either
+(`titles_without_gloss`) and those whose English lost a qualifier (`titles_qualifier_dropped`).
+
+**The form pages are `noindex`** (written by the index build, `lookup-index.md` § 9): the thinnest
+pages the site has, a few rows each, kept out of what a search engine judges the site by. Their
+robots line lets a search engine follow their links; their address, title, description, body and
+canonical are unchanged, and they are not in the sitemap.
 
 ([154](../../docs/decisions.md#d154)) A search engine may build its snippet from the page's text
 instead of the meta description, and then picks up hidden labels and runs together lines that are
@@ -1381,6 +1610,7 @@ element a script makes must carry it from its making. So:
   | page | description |
   |---|---|
   | translated | "kanskje: perhaps · maybe. Definition: 1. …" |
+  | translated, found only in set phrases ([193](../../docs/decisions.md#d193)) | "avhenge: only in set phrases" |
   | translated, no summary gloss | "hus: 1. …" |
   | Norwegian only | "absurdisme (not yet in English): retning …" |
   | no definition line read | "word: " + the fallback text |
@@ -1390,8 +1620,61 @@ element a script makes must carry it from its making. So:
   A word page of one article takes its article's description. The word and form pages' descriptions
   are not capped.
 
+- **The Norwegian half of every definition line's pair** ([205](../../docs/decisions.md#d205)), so
+  that a snippet built from an article page quotes the English: `data-nosnippet` on the Norwegian
+  member of each definition line's and the etymology's Norwegian–English pair, in the markup
+  (`article.NB_NOSNIPPET`) — a definition line's Norwegian in the senses, the sub-senses and the set
+  phrases (`line_pair`: `.ordpar-pair>span.ordbok-def[lang=nb]`, a formula line's too) and the
+  etymology's Norwegian (`.ordpar-pair>span.ordbok-body[lang=nb]`). The examples are not marked
+  (`_ex_item`: `li>span[lang=nb]`, with its translation `.ordbok-tr` beside it or not): in a snippet,
+  an example's English is of no use without the Norwegian it translates. Not marked either: the
+  headword and its spellings, a set phrase's term, cross-reference links, the compound lists' words,
+  the inflection tables, and any Norwegian with no English beside it (an untranslated article, an
+  untranslated set phrase in `ordpar-untr`, a line with no English member), so a page in Norwegian
+  alone still has text to quote. A small article lifts the
+  marked spans from the page, so it carries them too. The attribute changes nothing drawn: no
+  stylesheet or script selects on it. The audio's patterns (`audio._DEF`, `audio._LI`) accept it, so
+  the speaker marks land on the same lines; the Anki deck, which renders the same markup, drops it
+  with the other `data-nosnippet`, so its cards are unchanged.
+
 Tests: `test_ordpar_snippets154.py`, `test_ordpar_browser_snippets154.py` (no hidden label outside
-`data-nosnippet`, no glued text, the headword first).
+`data-nosnippet`, no glued text, the headword first); `test_ordpar_nosnippet205.py`,
+`test_ordpar_browser_nosnippet205.py` (every definition line's Norwegian marked and nothing else, no
+example marked, the text a preview may quote with the examples' Norwegian in it, the deck's fragment
+unchanged; the page drawn the same with and without the attribute, its speaker icons kept).
+
+### The sitemap
+
+`/sitemap.xml`, the address `robots.txt` names, is a **sitemap index**: it lists the sitemap files,
+each at the site's root, and the files list the pages. One writer, `ordpar/sitegen/sitemap.py`
+`write`, makes the index and its files for both builds:
+
+| file | what it lists |
+|---|---|
+| `sitemap-pages.xml` | the site's own pages (home, About, Help, Coming, More, the three change lists, Thanks where built) |
+| `sitemap-articles-1.xml` | the translated article pages with ids 1 to 49,999, in id order |
+| `sitemap-articles-2.xml` | ids 50,000 to 99,999 |
+| `sitemap-articles-<n>.xml` | ids from (n − 1) × 50,000 to n × 50,000 − 1, and so on as ids grow |
+
+Every address is absolute and listed once; no `<lastmod>`, since the build knows no true date per
+page; no `noindex` page, no word page and no form page. A band of ids with no translated article gets no file and
+no entry. Since a band holds at most 50,000 ids, an article file can never pass the protocol's
+50,000 addresses, and a page stays in the same file from build to build.
+
+The article build (`build_site.write_sitemap`, a whole build only) writes the site pages and the
+articles, and keeps its list of article ids in `sitemap-articles.json`, in the git-ignored folder
+`.build` under `ordpar`; the index build (`build_index.write_word_pages`) writes them again, with
+the same pages (the form pages are not listed), reading the article list from that file, or, when it is missing, from the article files
+the index lists
+(`wordpages.sitemap_articles`). Each write removes any `sitemap-*.xml` in `out/` that the index does
+not list. Either build fails when one sitemap file holds more than 50,000 addresses or 50,000,000
+bytes, or the index more than 50,000 entries (`sitemap.problems`). `build.json` `search_128` and the
+index build's `index.json` count the addresses and bytes over all the files (`sitemap_urls`,
+`sitemap_bytes`, the bytes including the index's) and the files the index lists (`sitemap_files`).
+The files are published with the rest of `out/` and are not in the offline copy.
+
+Tests: `test_ordpar_sitemapindex156.py` (the writer over more than 50,000 ids, the limits, the
+article list's two sources; over the build, the index, its files, their limits and their union).
 
 ## Corrections to the Norwegian
 
@@ -1416,7 +1699,9 @@ page's types, and every live row that makes no notice, by verdict (`upstream`, `
 
 The words are the shell's strings, `ordpar/site/strings/en.json` `change.*`: one phrase per group,
 singular and plural, the groups in a fixed order (cross-references, the headword's order, typos, then
-the rest), joined with commas and "and". The link's URL is `chrome.ORDBOKENE_ARTICLE`
+the rest), joined with commas and "and". A headword-order correction made to a cross-reference's
+displayed form rather than to the article's header counts as a corrected cross-reference
+(`corrections.group_of`). The link's URL is `chrome.ORDBOKENE_ARTICLE`
 (`https://ordbokene.no/nob/bm/<id>`). The look is `shell.css` `.ordpar-change`: the muted colour at the
 status text's size, under the controls. The same counts fill the About page's list of changes. Tests:
 `ordpar/tests/test_ordpar_changenotice106.py`.
@@ -1489,20 +1774,49 @@ a second press on the same icon stops it. A button with several clips plays them
 (every button has one today). A press does only that: no link followed, no small article or row opened
 (the click is taken on the document in its capture phase).
 
-**The speed**, `audiospeed` under Article › Audio: "As recorded" (default) and "90%", applied as
-`playbackRate` 0.9 with the pitch kept (`preservesPitch`, `webkitPreservesPitch`). Below 90 % the voice
-distorts. The recordings are already 10 % slower than the voice's usual pace.
+**The speed**, `audiospeed` under Article › Audio: "Normal" (`recorded`, the default) and "Slower"
+(`90`; [204](../../docs/decisions.md#d204)). Each text has a clip recorded at 90 % of the voice's
+usual pace, one at 80 %, or both (the names file's fourth and fifth columns). Normal plays the 90 % clip,
+or where the text has none the 80 % clip; Slower plays the 80 % clip, or else the 90 % clip
+([213](../../docs/decisions.md#d213)). The browser never changes a clip's speed: every clip plays
+at rate 1, under both settings, wherever the site plays one (the article, the small article, a search's
+results and the word pages, compact mode and the offline copy). So a text recorded at only one pace
+plays at that pace under both settings, and a text with either clip has an icon. The rate is set as
+`playbackRate` (1, so an element played again keeps no other), the pitch kept (`preservesPitch`,
+`webkitPreservesPitch`); each clip of a button is chosen on its own (`audio.js` `PLAY`, `choose`), and
+resting on an icon loads the clip the speed will play. The words: "Speed of the spoken words"; the
+"?": "How fast the voice reads when you press a sound icon. "Normal" plays the recordings made at 90%
+of the voice's usual pace, for clarity; "Slower" plays those made at 80%. A line recorded at only one
+pace plays at that pace under both." The preset *For learners* sets Slower; the others leave Normal.
+The deck carries the same setting and the same script, and its player asks `choose` for the rate too,
+so a card built with this script plays its clips at 1 under both values as well.
 
-**The marks: how a page knows which texts have a clip.** The build writes `data-a` on each voiced
-element whose text has an uploaded clip (`ordpar/sitegen/audio.py` `mark`, run on each finished page in
-`Builder.page`): each headword spelling (`.ordbok-lemma` of the `h1` and of each later group's
-`p.ordpar-hw`), a set phrase's `.ordbok-expr-term`, a Norwegian `.ordbok-def` (`data-a="101"` where only
-some of its segments have a clip, one digit a segment), an example's first `<span>`. The script turns
-the marks into buttons as the article is drawn, synchronously and with no request, so the small
-article's width fit and the tables' fit run with the icons in. The marks cost about 25 bytes a page raw,
-about 0.4 MB gzipped over the whole site. They exist because deciding from the names file alone would
-make every article draw its icons late, a visible shift, and a small article wait for a file before its
-width could be fitted.
+**Spoken words on or off**, `audio` under Article › Audio, first in the group ([201](../../docs/decisions.md#d201)):
+"On" (default) and "Off". Off, `audio.js` draws no button anywhere (`scan`, `mount` and the table cells
+return at once), sends no `preconnect` to the Worker and fetches no names file and no clip, whatever the
+Loading setting says; the build's marks stay in the pages. The setting is read as each article
+or small article is drawn, so a change takes effect on the next one drawn (no open page redraws on a
+change made on the Settings page). Like the Norwegian-only settings it is a layer setting
+(`layer: true`), which a preset sets only where it names it: *Plain* turns it off
+([227](../../docs/decisions.md#d227)), and the next preset turns it back on, unless the reader
+changed it by hand in between, which always stands; the export and the address carry it.
+
+**The marks: how a page knows which texts have a clip.** The script finds the voiced texts by the
+page's structure, by the rules the build reads them with (`ordpar/sitegen/audio.py` `mark_ordered`, run
+on each finished page in `Builder.page`; `audio.js` `voiced`): each headword spelling that holds a word
+(`.ordbok-lemma` of the `h1` and of each later group's `p.ordpar-hw`), a set phrase's
+`.ordbok-expr-term`, a Norwegian `.ordbok-def` outside a compound list (on a translated page one tagged
+`nb` or inside `ordpar-untr`), an example's first `<span>`. So the page marks only the exceptions:
+`data-n` on a voiced text with no clip at all, and `data-a="101"` on a definition line only some of whose
+segments have one (one digit a segment, the segments split at a `<br>` after a ";", `audio.def_segments`,
+as the script splits them). The script turns the voiced texts into buttons as the article is drawn,
+synchronously and with no request, so the small article's width fit and the tables' fit run with the
+icons in. Deciding from the names file alone would make every article draw its icons late, a visible
+shift, and a small article wait for a file before its width could be fitted.
+
+A page whose voiced texts each carry a bare `data-a` (a page built before the marks by structure, and
+every card of the Anki deck, whose fragments `audio.mark` marks) is read as before: its marks, its names
+by text.
 
 **The tables' mark.** The tables are drawn by `inflection.js`, so the paradigm island carries the mark:
 `data-a-cells` on its `<script>` (`audio.table_code`), one character per form of the island
@@ -1515,21 +1829,55 @@ synchronously, then fits the tables again (`ordparInflection.fit`); so every ico
 with no request. About 19 bytes a marked page raw, 10 gzipped. The mark keys forms, not cells, so the
 build need not draw the tables itself.
 
-**The names, apart from the pages.** The build reads one names file (`--audio-names`) and writes
-`out/audio/<k>.json`, one per 500 consecutive ids (`k = (id - 1) // 500`), `{"<id>": {"<text>": "<16
-hex>"}}`, a definition line's key led by a TAB (a page's text is stripped, so none starts with one). An
-article's entry holds the names of the texts its page marks and of every form its tables can draw (each
-paradigm form bare and after å, har, en, ei, et, where the names file has that text). A partial build
-updates the entries it built; a whole build writes them all afresh and removes a file no article fills.
-About 225 files, 23 MB, 10.6 MB gzipped (the largest 74 KB gzipped); none of it is in the offline copy
-(`build_offline.other_files` packs `site/` and `index/` only). `build.json` `audio` records the names
-file read, the marks by kind and the files.
+**The names, apart from the pages.** The build reads one names file (`--audio-names`) and writes the
+names **in order**, `out/audio/o/<k>.<hash>.json`, one per 500 consecutive ids (`k = (id - 1) // 500`),
+`{"<id>": [value, …, {"<text>": value}]}` (`audio.write_ordered`): one value per button the page's
+voiced texts make, in the order of the elements in the page (a definition line's segments in turn), then
+— where the tables have a mark — one object holding exactly the texts that mark names. The value is the
+90 % clip's 16 hex where the text has no 80 % clip, else `"<90 % hex>,<80 % hex>"`, or `",<80 % hex>"`
+with no 90 % clip (`audio.value`). The script numbers an article's voiced texts once, as it first draws
+the article and before anything moves them (`index`: `data-ai` on each, the phrase order of
+[188](../../docs/decisions.md#d188) runs after it), and a small article is numbered in its target's
+parsed page before the cut (`mini.js` `fill`), so every kept text keeps its place. A press reads the
+value at the button's place; where the article's count of values and the file's differ, it plays nothing
+and the icon shows it failed, so a page and a names file that disagree never play the wrong word.
 
-**The names file's format**: one line per name, `text TAB d|- TAB *|article id TAB 16 hex|-`: the text
-stripped with runs of whitespace collapsed; `d` for a definition line's name where it differs; an
-article id where a fix for that article names it otherwise; `-` for not uploaded (no button, no
-fallback). The build looks up a definition line in article A as `d A`, `- A`, `d *`, `- *`, any other
-text as `- A`, `- *` (`audio.Names.get`). The private pipeline writes it after every upload; a full
+**Named by their content, served from Cloudflare.** Each names file in order is named by the first ten
+hex digits of its SHA-256 (`audio.write_ordered`; a changed file gets a new name and its old one goes),
+and the build writes the map `k -> hash` into `audio.js` (`var NAMES_HASH = [...]`, item k, '' where
+a block has no file; `audio.names_map`, `page.set_names_hash`), so a page's script names exactly the
+files of its own build. On `https://ordpar.no` the script fetches them from the files Worker,
+`https://ordpar-files.ordpar.workers.dev/audio/o/<k>.<hash>.json`
+([`../files-worker/README.md`](../files-worker/README.md)); on any other origin from the same path
+on the page's own host (`audio.js` `namesUrl`). The map is known only once every page is marked, and
+it is part of `/site/ordpar.js`, whose `?v=` every article page carries: the build sets the map
+from the files `out/` already holds before the first page, writes the names files after the last,
+and where the map then differs puts the `?v=` of each script carrying it right in the pages it
+wrote (`build_site.refresh_tokens`), before it writes the scripts. A build whose names did not
+change rewrites no page.
+
+Beside them, while `audio.TEXT_KEYED` is on, the build writes the names **by text**,
+`out/audio/<k>.json`, `{"<id>": {"<text>": "<value>"}}`, a definition line's key led by a TAB (a page's
+text is stripped, so none starts with one): an article's entry holds the names of its page's voiced
+texts and of every form its tables can draw (each paradigm form bare and after å, har, en, ei, et, where
+the names file has that text). A page built before the names in order, still open in a tab or held by
+an installed copy until it updates, reads these with the script it came with. `TEXT_KEYED` is off: a
+whole build removes them from `out/` and keeps the same files, unpublished, in a git-ignored folder
+of the build's own (`audio.TEXT_KEYED_KEPT`), the reference the tests check the names in
+order against; a page from before the names in order plays no sound until it is reloaded.
+
+A partial build updates the entries it built; a whole build writes them all afresh and removes a file
+no article fills. None of it is in the offline copy (`build_offline.other_files` packs `site/` and
+`index/` only). `build.json` `audio` records the names file read, the marks by kind (`slots`, the values
+in order; `no_clip`, the `data-n` marks; `part_lines`) and both sets of files.
+
+**The names file's format** (`# ordpar audio names v2`): one line per name, `text TAB d|- TAB *|article
+id TAB 90 % clip TAB 80 % clip`, each clip its 16 hex or `-`: the text stripped with runs of whitespace
+collapsed; `d` for a definition line's names where they differ; an article id where a fix for that
+article names it otherwise; `-` for not uploaded (where both are `-`: no button, no fallback). A v1 file
+(four columns, no 80 % clip) is read too. The build looks up a definition line in article A as `d A`,
+`- A`, `d *`, `- *`, any other text as `- A`, `- *`; the first line found decides both clips
+(`audio.Names.get` gives the 90 % clip's name, `get_both` both). The private pipeline writes it after every upload; a full
 build then passes it with `--audio-names`.
 
 **Where icons show**: the article page (`scan` at load and from `ordparDefs`); word and form pages,
@@ -1542,7 +1890,7 @@ hover peeks.
 **Loading** (only under `minifetch` = `point` and `page`): a `preconnect` to the Worker as an article
 with icons opens (a connection, no request); and when the mouse pointer has rested on an icon for 150 ms
 without moving — never for a pointer passing over, never on touch, where a tap plays — the names file
-for the article's range (from our own host), then that one clip; the press then plays that very
+for the article's range (from the files Worker on the site itself), then that one clip; the press then plays that very
 element. The last eight clips played are kept for a repeat. **The names file is never fetched as an
 article opens**: only at the first press in its block, or a rest where the setting allows it, once per
 page life (a press while it loads plays once it is in). Under `click` nothing is fetched or connected
@@ -1553,7 +1901,7 @@ daily allowance, shared with the receiver ([`ordpar/audio-worker/README.md`](../
 **Offline and failure.** The service worker leaves other origins to the network, so the clips are never
 offline and the names files are not in the offline copy. An icon still shows offline (it is the page's
 mark); a press that cannot play — no connection, a names file that failed (fetched again on the next
-press), a text the file lacks, a media error — stops, and the icon is faded (`ordpar-play-failed`) for
+press), a text the file lacks, a names file that disagrees with the page, a media error — stops, and the icon is faded (`ordpar-play-failed`) for
 1.5 s. A block of ids with no names file has no icon to press, so no request is made.
 
 **Norwegian only**: the icons sit on the Norwegian texts, so they stay under the layer, named in
@@ -1588,7 +1936,7 @@ hyphens; stable while the words are).
 | page | source | notes |
 |---|---|---|
 | `/about/` | `ordpar/about.md` | with the build's numbers; also the published repository's README |
-| `/help/` | `ordpar/help.md` | `#settings`, `#pronunciation` |
+| `/help/` | `ordpar/help.md` | `#reading-an-article`, `#settings`, `#pronunciation`, `#cefr-levels`; each section folded, closed on load |
 | `/coming/` | `ordpar/coming.md` | work that is decided, each with what it waits for, no dates |
 | `/more/` | `ordpar/more.md` | `#popup` (Definer), `#anki`, `#offline` |
 | `/changes/`, `/dictionary-changes/`, `/deck-changes/` | `ordpar/changes.md`, `ordpar/library-changes.md`, `ordpar/deck-changes.md` | each `## ` a dated entry with its id ("2026-11-07, second update" is `#2026-11-07-second-update`); the leading comment dropped |
@@ -1596,9 +1944,22 @@ hyphens; stable while the words are).
 | `/thanks/` | `ordpar/thanks.md`, `ordpar/reader-fixes.jsonl`, `ordpar/reader-ideas.jsonl` | only while reports are on |
 | `/survey/` | `ordpar/site/survey.json` | only while the survey is on; `noindex`, not offline |
 
+**The Help page's folds** ([198](../../docs/decisions.md#d198)): the Help page is long and a reader
+usually comes for one section, so each `## ` section is folded under its heading and every fold is closed
+when the page opens: `<details class="ordpar-help-fold"><summary><h2 id="…">…</h2></summary>…</details>`
+(`about.render`'s `fold`, the Help page's alone; the title and anything before the first section stay
+outside, the ids are the ones the headings always had). The browser's own triangle, in the accent colour,
+marks a fold, with a rule under each (`page.PAGE_CSS`). An address naming a section, such as the level
+setting's "?" box (`/help/#cefr-levels`) or the presets' help link (`/help/#settings`), opens that
+fold and scrolls to it: `shell.js` `openHelpFold`, on load, on `hashchange`, and on a click on a link to
+the address already in the bar, wired only on a page with a fold, so in the offline copy as on the site.
+Nothing hides a closed fold's body beyond the `<details>` itself, so Find on the page searches it and
+opens the fold where the browser supports that (Chrome and Edge, Firefox 139 and later). The About page,
+More, Coming and the change lists are not folded.
+
 **Indexed** (no `noindex`, their canonicals, in the sitemap): About, Help, Coming, More, the change
-pages and Thanks (`INDEXED_OTHER` in `build_site.py` and `ordpar/sitegen/wordpages.py`, the sitemap's
-two writers; `indexed_other()` adds the switched pages by their presence). **In the offline copy**:
+pages and Thanks (`INDEXED_OTHER` in `build_site.py` and `ordpar/sitegen/wordpages.py`, one for each
+build that writes the sitemap; `indexed_other()` adds the switched pages by their presence). **In the offline copy**:
 `build_offline.SHELL_PAGES` (Help, Coming, More, the change pages) and `OPTIONAL_PAGES` (Privacy,
 Thanks, where built).
 
@@ -1609,12 +1970,15 @@ the one `[readme]` section. The page's text is not in `strings.py`. **The number
 every run `build_site.py` calls `site_stats.measure()` over the rows the pages are built from (after the
 gate) and the mirror, puts them in the page and records them in `build.json` as `site_stats`;
 `deploy.py` reads them from there, so the README carries the numbers of the build it publishes. Shown:
-the articles to the nearest hundred ("about 94,200"), the translated and complete counts exact, the share
+the articles to the nearest hundred ("about 94,200"), the translated count exact and split into
+articles for single words (headword articles) and for set phrases (fixed expressions, by the library
+row's `pos_en`), the share
 of the dictionary's text by running words to a whole percent, and the added example sentences with the
 articles holding them. "Our changes to the Norwegian" is a bulleted list, one line per type of change
 with its count, filled from the change notice's checker (`stats["corrections"]`) and dated from the
-mirror manifest's `created_at`; a type with no count drops its line. The clause about articles still
-waiting for their summary is wrapped in `[if no_summary]`. What each count counts: `site_stats.py`'s
+mirror's latest update (the later of its manifest's `created_at`, written by the full download, and the
+last commit of the mirror folder's own repository, made by each nightly update; `ordpar/sitegen/mirror.py`
+`snapshot_stamp`); a type with no count drops its line. What each count counts: `site_stats.py`'s
 docstring. Headings carry ids (`about.render(..., ids=True)`), so `https://ordpar.no/about/#contact`
 lands on its section.
 
@@ -1639,9 +2003,50 @@ place by `shell.css` (`order: 2`, as About) so it does not move when the script'
 current on `/more/` by `markCurrent`. "About" (`strings.py` `about_link`) is the footer's only link to
 `/about/`, the last of the row; the licence stays in the credit's line.
 
-**The change lists' links**: the Changes tab, each other's openings, and the offline copy's update note
-("What's new", `offline.js` `showNote`, `offline.noteWhatsNew`, linking `/changes/`). The build never
-edits the files.
+**The change lists' links**: the Changes tab and each other's openings. The build never edits the
+files.
+
+## The front page's announcement
+
+The front page (`/`, and the offline copy's front page, which is the same file) can carry one
+announcement in a box directly under the search box ([194](../../docs/decisions.md#d194),
+[206](../../docs/decisions.md#d206)): a monthly line on what was translated, for instance. No
+other page carries it: not the search page `/bm-en/`, which is built from the same source, nor 404.
+
+**The file** is `ordpar/news.md`, edited by hand, never generated; `build_index.py` reads it on every
+run (`ordpar/sitegen/news.py`). After its leading comment, which says the same, it holds the lines
+`key: …` and `heading: …`, then a blank line and the paragraphs, each separated by a blank line, in the
+prose pages' Markdown (`*italic*`, `**bold**`, a link's words in square brackets followed by its site address, such as `/help/`, in round ones). With nothing after the comment
+there is no box, and the front page is byte for byte what it is without the feature. A malformed file
+(a missing key or heading, a heading with no paragraph, a key with more than letters, digits and
+hyphens) stops the build with the reason.
+
+**The box** is in the page's markup, so a reader without scripts and a search engine see it:
+`<aside class="ordpar-news" data-news="<key>" aria-labelledby="ordpar-news-title">`, an "i" in a circle,
+the heading as an `h2`, each paragraph its own `<p class="ordpar-news-text">`, and the close button
+("Close this announcement"). The build puts it in place of the marker `<!--ORDPAR_NEWS-->` in
+`ordpar/site/search.html` on the front page only; elsewhere the marker's line goes with the page's other
+comments. Its look is `shell.css` `.ordpar-news`: a box tinted with the accent colour over the page's
+ground, a thin border, the header's content width, the text at the body size; so it follows the theme
+and the colour scheme. It sits above the line to "More ways to use Ordpar", which moves down by its
+height.
+
+**When it shows.** Until a new announcement (a new key) replaces it, or until the reader closes it;
+nothing ends it by date. A search drawn on the front page hides it while it shows
+(`body:has([data-ordpar-results]:not(:empty))`), and so does the compact layout for a pop-up
+(`ordpar-compact`).
+
+**The close.** A small inline script straight after the box (`news.SCRIPT`; the site sends no Content
+Security Policy, and the shell pages carry inline scripts already) removes the box before it is painted
+when `localStorage` holds `ordpar-news-<key>` = `closed`, and wires the ×: a press removes the box and
+stores that value; pressed from the keyboard, focus moves on to the search box. An announcement with
+another key shows again. The stored key is not a setting: "Delete stored data" clears it with the rest
+(`shell.js` `deleteStoredData` clears the site's whole `localStorage`), so the box comes back;
+"Reset settings" leaves it; the export of personal data does not carry it (it carries the settings,
+the history and the favourites only, as with the install offer's note). The Privacy page lists it under
+"What stays on your device".
+
+Tests: `test_ordpar_news206.py`, `test_ordpar_browser_news206.py`.
 
 ## Report a mistake, the survey and the receiver's events
 
@@ -1764,30 +2169,26 @@ development" note while the launch switch is on, and on a line of its own where 
 launch (`p.ordpar-feedback-line`). The receiver's side: [`receiver.md`](receiver.md) § The survey. Tests:
 `test_ordpar_survey173.py`, `test_ordpar_browser_survey173.py`.
 
-**The receiver's events** ([26](../../docs/decisions.md#d26), [62](../../docs/decisions.md#d62),
+**The receiver's events** ([26](../../docs/decisions.md#d26),
 [104](../../docs/decisions.md#d104)). **`ordpar/site/events.js`**, in both bundles, is the page's
 one sender of usage counts to the receiver (`ordpar/receiver/`, a Cloudflare Worker; what it keeps:
 [`receiver.md`](receiver.md)). **Its address is `var RECEIVER = ''`, the one place in the site's code;
 empty, nothing is ever sent**, and the site works the same. It sends nothing under
 `navigator.webdriver` (the browser tests), offline (`navigator.onLine === false`), or with Global Privacy
-Control or Do Not Track. Each event goes by `fetch` with `keepalive`, `credentials: 'omit'` and
-`referrerPolicy: 'no-referrer'`, no retry:
+Control or Do Not Track. It sends two kinds of message, each its kind and nothing else, by `fetch` with
+`keepalive`, `credentials: 'omit'` and `referrerPolicy: 'no-referrer'`, no retry:
 
-- a **view** (the path only), once the page has been visible two seconds or at the first scroll, tap or
-  key; a path that is not one of the site's own is sent as `/other` (`cleanPath`);
-- an **install** (`install.js`, at `appinstalled`);
-- a **hit** and a **miss** from `lookup.js` `render` for a search the reader made, the miss held until a
-  similar word is chosen (sent with it and its position) or the page is hidden or a new search starts;
-- a **pick** from `shell.js` (`picked`): a suggestion chosen by Enter or a press, with the text typed so
-  far, the word and its position from 1; a Recent row is not a pick.
+- a **visit** (`{"type":"view"}`: no path, no query, no language), once the page has been visible two
+  seconds or at the first scroll, tap or key;
+- an **install** (`install.js`, at `appinstalled`).
 
-Every hit, miss and pick carries `lang`, `'en'` or `'nb'`; a held miss is chosen only by a choice in its
-own language (`missChoose(query, word, position, en)`). Never per keystroke; a query with a digit or over
-40 characters is never sent. Nothing is written to storage. **The opt-out**: the setting `stats` = `on`
+The search sends nothing (site decisions 104: daily readers only): `lookup.js` and `shell.js` do not
+call `events.js`, for a search, a similar word chosen after a miss or a suggestion chosen, in
+Norwegian or in English. Nothing is written to storage. **The opt-out**: the setting `stats` = `on`
 | `off` ("Send usage statistics") in *Loading, offline and your data* is drawn only while the counting
 is live — the index build writes `<script>window.ORDPAR_COUNTING=true;</script>` in place of the
 settings page's `<!--ORDPAR_COUNTING-->` then, and nothing otherwise (`shell.js` `SETTINGS` `gate:
-'counting'`, `settings.js` `drawn`). `events.js` honours a stored `off` either way, read at every event;
+'counting'`, `settings.js` `drawn`). `events.js` honours a stored `off` either way, read at every message;
 "Delete stored data" and "Reset settings" turn it back on.
 
 ## The frame and the colours
@@ -1813,9 +2214,11 @@ pages and a footer on every page:
   it (`.ordpar-devnote`: the footer's type, italic; at night the footer's muted grey, by day a step
   darker, `#625d5d`, 5.8:1, since the muted grey is only 4.39:1 on the footer's ground). The same switch
   removes it at launch.
-- **The colour schemes** (`ordpar/sitegen/colours.py`; the setting "Accent colour"): Wine `#6b0f2e`, the
-  default, its night tint `#e3b7c9`; Burnt orange `#b13a0b` with its own computed tint; and
-  "ordbokene.no's maroon" `#560027` with ordbokene.no's black-and-white night (white headings, `#880e4f`
+- **The colour schemes** (`ordpar/sitegen/colours.py`; the setting "Accent colour"): "Ordpar's red"
+  `#6b0f2e` (id `wine`), the default, its night tint `#e3b7c9`; "norsk-ordbok.no's orange" `#a92200`
+  (id `burnt-orange`; Norsk Ordbok's header colour) with its own computed tint `#e3c0b7` and a note
+  under it in Settings, "The colour norsk-ordbok.no uses. Ordpar is independent of norsk-ordbok.no.";
+  and "ordbokene.no's maroon" `#560027` with ordbokene.no's black-and-white night (white headings, `#880e4f`
   link underlines, sampled from its rendered dark mode) — the only place `#560027` appears. Whichever
   scheme is the default (`colours.DEFAULT`), its night accent is `#e3b7c9` (`TINT_REF`, applied by
   `colours.effective`); a scheme chosen while it is not the default keeps its own night. The
@@ -1862,8 +2265,8 @@ untouched). Keep them when changing the page:
    foot's controls are not in the markup; `shell.js` `addChrome` inserts the header's and footer's (then
    sets `ordpar-chrome` on `<html>`), the page script the foot's. Until then `shell.css` holds their room
    under `html.ordpar-js:not(.ordpar-chrome)` (the header's `::after`, about 119 × 35 px; the empty card
-   foot's `::before`), so nothing shifts. The empty `<footer class="ordpar-card-foot"></footer>` stays:
-   `lookup.js` `extractArticle` cuts at it.
+   foot's `::before`), so nothing shifts. The empty card foot (`<footer class=ordpar-card-foot>`, its
+   class short as written) stays: `lookup.js` `extractArticle` cuts at it.
 6. **No `data-ordpar-string`**: relabelling goes by selector (`STATIC_STRINGS` = `chrome.RELABEL`), kept
    in code because it is markup structure, the same for every language; a new interface language still
    costs one strings file ([21](../../docs/decisions.md#d21)).
@@ -1880,6 +2283,71 @@ untouched). Keep them when changing the page:
    where nothing renders (about 11,700 pages).
 10. **No `data-href` on the links**: the link's own `href` is the target.
 11. **Unused class tokens dropped**: `ordbok-xref-hover`, `ordpar-home`, `ordpar-mono`, `ordpar-other`.
+12. **Every page written packed** (`slim.pack`, at write time: `build_site.write_page`, the word and form
+    pages and the shell pages in `build_index.py`, and `wordpages.patch_article`, which reads and writes
+    pages either way; after every pass that reads the markup, the audio marks among them, and never in
+    the renderer the deck shares). In order:
+    - **N1**, `data-nosnippet` left off an element inside a `span`, `div` or `section` that carries it (the
+      level box's screen-reader line, a hover's peek inside a Norwegian definition line): Google's and
+      Bing's documentation both have the attribute cover the element's content, descendants included.
+      Kept where a small article stands between the two.
+    - **P5**, the default attributes: the search box's `type="text"` and the form's `method="get"` (no
+      sheet selects on either; no script reads them as attributes).
+    - **P2**, the quotes HTML needs none for: a value with no space, quote, `=`, `<`, `>` or backtick, not
+      empty and not before `/>`, is written bare (`class=d`, `href=/bm-en/hus/`). Kept quoted:
+      every `og:` and `twitter:` tag and the meta description, exactly as written (Signal reads the
+      preview tags only double-quoted); the `?v=` tokens (a value with `=`); `id`, `for`, `data-for`,
+      `data-paradigm`, `data-snip`, `data-drop` (`slim.KEEP_QUOTED_ATTRS`) and a section's
+      `<h3 lang="en">` (`slim.KEEP_QUOTED_TAGS`), which the scripts read from a fetched page as text —
+      `lookup.js` `pageMeta` and `scopeArticle`. The scripts of today read every one of them quoted or
+      not.
+    - **P3**, the line breaks between the head's elements.
+    - **P4**, the optional `</head>`, `</body>` and `</html>`.
+
+    `ordpar/tests/test_ordpar_savings156.py` pins each, a parser's reading of a page before and after,
+    and the built pages.
+13. **Every class name short** (`ordpar/sitegen/classes.py`, by the committed map
+    `ordpar/sitegen/classmap.json`): `ordpar-l-en` is written `a`, `ordbok-def` `d`, one or two
+    letters, the most frequent names the shortest. Applied at write time after `pack`, to every page
+    (each `class` token, the inline scripts and styles) and to every script and sheet, which are
+    written a second time, short, to the address `/site/c/` (a script's whole tokens inside its string,
+    template and regular-expression literals; a sheet's `.name` in its selectors); the pages link
+    those copies, `/site/c/<file>?v=<hash>`. The renderer, `page.shipped` and the deck keep the long
+    names.
+    - **The map is stable**: a name keeps its short form for good, and a class new to the site gets
+      the next free one: `python ordpar/sitegen/classes.py add NAME …`. **The build fails** on a class
+      in no map (on a page, in a sheet, or named as a class by a script), on an id that is a mapped
+      class, on a script that builds a mapped name from a literal prefix (`'ordpar-x-' + v`), and on
+      a regular expression that matches mapped names by a pattern (`/^ordpar-(a|b)/`).
+    - **Kept long** (`keep`, `keep_prefixes` in the map): `ordpar` and `mini` (also a setting's
+      value), `nightMode` (the deck's); the ids of one page, the storage keys, the lock name and the
+      export format that are also classes (`ordpar-personal`, …); and the families built from a value
+      at run time — `theme.js`'s `<html>` classes (`ordpar-defs-…`, `ordpar-ety-…`,
+      `ordpar-exlimit-…`, `ordpar-formulas-…`, `ordpar-minifetch-…`), `ordpar-nbo-…` and
+      `inflection.js`'s `ordpar-infl--<table>` — or matched by a pattern: the page script's
+      signature of the settings a blanked article depends on (`/^ordpar-(exeye|…|labels)/`), whose
+      families all stay long; the build refuses a pattern over a mapped name. `not_classes` lists the literal prefixes the scripts
+      build ids and file names from, reviewed. `ordpar-main`, the class and the id of every page's
+      `<main>`, is mapped as a class only (`ids_too`): the id stays long, and so does a script's
+      `getElementById` of it.
+    - **The long copies stay** at `/site/<file>`, for a page written in the long names: GitHub Pages
+      keeps a page for ten minutes (`max-age=600`) and serves the newest file at a path whatever its
+      `?v=`, so a page in long names must never meet a sheet in short ones. The offline copy leaves
+      them out (`build_offline.is_long_copy`).
+    - **A fetched page in the other set of names** is read in the script's own (`lookup.js`
+      `ownClasses`, from `/site/classmap.json`): a page an installed copy or the browser still holds
+      beside a newer script, or the other way round. The cuts (`extractArticle`, `scopeArticle`,
+      `mini.js` `fragmentOf`) read a class quoted or not. A script from a build before the short names,
+      in a tab still open, cannot cut a page written short: its small article follows the link and its
+      search lists the article as a link, its own fallbacks.
+    - **The readers of built pages** follow the map: `wordpages.patch_article` (`ordpar-viewline`),
+      `slim.drop_nested_nosnippet` (`ordbok-xmini`); `audio.mark_ordered` marks the page before the
+      map. The tests read a built page through `ordpar/tests/builtpage.py`, which gives the long names
+      back, and the browser checks run with their class names made short by the same map
+      (`ordpar/tests/browser/harness.py`).
+
+    `ordpar/tests/test_ordpar_classes156.py` pins the map, the three passes and the build;
+    `ordpar/tests/test_ordpar_browser_classes156.py` the changeover.
 
 Together these took the published site from 871 MB to 543 MB (article pages 802 to 481 MB) and the
 offline download from 48 to 40 MB. The largest items: chrome made by script (100 MB), the inline head
@@ -1896,12 +2364,13 @@ never grows a history. `python ordpar/deploy.py --help` is the reference. It is 
 [109](../../docs/decisions.md#d109)):
 
 ```bash
-python ordpar/deploy.py prepare     # the change lists, the gate, then the snapshot (no network)
+python ordpar/deploy.py prepare     # the change lists, the gate, the files Worker's folder, then the snapshot (no network)
 python ordpar/deploy.py push        # publish, then the check after the push
 python ordpar/deploy.py verify      # the check after the push alone
 python ordpar/deploy.py rollback    # the previous good snapshot, as it was; then push
 python ordpar/deploy.py status      # what the clone holds, what is live, what a rollback would restore
 python ordpar/deploy.py test        # the gate alone, nothing copied
+python ordpar/deploy.py files       # does the files Worker serve every file the snapshot names?
 python ordpar/deploy.py readme --out FILE   # the README prepare would publish
 ```
 
@@ -1935,10 +2404,31 @@ python ordpar/deploy.py readme --out FILE   # the README prepare would publish
   from its own ([`offline-app.md`](offline-app.md) § 6), so a copy on the bad build goes back (fetching
   only the packs it lacks), and a copy that never took the bad build sees its own build and does nothing.
   "Previous good" is the newest published snapshot that is not live, not one a rollback left, and not one
-  whose check failed, from the clone's deploy log (a JSON-lines file in its `.git` folder, one line per
+  whose latest check failed (a check run again that passes makes a snapshot good again), from the clone's deploy log (a JSON-lines file in its `.git` folder, one line per
   push, check and rollback) or, for older pushes, the reflog of `origin/main`; `--to REV` names another.
   `push` keeps a ref to each of the last three published snapshots (`refs/ordpar/pushed/*`) so their
   objects outlive the reflog. `rollback`, like `prepare`, never pushes.
+- **Two hosts.** The offline packs (`offline/*.bin`) and the names files (`audio/o/<k>.<hash>.json`)
+  are served by the files Worker, `https://ordpar-files.ordpar.workers.dev`
+  ([`../files-worker/README.md`](../files-worker/README.md)), not by GitHub Pages, for every build
+  whose own `audio.js` and `offline.js` name it (`deploy.named_files`; a snapshot from before the move
+  is published whole). `prepare`, after the gate, fills the Worker's assets folder (`files_assets` in
+  the local paths, else `ordpar-files` beside the clone; `--assets`): every pack the build's manifest
+  names and every names file its map names, copied from `out/`, and every file named by the
+  snapshots `push` keeps a ref to, the live one and the one `rollback` would restore, kept from the
+  folder (for such a snapshot from before the move, its packs, written from the snapshot itself:
+  a copy already on a later build fetches a restored snapshot's packs from the Worker); what none
+  of them names leaves the folder (the tools never delete anything on
+  Cloudflare). It writes the Worker's `_headers` and `files.json` (each file's size and SHA-256),
+  refuses above Cloudflare's 20,000 files a version or 25 MiB a file, leaves the moved files out of
+  the snapshot (`deploy.moved`; `out/` keeps them, for the next `build_offline.py` and the gate), and
+  prints the one `wrangler deploy` command that uploads the folder, which runs before `push`.
+  `push` then refuses, pushing nothing, unless the Worker serves every file the snapshot names: its
+  `files.json` lists each (a pack with the manifest's SHA-256), and a few HEAD requests, sent with
+  the tool's own `User-Agent`, answer 200 (`deploy.files_check`); the refusal says what to run.
+  `rollback` makes the same check for the snapshot it restores, before it touches the clone (for a
+  snapshot from before the move, once a build after it has been published, its packs:
+  `deploy.worker_used`), and `python ordpar/deploy.py files` makes it alone.
 
 ## The code
 
@@ -1956,8 +2446,11 @@ ordpar/sitegen/library.py    which face an article gets, derive on demand (memoi
 ordpar/sitegen/lemma_order.py  our headword spelling order, from the normalization log
 ordpar/sitegen/face.py       the site face over the deck's markup: a plain link and its peek, the
                              small-article shim that draws nothing, the marker shim
-ordpar/sitegen/article.py    the article fragment; snippet, dropdown_text; formula lines; compound labels;
-                             the "Se:" line
+ordpar/sitegen/article.py    the article fragment; snippet, snippet_marks, dropdown_text; formula lines;
+                             compound labels; the "Se:" line
+ordpar/sitegen/sitegloss.py  the summary gloss as the site reads it: none for a fixed expression
+ordpar/sitegen/glossmarks.py the summary gloss's markup: qualifiers, explanation entries, mentions (head,
+                             peeks, word pages) and the marks the snip/ files carry
 ordpar/sitegen/pronunciation.py  the pronunciation section
 ordpar/sitegen/describe.py   the title and meta description
 ordpar/sitegen/page.py       the page around the fragment, SITE_CSS and PAGE_CSS, the page script,

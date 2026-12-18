@@ -5,16 +5,17 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "feilaktig tolkning",
       "items": [],
       "type_": "explanation"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -23,7 +24,9 @@
    "id": 97133,
    "inflection_class": "m1, f1",
    "initial_lexeme": "feil",
+   "is_standard": true,
    "lemma": "feiltolkning",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -109,10 +112,102 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "tolking",
+   "hgno": 0,
+   "id": 97132,
+   "inflection_class": "m1, f1",
+   "initial_lexeme": "feil",
+   "is_standard": true,
+   "lemma": "feiltolking",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "feiltolking"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "feiltolkinga"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "feiltolkinger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "feiltolkingene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 760,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Fem"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "feiltolking"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "feiltolkingen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "feiltolkinger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "feiltolkingene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2021-04-12 10:18:13",
- "suggest": [
-  "feiltolkning"
- ]
+ "submitted": "2026-09-16 08:20:20"
 }

@@ -1,0 +1,238 @@
+{
+ "article_id": 51545,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "tårnformet lagerbygning for korn, kull, sand $ med tappeåpning nederst",
+        "items": [
+         {
+          "id": "o_l",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ $",
+        "items": [
+         {
+          "id": "jf",
+          "type_": "entity"
+         },
+         {
+          "article_id": 120525,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 116318,
+            "lemma": "kornsilo",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "(sylinderformet) rom for konservering og lagring av $",
+        "items": [
+         {
+          "article_id": 51546,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 83161,
+            "lemma": "silofôr",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 168402,
+            "lemma": "silofor",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "legge gress i $",
+         "items": [
+          {
+           "items": [],
+           "text": "silo",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "$",
+        "items": [
+         {
+          "article_id": 51546,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 83161,
+            "lemma": "silofôr",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 168402,
+            "lemma": "silofor",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "fôre kyrne med silo i fjøset",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "gj",
+      "type_": "entity"
+     },
+     {
+      "id": "sp.",
+      "type_": "entity"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "$ fra $ $ ‘underjordisk kornkammer’",
+    "items": [
+     {
+      "id": "opphl",
+      "type_": "entity"
+     },
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "siros",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "silo",
+   "hgno": 0,
+   "id": 59261,
+   "inflection_class": "m1",
+   "lemma": "silo",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "silo"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "siloen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "siloer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "siloene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-06-22 11:54:15",
+ "suggest": [
+  "silo"
+ ]
+}

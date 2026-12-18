@@ -57,8 +57,9 @@ class Pages(unittest.TestCase):
         self.assertTrue(0 <= a["top"] < a["vh"] / 3 or (a["y"] > 0 and a["y"] >= a["ymax"] - 1
                                                         and 0 <= a["top"] < a["vh"]), a)
         self.assertEqual(a["mail"], {"href": "mailto:post@ordpar.no", "text": "post@ordpar.no"})
-        self.assertEqual(a["contactText"], "Write to us at post@ordpar.no about a mistake in an article, "
-                                           "the Anki deck, or anything else about Ordpar. If you would like "
+        self.assertEqual(a["contactText"], "To report a mistake in an article, use the \"Suggest a "
+                                           "correction\" button at its foot. Write to us at post@ordpar.no "
+                                           "about the Anki deck or anything else about Ordpar. If you would like "
                                            "the dictionary's data as files, the articles or the "
                                            "recordings, write to us there too.")  # decisions 172
 

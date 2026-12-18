@@ -1,0 +1,189 @@
+{
+ "article_id": 45416,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som er bygd opp av $ som er orientert samme vei og dermed $ lysstråler",
+      "items": [
+       {
+        "article_id": 32474,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 38106,
+          "lemma": "krystall",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "krystaller"
+       },
+       {
+        "article_id": 45409,
+        "definition_id": 5,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 52393,
+          "lemma": "polarisere",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "polariserer"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "polaroide solbriller",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "id": "varemerke",
+      "type_": "entity"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "$ $ og $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 45409,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 52393,
+        "lemma": "polarisere",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 25573,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 160,
+        "lemma": "-id",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "polaro-iˊd",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "polaroid",
+   "hgno": 0,
+   "id": 52400,
+   "inflection_class": "a2",
+   "lemma": "polaroid",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "polaroid"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "polaroide"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "polaroide"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "polaroid"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-11-08 12:36:45",
+ "suggest": [
+  "polaroid"
+ ]
+}

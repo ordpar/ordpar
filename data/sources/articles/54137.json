@@ -1,0 +1,229 @@
+{
+ "article_id": 54137,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som lager mål eller vinner poeng",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "person som $",
+      "items": [
+       {
+        "article_id": 54133,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 4,
+          "id": 62380,
+          "lemma": "skåre",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 2,
+          "id": 57708,
+          "lemma": "score",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "skårer"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "elements": [
+       {
+        "article_id": 39984,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46669,
+          "lemma": "målskårer",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 46667,
+          "lemma": "målscorer",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 128919,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2872650,
+          "lemma": "toppskårer",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 147389,
+          "lemma": "toppscorer",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "intro": {
+       "content": "som etterledd i ord som",
+       "items": []
+      },
+      "type_": "compound_list"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 54133,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 4,
+        "id": 62380,
+        "lemma": "skåre",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 2,
+        "id": 57708,
+        "lemma": "score",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "skårer",
+   "hgno": 0,
+   "id": 62392,
+   "inflection_class": "m2",
+   "lemma": "skårer",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "skårer"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "skåreren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "skårere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "skårerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "scorer",
+   "hgno": 0,
+   "id": 57712,
+   "inflection_class": "m2",
+   "lemma": "scorer",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "scorer"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "scoreren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "scorere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "scorerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-09-21 07:25:19",
+ "suggest": [
+  "skårer",
+  "scorer"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "article_id": 35649,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ for $",
+      "items": [
+       {
+        "id": "fork",
+        "type_": "entity"
+       },
+       {
+        "article_id": 35652,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 41435,
+          "lemma": "logaritme",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 35056,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 40795,
+          "lemma": "lg",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "log",
+   "hgno": 0,
+   "id": 41432,
+   "lemma": "log",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "log"
+      }
+     ],
+     "inflection_group": "ABBR",
+     "paradigm_id": 40,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ABBR"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-21 11:48:33",
+ "suggest": [
+  "log"
+ ]
+}

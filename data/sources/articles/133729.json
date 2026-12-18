@@ -21,6 +21,21 @@
        "items": []
       },
       "type_": "example"
+     },
+     {
+      "content": "Se: $",
+      "items": [
+       {
+        "article_id": 63785,
+        "lemmas": [
+         {
+          "lemma": "uff"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
      }
     ],
     "id": 1,
@@ -31,10 +46,31 @@
  },
  "lemmas": [
   {
+   "final_lexeme": "uff a meg",
    "hgno": 0,
    "id": 2981687,
+   "is_standard": true,
    "lemma": "uff a meg",
-   "type_": "lemma"
+   "paradigm_info": [
+    {
+     "from": "2024-06-25",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "uff a meg"
+      }
+     ],
+     "inflection_group": "EXPR",
+     "paradigm_id": 2470,
+     "standardisation": "REGISTERED",
+     "tags": [
+      "EXPR"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
- ]
+ ],
+ "submitted": "2024-06-25 05:51:14"
 }

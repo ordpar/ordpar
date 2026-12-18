@@ -44,16 +44,36 @@ async function buttonAt(p, key) {
   })()`);
 }
 
+// site decisions 199: Article's groups are folded and closed when the page opens, the group's h3 in
+// its fold's <summary>; a group is opened as a reader opens it, by a click on its heading (nothing
+// on a build without the folds, or with the group already open)
+async function openGroup(p, sel) {
+  const at = await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)});
+    const d = e && e.closest('details.ordpar-settings-subfold:not([open])'); if (!d) return null;
+    const s = d.querySelector(':scope > summary'); s.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = s.getBoundingClientRect(); return { x: r.left + Math.min(r.width / 2, 40), y: r.top + r.height / 2 }; })()`);
+  if (!at) return false;
+  await p.click(at.x, at.y);
+  await sleep(150);
+  await p.frames();
+  return true;
+}
+
 run(async () => {
   const w = args.w || 390;
   const p = await open({ w, h: 844 });
   await p.goto(base + '/bm-en/', 300);
   await p.eval('localStorage.clear(); true');
   await p.goto(base + '/settings/', 800);
+  await openGroup(p, '#article-mini-title');
+  await p.eval('window.scrollTo(0, 0); true');
   const res = await p.eval(`(() => {
     const h3 = document.getElementById('article-mini-title');
-    const line = h3 && h3.nextElementSibling;
-    const box = h3 && h3.parentElement;
+    // the heading's own box: the h3, or since 199 the fold's <summary> holding it; the group the
+    // element with its role (the fold since 199, the subsection's div before)
+    const head = h3 && (h3.closest('summary') || h3);
+    const line = head && head.nextElementSibling;
+    const box = h3 && (h3.closest('[role="group"]') || h3.parentElement);
     const applied = document.querySelector('.ordpar-settings-page > p.ordpar-note');
     const style = e => { const s = getComputedStyle(e); return { size: s.fontSize, colour: s.color }; };
     const rect = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, h: r.height }; };
@@ -72,6 +92,7 @@ run(async () => {
   res.ax = group ? { role: 'group', name: val(group.name), description: val(group.description) } : null;
   res.hints = {};
   for (const key of args.keys || []) {
+    await openGroup(p, 'fieldset[data-setting="' + key + '"]');
     const b = await buttonAt(p, key);
     if (!b) { res.hints[key] = { button: false }; continue; }
     await sleep(100);
@@ -106,6 +127,7 @@ run(async () => {
     await p.eval(`document.getElementById('article-mini-title').scrollIntoView({ block: 'start', behavior: 'instant' }); true`);
     res.shots.sub = await shot(p, 'small-articles', '.ordpar-settings-sub:has(#article-mini-title)');
     await p.size(w, 844);
+    await openGroup(p, 'fieldset[data-setting="minicontent"]');
     const b = await buttonAt(p, 'minicontent');
     await sleep(100);
     await p.click(b.x, b.y);

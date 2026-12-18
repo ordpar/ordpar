@@ -3,7 +3,8 @@
 
 * **Opened directly** (a link, a search engine): `/bm-en/så/` draws the search as the search page
   does under the default settings — six entries, so the list's six rows; `/bm-en/norge/` one
-  article, shown whole; the page's own title kept, the address as it was, nothing in History
+  article, shown whole; the page's own title kept (its article's, "Norge (proper noun): Norway — …"
+  since site decisions 214, which amended 128's title), the address as it was, nothing in History
   (what the 404 shell did for `/bm-en/så` until 117).
 * **A form page** (`/bm-en/tær/`): its rows carry their labels, *tå* noun (plural indefinite),
   *tære* verb (imperative); and a regular form searched on the search page (*husene*) too.
@@ -62,7 +63,8 @@ class WordPages(unittest.TestCase):
         self.assertEqual(s["full"], 1, s)
         self.assertEqual(s["fullLoaded"], 1, s)
         self.assertEqual(s["rows"], 0)
-        self.assertTrue(s["title"].startswith("Norge (proper noun) — "), s["title"])
+        # site decisions 214 (amended 128's title): the article's first summary gloss after the class
+        self.assertTrue(s["title"].startswith("Norge (proper noun): Norway — "), s["title"])
         self.assertEqual(s["history"], [])
 
     def test_c_form_page_labels(self):

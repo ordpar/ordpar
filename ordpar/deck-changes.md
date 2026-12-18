@@ -4,8 +4,8 @@ site's (changes.md) and the dictionary's (library-changes.md); its public page i
 (asked of the site session 2026-11-07). One dated entry per release of the deck, newest first, in plain words
 for readers, written by the deck session when the release is shared on AnkiWeb, from the build's own counts
 (build.json), never typed from memory: what changed on the cards and in the word list, which deck it reached,
-nothing internal, no decision numbers. Planned work is not listed here; the AnkiWeb pages' "Under development"
-says what is coming. The entries up to 2026-10-25 are the AnkiWeb page's own "Updates", rewritten in this list's form with
+nothing internal, no decision numbers. Planned work is not listed here (the AnkiWeb pages' "Under development"
+said what was coming until Robin dropped it from the descriptions, 2026-12-12). The entries up to 2026-10-25 are the AnkiWeb page's own "Updates", rewritten in this list's form with
 nothing added.
 Drafted 2026-11-07 by the deck-release session. -->
 
@@ -14,9 +14,129 @@ Drafted 2026-11-07 by the deck-release session. -->
 What has changed in Ordpar's Anki decks, newest first. AnkiWeb doesn't tell you when a deck you downloaded is updated, so this list does. Each entry says which deck it reached:
 
 - **Ordpar: Norwegian Core Vocabulary**, the words in one deck, sorted into levels ([on AnkiWeb](https://ankiweb.net/shared/info/1906319472)).
-- **6000 Most Frequent Norwegian Words**, in two parts on AnkiWeb ([Part 1](https://ankiweb.net/shared/info/1989661164), [Part 2](https://ankiweb.net/shared/info/879167685)), with more of the audio in the download.
+- **6000 Most Frequent Norwegian Words**, in two parts on AnkiWeb ([Part 1](https://ankiweb.net/shared/info/1989661164), [Part 2](https://ankiweb.net/shared/info/879167685)), with the same cards.
 
 How to update is on each deck's AnkiWeb page. Changes to the dictionary itself have their own list: [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
+
+## 2026-12-14
+
+**Both decks:**
+
+- **Every Hint sentence read, and the poor ones left out.** All of the Hint's 20,484 sentences
+  were read, and about 1,380 of them are no longer in the Hint: sentences where the
+  word has a sense far from the card's, an idiom that says it another way in English, words
+  well above the card's level, too little context to recall the word from, a blank on the
+  wrong English word, or English that reads awkwardly (that English is being revised in the
+  dictionary). Where a sentence was in doubt, it went: a missing hint is better than a
+  misleading one.
+- **Only the main meanings.** The Hint now takes its sentences only from the meanings of the
+  first two equivalents in the summary at the top of the back, so a sentence that uses the same
+  English word in another meaning stays out (*gå*'s "the days go by", *slå*'s "to beat a
+  drum"): 312 more sentences. With the reading, the Hint now holds 18,798 sentences.
+- **The word marked inside compounds.** A noun's Hint now also marks the word where it ends a
+  compound (*spurvehauk*, *etternavn*), and no longer marks a stray copy of a set phrase's word
+  elsewhere in the sentence.
+
+## 2026-12-12
+
+**Both decks:**
+
+- **Shorter reverse fronts.** A reverse card now shows only as much of the English summary as no
+  other card in the deck shows: often one word (*jeg* "I", *på* "on", *komme* "to come"), else
+  the first group of words (*få* "to get, to receive"). About 2,000 fronts are shorter. A few keep their
+  first group whole because one word would mislead: *seg*, *selv*, *kjempe-* and *noen*. The
+  back still shows the whole article.
+- **The reverse Hint matches the front.** It uses only sentences whose English has a word the
+  front shows, and marks only that word. About 210 reverse cards have no Hint now, because none
+  of their sentences uses the word on the front (*kanskje*'s front says "maybe", its sentence
+  "perhaps").
+- **Revised English from the dictionary.** The English summary at the top of the back was
+  revised on 1,540 cards, most of them shorter (*spedbarn* "infant, baby" → "infant"). The
+  article's own English changed on about 2,700 cards and the small articles the links open on
+  about 4,100.
+- **"Also on ordpar.no" names fewer rare words.** It no longer lists a C-level word with the
+  same spelling unless that word has its own card.
+
+## 2026-12-03
+
+**Both decks:**
+
+- **Slower audio.** The voice now reads at a slower pace by default, in new recordings made at
+  that pace rather than the old ones slowed down. To hear its normal pace, set
+  `audiospeed: "recorded"` in the settings at the top of the back template. The word's own
+  recording comes with the deck and plays offline; every other line plays from ordpar.no when you
+  press it, at the pace you have chosen.
+- **The old recordings can go.** The words' recordings at the earlier pace are no longer used by
+  the cards. Tools → Check Media lists them as unused and offers to delete them: about 5,900 files
+  in the one-deck version.
+- **Corrections to the English.** The examples of about 130 cards were revised, among them
+  "their" in place of "his" where the Norwegian doesn't say whose, and so were the small articles
+  that the links on about 500 cards open. The hints follow the revised examples on 51 cards.
+  *vel*'s summary was rewritten.
+
+**6000 Most Frequent Norwegian Words:**
+
+- **Only the words' own recordings in the download.** The two parts now carry what the one-deck
+  version carries, each word's recording, so they are much smaller downloads: Part 1 about 44 MB
+  and Part 2 about 25 MB, where each was about 240 MB. The tables, examples and definitions that
+  came with them before now play from ordpar.no when you press them, and need a connection. Check
+  Media lists the recordings the parts no longer carry, about 56,000 files over the two parts.
+
+## 2026-11-27
+
+**Both decks:**
+
+- **New English summaries.** On 4,361 cards the short English summary at the top of the back was
+  rewritten: the English words are grouped by meaning, with " · " between meanings, and a word in
+  parentheses where a meaning needs narrowing (*uttak*: "withdrawal (of money) · selection (of
+  participants, a team)"). The reverse cards, which ask for these words, change with them.
+  The words in parentheses are now in normal weight, so the English equivalents stand out, as on
+  ordpar.no.
+- **Levels judged again.** Each word's CEFR level was judged three times over, and each word now
+  has the middle verdict. About 430 cards changed level after the re-judging. Your existing cards
+  keep their level deck; their tags show the new level. To move them as well: in the Browse
+  window, search `deck:"Ordpar: Norwegian Core Vocabulary" card:1 tag:CEFR::B1`, select all, then
+  Cards → Change Deck → **Ordpar: Norwegian Core Vocabulary::Forward::B1**; the same search with
+  `card:2` goes into **…::Reverse::B1**; and so for each level. In the
+  two-part deck, the moving step on each part's AnkiWeb page does the same. On *stusse*, whose two
+  words are at different levels, the lower one now comes first; *forholde*'s two words are now at
+  the same level, so they are back in their earlier order.
+- **Hints follow the new summaries.** The Hint button's sentences are chosen by the summary's
+  words, so they changed on 1,615 cards. A sentence whose English only names Norwegian words, such
+  as "for di eller fordi", is no longer used.
+- **One tag for level C.** The level tags `CEFR::C1` and `CEFR::C2` are now one, `CEFR::C`, as
+  the two already share one level deck.
+- **A word used only in set phrases**, such as *fjor* in *i fjor*, now says "only in set phrases"
+  in the preview of its link, as on ordpar.no.
+
+**6000 Most Frequent Norwegian Words:**
+
+- **Levels as decks.** Each part now has **Forward** and **Reverse**, each with a deck for each of
+  its levels, as the one-deck version has: Part 1 A1, A2 and B1, Part 2 B2 and C. The cards you
+  already have stay in the part's own deck until you move them; the steps are on each part's
+  AnkiWeb page.
+
+## 2026-11-16
+
+**Both decks:**
+
+- **Levels on the set phrases.** Each set phrase in an article now shows its CEFR level in a small box, as on
+  ordpar.no, and an article's set phrases are listed by level, A1 first and C last, so the ones a learner needs
+  first are at the top. Of the 6,794 set phrases on the deck's cards, 3,600 are at level C.
+- **Levels on cards whose words are at different levels.** On such a card, each word shows its level, and the
+  word at the lowest level now comes first: that is the level the card is sorted by. This is on 56 cards. On 9 of
+  them the order changed (*klar*, *råd*, *feste*, *rot*, *forholde*, *hall*, *strømme*, *kile*, *stave*), and with
+  it their reverse cards, which ask for the first word's English. A setting, `levels: "off"`, hides the boxes.
+- **The eye can hide all the English.** By default the eye at the headword hides the examples' English, as
+  before. With the setting `eye: "all"` it hides every English line of that word's article instead, its
+  translation and definitions too, each with its own "Show English", so you can test yourself on the meanings
+  as well.
+- **Set-phrase cards name their words.** A card for a set phrase (*i gang*, *på vegne av* …) now has the line
+  "see:", naming the words the phrase is built from, as ordpar.no does; each opens its small article on the card.
+- **The read-me** now advises suspending a word that keeps frustrating you rather than deleting it: Suspend Note
+  sets both its cards aside, and they stay suspended when you update the deck, while a deleted word comes back.
+
+No word has left the decks this time, so there is nothing to delete after updating.
 
 ## 2026-11-11
 

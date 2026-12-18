@@ -1,0 +1,106 @@
+{
+ "article_id": 46666,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "(liten) by utenfor hovedstaden",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "by som ligger i utkanten",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 46665,
+        "definition_id": 1,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 53695,
+          "lemma": "provins",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "by",
+   "hgno": 0,
+   "id": 53696,
+   "inflection_class": "m1",
+   "initial_lexeme": "provins",
+   "lemma": "provinsby",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "provinsby"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "provinsbyen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "provinsbyer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "provinsbyene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-11-24 14:45:21",
+ "suggest": [
+  "provinsby"
+ ]
+}

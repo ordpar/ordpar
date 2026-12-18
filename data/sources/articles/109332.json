@@ -1,0 +1,94 @@
+{
+ "article_id": 109332,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ for $",
+      "items": [
+       {
+        "id": "fork",
+        "type_": "entity"
+       },
+       {
+        "text": "denne måned",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 40003,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46688,
+          "lemma": "måned",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "etter møtet på torsdag 28. d.m.",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "d.m.",
+   "hgno": 0,
+   "id": 84467,
+   "lemma": "d.m.",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "d.m."
+      }
+     ],
+     "inflection_group": "ABBR",
+     "paradigm_id": 40,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ABBR"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-23 10:00:28",
+ "suggest": [
+  "d.m."
+ ]
+}

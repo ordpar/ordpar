@@ -1,0 +1,166 @@
+{
+ "article_id": 98037,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "behandlingsmetode som fokuserer på både muskler og skjelett",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $, $ og $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 18592,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 21724,
+          "lemma": "fysioterapi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 29369,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 34700,
+          "lemma": "kiropraktikk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 97995,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 158103,
+          "lemma": "osteopati",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘rette opp’ og $",
+    "items": [
+     {
+      "id": "tsjekk.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "napravit",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "-pati",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "jamfør $",
+    "items": [
+     {
+      "article_id": 44420,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 271,
+        "lemma": "-pati",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "naprapati",
+   "hgno": 0,
+   "id": 158023,
+   "inflection_class": "m1",
+   "lemma": "naprapati",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "naprapati"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "naprapatien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "naprapatier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "naprapatiene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-07-29 08:01:49",
+ "suggest": [
+  "naprapati"
+ ]
+}

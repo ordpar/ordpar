@@ -5,53 +5,174 @@
    {
     "elements": [
      {
-      "content": "som ikke kan kritiseres $ lastes, uklanderlig",
-      "items": [
+      "elements": [
        {
-        "id": "el",
-        "type_": "relation"
+        "attest": [],
+        "content": "som ikke kan $",
+        "items": [
+         {
+          "article_id": 33943,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 39813,
+            "lemma": "laste",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "lastes"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "som ikke kan kritiseres eller klandres",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 64038,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 73353,
+            "lemma": "uklanderlig",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 36422,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 82929,
+            "lemma": "lytefri",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 53993,
+          "definition_id": 4,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 83279,
+            "lemma": "skyldfri",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 126298,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 144675,
+            "lemma": "syndefri",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 144677,
+            "lemma": "syndfri",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hun snakker $ engelsk",
+         "items": [
+          {
+           "text": "ulastelig",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "stillingen krever ulastelig vandel",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
-      "type_": "explanation"
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "være $ antrukket",
-       "items": [
-        {
-         "text": "ulastelig",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
-     },
-     {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "snakke $ fransk",
-       "items": [
-        {
-         "text": "ulastelig",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
+      "elements": [
+       {
+        "attest": [],
+        "content": "særlig brukt om utseende eller klær: pen og ordentlig",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "i samsvar med regelverket",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "han var kledd i et ulastelig antrekk",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
-    "id": 2,
+    "id": 1,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -60,7 +181,9 @@
    "id": 73406,
    "inflection_class": "a2",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "ulastelig",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2014-01-01",
@@ -123,8 +246,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2019-01-08 07:54:29",
- "suggest": [
-  "ulastelig"
- ]
+ "submitted": "2024-12-16 11:33:41"
 }

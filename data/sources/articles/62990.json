@@ -5,45 +5,38 @@
    {
     "elements": [
      {
-      "elements": [
-       {
-        "content": "flere tusen",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "det fins $ av dem",
-         "items": [
-          {
-           "text": "tusenvis",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 3,
-      "type_": "definition"
+      "attest": [],
+      "content": "som er på flere tusen",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "tusenvis av arbeidsplasser",
+       "items": []
+      },
+      "type_": "example"
      },
      {
       "elements": [
        {
-        "content": "$:",
+        "attest": [],
+        "content": "brukt som $:",
         "items": [
          {
-          "id": "s_subst",
-          "type_": "grammar"
+          "id": "subst",
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -58,17 +51,30 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "tusenvis marsjerte i gatene",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
-      "id": 5,
+      "id": 4,
+      "sub_definition": true,
       "type_": "definition"
      }
     ],
-    "id": 2,
+    "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -76,7 +82,9 @@
    "hgno": 0,
    "id": 72068,
    "initial_lexeme": "tusen",
+   "is_standard": true,
    "lemma": "tusenvis",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -98,8 +106,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:24",
- "suggest": [
-  "tusenvis"
- ]
+ "submitted": "2024-11-04 10:04:23"
 }

@@ -8,9 +8,21 @@
       "elements": [
        {
         "attest": [],
-        "content": "levende bilder med lyd som er lagret på elektronisk format som kan avspilles på en skjerm",
+        "content": "opptak av en serie bilder med lyd som er lagret på elektronisk format, og som kan avspilles på en skjerm",
         "items": [],
         "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hendelsen ble fanget på video",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 2,
@@ -45,13 +57,20 @@
          "items": []
         },
         "quote": {
-         "content": "se på $",
-         "items": [
-          {
-           "text": "video",
-           "type_": "usage"
-          }
-         ]
+         "content": "de viste en video fra bryllupet",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "se på en video",
+         "items": []
         },
         "type_": "example"
        },
@@ -128,11 +147,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "video",
    "hgno": 0,
    "id": 78697,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "video",
    "paradigm_info": [
     {
@@ -180,8 +199,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-12-04 13:40:48",
- "suggest": [
-  "video"
- ]
+ "submitted": "2026-11-12 08:39:13"
 }

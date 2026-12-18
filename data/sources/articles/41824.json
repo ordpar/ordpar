@@ -7,11 +7,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "gave til en guddom",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -75,11 +77,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "frivillig pengegave fra kirkefolket til et visst formål",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
@@ -104,6 +108,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -112,7 +117,6 @@
          "content": "gi et $ til menighetsarbeidet",
          "items": [
           {
-           "items": [],
            "text": "offer",
            "type_": "usage"
           }
@@ -128,11 +132,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "uegennyttig handling",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -144,6 +150,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -162,16 +169,17 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "person som må bøte eller lide, ofte for andres handlinger",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 52378,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -186,6 +194,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -194,7 +203,6 @@
          "content": "bli $ for mord",
          "items": [
           {
-           "items": [],
            "text": "offer",
            "type_": "usage"
           }
@@ -203,6 +211,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -214,15 +223,15 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "han bli et $ for intriger",
+         "content": "han ble et $ for intriger",
          "items": [
           {
-           "items": [],
            "text": "offer",
            "type_": "usage"
           }
@@ -295,7 +304,6 @@
       "type_": "entity"
      },
      {
-      "items": [],
       "text": "offr",
       "type_": "usage"
      }
@@ -307,7 +315,6 @@
     "items": [
      {
       "article_id": 41853,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -329,49 +336,9 @@
    "hgno": 0,
    "id": 48912,
    "inflection_class": "n.",
+   "is_standard": true,
    "lemma": "offer",
    "paradigm_info": [
-    {
-     "from": "2023-09-26",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "offer"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "offeret"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "offer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "offera"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -476,6 +443,47 @@
         "Plur",
         "Ind"
        ],
+       "word_form": "offer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "offera"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "2023-09-26",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "offer"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "offeret"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
        "word_form": "ofre"
       },
       {
@@ -499,8 +507,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-08-15 14:38:18",
- "suggest": [
-  "offer"
- ]
+ "submitted": "2026-11-16 13:29:43"
 }

@@ -1,0 +1,99 @@
+{
+ "article_id": 22980,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ fra arbeid i $",
+      "items": [
+       {
+        "article_id": 17947,
+        "definition_id": 35,
+        "definition_order": 10,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 21034,
+          "lemma": "fri",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 22976,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 27063,
+          "lemma": "helg",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "helgen"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "ha $",
+       "items": [
+        {
+         "text": "helgefri",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "fri",
+   "hgno": 0,
+   "id": 27068,
+   "initial_lexeme": "helg",
+   "junction": "e",
+   "lemma": "helgefri",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "helgefri"
+      }
+     ],
+     "inflection_group": "NOUN_uninfl",
+     "paradigm_id": 801,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Uninfl"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-08-23 15:53:08",
+ "suggest": [
+  "helgefri"
+ ]
+}

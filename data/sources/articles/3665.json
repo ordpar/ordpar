@@ -1,0 +1,192 @@
+{
+ "article_id": 3665,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: veksling av vokalen i $ ved $ og $ av ord",
+      "items": [
+       {
+        "id": "i_spraakv",
+        "type_": "domain"
+       },
+       {
+        "article_id": 56628,
+        "definition_id": 7,
+        "definition_order": 5,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 65137,
+          "lemma": "stamme",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "stammen"
+       },
+       {
+        "article_id": 3619,
+        "definition_id": 5,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 4286,
+          "lemma": "avledning",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 4307,
+          "lemma": "avleiing",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 8575,
+        "definition_id": 6,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 10281,
+          "lemma": "bøyning",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 10265,
+          "lemma": "bøying",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 42154,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 49248,
+          "lemma": "omlyd",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "sterke verb danner preteritum ved $",
+       "items": [
+        {
+         "text": "avlyd",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "etter $ $, laget av J. Grimm",
+    "items": [
+     {
+      "id": "ty.",
+      "type_": "language"
+     },
+     {
+      "text": "Ablaut",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "lyd",
+   "hgno": 0,
+   "id": 4351,
+   "inflection_class": "m1",
+   "initial_lexeme": "av",
+   "lemma": "avlyd",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "avlyd"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "avlyden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "avlyder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "avlydene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-06 11:34:30",
+ "suggest": [
+  "avlyd"
+ ]
+}

@@ -469,7 +469,7 @@
       "elements": [
        {
         "attest": [],
-        "content": "brukt for uttrykke at noe fullføres eller gjøres til det er slutt",
+        "content": "brukt for å uttrykke at noe fullføres eller gjøres til det er slutt",
         "items": [],
         "type_": "explanation"
        },
@@ -834,7 +834,7 @@
       "elements": [
        {
         "attest": [],
-        "content": "brukt for å uttrykke at noe tas (bort) eller velges fra en mengde,  en samling, et materiale, et forråd eller en gruppe",
+        "content": "brukt for å uttrykke at noe tas (bort) eller velges fra en mengde, en samling, et materiale, et forråd eller en gruppe",
         "items": [],
         "type_": "explanation"
        },
@@ -1715,16 +1715,29 @@
            {
             "elements": [
              {
+              "attest": [],
               "content": "ikke se noen utvei",
               "items": [],
               "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "de var så forvirret at de visste verken ut eller inn",
+               "items": []
+              },
+              "type_": "example"
              }
             ],
             "id": 2,
+            "sub_definition": false,
             "type_": "definition"
            }
-          ],
-          "pronunciation": []
+          ]
          },
          "lemmas": [
           {
@@ -2164,7 +2177,6 @@
    "id": 74477,
    "is_standard": true,
    "lemma": "ut",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2006-03-18",
@@ -2186,5 +2198,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2025-10-02 11:11:09"
+ "submitted": "2026-11-16 13:37:34"
 }

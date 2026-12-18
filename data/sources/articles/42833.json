@@ -7,11 +7,12 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "ta opp væske $ løs masse med $ $",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 42830,
@@ -41,6 +42,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -57,6 +59,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -74,16 +77,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "tømme (særlig for vann)",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -104,6 +110,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -116,16 +123,17 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $, $",
         "items": [
          {
           "article_id": 58022,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -138,7 +146,6 @@
          },
          {
           "article_id": 57795,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 1,
@@ -151,7 +158,6 @@
          },
          {
           "article_id": 25179,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -166,6 +172,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -177,6 +184,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -189,25 +197,27 @@
        }
       ],
       "id": 7,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i overført betydning: komme med en flom av ord (i følelsesutbrudd)",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 66003,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -228,6 +238,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -240,31 +251,36 @@
        }
       ],
       "id": 8,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$: ta for seg",
         "items": [
          {
           "id": "overf",
-          "type_": "rhetoric"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "gjøre seg nytte av (noe som fins i store mengder)",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "bruke",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -281,6 +297,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -292,6 +309,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -309,10 +327,12 @@
        }
       ],
       "id": 9,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -322,31 +342,30 @@
     "items": [
      {
       "id": "da.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "øse",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ $",
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "ausa",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -354,6 +373,7 @@
    "hgno": 4,
    "id": 81085,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "øse",
    "paradigm_info": [
     {
@@ -480,6 +500,7 @@
    "hgno": 2,
    "id": 3806,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "ause",
    "paradigm_info": [
     {
@@ -602,9 +623,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-10-27 16:49:59",
- "suggest": [
-  "øse",
-  "ause"
- ]
+ "submitted": "2026-11-13 11:14:08"
 }

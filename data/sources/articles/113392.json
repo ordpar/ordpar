@@ -5,12 +5,25 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "noe lite som blir overdrevet umåtelig",
       "items": [],
       "type_": "explanation"
      },
      {
-      "content": "Se: $, $",
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "den tiltalte mener at saken er sterkt overdrevet, og at en fjær har blitt til fem høns",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "content": "Se: $, $, $",
       "items": [
        {
         "article_id": 15128,
@@ -29,20 +42,28 @@
          }
         ],
         "type_": "article_ref"
+       },
+       {
+        "article_id": 136668,
+        "lemmas": [
+         {
+          "lemma": "fjær"
+         }
+        ],
+        "type_": "article_ref"
        }
       ],
       "type_": "explanation"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "en fjær som blir til fem høns",
    "hgno": 0,
    "id": 1141701,
@@ -67,9 +88,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2021-11-25 15:34:53"
+ "submitted": "2026-04-09 10:47:23"
 }

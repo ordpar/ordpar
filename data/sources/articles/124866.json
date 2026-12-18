@@ -1,0 +1,162 @@
+{
+ "article_id": 124866,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er deltaker i et $, $ i en debatt eller som ekspert i et $",
+      "items": [
+       {
+        "article_id": 43990,
+        "definition_id": 5,
+        "definition_order": 5,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 50945,
+          "lemma": "panel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "f_eks",
+        "type_": "entity"
+       },
+       {
+        "article_id": 112125,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 95183,
+          "lemma": "ekspertpanel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "deltaker",
+   "hgno": 0,
+   "id": 129195,
+   "inflection_class": "m2",
+   "initial_lexeme": "panel",
+   "lemma": "paneldeltaker",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "paneldeltaker"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "paneldeltakeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "paneldeltakere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "paneldeltakerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "deltager",
+   "hgno": 0,
+   "id": 2009836,
+   "inflection_class": "m2",
+   "initial_lexeme": "panel",
+   "lemma": "paneldeltager",
+   "paradigm_info": [
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "paneldeltager"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "paneldeltageren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "paneldeltagere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "paneldeltagerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-10-18 13:59:54",
+ "suggest": [
+  "paneldeltaker",
+  "paneldeltager"
+ ]
+}

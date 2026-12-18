@@ -5,11 +5,64 @@
    {
     "elements": [
      {
-      "content": "lite koselig, utrivelig",
-      "items": [],
+      "attest": [],
+      "content": "som er lite $",
+      "items": [
+       {
+        "article_id": 31780,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 37365,
+          "lemma": "koselig",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      },
      {
+      "attest": [],
+      "content": "som ikke er $",
+      "items": [
+       {
+        "article_id": 24934,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 29448,
+          "lemma": "hyggelig",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 65660,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 75328,
+          "lemma": "utrivelig",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -26,6 +79,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -43,14 +97,13 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "koselig",
    "hgno": 0,
    "id": 73366,
@@ -126,9 +179,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2019-01-08 07:54:29"
+ "submitted": "2024-06-19 14:35:37"
 }

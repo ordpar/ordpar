@@ -5,12 +5,37 @@
    {
     "elements": [
      {
-      "content": "ikke finne på (noe) selv",
+      "attest": [],
+      "content": "finne på (noe) selv",
       "items": [],
       "type_": "explanation"
      },
      {
-      "content": "Se: $, $",
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "oppskriften er riktignok ikke sugd av eget bryst",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "det nye konseptet er faktisk sugd av eget bryst",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "content": "Se: $, $, $",
       "items": [
        {
         "article_id": 7850,
@@ -29,25 +54,33 @@
          }
         ],
         "type_": "article_ref"
+       },
+       {
+        "article_id": 136667,
+        "lemmas": [
+         {
+          "lemma": "bryst"
+         }
+        ],
+        "type_": "article_ref"
        }
       ],
       "type_": "explanation"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
-   "final_lexeme": "ikke suge av eget bryst",
+   "final_lexeme": "suge av eget bryst",
    "hgno": 0,
    "id": 1143628,
    "is_standard": true,
-   "lemma": "ikke suge av eget bryst",
+   "lemma": "suge av eget bryst",
    "mo_link": 0,
    "paradigm_info": [
     {
@@ -55,7 +88,7 @@
      "inflection": [
       {
        "tags": [],
-       "word_form": "ikke suge av eget bryst"
+       "word_form": "suge av eget bryst"
       }
      ],
      "inflection_group": "EXPR",
@@ -67,9 +100,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:04:24"
+ "submitted": "2026-09-07 12:42:50"
 }

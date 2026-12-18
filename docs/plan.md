@@ -256,8 +256,10 @@ them everywhere. The definitions may become a second tier later.
 - switched on, the box searches the equivalents (on 29 October 2026, 23,213 equivalents in 10,134
   articles), exact equivalents only, with American spellings mapped onto the glosses' British
   ones (*color* finds *colour*);
-- results in this order: the first and second equivalents of a gloss as one tier, then the third
-  onwards, each tier ordered by how common the Norwegian word is ([55](decisions.md#d55));
+- results in this order: the place of the equivalent in its gloss (the first 0, the second 1, and
+  so on) and the article's CEFR level (A1 0, A2 1, B1 2, B2 3, C 4, none 5), added together and
+  weighed equally, the lowest first, then how common the Norwegian word is
+  ([207](decisions.md#d207), which replaced the tiered order of [55](decisions.md#d55));
   the order of the equivalents is the order of salience we wrote them in ([42](decisions.md#d42));
 - suggestions one row per English word, the English on the left where the reader types, the
   Norwegian headwords on the right;

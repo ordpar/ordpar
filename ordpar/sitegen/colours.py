@@ -26,7 +26,7 @@ The variables every sheet uses (the deck's sheets are rewritten site-side, `page
 whichever that becomes): whichever scheme is `DEFAULT`, its night accent is `TINT_REF`
 (`#e3b7c9`) with no night line — `effective()` applies the rule, so the CSS and the settings
 page's swatch both show it. A scheme chosen while it is NOT the default keeps its own `night`
-(Wine's and Burnt orange's computed tints, ordbokene's black and white).
+(Ordpar's red's and norsk-ordbok.no's orange's computed tints, ordbokene's black and white).
 
 **Changing the default** is the one value `DEFAULT` (its night becomes today's tint by the rule
 above): then rebuild both builds and the offline
@@ -57,15 +57,17 @@ def tint(day):
 #: `night_line` (optional) a link's underline in night mode; `note` (optional) a line under the
 #: choice on the settings page.
 #:
-#: * `wine` (B) and `burnt-orange` — Ordpar's own; colour in night mode too (decisions 63: our own
-#:   colour schemes keep their colour in the dark theme). Wine is THE DEFAULT
-#:   (decisions 63, for now), so its night is
-#:   today's tint `#e3b7c9` (the default's rule, `effective`); chosen while not the default, its
-#:   own computed tint. Burnt orange (site decisions 167, its
-#:   lightness changed to 37%) is the accent lab's preset `#c2410c` at HSL 17° 88%
-#:   37%: 6.0:1 as text on the page, 5.1:1 on the idiom pill, white on it 6.0:1. It replaced
-#:   Oxblood `#6e1a2a` (removed, decisions 167), whose stored
-#:   value now paints as the default, as any unknown one.
+#: * `wine` — "Ordpar's red" (decisions 63, renamed by 221), the site's own colour and THE
+#:   DEFAULT, so its night is today's tint `#e3b7c9` (the default's rule, `effective`); chosen
+#:   while not the default, its own computed tint. Its id stays `wine`, so a stored choice keeps it.
+#: * `burnt-orange` — "norsk-ordbok.no's orange" (decisions 167, changed by 221): the red-orange of
+#:   Norsk Ordbok's header, `#a92200`, sampled from a screenshot of norsk-ordbok.no; 7.1:1 as text
+#:   on the page, 6.1:1 on the idiom pill, white on it 7.2:1. Its night is its computed tint (the
+#:   hue at today's tint's lightness and saturation), with no night underline; both colour in night
+#:   mode (decisions 63: these schemes keep their colour in the dark theme). Like ordbokene's, it
+#:   shows where it comes from, with a note. Its id stays `burnt-orange` (the scheme's name until
+#:   221), so a stored choice keeps it; Oxblood's id, removed in 167, paints as the default, as any
+#:   unknown value.
 #: * `ordbokene` — ordbokene.no's own maroon, exactly (sampled from its header and footer,
 #:   decisions 63). An optional scheme that shows where it comes from, never Ordpar's own (Robin,
 #:   2026-10-19). Its night mode copies ordbokene's rendered dark mode, which is black and white
@@ -74,14 +76,15 @@ def tint(day):
 #:   `evidence/chrome-63-2026-10-19/ordbokene/`; the underline also from Robin's capture).
 #:   `#560027` appears ONLY under this named scheme (Robin, 2026-10-20).
 COLOURS = [
-    {"id": "wine", "name": "Wine", "day": "#6b0f2e", "night": tint("#6b0f2e")},
-    {"id": "burnt-orange", "name": "Burnt orange", "day": "#b13a0b", "night": tint("#b13a0b")},
+    {"id": "wine", "name": "Ordpar's red", "day": "#6b0f2e", "night": tint("#6b0f2e")},
+    {"id": "burnt-orange", "name": "norsk-ordbok.no's orange", "day": "#a92200", "night": tint("#a92200"),
+     "note": "The colour norsk-ordbok.no uses. Ordpar is independent of norsk-ordbok.no."},
     {"id": "ordbokene", "name": "ordbokene.no's maroon", "day": "#560027",
      "night": "#ffffff", "night_line": "#880e4f",
      "note": "The colour ordbokene.no uses. Ordpar is independent of ordbokene.no."},
 ]
 
-#: THE DEFAULT — one value (decisions 63: Wine, for now).
+#: THE DEFAULT — one value (decisions 63: `wine`, Ordpar's red).
 DEFAULT = "wine"
 
 

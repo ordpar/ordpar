@@ -1,0 +1,161 @@
+{
+ "article_id": 57192,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "innretning til å $ inn noe med",
+        "items": [
+         {
+          "article_id": 57187,
+          "definition_id": 8,
+          "definition_order": 8,
+          "lemmas": [
+           {
+            "hgno": 5,
+            "id": 84095,
+            "lemma": "stille",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "brukt som etterledd i $: person som stiller ut eller setter fram noe",
+        "items": [
+         {
+          "id": "sms_er",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 125600,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 100289,
+            "lemma": "forslagsstiller",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 129822,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 141450,
+            "lemma": "spørsmålsstiller",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 65833,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 75553,
+            "lemma": "utstiller",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "stiller",
+   "hgno": 0,
+   "id": 84100,
+   "inflection_class": "m2",
+   "is_standard": true,
+   "lemma": "stiller",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "stiller"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "stilleren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "stillere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "stillerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2023-12-05 11:57:39"
+}

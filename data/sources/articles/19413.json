@@ -7,16 +7,17 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "førsteledd i ord som betegner noe allment eller felles",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "i ord som $",
         "items": [
          {
           "article_id": 19415,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -32,26 +33,28 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "førsteledd i ord som betegner den $ det viktigste, største, betydeligste",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "i ord som $ og $",
         "items": [
          {
           "article_id": 19416,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -64,7 +67,6 @@
          },
          {
           "article_id": 19440,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -80,10 +82,12 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -93,17 +97,16 @@
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "av $",
     "items": [
      {
       "article_id": 19493,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -117,8 +120,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -126,6 +128,7 @@
    "hgno": 0,
    "id": 22688,
    "inflection_class": "i sms.",
+   "is_standard": true,
    "lemma": "general-",
    "paradigm_info": [
     {
@@ -148,8 +151,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-04-19 10:34:02",
- "suggest": [
-  "general-"
- ]
+ "submitted": "2026-11-17 12:32:57"
 }

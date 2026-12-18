@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "lenger $, foran",
         "items": [
          {
@@ -33,6 +34,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -50,16 +52,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "på eller mot fremste del av dekk på en båt",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "til forskjell fra $",
         "items": [
          {
@@ -80,6 +85,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -226,10 +232,12 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -239,21 +247,20 @@
     "items": [
      {
       "id": "ty.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "voraus",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
-    "content": "av $ og $",
+    "content": "$",
     "items": [
      {
       "article_id": 15908,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 5,
@@ -263,33 +270,19 @@
        }
       ],
       "type_": "article_ref"
-     },
-     {
-      "article_id": 65032,
-      "definition_id": null,
-      "lemmas": [
-       {
-        "hgno": 0,
-        "id": 74477,
-        "lemma": "ut",
-        "type_": "lemma"
-       }
-      ],
-      "type_": "article_ref"
      }
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "ut",
    "hgno": 0,
    "id": 19973,
    "initial_lexeme": "for",
+   "is_standard": true,
    "lemma": "forut",
    "paradigm_info": [
     {
@@ -312,8 +305,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-05-06 15:57:12",
- "suggest": [
-  "forut"
- ]
+ "submitted": "2026-11-13 09:50:33"
 }

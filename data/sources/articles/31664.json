@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
@@ -41,6 +42,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -49,7 +51,6 @@
          "content": "hans veldige $ fylte hele baksetet",
          "items": [
           {
-           "items": [],
            "text": "korpus",
            "type_": "usage"
           }
@@ -65,12 +66,21 @@
      {
       "elements": [
        {
-        "content": "innsamlet materiale",
+        "attest": [],
+        "content": "i typografi: vanligste størrelse på skrifttype i aviser og bøker",
         "items": [],
         "type_": "explanation"
-       },
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
        {
-        "content": "(elektronisk) samling av tekster",
+        "attest": [],
+        "content": "i gullsmedfaget: hoveddel i et arbeid",
         "items": [],
         "type_": "explanation"
        }
@@ -80,7 +90,7 @@
       "type_": "definition"
      }
     ],
-    "id": 3,
+    "id": 1,
     "sub_definition": false,
     "type_": "definition"
    }
@@ -101,9 +111,10 @@
  "lemmas": [
   {
    "final_lexeme": "korpus",
-   "hgno": 2,
+   "hgno": 1,
    "id": 37229,
-   "inflection_class": "m1, n.",
+   "inflection_class": "m1,n.",
+   "is_standard": true,
    "lemma": "korpus",
    "paradigm_info": [
     {
@@ -315,8 +326,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-04-13 09:53:57",
- "suggest": [
-  "korpus"
- ]
+ "submitted": "2026-10-19 11:29:22"
 }

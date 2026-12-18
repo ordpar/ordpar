@@ -1,0 +1,101 @@
+{
+ "article_id": 47273,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "legebehandling med radium- $ røntgenstråler",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 57819,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 66156,
+          "lemma": "strålebehandling",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "terapi",
+   "hgno": 0,
+   "id": 54327,
+   "inflection_class": "m1",
+   "initial_lexeme": "radio",
+   "lemma": "radioterapi",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "radioterapi"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "radioterapien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "radioterapier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "radioterapiene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-01-25 15:36:26",
+ "suggest": [
+  "radioterapi"
+ ]
+}

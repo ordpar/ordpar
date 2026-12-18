@@ -1,0 +1,157 @@
+{
+ "article_id": 21885,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "hannørret $ hannlaks i gytetiden da underkjeven vokser ut i en oppoverbøyd hake",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $ og $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 21887,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 25570,
+          "lemma": "hakelaks",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 21882,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 25577,
+          "lemma": "hakeørret",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 25597,
+          "lemma": "hakørret",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 25564,
+          "lemma": "hakeaure",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 25559,
+          "lemma": "hakaure",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 21880,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 25561,
+        "lemma": "hake",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "fisk",
+   "hgno": 0,
+   "id": 25568,
+   "inflection_class": "m1",
+   "initial_lexeme": "hake",
+   "lemma": "hakefisk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "hakefisk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "hakefisken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "hakefisker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "hakefiskene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-02-19 07:49:48",
+ "suggest": [
+  "hakefisk"
+ ]
+}

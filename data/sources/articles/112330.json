@@ -1,0 +1,178 @@
+{
+ "article_id": 112330,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ som kombinerer $ og $",
+      "items": [
+       {
+        "article_id": 111039,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 124702,
+          "lemma": "musikksjanger",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 124665,
+          "lemma": "musikkgenre",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 112326,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 163762,
+          "lemma": "elektronika",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 45588,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 52576,
+          "lemma": "pop",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 52594,
+          "lemma": "popp",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "pop",
+   "hgno": 0,
+   "id": 163765,
+   "inflection_class": "m1",
+   "initial_lexeme": "elektro",
+   "is_standard": true,
+   "lemma": "elektropop",
+   "paradigm_info": [
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "elektropop"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "elektropopen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "elektropoper"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "elektropopene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "popp",
+   "hgno": 0,
+   "id": 3075626,
+   "inflection_class": "m1",
+   "initial_lexeme": "elektro",
+   "is_standard": true,
+   "lemma": "elektropopp",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "elektropopp"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "elektropoppen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "elektropopper"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "elektropoppene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2025-08-01 10:12:33"
+}

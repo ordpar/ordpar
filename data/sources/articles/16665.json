@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "som er lei seg eller sint på bakgrunn av en $",
         "items": [
          {
           "article_id": 16668,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -26,24 +26,32 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $, $",
         "items": [
          {
           "article_id": 58077,
           "definition_id": 8,
+          "definition_order": 6,
           "lemmas": [
            {
             "hgno": 0,
-            "id": 66534,
-            "lemma": "støtt",
+            "id": 66528,
+            "lemma": "støte",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 66609,
+            "lemma": "støyte",
             "type_": "lemma"
            }
           ],
-          "type_": "article_ref"
+          "type_": "article_ref",
+          "word_form": "støtt"
          },
          {
           "article_id": 58442,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -73,6 +81,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -89,6 +98,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -101,16 +111,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "brukt som substantiv: offer for en forbrytelse",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -122,6 +135,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -134,10 +148,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -147,11 +163,10 @@
     "items": [
      {
       "id": "pf_pt",
-      "type_": "grammar"
+      "type_": "entity"
      },
      {
       "article_id": 16666,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -165,8 +180,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -174,65 +188,9 @@
    "hgno": 0,
    "id": 19328,
    "inflection_class": "a4",
+   "is_standard": true,
    "lemma": "fornærmet",
    "paradigm_info": [
-    {
-     "from": "2014-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Pos",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "fornærmet"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Plur"
-       ],
-       "word_form": "fornærmete"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Def",
-        "Sing"
-       ],
-       "word_form": "fornærmete"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Neuter",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "fornærmet"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      }
-     ],
-     "inflection_group": "ADJ_regular",
-     "paradigm_id": 452,
-     "standardisation": "STANDARD",
-     "tags": [
-      "ADJ"
-     ],
-     "to": null
-    },
     {
      "from": "2014-01-01",
      "inflection": [
@@ -289,6 +247,63 @@
       "ADJ"
      ],
      "to": null
+    },
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "fornærmet"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "fornærmete"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "fornærmete"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "fornærmet"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
@@ -298,6 +313,7 @@
    "hgno": 0,
    "id": 19323,
    "inflection_class": "a3",
+   "is_standard": true,
    "lemma": "fornærma",
    "paradigm_info": [
     {
@@ -361,9 +377,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-01-19 10:36:06",
- "suggest": [
-  "fornærmet",
-  "fornærma"
- ]
+ "submitted": "2026-11-13 09:49:37"
 }

@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "mest brukt i flertall: avdøde slektninger $",
         "items": [
          {
           "article_id": 104232,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -26,6 +26,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -38,16 +39,19 @@
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i flertall: tidligere generasjoner",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -60,10 +64,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -73,7 +79,6 @@
     "items": [
      {
       "article_id": 15911,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 1,
@@ -86,7 +91,6 @@
      },
      {
       "article_id": 13553,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 2,
@@ -100,8 +104,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -110,6 +113,7 @@
    "id": 18784,
    "inflection_class": "m.",
    "initial_lexeme": "for",
+   "is_standard": true,
    "lemma": "forfader",
    "paradigm_info": [
     {
@@ -155,10 +159,60 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "far",
+   "hgno": 0,
+   "id": 164025,
+   "inflection_class": "m.",
+   "initial_lexeme": "for",
+   "is_standard": true,
+   "lemma": "forfar",
+   "paradigm_info": [
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "forfar"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "forfaren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "forfedre"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "forfedrene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 621,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2021-10-12 10:57:59",
- "suggest": [
-  "forfader"
- ]
+ "submitted": "2026-11-16 10:27:34"
 }

@@ -1,0 +1,220 @@
+{
+ "article_id": 107202,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er litt kjent i offentligheten",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $ og $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 107201,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160725,
+          "lemma": "A-kjendis",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 160724,
+          "lemma": "a-kjendis",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 107200,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160727,
+          "lemma": "C-kjendis",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 160722,
+          "lemma": "c-kjendis",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 3986,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 84258,
+        "lemma": "B-",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 4748,
+        "lemma": "b-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 29522,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 34879,
+        "lemma": "kjendis",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kjendis",
+   "hgno": 0,
+   "id": 160726,
+   "inflection_class": "m1",
+   "initial_lexeme": "B",
+   "junction": "-",
+   "lemma": "B-kjendis",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "B-kjendis"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "B-kjendisen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "B-kjendiser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "B-kjendisene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "kjendis",
+   "hgno": 0,
+   "id": 160723,
+   "inflection_class": "m1",
+   "initial_lexeme": "b",
+   "junction": "-",
+   "lemma": "b-kjendis",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "b-kjendis"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "b-kjendisen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "b-kjendiser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "b-kjendisene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-19 07:24:42",
+ "suggest": [
+  "B-kjendis",
+  "b-kjendis"
+ ]
+}

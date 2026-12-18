@@ -307,25 +307,26 @@ describe('GET /reports and POST /reports/<id>/done: Robin\'s, behind the token',
 });
 
 describe('the counting off (COUNTING not "1", as configured): reports deployable alone', () => {
-  const VIEW = { type: 'view', path: '/bm-en/1/' };
-  test('/e is not served: 400 for a valid view or search, nothing stored', async () => {
+  const VIEW = { type: 'view' };
+  test('/e is not served: 400 for a valid visit or install, nothing stored', async () => {
     for (const c of [undefined, '0', 'yes', 'true']) {
       if (c === undefined) delete env.COUNTING; else env.COUNTING = c;
       expect((await call('/e', { body: VIEW })).status).toBe(400);
-      expect((await call('/e', { body: { type: 'hit', query: 'hus' } })).status).toBe(400);
+      expect((await call('/e', { body: { type: 'install' } })).status).toBe(400);
       expect((await call('/e', { method: 'OPTIONS' })).status).toBe(400);
     }
-    expect(rows('SELECT count(*) AS n FROM views')[0].n + rows('SELECT count(*) AS n FROM searches')[0].n).toBe(0);
+    expect(rows('SELECT count(*) AS n FROM reader_codes')[0].n + rows('SELECT count(*) AS n FROM installs')[0].n
+      + rows('SELECT count(*) AS n FROM hourly_views')[0].n).toBe(0);
     env.COUNTING = '1';
     expect((await call('/e', { body: VIEW })).status).toBe(204);
   });
   test('the daily run makes no totals and nothing ahead; a left secret and past hours\' counts deleted', async () => {
-    env.DB.raw.query("INSERT INTO views VALUES ('2026-11-04', 600, '/', 'abc')").run();
+    env.DB.raw.query("INSERT INTO reader_codes VALUES ('2026-11-04', 'abc')").run();
     env.DB.raw.query("INSERT INTO report_hours VALUES ('2026-11-04T23', 2), ('2026-11-05T00', 1)").run();
     env.SECRETS.m.set(PREFIX + '2026-11-04', { v: 'x', exp: 0 });
     const out = await daily(env, new Date('2026-11-05T00:05:00Z'));
     expect(out.counting).toBe(false);
-    expect(rows('SELECT count(*) AS n FROM daily_views')[0].n).toBe(0);
+    expect(rows('SELECT count(*) AS n FROM daily_readers')[0].n).toBe(0);
     expect(env.SECRETS.m.has(PREFIX + '2026-11-04')).toBe(false);
     expect(env.SECRETS.m.has(PREFIX + '2026-11-06')).toBe(false);
     expect(rows('SELECT hour FROM report_hours')).toEqual([{ hour: '2026-11-05T00' }]);
@@ -344,18 +345,17 @@ describe('the counting off (COUNTING not "1", as configured): reports deployable
   });
 });
 
-describe('wrangler.jsonc and the code: reports on, counting off', () => {
+describe('wrangler.jsonc and the code: reports on, counting on (104)', () => {
   const text = readFileSync(join(ROOT, 'wrangler.jsonc'), 'utf8');
   const cfg = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ''));
-  test('COUNTING "0" as configured; the token never in the configuration', () => {
-    expect(cfg.vars.COUNTING).toBe('0');
+  test('COUNTING "1" as configured; the token never in the configuration', () => {
+    expect(cfg.vars.COUNTING).toBe('1');
     expect(Object.keys(cfg.vars).sort()).toEqual(['ALLOW_LOCAL', 'COUNTING']);
     expect(text).not.toMatch(/REPORTS_TOKEN"\s*:/);
   });
-  test('no KV binding while the counting is off: reports use D1 alone; the binding waits in a comment', () => {
-    expect(cfg.kv_namespaces).toBe(undefined);
+  test('the KV binding is only the counting secret store: reports use D1', () => {
+    expect(cfg.kv_namespaces.map(k => k.binding)).toEqual(['SECRETS']);
     expect(cfg.d1_databases[0].binding).toBe('DB');
-    expect(text).toMatch(/^\s*\/\/\s*,"kv_namespaces": \[ \{ "binding": "SECRETS"/m);
   });
   test('the report code never logs', () => {
     expect(readFileSync(join(ROOT, 'src', 'reports.js'), 'utf8')).not.toMatch(/console\./);

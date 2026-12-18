@@ -5,222 +5,381 @@
    {
     "elements": [
      {
-      "content": "$, $, $",
-      "items": [
+      "elements": [
        {
-        "article_id": 63111,
-        "definition_id": null,
-        "lemmas": [
-         {
-          "hgno": 0,
-          "id": 72216,
-          "lemma": "tvers",
-          "type_": "lemma"
-         }
-        ],
-        "type_": "article_ref"
+        "attest": [],
+        "content": "brått, plutselig",
+        "items": [],
+        "type_": "explanation"
        },
        {
-        "article_id": 48356,
-        "definition_id": 9,
-        "definition_order": 6,
-        "lemmas": [
+        "attest": [],
+        "content": "$",
+        "items": [
          {
-          "hgno": 3,
-          "id": 55527,
-          "lemma": "rett",
-          "type_": "lemma"
+          "article_id": 38947,
+          "definition_id": 4,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 45692,
+            "lemma": "momentan",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "momentant"
          }
         ],
-        "type_": "article_ref"
+        "type_": "explanation"
        },
        {
-        "article_id": 10214,
-        "definition_id": null,
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "strømmen ble tvert borte",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hesten stoppet tvert",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 118057,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "elements": [
+               {
+                "attest": [],
+                "content": "helt motsatt",
+                "items": [],
+                "type_": "explanation"
+               },
+               {
+                "attest": [],
+                "content": "omvendt",
+                "items": [],
+                "type_": "explanation"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "forholdene ble ikke bedre, snarere tvert imot",
+                 "items": []
+                },
+                "type_": "example"
+               }
+              ],
+              "id": 2,
+              "sub_definition": false,
+              "type_": "definition"
+             },
+             {
+              "elements": [
+               {
+                "attest": [],
+                "content": "rett $",
+                "items": [
+                 {
+                  "article_id": 43577,
+                  "definition_id": 3,
+                  "definition_order": 1,
+                  "lemmas": [
+                   {
+                    "hgno": 0,
+                    "id": 50475,
+                    "lemma": "overfor",
+                    "type_": "lemma"
+                   }
+                  ],
+                  "type_": "article_ref"
+                 }
+                ],
+                "type_": "explanation"
+               },
+               {
+                "attest": [],
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "de satte seg tvert imot meg",
+                 "items": []
+                },
+                "type_": "example"
+               }
+              ],
+              "id": 3,
+              "sub_definition": false,
+              "type_": "definition"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1147078,
+           "lemma": "tvert imot",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 118057,
+        "intro": {
+         "content": "",
+         "items": []
+        },
         "lemmas": [
-         {
-          "hgno": 0,
-          "id": 11951,
-          "lemma": "direkte",
-          "type_": "lemma"
-         }
+         "tvert imot"
         ],
-        "type_": "article_ref"
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 106009,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "helt motsatt",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "content": "omvendt",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "været ble ikke bedre, tvert om ble det verre",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 2,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1142807,
+           "lemma": "tvert om",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 106009,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "tvert om"
+        ],
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 106011,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "slutte helt",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "han brøt over tvert med de vante rutinene",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 2,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1142808,
+           "lemma": "bryte over tvert",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 106011,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "bryte over tvert"
+        ],
+        "type_": "sub_article"
        }
       ],
-      "type_": "explanation"
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
-      "content": "$ $",
-      "items": [
+      "elements": [
        {
-        "id": "jf",
-        "type_": "relation"
+        "attest": [],
+        "content": "i retning som krysser lengderetningen",
+        "items": [],
+        "type_": "explanation"
        },
        {
-        "article_id": 7925,
-        "definition_id": null,
-        "lemmas": [
+        "attest": [],
+        "content": "$",
+        "items": [
          {
-          "hgno": 0,
-          "id": 9373,
-          "lemma": "brå",
-          "type_": "lemma"
+          "article_id": 63111,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72216,
+            "lemma": "tvers",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
-        "type_": "article_ref"
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "bølgene slo tvert over båten",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "tvert over fjorden",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
-      "type_": "explanation"
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
-      "article": {
-       "article_id": 106009,
-       "body": {
-        "definitions": [
+      "elements": [
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
          {
-          "elements": [
+          "article_id": 5533,
+          "definition_id": 5,
+          "definition_order": 2,
+          "lemmas": [
            {
-            "attest": [],
-            "content": "helt motsatt",
-            "items": [],
-            "type_": "explanation"
-           },
-           {
-            "attest": [],
-            "content": "omvendt",
-            "items": [],
-            "type_": "explanation"
-           },
-           {
-            "attest": [],
-            "explanation": {
-             "content": "",
-             "items": []
-            },
-            "quote": {
-             "content": "været ble ikke bedre, tvert om ble det verre",
-             "items": []
-            },
-            "type_": "example"
+            "hgno": 0,
+            "id": 6510,
+            "lemma": "bestemt",
+            "type_": "lemma"
            }
           ],
-          "id": 2,
-          "sub_definition": false,
-          "type_": "definition"
-         }
-        ]
-       },
-       "lemmas": [
-        {
-         "hgno": 0,
-         "id": 1142807,
-         "lemma": "tvert om",
-         "type_": "lemma"
-        }
-       ]
-      },
-      "article_id": 106009,
-      "intro": {
-       "content": "",
-       "items": []
-      },
-      "lemmas": [
-       "tvert om"
-      ],
-      "type_": "sub_article"
-     },
-     {
-      "article": {
-       "article_id": 106010,
-       "body": {
-        "definitions": [
-         {
-          "elements": [
-           {
-            "content": "rett over, tvers over",
-            "items": [],
-            "type_": "explanation"
-           }
-          ],
-          "id": 2,
-          "type_": "definition"
+          "type_": "article_ref"
          }
         ],
-        "pronunciation": []
+        "type_": "explanation"
        },
-       "lemmas": [
-        {
-         "hgno": 0,
-         "id": 1147379,
-         "lemma": "tvert over",
-         "type_": "lemma"
-        }
-       ]
-      },
-      "article_id": 106010,
-      "intro": {
-       "content": "",
-       "items": []
-      },
-      "lemmas": [
-       "tvert over"
-      ],
-      "type_": "sub_article"
-     },
-     {
-      "article": {
-       "article_id": 106011,
-       "body": {
-        "definitions": [
-         {
-          "elements": [
-           {
-            "attest": [],
-            "content": "slutte helt",
-            "items": [],
-            "type_": "explanation"
-           },
-           {
-            "attest": [],
-            "explanation": {
-             "content": "",
-             "items": []
-            },
-            "quote": {
-             "content": "han brøt over tvert med de vante rutinene",
-             "items": []
-            },
-            "type_": "example"
-           }
-          ],
-          "id": 2,
-          "sub_definition": false,
-          "type_": "definition"
-         }
-        ]
+       {
+        "attest": [],
+        "content": "fullstendig",
+        "items": [],
+        "type_": "explanation"
        },
-       "lemmas": [
-        {
-         "hgno": 0,
-         "id": 1142808,
-         "lemma": "bryte over tvert",
-         "type_": "lemma"
-        }
-       ]
-      },
-      "article_id": 106011,
-      "intro": {
-       "content": "",
-       "items": []
-      },
-      "lemmas": [
-       "bryte over tvert"
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "han sa tvert nei til forslaget",
+         "items": []
+        },
+        "type_": "example"
+       }
       ],
-      "type_": "sub_article"
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
-    "id": 2,
+    "id": 1,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -230,11 +389,10 @@
     "items": [
      {
       "id": "n",
-      "type_": "grammar"
+      "type_": "entity"
      },
      {
       "article_id": 63084,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -248,12 +406,10 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "tvert",
    "hgno": 0,
    "id": 72219,
@@ -278,9 +434,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26"
+ "submitted": "2026-09-02 06:47:41"
 }

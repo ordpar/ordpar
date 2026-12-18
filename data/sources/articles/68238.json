@@ -8,7 +8,7 @@
       "elements": [
        {
         "attest": [],
-        "content": "halvsirkel- $ trekantformet håndredskap, som en kan folde ut eller slå sammen, brukt til å vifte seg med når det er varmt",
+        "content": "halvsirkel- $ trekantformet håndredskap som en kan folde ut eller slå sammen, brukt til å vifte kald luft på seg når det er varmt",
         "items": [
          {
           "id": "el",
@@ -149,6 +149,81 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 137143,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "mange ulike typer",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "tilby en bred vifte av fag",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "bruke en bred vifte av virkemidler",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "ha en bred vifte av tiltak",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 3097919,
+           "lemma": "en bred vifte av noe",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 137143,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "en bred vifte av noe"
+        ],
+        "type_": "sub_article"
        }
       ],
       "id": 6,
@@ -184,11 +259,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "vifte",
    "hgno": 1,
    "id": 78774,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "vifte",
    "paradigm_info": [
     {
@@ -277,8 +352,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-12-05 11:39:48",
- "suggest": [
-  "vifte"
- ]
+ "submitted": "2026-11-05 15:58:24"
 }

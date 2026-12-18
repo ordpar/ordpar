@@ -19,8 +19,13 @@ rows (`#en=house`):
 * (c) each page's description begins with its headword ("kanskje: perhaps · maybe …", Robin's
   approved shape), and `og:description` is the same.
 
-`ORDPAR_TEST_BASE=https://ordpar.no` shows all three failing on the site before 154. Skipped
-without Edge, bun or a build.
+**absurdisme is a fixture** (since 2026-12-17; `fixturepages`): it was translated on 2026-12-15, and
+since then the test had no untranslated page. Its page is rendered here through the build's own
+renderer with the article withheld from the library (drawn exactly as an article no batch has
+reached) and served over the build (`ORDPAR_TEST_OVERLAY`); the other pages are the build's own.
+
+`ORDPAR_TEST_BASE=https://ordpar.no` shows all three failing on the site before 154 (not re-checked
+with the fixture, which is not served there). Skipped without Edge, bun, a build or the mirror.
 """
 import os
 import sys
@@ -28,6 +33,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fixturepages  # noqa: E402  (the untranslated page rendered for the test)
 
 PAGES = [
     {"path": "/bm-en/28561/", "word": "kanskje"},
@@ -39,16 +46,22 @@ PAGES = [
     {"path": "/bm-en/#en=house"},
 ]
 VIEWPORTS = ("computer", "phone")
+ABSURDISME = 100            # untranslated: a fixture, which no batch can overtake (the docstring)
 SITE = None
+FIXTURE = None
 RESULT = {}
-SKIP = harness.skip_reason()
+SKIP = harness.skip_reason() or fixturepages.available()
 
 
 def setUpModule():
-    global SITE
+    global SITE, FIXTURE
     if SKIP:
         print("test_ordpar_browser_snippets154: skipped —", SKIP)
         return
+    FIXTURE = fixturepages.render(__file__, [ABSURDISME], [ABSURDISME])
+    if harness.OVERLAY:
+        print("test_ordpar_browser_snippets154: its own overlay %s, not %s" % (FIXTURE.path, harness.OVERLAY))
+    harness.OVERLAY = FIXTURE.path
     SITE = harness.Site()
     for vp in VIEWPORTS:
         RESULT[vp] = SITE.check("snippets154.js", dict(mobile=vp == "phone", pages=PAGES))
@@ -57,6 +70,8 @@ def setUpModule():
 def tearDownModule():
     if SITE:
         SITE.close()
+    if FIXTURE:
+        FIXTURE.close()
 
 
 @unittest.skipIf(SKIP, SKIP or "")

@@ -387,7 +387,7 @@
        },
        {
         "attest": [],
-        "content": "$, $, $",
+        "content": "$, ødelagt, $",
         "items": [
          {
           "article_id": 9457,
@@ -400,27 +400,6 @@
            }
           ],
           "type_": "article_ref"
-         },
-         {
-          "article_id": 42643,
-          "definition_id": 3,
-          "definition_order": 1,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 80884,
-            "lemma": "ødelegge",
-            "type_": "lemma"
-           },
-           {
-            "hgno": 0,
-            "id": 81255,
-            "lemma": "øydelegge",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref",
-          "word_form": "ødelagt"
          },
          {
           "article_id": 18821,
@@ -977,14 +956,12 @@
  },
  "lemmas": [
   {
-   "added_norm": true,
    "final_lexeme": "død",
    "hgno": 2,
    "id": 13386,
    "inflection_class": "a1",
    "is_standard": true,
    "lemma": "død",
-   "mo_link": 2,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -1055,14 +1032,12 @@
    "split_inf": false
   },
   {
-   "added_norm": false,
    "final_lexeme": "daud",
    "hgno": 0,
    "id": 11046,
    "inflection_class": "a1",
    "is_standard": true,
    "lemma": "daud",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -1133,5 +1108,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2026-03-26 07:37:28"
+ "submitted": "2026-11-13 09:07:56"
 }

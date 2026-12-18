@@ -1,0 +1,131 @@
+{
+ "article_id": 116760,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "gitar som blir spilt liggende og som gir karakteristiske glidende toner ved å føre en stålplate $ over strengene",
+      "items": [
+       {
+        "id": "e_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 116759,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 105479,
+          "lemma": "hawaiigitar",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $, av $ ‘stål’ og $ ‘gitar’",
+    "items": [
+     {
+      "id": "eng",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "steel",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "guitar",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "stiˊl-",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "gitar",
+   "hgno": 0,
+   "id": 166162,
+   "inflection_class": "m1",
+   "initial_lexeme": "steel",
+   "lemma": "steelgitar",
+   "paradigm_info": [
+    {
+     "from": "2021-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "steelgitar"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "steelgitaren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "steelgitarer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "steelgitarene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-11-29 11:57:42",
+ "suggest": [
+  "steelgitar"
+ ]
+}

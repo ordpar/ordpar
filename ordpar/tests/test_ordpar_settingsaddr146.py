@@ -14,8 +14,9 @@ side is `test_ordpar_browser_settingsaddr146.py`.
   in the same order, as the shell's `KEYS` — no second list.
 * **The address the Copy gives** (`shell.js` `popupAddress`, the real file loaded on a stand-in
   page): with every setting at its default — none saved, or each saved at its default — exactly
-  `https://ordpar.no/bm-en/#q={{str}}`; from changed settings those and no others, in the table's
-  order, `{{str}}` last; from the SAVED settings even while a visit is in force; the colour's
+  `https://ordpar.no/bm-en/#popup=on&q={{str}}` (site decisions 191 changed it: the compact mode's
+  flag first, `#q={{str}}` before; `test_ordpar_browser_popup191.py` tests the flag); from changed
+  settings those and no others, after the flag, in the table's order, `{{str}}` last; from the SAVED settings even while a visit is in force; the colour's
   default scheme and a value a key does not accept left out.
 * **The round trip**, for every key and every value other than its default: saved -> address ->
   parsed by the head script -> the same settings; and all keys changed at once.
@@ -26,9 +27,10 @@ side is `test_ordpar_browser_settingsaddr146.py`.
 * **Every reader of a stored setting goes through the visit**: `shell.js` `read`, `mini.js`,
   `ahead.js`, `events.js` (the statistics opt-out), the article script's inflection setting.
 * **The words**, exactly: `strings/en.json` (Settings' button, its line and link, "Address
-  copied.", Copy / Copied) and `more.md` (step 4, the sentence after step 8, the theme sentence,
-  the leading comment naming 146); `about.py` marks the step-4 line `data-ordpar-popup`, its text
-  the default address.
+  copied.", Copy / Copied) and `more.md` (step 4, the sentence after the last step, the theme
+  sentence, the leading comment naming 146); `about.py` marks the step-4 line `data-ordpar-popup`, its
+  text the default address. Site decisions 191 (2026-11-18) changed them: step 4's line carries
+  `popup=on`, the two CSS steps are gone (six steps, the last "6."), so the page has one line of code.
 
 Stdlib unittest; the JS parts under bun or node (skipped without either).
 """
@@ -47,7 +49,8 @@ SITE = os.path.join(REPO, "ordpar", "site")
 
 from ordpar.sitegen import about, colours, head, page  # noqa: E402
 
-PLAIN = "https://ordpar.no/bm-en/#q={{str}}"
+#: site decisions 191 (2026-11-18): the compact mode's flag first (`#q={{str}}` before)
+PLAIN = "https://ordpar.no/bm-en/#popup=on&q={{str}}"
 
 
 def _read(*parts):
@@ -263,8 +266,10 @@ class TheAddress(unittest.TestCase):
         cls.changes = _changes()
         cls.r = _run(_prelude() + r"""
 const CHANGES = %s;
+// a reader after site decisions 224/226's one-time move (`shell.js` `moveOldDefaults`, its mark
+// stored), so an old default saved on purpose stays saved and travels in the address
 function addr(saved, hash, path) {
-  head(hash || '', path || '/more/', saved, null);
+  head(hash || '', path || '/more/', Object.assign({ 'ordpar-moved-226': '1' }, saved), null);
   return shell().popupAddress();
 }
 out.none = addr({});
@@ -297,12 +302,12 @@ process.stdout.write(JSON.stringify(out));""" % json.dumps(cls.changes))
         self.assertEqual(about.POPUP_ADDRESS, PLAIN)
 
     def test_changed_settings_only_in_the_tables_order(self):
-        self.assertEqual(self.r["changed"], "https://ordpar.no/bm-en/#theme=dark&colour=burnt-orange&defs=en"
+        self.assertEqual(self.r["changed"], "https://ordpar.no/bm-en/#popup=on&theme=dark&colour=burnt-orange&defs=en"
                                             "&exlimit=3&mini=en&stats=off&q={{str}}")
         self.assertTrue(self.r["changed"].endswith("&q={{str}}"))
 
     def test_from_the_saved_settings_during_a_visit(self):
-        self.assertEqual(self.r["visit"], "https://ordpar.no/bm-en/#defs=en&q={{str}}")
+        self.assertEqual(self.r["visit"], "https://ordpar.no/bm-en/#popup=on&defs=en&q={{str}}")
         self.assertEqual(self.r["visitShown"], "dark")
         self.assertEqual(self.r["visitSaved"], "system")
 
@@ -313,14 +318,14 @@ process.stdout.write(JSON.stringify(out));""" % json.dumps(cls.changes))
         self.assertEqual({t["key"] for t in trips}, set(self.changes))
         for t in trips:
             with self.subTest(key=t["key"], value=t["v"]):
-                self.assertEqual(t["address"], "https://ordpar.no/bm-en/#%s=%s&q={{str}}" % (t["key"], t["v"]))
+                self.assertEqual(t["address"], "https://ordpar.no/bm-en/#popup=on&%s=%s&q={{str}}" % (t["key"], t["v"]))
                 self.assertEqual(t["parsed"], {t["key"]: t["v"]})
                 self.assertEqual(t["left"], "/bm-en/#q={{str}}")
         a = self.r["all"]
         self.assertEqual(a["parsed"], a["saved"])
         self.assertEqual(a["left"], "/bm-en/#q={{str}}")
         keys = [k for k, _v in head.settings_table() if k in a["saved"]]
-        self.assertEqual(a["address"], "https://ordpar.no/bm-en/#" + "&".join(
+        self.assertEqual(a["address"], "https://ordpar.no/bm-en/#popup=on&" + "&".join(
             "%s=%s" % (k, a["saved"][k]) for k in keys) + "&q={{str}}")
 
 
@@ -411,10 +416,11 @@ class TheWords(unittest.TestCase):
         lead = src[:src.index("-->")]
         self.assertIn("site decisions 146 (2026-10-28)", lead)
         body = src[src.index("-->") + 3:]
+        # site decisions 191: the line carries the compact mode's flag; the last step is 6 (was 8)
         self.assertIn("4. In the URL field, paste the address below. If you have changed any settings on "
                       "ordpar.no, the address carries them, so the pop-up shows articles the way you see "
-                      "them here:\n   `https://ordpar.no/bm-en/#q={{str}}`\n", body)
-        self.assertIn("8. Select a word on a page and press Definer's icon.\n\nIf you change your settings "
+                      "them here:\n   `https://ordpar.no/bm-en/#popup=on&q={{str}}`\n", body)
+        self.assertIn("6. Select a word on a page and press Definer's icon.\n\nIf you change your settings "
                       "later, copy the address again, here or at the bottom of Settings, and paste it over "
                       "the old one in Definer's URL field.\n\n", body)
         self.assertIn("\n\nA word with several articles", body)
@@ -425,11 +431,12 @@ class TheWords(unittest.TestCase):
     def test_the_page_marks_the_line(self):
         _t, body = about.more_page()
         codes = re.findall(r'<div class="ordpar-code"><code([^>]*)>(.*?)</code></div>', body)
-        self.assertEqual(codes[0], (" data-ordpar-popup", PLAIN))
-        self.assertEqual(codes[1][0], "")
+        # site decisions 191: the one line of code left (the CSS line gone), `&` escaped in the HTML
+        self.assertEqual(codes, [(" data-ordpar-popup", PLAIN.replace("&", "&amp;"))])
         js = _read(SITE, "shell.js")
         self.assertIn("if (code.hasAttribute('data-ordpar-popup')) { code.textContent = popupAddress(); }", js)
         self.assertIn("var POPUP_ADDRESS = 'https://ordpar.no/bm-en/#';", js)
+        self.assertIn("var POPUP_FLAG = 'popup=on';", js)
         self.assertIn("var POPUP_WORD = 'q={{str}}';", js)
         # both lines alike: a button each (one rule), and the line still selected by one click
         self.assertIn(".ordpar-code.has-copy{display:flex;", page.PAGE_CSS)

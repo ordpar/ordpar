@@ -7,11 +7,12 @@ on a device. The code it covers:
 |---|---|
 | `ordpar/build_offline.py` | packs the built site into the offline copy's files, `out/offline` |
 | `ordpar/root/sw.js` | the service worker, served as `/sw.js`: routes requests to the stored copy |
-| `ordpar/site/offline.js` | the download, the updates and the update note, drawn in Settings |
+| `ordpar/site/offline.js` | the download and the updates, drawn in Settings |
 | `ordpar/site/install.js` | the offer to install the app (§ 11) |
 | `ordpar/root/manifest.webmanifest` | the app manifest |
 | `ordpar/build_icons.py` | draws the app's icons |
 | `ordpar/sitegen/head.py` | the head lines every page carries, the robots line and the launch switch (§ 7) |
+| `ordpar/files-worker/` | the Cloudflare Worker that serves the packs to the site itself (§ 9), and to the service worker for a copy whose script is older (§ 4) |
 
 The decision behind it is [61](../../docs/decisions.md#d61); the install offer is
 [68](../../docs/decisions.md#d68), the bundle size [92](../../docs/decisions.md#d92), the
@@ -138,8 +139,11 @@ deterministic.
 (`page.asset`), so editing any of them would change every page, and every bundle with it: a whole
 new download for every installed copy. So a page is stored with those tokens **blanked**:
 `/site/<file>?v=<hash>` becomes `/site/<file>?v=*` where the hash is the shipped file's current
-one. A page today links three such files: `/site/theme.js`, `/site/ordpar.css` and
-`/site/ordpar.js`. The worker puts the hash back from the manifest (`files[path].hash[:10]`) when
+one. A page today links three such files, each in its short class names under `/site/c/`
+([`build-site.md`](build-site.md) § Keeping the pages small, item 13): `/site/c/theme.js`,
+`/site/c/ordpar.css` and `/site/c/ordpar.js`. The shell pack holds those short copies and the
+class map (`/site/classmap.json`), not the copies in long names that `/site/<file>` keeps for pages
+of an earlier build (`build_offline.is_long_copy`): no copy on a device holds such a page. The worker puts the hash back from the manifest (`files[path].hash[:10]`) when
 it serves the page, so a page served offline is **byte for byte** the file the host serves. A
 token that does not match (a page left over from an older partial build) is kept as it is, so the
 restore is always exact.
@@ -195,6 +199,16 @@ the manifest.
 Scope `/`, registered by every page: by the page script (`page.PAGE_JS`, in `/site/ordpar.js`) on
 the article pages and the About page, and by `offline.js` on the shell pages. It intercepts GET
 requests to its own origin, except `/offline/…` (the download's own requests) and `/sw.js`.
+
+**The packs on the site's own address.** On `https://ordpar.no` only, with or without a copy, the
+worker answers a GET of a pack, `/offline/<name>.bin`, by fetching the same path from the files
+Worker (`https://ordpar-files.ordpar.workers.dev/offline/<name>.bin`, § 9) as `offline.js` fetches
+a pack (CORS, no credentials, `cache: 'no-store'`) and returning that answer (`packFrom`). Today's
+`offline.js` fetches the packs from the files Worker itself, a request to another origin that the
+worker leaves alone, so only an older `offline.js` asks the site for a pack: the one in a copy
+kept since before the packs moved, which then updates through this route (§ 6). Every other path
+under `/offline/` (`version.json`, `manifest.json`), a HEAD, and every request on any other origin
+(a look build, the tests) go to the network as before.
 
 **Without a copy** it answers nothing: a request goes to the network untouched. Once the worker
 knows there is no copy, it does not even call `respondWith` for anything but a navigation. A
@@ -255,6 +269,7 @@ a router over the stored copy, whose format is versioned by the cache's name
 (`ordpar-offline-1`). **A future format change must read or migrate the old one.** So a route
 changed in `sw.js` reaches an installed copy without a new download. Until the new worker has taken
 over, the old one routes: the navigation that fetches the new `sw.js` is still the old worker's.
+`sw.js` itself is never served from the copy.
 
 ## 5. The download (`ordpar/site/offline.js`)
 
@@ -270,7 +285,12 @@ footer link to the settings page.
 * **Pressed**: `manifest.json` is fetched (`cache: 'no-store'`), then every pack it names that is
   not stored yet, three at a time, each with `cache: 'no-store'` (so the download is not also
   written to the HTTP cache), checked against its SHA-256 and stored **as fetched, compressed**, in
-  Cache Storage (`ordpar-offline-1`, key `/offline/<name>`). The progress shows as a bar and
+  Cache Storage (`ordpar-offline-1`, key `/offline/<name>`). On `https://ordpar.no` the packs come
+  from the files Worker, `https://ordpar-files.ordpar.workers.dev/offline/<name>`; on any other
+  origin from `/offline/<name>` on the page's own host (`offline.js` `packsFrom`, § 9). The key is
+  `/offline/<name>` on the page's own origin either way, so the service worker reads a pack the same
+  way wherever it was fetched from. `manifest.json` and `version.json` always come from the page's
+  own host. The progress shows as a bar and
   "Downloading: 12.3 of 34.1 MB". A pack that fails is tried three times; then the download stops
   with the reason and **"Try again"**, which continues: what is stored is kept and skipped, and the
   progress starts at what is already in.
@@ -289,7 +309,7 @@ data" clears them, but not the copy itself, which only "Remove the offline copy"
 | Key | Holds |
 |---|---|
 | `offline` | `{build, at, size, persisted}` |
-| `offline-update` | `{at, result: "updated"\|"failed", bytes, packs, error, checked, tried, checkError, note}`: `checked` is the last check that reached the site (the one the 15 minutes count from, and the Offline section's "Last checked"); `tried` and `checkError` the last that did not; `note` the build of a switch whose note has not shown yet (§ 6) |
+| `offline-update` | `{at, result: "updated"\|"failed", bytes, packs, error, checked, tried, checkError}`: `checked` is the last check that reached the site (the one the 15 minutes count from, and the Offline section's "Last checked"); `tried` and `checkError` the last that did not. A `note` field an older build wrote is ignored |
 | `install-offer` | the install offer's record (§ 11) |
 
 ## 6. Updates
@@ -314,7 +334,7 @@ nothing goes over the network for it. Without a copy an article page fetches not
 do nothing. The cost is about 360 B in `article.js` (140 B gzipped); no page's HTML grows. The
 alternatives were worse: a small shared piece of the check would still need the download's own
 sync, switch and lock, most of the file; and the worker cannot do it, since it is stopped after
-about 30 s idle and cannot show the note.
+about 30 s idle.
 
 **What a check does.** It fetches `version.json` with `cache: 'no-store'`. GitHub Pages sends
 `Cache-Control: max-age=600` and allows no headers of our own, so the browser's cache must be
@@ -326,31 +346,43 @@ the record as it was. **The switch to the new manifest happens only when every p
 then the old copy serves every request. The Offline section then shows "Updated <date> (N MB
 fetched)", or "The last update failed (…); the copy you have still works." A failed update leaves
 its fetched packs stored, so the next try continues. The shell pages are served from the copy, so
-the new build shows from the next page loaded after the switch.
+the new build shows from the next page loaded after the switch. No note announces it: the page in
+view stays as it is, and nothing appears on the screen. A page of the new build fetched by a
+script of the old (or the other way round) while the copy has not yet switched is read in the
+script's own class names ([`build-site.md`](build-site.md) § Keeping the pages small, item 13).
 
-**The note.** Once the switch is done, a bar along the bottom of the window, in the install offer's
-look (§ 11), says **"Ordpar has been updated — reload to see it"** in the accent, with a link
-**What's new** to the site's change list (`/changes/`), **Reload** (reloads the page) and a **×**
-("Close"). The words are in `ordpar/site/strings/en.json` (`offline.noteUpdated`,
-`offline.noteWhatsNew`, `offline.noteReload`, `offline.noteClose`); the bar is a polite status. It
-shows once per switch: the switch writes the new build into the record's `note`, and the first page
-to show the note clears it (the page that made the switch or, if that page went before it could,
-the next page that loads `offline.js`). It takes no focus and stays until Reload or ×.
+**A copy kept since before the packs moved.** Such a copy serves its own pages and scripts, so its
+`offline.js` is the one it downloaded, which asks the site, `/offline/<name>`, for each pack it
+lacks. The site no longer holds them; the service worker's route (§ 4) fetches them from the files
+Worker instead. The copy's first page loaded online fetches the new `sw.js` (the browser does this
+on a navigation), and the new worker takes over the open page at once. Measured in headless Edge
+with both hosts on the same machine, it took over 1.7 s after the navigation, just after the check
+had started (1.5 s after the load). A request the page made before that went to the site and
+failed; one made after it came through the route. The check tries each pack three times in quick
+succession, so its tries usually all fall before the take-over: the first check fails and leaves
+the copy as it was, and the next check (15 minutes later, at an opening or a return to the screen)
+updates it, fetching only the changed packs. Where a try falls after the take-over, the first check
+already updates. A copy not opened for months updates the same way, from its first online opening.
 
-- **Beside the install offer**, the bands stack: the offer's bar or note lowest, the update note
-  above it, and `<html>`'s bottom padding their sum (`install.js` `room`, which both files call).
-- **Beside the suggestions**, it is hidden (`visibility`) while the header's dropdown is open
-  (`html:has(.ordpar-popup:not([hidden]))`), which reaches 60vh and would run under it on a phone.
+Until it has updated, that copy's pages and its script for the sound are from before the move,
+and they ask the site for the recordings' lists by their old names, which the site no longer
+holds. A press on a sound icon then shows the icon's brief failed state and plays nothing; nothing
+else changes on the page. A page loaded after the update plays again.
 
 ## 7. The head lines, the robots line and the launch switch (`ordpar/sitegen/head.py`)
 
-Every article page, the About, Help and privacy pages and every shell page carries:
+Every article page, the About, Help and privacy pages and every shell page carries, one after
+another on a single line and with the quotes HTML needs none for left out (`slim.pack`,
+[`build-site.md`](build-site.md) § Keeping the pages small, item 12):
 
-    <meta name="robots" content="noindex">                        on the pages left out (below)
-    <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#6b0f2e">
-    <meta property="og:…"> … <meta name="twitter:card" …>         the link-preview tags
-    <script src="/site/theme.js?v=…"></script>                    the head script
+    <meta name=robots content=noindex>                            on the pages left out (below)
+    <link rel=manifest href=/manifest.webmanifest>
+    <meta name=theme-color content=#6b0f2e>
+    <meta property="og:…" content="…"> … <meta name="twitter:card" …>   the link-preview tags
+    <script src="/site/c/theme.js?v=…"></script>                  the head script
+
+The link-preview tags and the meta description are always written exactly as above, double-quoted:
+Signal reads the preview tags only in that form.
 
 The theme colour is the default colour scheme's day accent, `colours.default()["day"]`
 ([63](../../docs/decisions.md#d63)); a reader's own colour setting does not change it.
@@ -395,10 +427,10 @@ article page: 71.1 MB raw over the article pages, and 2.9 MB on the offline down
   Chrome 84+, desktop Chrome and Edge 140+, from a page in the app's scope on the same origin).
   `prefer_related_applications` stays absent, as installability requires.
 - `theme_color` and `background_color`: the default colour scheme's day accent (the splash screen
-  is the icon's own ground). The committed file names `#6b0f2e` (Wine); `build_site.py`
+  is the icon's own ground). The committed file names `#6b0f2e` (Ordpar's red); `build_site.py`
   `write_manifest_colours` rewrites the copied manifest to the current default.
 
-**The icon**: "cow patches" on the default scheme's ground (Wine, `#6b0f2e`): a white patch with a
+**The icon**: "cow patches" on the default scheme's ground (Ordpar's red, `#6b0f2e`): a white patch with a
 maroon "Ord" behind, a pink (`#e3b7c9`) patch with a maroon "Par" in front, and three small stray
 patches, in Segoe UI Semibold. `ordpar/build_icons.py` draws it at 768 px, takes its ground from
 the default colour scheme, and writes `ordpar/site/icons/icon-192.png` and
@@ -419,19 +451,36 @@ is not the page's origin, so there `getInstalledRelatedApps()` always answers `[
 
 ## 9. What hosting needs
 
-* The whole of `out/` published as it is: `sw.js` and `manifest.webmanifest` at the root,
-  `out/offline` beside the pages, over https (a service worker needs a secure origin).
-* **Publish `out/offline` in the same deployment as the pages**, and never a `version.json` newer
-  than the bundles it names: the app refuses a manifest whose build is not `version.json`'s, and a
-  pack that 404s fails the update (the copy keeps serving). If deployments can be partial, keep the
-  previous deployment's bundle files for a while; names are content hashes, so old and new
-  coexist.
+* `out/` published over https (a service worker needs a secure origin): `sw.js` and
+  `manifest.webmanifest` at the root, the pages, and the offline copy's `manifest.json` and
+  `version.json` (`/offline/manifest.json`, `/offline/version.json`) beside them, on the site's own
+  host.
+* **The packs on a second host.** On `https://ordpar.no` the download fetches every `.bin` from the
+  files Worker, `https://ordpar-files.ordpar.workers.dev/offline/<name>` (Workers static assets on
+  Cloudflare, [`../files-worker/README.md`](../files-worker/README.md)), which answers with
+  `Access-Control-Allow-Origin: https://ordpar.no`, a year-long `immutable` cache and `nosniff`. The
+  fetch is a CORS request with no credentials and no header of its own, so it needs no preflight;
+  the page reads the body, checks it and stores a `Response` it builds itself, never the fetched
+  one, so nothing opaque is stored and the storage counted is the bytes'. Any other origin (a look
+  build, the tests) fetches the packs from its own host, where `out/offline` holds them: one build
+  serves both. `ordpar/deploy.py` leaves the `.bin` files out of what GitHub Pages publishes and
+  uploads them to the Worker first ([`build-site.md`](build-site.md) § The deploy).
+* **A copy whose `offline.js` is from before the packs moved** asks the site for them; the service
+  worker's route (§ 4) fetches them from the files Worker, so the route stays in `sw.js` for as
+  long as such a copy may exist.
+* **Never a `version.json` newer than the packs it names**: the app refuses a manifest whose build
+  is not `version.json`'s, and a pack that 404s fails the update (the copy keeps serving). So the
+  Worker serves every pack a published manifest names before the pages go out (the deploy checks
+  it), and it keeps the packs of the snapshots a rollback or a tab left open may still name; names
+  are content hashes, so old and new coexist. That includes a kept snapshot from before the move:
+  a copy already on a later build fetches the restored manifest's packs from the Worker, so the
+  deploy keeps those packs on the Worker too, taken from the snapshot itself, and a rollback to such
+  a snapshot checks them.
 * Keep the previous manifest available to the next `build_offline.py` run: it reads
   `manifest.json` in `out/offline` for the bundle boundaries. A fresh `out/` re-chunks, which is still
   deterministic but may shift boundaries after articles were added or removed.
-* GitHub Pages serves `.bin` as `application/octet-stream`, and its `max-age=600` is why every poll
-  is `no-store`; nothing else needs configuring. Mind its 1 GB site limit: as built on 11 November 2026, the
-  published site was about 730 MB, the offline files 35 MB of it.
+* GitHub Pages' `max-age=600` is why every poll is `no-store`. Mind its 1 GB site limit; the packs
+  do not count against it.
 * At 1.0.0, `NOINDEX = False` and a rebuild: one full re-download for an installed copy (§ 2).
 * A rollback (`python ordpar/deploy.py rollback`; [103](../../docs/decisions.md#d103),
   `ordpar/docs/build-site.md`) re-publishes an older snapshot with a new `build` in `version.json`
@@ -449,8 +498,19 @@ All in `ordpar/tests/`, indexed in `ordpar/docs/tests.md`:
   name and bytes unchanged; one page changing one bundle; boundaries kept; the worker's routes; the
   robots line by page, whatever the launch switch; the app manifest and the icons' sizes.
 - `test_ordpar_offline94.py`: the 15-minute rule (`due`) and the record under bun, the triggers,
-  the article page's loader (only with a copy, its `?v=` the shipped file's), the note's words and
-  stacking.
+  the article page's loader (only with a copy, its `?v=` the shipped file's); that no note follows
+  a switch, its words and styles in no source or built file, and the install offer's bands alone;
+  the packs fetched from the files Worker on `https://ordpar.no` and from the page's own host
+  anywhere else, stored under `/offline/<name>` either way; the service worker's route for a
+  copy's older script (its fetch handler run under bun: which requests it answers from the files
+  Worker, and how it fetches them).
+- `test_ordpar_browser_copies156.py`: in headless Edge, with the browser sent to a local HTTPS
+  server for `ordpar.no` and the files Worker's host, a copy installed from a stand-in build
+  before the move updates to one after it, through the built `sw.js`.
+- `test_ordpar_filesworker156.py` and `test_ordpar_deploy156.py`: the files Worker's headers and
+  configuration, one address in the scripts, `sw.js` and the deploy, and the deploy that uploads
+  the packs to it first, refuses a push while it lacks one, and keeps and checks the packs of a
+  snapshot from before the move.
 - `test_ordpar_offline125.py`: the Offline section's opening line.
 - `test_ordpar_install68.py`: the install offer's record rules, the same rules through the event in
   a stand-in page, the Settings line's cases and the hint's conditions, the wiring, the words and
@@ -459,7 +519,8 @@ All in `ordpar/tests/`, indexed in `ordpar/docs/tests.md`:
 
 What only a browser can check (the download, an update between two builds, the routes offline,
 the install offer's paths) was checked by hand in headless Edge over the DevTools Protocol, with
-`out/` served the way GitHub Pages serves it. Not checkable without a real phone: whether Chrome's
+`out/` served the way GitHub Pages serves it; the download from a second origin with the files
+Worker under `wrangler dev`, then the copy with both servers stopped. Not checkable without a real phone: whether Chrome's
 own install bar really stays away, the real event's timing on Android, an install from the bar (a
 WebAPK), `appinstalled` and the note there, and the iPhone's Share wording.
 
@@ -491,6 +552,12 @@ browser's own "clear site data". When the event fires, the bar shows only if:
 
 * the page is not the installed app (`display-mode` standalone, fullscreen or minimal-ui, or iOS's
   `navigator.standalone`);
+* the page is not in the pop-up's compact mode (`ordpar-compact` on `<html>`, or the visit's flag
+  `sessionStorage` `ordpar-popup` = `on`, which the visit's other pages keep) and not inside a frame
+  (`self !== top`, compact or not: an older pop-up setup, a page embedding an article, where the
+  storage is kept apart and an answer may not stick): a look-up inside another program is not a
+  place to offer an app (decisions 216); nothing is recorded there, so the offer is whole for a
+  later visit;
 * no `answer` is recorded and `installed` is not set. **Install** (pressed: `install`; then Chrome's
   dialog accepted: `installed`, cancelled: `dismissed`) and **No thanks** (`no`) each end the offer
   for good, as does an install by any other route (`appinstalled`);
@@ -507,7 +574,9 @@ one). Being fixed, it moves nothing on the page; while it shows, `<html>` gets a
 its height, so the footer can be scrolled clear of it (the body's own height is untouched, so a
 short page's footer stays where it was). It is a region labelled by its title, at the end of the
 body (after the footer in the Tab order); the title is also announced once through a polite status.
-It takes no focus.
+It takes no focus. While the header's suggestions are open, the bar and the notes below are hidden
+(`visibility`, `html:has(.ordpar-popup:not([hidden]))`): the dropdown reaches 60vh and would run
+under them on a phone.
 
 **The notes** after an answer (`.ordpar-install-note`, a status, in the bar's place), shown for
 8 s, held while the pointer or the focus is on them:
@@ -544,6 +613,7 @@ own, and relabelled with the chrome (`data-ordpar-string`). It is made only:
 - on a touch screen: the primary pointer coarse and no hover, `(pointer: coarse) and (hover: none)`,
   so a laptop with a touch screen and a mouse does not count;
 - outside the app, and not where the app is known to be installed;
+- not in the pop-up's compact mode, nor inside a frame (decisions 216);
 - only where the Settings line has something to say (a browser with the install event, or an
   iPhone or iPad; on Firefox the link would lead to nothing).
 

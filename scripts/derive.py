@@ -175,7 +175,7 @@ def _target_hgno(aid, item_lem):
     deterministic when the target is not a committed row (`docs/rendering.md` § Fixed expressions).
 
     **The homograph belongs to a SPELLING, not to an article** (2026-09-08; batch-notes entry 6
-    of `docs/sessions/2026-09-08-continuation-batch-2/…/notes.md`, route (1), and the Fable
+    of `docs/sessions/authoring-batches/2026-09-08-continuation-batch-2/…/notes.md`, route (1), and the Fable
     review of it). Until this the scan took *the target's first lemma with a truthy hgno* and
     cached it per target id, ignoring which of the target's spellings the ref named. `opprustning`
     (42635) lists `opprustning` hgno **0** and the variant `opprusting` hgno **2** — the variant
@@ -318,14 +318,25 @@ def _script(text, table, kind):
 def item_marker(item, concepts, in_example):
     """A filled item. A ``usage`` item is a headword form: **used** (plain) inside an
     example quote, **mentioned** (`{…}`) inside a definition/etymology segment — the
-    extracts never brace an example, always brace an etymon."""
+    extracts never brace an example, always brace an etymon.
+
+    A ``usage`` item may carry its own ``$`` and ``items`` — a nested super-/subscript
+    (`m$` + superscript `2` in `kvadratmeter` 32952, `CO$` + subscript `2` in `karbondioksid`
+    28719) or an entity (`Martini $ Rossi`, 97354). Its text is filled through :func:`fill`
+    first, so the count check and every branch here apply, then braced or left plain; until
+    2026-11-25 the inner `$` was stored unfilled ("symbol {m$}"; decisions 54 of the
+    summary-gloss re-authoring session). A ``usage`` item with no ``$`` and no items takes the
+    old path untouched, so its text is byte-identical."""
     t = item.get("type_")
     if t == "article_ref":
         return link_marker(item)
     if t == "quote_inset":
         return fill(item.get("content"), item.get("items", []), concepts, in_example)
     if t == "usage":
-        text = (item.get("text", "") or "").strip()
+        text = item.get("text", "") or ""
+        if "$" in text or item.get("items"):
+            text = fill(text, item.get("items", []), concepts, in_example)
+        text = text.strip()
         return text if in_example else "{%s}" % text
     if t == "fraction":
         # ordbokene typesets a real fraction; U+2044 FRACTION SLASH between a superscript
@@ -403,10 +414,23 @@ def _is_gloss(node):
 
     A node with definition children is still a container, not a unit — its examples belong to
     the children (`_collect_senses` recurses); only a childless example-only node is one."""
-    if any(e.get("type_") == "explanation" for e in node.get("elements", [])):
+    if any(e.get("type_") == "explanation" and not _empty_explanation(e)
+           for e in node.get("elements", [])):
         return True
     return (not _def_children(node)
             and any(e.get("type_") == "example" for e in node.get("elements", [])))
+
+
+def _empty_explanation(e):
+    """True for an explanation element with no content and no items (2026-12-16, Robin's
+    ruling on standard-batch-3 batch 34 entry 2): ordbokene shows nothing for it, so the
+    deriver leaves it out, as `_etymology` leaves out an empty etymology item. Until then it
+    derived as an empty Norwegian segment, the author had to write a heading the source does
+    not have, and each one was dropped from its capture by hand (`segment-drop`: aerosol 281,
+    conga 8944, osing 107911, nesning 108161, adr. 108941). A node whose only explanation is
+    empty is not gloss-bearing (`_is_gloss`), exactly as if the element were absent."""
+    return (e.get("type_") == "explanation" and not (e.get("content") or "").strip()
+            and not e.get("items"))
 
 
 _JF_HEAD = _re.compile(r"^(jamfør|jf\.?|sml\.?|se)\b", _re.IGNORECASE)
@@ -461,12 +485,13 @@ def _segments(node, concepts):
     trailing ``;`` (the renderer joins with ``;<br>``); ordbokene puts one at the end of a
     label like ``brukt som adverb;`` — strip it (a domain-tag ``:`` stays), likewise a
     comma that joined the element to the next (``_strip_join_commas``). A jamfør-only
-    segment whose every target is dangling is dropped (``_jf_all_dangling``)."""
+    segment whose every target is dangling is dropped (``_jf_all_dangling``), and so is an
+    explanation with no content and no items (``_empty_explanation``, 2026-12-16)."""
     out = []
     for e in node.get("elements", []):
         if e.get("type_") != "explanation":
             continue
-        if _jf_all_dangling(e, concepts):
+        if _empty_explanation(e) or _jf_all_dangling(e, concepts):
             continue
         seg = fill(e.get("content"), e.get("items", []), concepts).rstrip()
         if seg.endswith(";"):
@@ -588,13 +613,22 @@ def _sense_row(node, ordinal, aid, concepts, advisories):
 # --- etymology, comp, exprs, header -----------------------------------------
 
 def _etymology(article, concepts):
+    """The etymology's Norwegian segments, one per item. Two kinds of item are left out: a
+    jamfør-only item whose every link dangles (`_jf_all_dangling`; liten → lite), and an item
+    whose rendered Norwegian is empty or whitespace alone (decisions 85 and 87 of the
+    brief-revisions session, 2026-12-08). bel 5154 and atlas I 3058 each ended their etymology
+    with an `etymology_litt` item with no content and no items; it derived as a segment ``""``
+    that the kit then demanded English for, and two stint slots stopped. Their captures were
+    edited by hand (`review/source-normalizations.jsonl`, `segment-drop`), but a content
+    refresh re-fetches a capture, so the deriver drops the item itself. The drop comes before
+    `_strip_join_commas`, so the segments are what a capture without the item derives. A
+    definition's explanation elements (`_segments`) are not covered."""
     ety = article.get("body", {}).get("etymology")
     if not ety:
         return {"no": [], "en": None}
-    return {"no": _strip_join_commas(
-                [fill(n.get("content"), n.get("items", []), concepts) for n in ety
-                 if not _jf_all_dangling(n, concepts)]),  # jf-only-dangling dropped (liten → lite)
-            "en": None}
+    segs = [fill(n.get("content"), n.get("items", []), concepts) for n in ety
+            if not _jf_all_dangling(n, concepts)]
+    return {"no": _strip_join_commas([s for s in segs if s.strip()]), "en": None}
 
 
 #: A compound list's English label, by its Norwegian intro (site decisions 151: the
@@ -1029,7 +1063,9 @@ def _unacked(advisories):
 def build_closure(seed_ids, concepts, advisories):
     """Derive the library for ``seed_ids`` (card articles): C = seeds + their inlined
     expressions, R = ids referenced from C's Norwegian, depth one (a mini's links never
-    traverse — ``library.md`` § The closure). Returns ``{id: row}`` for C ∪ R."""
+    traverse — ``library.md`` § The closure), E2 = the fixed expressions of every R member
+    (source-gaps decisions 8, 2026-12-09), whose own references are not followed. Returns
+    ``{id: row}`` for C ∪ R ∪ E2."""
     rows = {}
     C = set()
     for aid in seed_ids:
@@ -1079,18 +1115,21 @@ def build_closure(seed_ids, concepts, advisories):
                 dangling.add(aid)
                 fetch.mark_dangling(aid, "referenced from a card article but HTTP %s" % e.code)
                 continue
-        # No ensure_expr_sources here: an R member with senses is a *mini* that renders them
-        # and never its own expressions — those sources have no consumer and were advisory
-        # 14's one mechanical stray-producer (Fable review, 2026-07-13). A seed's exprs (the
-        # rows that actually render) are materialized above. The senseless case is below.
-    # A **senseless** R member's mini renders its expression rows instead of senses
-    # (`mini._expr_block`, e.g. a DEF-less article like `si II`) — so those expressions
-    # join the closure as rows (Robin, 2026-07-13). Their own references do NOT extend R:
-    # the mini's links are hover-only, so the closure stays bounded.
+    # E2: the fixed expressions of EVERY cited article join the closure as rows, authored
+    # whole like the cited article (source-gaps decisions 8, Robin, 2026-12-09: a cited
+    # article brings its fixed expressions in to be authored). Until then only a
+    # **senseless** R member's did (Robin, 2026-07-13), since its mini renders its expression
+    # rows instead of senses (`mini._expr_block`, e.g. a DEF-less article like `si II`). A
+    # mini with senses still renders only its senses; its expression rows now serve the
+    # site's pages and the gloss packet's names line. Their sources are materialized here,
+    # so the captures have rows and are no longer advisory 14's strays (why this loop once
+    # skipped an R member with senses; Fable review, 2026-07-13). Their own references do
+    # NOT extend R: reach stops at depth one, so the closure stays bounded. As with R above,
+    # every source is on disk before any row derives (guardrail 4).
     E2 = set()
     for aid in R - dangling:
         src = fetch.load_source(aid)
-        if src is not None and not _collect_senses(src):
+        if src is not None:
             ensure_expr_sources(src)
             E2 |= set(_exprs(src))
     E2 -= C | R
@@ -1481,12 +1520,136 @@ def sync_pos_variants(lib_ids):
             print("pos-variants snapshot re-baselined: " + line)
 
 
+#: The archive a full derive writes a dropped row to — the same file, and the same record shape
+#: (the row verbatim plus ``demoted_why``, keyed by id, a re-drop replaces), as
+#: ``promote.py --gc`` / ``--demote`` (`promote.DEMOTED_ROWS`; pinned equal by a test).
+DEMOTED_ROWS = os.path.join(ROOT, "review", "demoted-rows.jsonl")
+
+#: The keys that hold authored English (`reauthor_run._EN_KEYS`, the deriver's own set).
+_AUTHORED_KEYS = ("en", "idiom", "summary", "ex_added")
+
+
+def _has_text(v):
+    if v is None:
+        return False
+    if isinstance(v, str):
+        return bool(v.strip())
+    if isinstance(v, list):
+        return any(_has_text(x) for x in v)
+    if isinstance(v, dict):
+        return bool(v)
+    return True
+
+
+def row_has_authored(x, in_ex=False):
+    """Does this row hold ANY authored content — a non-empty ``en``/``idiom``/``summary``/
+    ``ex_added``, an example pair's English (index 1), or a stored link title? A row with none
+    is pure derived Norwegian, reproducible from its committed capture."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k in _AUTHORED_KEYS:
+                if _has_text(v):
+                    return True
+            elif row_has_authored(v, in_ex=(k == "ex")):
+                return True
+        return False
+    if isinstance(x, list):
+        for v in x:
+            if in_ex and isinstance(v, list) and len(v) >= 2:
+                if _has_text(v[1]) or row_has_authored([v[0]] + list(v[2:])):
+                    return True
+            elif row_has_authored(v):
+                return True
+        return False
+    if isinstance(x, str):
+        return _TITLE_RE.search(x) is not None
+    return False
+
+
+FULL_DERIVE_WHY = "full derive.py: no longer in C ∪ R"
+
+
+def kept_outside(rows_by_id, closure_ids, blanked=()):
+    """K: the ids of library rows outside ``closure_ids`` that hold authored English, or that
+    are in ``blanked`` and so are owed whole.
+
+    **A row that is in the library and has authored English stays in the library, whether or
+    not C ∪ R reaches it** (Robin, 2026-11-29; standard-batch decisions 19). The test is
+    `row_has_authored`, the one the archive already used, so there is no marker and no
+    registry: the row itself says whether it is kept. A full derive writes C ∪ R ∪ K,
+    `promote.py --gc` and `--demote` collect only the unauthored orphans, and guardrail 3
+    counts K instead of calling it an orphan — all three through this function. Sorted.
+
+    **A blanked row is kept too** (article-first piece 2, plan § 6 fault 1, 2026-11-30):
+    ``blanked`` is the ids `refresh.py blank` archived to ``review/reauthored-rows.jsonl``
+    before clearing their English (`membership.blanked_ids`). Such a row holds nothing
+    authored until it is re-authored, and nothing may reach it; it is owed whole (guardrail
+    34), so it stays where the rule alone would drop it. The default, no ids, is the rule
+    before piece 2."""
+    return sorted(i for i, r in rows_by_id.items()
+                  if i not in closure_ids and (row_has_authored(r) or i in blanked))
+
+
+def derive_kept(existing, closure_ids, concepts, advisories, blanked=()):
+    """Re-derive every kept row (K, `kept_outside`) from its capture, like any row.
+
+    A kept row is NOT a seed: it is derived on its own, by `derive_row`, so its links pull no
+    new row into the library — the library stays finite and a kept row behaves as a cited row
+    does today. A kept row with no capture on disk is carried over verbatim (nothing is
+    fetched, and nothing authored is dropped); guardrail 3 reports it as "library row has no
+    source file". ``blanked`` is `kept_outside`'s. Returns ``({id: fresh row}, [ids carried
+    verbatim])``.
+    """
+    fresh, verbatim = {}, []
+    for aid in kept_outside(existing, closure_ids, blanked=blanked):
+        if fetch.load_source(aid) is None:
+            verbatim.append(aid)
+            continue
+        fresh[aid] = derive_row(aid, concepts, advisories)
+    return fresh, verbatim
+
+
+def archive_dropped_rows(existing, merged, path=None, why=FULL_DERIVE_WHY):
+    """Archive every row a FULL derive is about to drop that holds authored content.
+
+    Since 2026-11-29 a full derive KEEPS every authored row (`kept_outside`, decisions 19),
+    so on the main path this archives nothing; it stays as the safety net behind that rule —
+    were an authored row ever to leave the written set, it is copied first, as below.
+
+    A full derive writes exactly the closure it computed (`merge_into_library`), so a row
+    nothing reaches any more disappears. Until 2026-11-28 it disappeared with no copy:
+    særprege 59228 and hippen 23639, both authored, in the standard batch's batch 2 — the one
+    path left that broke "nothing destroys authored English without a copy" (standard-batch
+    decisions 12, open-items 24, batch 2 entry 2). Ruled: archive, or refuse and name
+    `promote.py --gc`. ARCHIVE, because refusing would break `stint.py prepare`, which
+    releases over-budget candidates by un-living their cards and running this full derive
+    to drop their rows (`stint._derive`). The archive is `promote.py --gc`'s own: the row
+    verbatim plus ``demoted_why`` in `review/demoted-rows.jsonl`, keyed by id.
+
+    Only rows holding authored content are archived. A row with none is reproducible from its
+    capture, and because the archive is keyed by id with a re-drop REPLACING, archiving an
+    unauthored re-drop would overwrite an earlier authored copy of the same id — the very
+    loss this exists to prevent. Returns ``(archived_rows, unauthored_dropped_ids)``.
+    """
+    keep = {r["id"] for r in merged}
+    gone = [existing[i] for i in sorted(existing) if i not in keep]
+    authored = [r for r in gone if row_has_authored(r)]
+    plain = [r["id"] for r in gone if not row_has_authored(r)]
+    if authored:
+        store.upsert_jsonl(path or DEMOTED_ROWS,
+                           [dict(r, demoted_why=why) for r in authored],
+                           key=lambda r: r["id"], replace=True)
+    return authored, plain
+
+
 def merge_into_library(computed, existing, scoped):
     """The row set a derive writes.
 
-    A **full** derive writes exactly the closure it computed: a row for a card that is no
-    longer live is *meant* to disappear (that is how `prepare` releases over-budget
-    candidates). A **scoped** derive (``--ids``) writes its computed rows **merged into** the
+    A **full** derive writes exactly the rows it computed — the closure C ∪ R plus, since
+    2026-11-29, the kept rows K (`kept_outside`: authored rows outside the closure, re-derived
+    by `derive_kept`; decisions 19). An unauthored row for a card that is no longer live is
+    *meant* to disappear (that is how `prepare` releases over-budget candidates: their rows
+    were derived in the same run and carry no English). A **scoped** derive (``--ids``) writes its computed rows **merged into** the
     existing library — it is a smaller *view* of the library, never a smaller library.
 
     Robin, 2026-07-24. Before this, both paths wrote only the computed rows, so
@@ -1501,6 +1664,43 @@ def merge_into_library(computed, existing, scoped):
         return list(computed)
     computed_ids = {r["id"] for r in computed}
     return list(computed) + [r for i, r in existing.items() if i not in computed_ids]
+
+
+def classify_dropped_extensions(dropped_rows, merged, seed):
+    """Split a scoped derive's dropped closure extensions into ``(needed, outside)`` id lists.
+
+    ``needed``: ids C ∪ R over the TAKEN articles (``seed``) reaches — guardrail 3 would report
+    each as "reachable, has a source, but missing from articles.jsonl", so each wants its own
+    row. ``outside``: ids that hang off a cited row, not off a taken article; given a row, each
+    would be a G3 orphan that ``promote.py --gc`` removes (standard-batch 2026-11-27 open-items
+    notes entry 2: 8153, 27948, 64850, 122667 were added on the old message and GC'd
+    unauthored). ``seed`` took the cards until article-first piece 2 (2026-11-30).
+
+    The test is ``promote.orphans`` — guardrail 3's own — run over the library as written plus
+    the dropped rows, so a cited article's expression rows count exactly as G3 counts them.
+    """
+    import promote
+    dropped_ids = {r["id"] for r in dropped_rows}
+    pool = [r for r in merged if r["id"] not in dropped_ids] + list(dropped_rows)
+    orphan_ids = {r["id"] for r in promote.orphans(pool, seed=seed)}
+    needed = sorted(dropped_ids - orphan_ids)
+    outside = sorted(dropped_ids & orphan_ids)
+    return needed, outside
+
+
+def _report_dropped_extensions(dropped_rows, merged):
+    import membership  # deferred: not in the site's public export (see `main`)
+    seed = membership.taken_articles(path=os.path.join(ROOT, "admitted.jsonl"))
+    needed, outside = classify_dropped_extensions(dropped_rows, merged, seed)
+    if needed:
+        print("scoped derive: %d closure extension(s) C∪R over the taken articles needs, not "
+              "derived (each is a G3 missing row) — add each by its own id: "
+              "python scripts/derive.py --ids %s"
+              % (len(needed), ",".join(str(i) for i in needed)))
+    if outside:
+        print("scoped derive: %d extension(s) outside the closure (they hang off cited rows, "
+              "not a taken article), not derived — nothing needed: %s"
+              % (len(outside), ", ".join(str(i) for i in outside)))
 
 
 def main():
@@ -1536,8 +1736,15 @@ def main():
     if args.ids:
         seed = [int(x) for x in args.ids.split(",") if x.strip()]
     else:
-        cards = store.read_jsonl(os.path.join(ROOT, "cards.jsonl"))
-        seed = [a for c in cards if c.get("live") for a in c.get("articles", [])]
+        # deferred: `membership` is not in the site's public export, which carries this file
+        # (ordpar/tests/test_ordpar_export184.py), and it imports this module in turn
+        import membership
+        # the taken articles of `admitted.jsonl` (article-first piece 2, 2026-11-30; the live
+        # cards' articles until then); a missing list raises rather than seeding nothing
+        seed = membership.taken_articles(path=os.path.join(ROOT, "admitted.jsonl"))
+        # rows `refresh.py blank` archived and that hold nothing authored since are kept and
+        # owed (plan § 6, fault 1): the archive names them
+        blanked = membership.blanked_ids(os.path.join(ROOT, "review", "reauthored-rows.jsonl"))
 
     adv, drift, lost = [], [], []
     rows = build_closure(seed, concepts, adv) if seed else {}
@@ -1552,9 +1759,7 @@ def main():
         keep = set(seed) | {r["id"] for r in store.read_jsonl(args.out)} \
             if os.path.exists(args.out) else set(seed)
         dropped = sorted(set(rows) - keep)
-        if dropped:
-            print("scoped derive: dropped %d closure extension(s) with no library row: %s"
-                  % (len(dropped), ", ".join(str(i) for i in dropped)))
+        dropped_rows = [rows[i] for i in dropped]
         rows = {i: r for i, r in rows.items() if i in keep}
     # Under the library lock: this is a read-modify-write like every other merge here, and it
     # is the SLOWEST one — `build_closure` runs first, but the read + merge + write still spans
@@ -1567,14 +1772,33 @@ def main():
     # holding the lock across it would stall every agent for the length of a full derive.
     with store.lock(args.out):
         existing = {r["id"]: r for r in store.read_jsonl(args.out)}
-        merged = merge_into_library([merge_row(rows[i], existing.get(i), drift, lost)
-                                     for i in rows],
+        # A full derive keeps every authored row outside the closure (K; Robin, 2026-11-29,
+        # standard-batch decisions 19): each is re-derived from its capture on its own — not
+        # as a seed, so its links pull nothing in — and merged like any row. Inside the lock,
+        # because K is read off the file being rewritten; it is small, and a `derive_row` per
+        # kept row is cheap beside `build_closure`.
+        kept, kept_verbatim = (({}, []) if args.ids
+                               else derive_kept(existing, set(rows), concepts, adv,
+                                                blanked=blanked))
+        computed = dict(rows)
+        computed.update(kept)
+        merged = merge_into_library([merge_row(computed[i], existing.get(i), drift, lost)
+                                     for i in computed]
+                                    + [existing[i] for i in kept_verbatim],
                                     existing, scoped=bool(args.ids))
         # Archive INSIDE the lock and BEFORE the library write: if the process dies between
         # the two, the copy exists and the original still does too. The other order can lose
         # both.
         n_lost = _write_dropped(lost) if args.out == ARTICLES else 0
+        # A full derive drops every unauthored row outside the closure. An authored one is
+        # kept (above); were one ever dropped, it is archived first, as `promote.py --gc`
+        # does (open-items 24, 2026-11-28) — the safety net behind the keep rule.
+        gc_rows, gc_plain = [], []
+        if not args.ids and args.out == ARTICLES:
+            gc_rows, gc_plain = archive_dropped_rows(existing, merged)
         store.write_jsonl(args.out, merged, key=lambda r: r["id"])
+    if args.ids and dropped_rows:
+        _report_dropped_extensions(dropped_rows, merged)
     if not args.ids and args.out == ARTICLES:
         sync_pos_variants({r["id"] for r in merged})
     # depth-two evidence net (Robin, 2026-07-14): every library row's link targets get a
@@ -1609,7 +1833,18 @@ def main():
               "%d row(s) total, %d left untouched"
               % (len(rows), len(seed), args.out, len(merged), len(merged) - len(rows)))
     else:
-        print("derived %d rows (C∪R over %d seeds) -> %s" % (len(merged), len(seed), args.out))
+        print("derived %d rows (C∪R over %d seeds, plus %d kept) -> %s"
+              % (len(merged), len(seed), len(kept) + len(kept_verbatim), args.out))
+        if kept or kept_verbatim:
+            print("kept %d authored row(s) outside the closure (re-derived, not seeds; "
+                  "standard-batch decisions 19): %s"
+                  % (len(kept) + len(kept_verbatim),
+                     ", ".join(str(i) for i in sorted(list(kept) + kept_verbatim))))
+        if kept_verbatim:
+            print("  %d of them have no capture and were carried over verbatim — guardrail 3 "
+                  "names each: %s" % (len(kept_verbatim),
+                                      ", ".join(str(i) for i in kept_verbatim)),
+                  file=sys.stderr)
     for a in _unacked(adv):
         print("ADVISORY", a[0], a[1] if len(a) > 1 else "", file=sys.stderr)
     for d in drift:
@@ -1617,6 +1852,13 @@ def main():
     if n_lost:
         print("ARCHIVED %d authored-English unit(s) the merge could not re-attach -> %s"
               % (n_lost, os.path.relpath(DROPPED_EN, ROOT)), file=sys.stderr)
+    if gc_rows:
+        print("ARCHIVED %d authored row(s) no longer in the closure -> %s: %s"
+              % (len(gc_rows), os.path.relpath(DEMOTED_ROWS, ROOT),
+                 ", ".join(str(r["id"]) for r in gc_rows)), file=sys.stderr)
+    if gc_plain:
+        print("dropped %d unauthored row(s) no longer in the closure (no copy needed — "
+              "derivable from their captures)" % len(gc_plain))
 
 
 if __name__ == "__main__":

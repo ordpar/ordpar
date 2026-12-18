@@ -855,26 +855,48 @@
    "final_lexeme": "faen",
    "hgno": 1,
    "id": 15752,
-   "inflection_class": "m.",
+   "inflection_class": "m1",
    "is_standard": true,
    "lemma": "faen",
-   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
      "inflection": [
       {
-       "tags": [],
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
        "word_form": "faen"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "faenen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "faener"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "faenene"
       }
      ],
-     "inflection_group": "NOUN_uninfl",
-     "paradigm_id": 665,
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
-      "Masc",
-      "Uninfl"
+      "Masc"
      ],
      "to": null
     }

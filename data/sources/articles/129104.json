@@ -1,0 +1,103 @@
+{
+ "article_id": 129104,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "dose med $ mot levende vev, målt i $",
+      "items": [
+       {
+        "article_id": 132381,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2980351,
+          "lemma": "ioniserende stråling",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 20823,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 24318,
+          "lemma": "gray",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "dose",
+   "hgno": 0,
+   "id": 143708,
+   "inflection_class": "m1",
+   "initial_lexeme": "stråle",
+   "lemma": "stråledose",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "stråledose"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "stråledosen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "stråledoser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "stråledosene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-03-26 08:03:46",
+ "suggest": [
+  "stråledose"
+ ]
+}

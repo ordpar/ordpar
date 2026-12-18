@@ -28,7 +28,8 @@ What it pins:
 * **E** — 500 pages to a bundle (`build_offline.PER`); the worker's memory cap 20 MB (`sw.js`
   `KEEP_BYTES`, 40 MB until then).
 * **G** — `shell.js` `countOnly` replaces a gloss list once only; the install offer's bar and
-  note hidden while the suggestions are open (`shell.css`).
+  note hidden while the suggestions are open (`shell.css`); since site decisions 194 the update
+  note, hidden with them until then, is gone (`test_ordpar_offline94.py`).
 """
 import json
 import os
@@ -296,8 +297,10 @@ class Faults(unittest.TestCase):
 
     def test_g_the_install_offer_gives_way_to_the_suggestions(self):
         css = _read(SITE, "shell.css")
-        for band in (".ordpar-update-note", ".ordpar-install-bar", ".ordpar-install-note"):
+        for band in (".ordpar-install-bar", ".ordpar-install-note"):
             self.assertIn("html:has(.ordpar-popup:not([hidden])) " + band, css)
+        # site decisions 194 turned this round: the update note, hidden with them until then, is gone
+        self.assertFalse(".ordpar-update-note" in css)
 
 
 if __name__ == "__main__":

@@ -29,6 +29,13 @@ from the mirror row, `pronunciation.py`):
   takes its target's English as its peek where the target is translated (decisions 119,
   `norwegian_only`, `face.SiteFace.target_english`).
 
+**What is numbered** (site decisions 220): the senses of an article with several, their
+subsenses bullets; a single sense flush, its subsenses numbered only where ordbokene.no numbers
+them — the root definition's direct children not marked `sub_definition: true`, two or more of
+them — and a subsense the deriver flattened up from deeper a bullet under the one it came from.
+The marks come from the source tree (`subsenses.for_row`, passed in as `fragment(sub_marks=…)`);
+without them (the Anki deck's cards) a single sense numbers every subsense once there are two.
+
 What is reused and what is not (the evidence for site decisions 30):
 
     unchanged   `_head_lemmas` (over a synthetic row with no id, so the headword links
@@ -53,6 +60,8 @@ import re
 
 from . import deck
 from . import face as face_mod
+from . import glossmarks
+from . import sitegloss
 from . import levels as levels_mod
 from . import pronunciation
 from . import slim
@@ -362,6 +371,12 @@ def paradigm_block(data, strings):
 
 # --- bilingual units ---------------------------------------------------------
 
+#: Site decisions 205: the attribute on the Norwegian member of a Norwegian-English pair (a
+#: definition line, the etymology; an example's quote is left open, `_ex_item`), the site's alone.
+#: Google never quotes text inside it in a preview; the reader sees no change. The audio's patterns accept it
+#: (`audio._DEF`, `audio._LI`).
+NB_NOSNIPPET = " data-nosnippet"
+
 def _en_span(inner, cls=EN_CLASS):
     return '<span class="%s" lang="en">%s</span>' % (cls, inner)
 
@@ -374,7 +389,12 @@ def _ex_item(no_html, en_html, marker="", expl_html=None):
     A newline before the translation (site decisions 154): it is a line of its own on the page
     (`.ordpar-en`, a block), and Google's snippet ran the two together ("de kommer kanskje i
     morgenperhaps they'll come tomorrow"). Before a block, a newline ends the line above, where
-    it draws nothing."""
+    it draws nothing.
+
+    An example's quote carries no `data-nosnippet`, on the site or anywhere (site decisions 205),
+    unlike a definition line's Norwegian (`line_pair`) and the etymology's: in a search engine's
+    preview, an example's English is of no use without the Norwegian it translates, so the two
+    stay open to previews together."""
     en = ("\n" + _en_span(en_html)) if en_html else ""
     return ('<li><span lang="nb">%s</span>%s%s</li>'
             % (g._ex_no(no_html, expl_html), marker, en))
@@ -401,8 +421,13 @@ def line_pair(no_html, en_html, cls="ordbok-def", formula=False):
     the page, and with nothing between them in the markup a text extraction joined the last word
     of one to the first of the other (Google's snippet: "maybeused to express a possibility"). The
     pair is a flex column (`page.SITE_CSS`; a mini's `mini-pair` is two blocks), where a newline
-    between the children draws nothing."""
-    no = '<span class="%s" lang="nb">%s</span>' % (cls, no_html) if no_html else ""
+    between the children draws nothing.
+
+    On the site, the Norwegian line of a pair carries `data-nosnippet` (site decisions 205), so a
+    search engine's preview built from the page quotes the English line; a Norwegian line
+    returned alone, with no English, does not."""
+    ns = NB_NOSNIPPET if _SITE[0] and no_html and en_html else ""
+    no = '<span class="%s" lang="nb"%s>%s</span>' % (cls, ns, no_html) if no_html else ""
     en = '<span class="%s" lang="en">%s</span>' % (cls, en_html) if en_html else ""
     if not (no and en):
         return no or en
@@ -622,14 +647,25 @@ def _unit_inner(u_no, u_en, mk, strict, strings, drop_see_also=False, see_lines=
 
 
 def _subs_html(subs_no, subs_en, mk, strict, strings, drop_see_also=False, numbered=False,
-               id_prefix="", see_lines=False):
-    """The subsenses of one sense — numbered only where the deck numbers them (a solo,
-    unnumbered top sense with ≥2 subs; `ordbok_gen._subs_html`). Each carries the anchor
-    `id="<id_prefix>def<N>"`: the bare `defN` on the article's own senses, which the site's
-    cross-references link to; an embedded expression's are prefixed (`expr_anchor_prefix`)."""
+               id_prefix="", see_lines=False, marks=None):
+    """The subsenses of one sense. Each carries the anchor `id="<id_prefix>def<N>"`, numbered or
+    not: the bare `defN` on the article's own senses, which the site's cross-references link to;
+    an embedded expression's are prefixed (`expr_anchor_prefix`).
+
+    `numbered`: the sense stands alone (a solo top sense, or an embedded set phrase's only sense),
+    so its subsenses may be numbered. Without `marks` (the Anki deck's cards) every subsense is
+    then numbered when there are two or more, as the deck numbers them (`ordbok_gen._subs_html`).
+    With `marks` (the site's pages, site decisions 220: one `(numbered, parent)` per subsense,
+    `subsenses.for_row`), the numbers follow ordbokene.no's: a subsense is numbered only where its
+    mark says so and two or more at its level are, and one the deriver flattened up from deeper
+    (`parent` set) is a bullet nested under the subsense it came from. A sense among several gets
+    bullets either way."""
     if not subs_no:
         return []
     pairs = list(zip(subs_no, subs_en or [None] * len(subs_no)))
+    if marks is not None and len(marks) == len(pairs):
+        return _subs_marked(pairs, marks, mk, strict, strings, drop_see_also, numbered,
+                            id_prefix, see_lines)
     if numbered and len(subs_no) >= 2:
         out = ['        <ol class="ordbok-senses ordbok-subsenses">']
         for u_no, u_en in pairs:
@@ -645,10 +681,61 @@ def _subs_html(subs_no, subs_en, mk, strict, strings, drop_see_also=False, numbe
             for u_no, u_en in pairs]
 
 
-def _sense_body(s_no, s_en, mk, strict, strings, number_subs=False, see_lines=False):
+def _subs_marked(pairs, marks, mk, strict, strings, drop_see_also, numbered, id_prefix,
+                 see_lines):
+    """`_subs_html` with the marks (site decisions 220). The subsenses that stand directly under
+    the sense are its level; each flattened one goes under its `parent`, a bullet. The level is a
+    numbered list when `numbered` and two or more of it are marked numbered; a bulleted one among
+    them stands between the numbers, which run on across it (`start`; ordbokene's data has no
+    such level, so this shape is ours). Every other level is bullets. With no subsense flattened
+    and the whole level numbered, or none of it, the markup is `_subs_html`'s without marks."""
+    kids = {i: [] for i in range(len(pairs))}
+    level = []
+    for i, (_num, up) in enumerate(marks):
+        if up is not None and 0 <= up < i:
+            kids[up].append(i)
+        else:
+            level.append(i)
+
+    def inner(i):
+        u_no, u_en = pairs[i]
+        return (_unit_inner(u_no, u_en, mk, strict, strings, drop_see_also, see_lines)
+                + [bullet(k) for k in kids[i]])
+
+    def bullet(i):
+        return '\n'.join(['        <div class="ordbok-sub" id="%sdef%s">'
+                          % (id_prefix, pairs[i][0].get("defn"))] + inner(i)
+                         + ['        </div>'])
+
+    if not (numbered and sum(1 for i in level if marks[i][0]) >= 2):
+        return [bullet(i) for i in level]
+    out, run, n = [], None, 0
+    for i in level:
+        if not marks[i][0]:
+            if run is not None:
+                out.append('        </ol>')
+                run = None
+            out.append(bullet(i))
+            continue
+        if run is None:
+            run = True
+            out.append('        <ol class="ordbok-senses ordbok-subsenses"%s>'
+                       % (' start="%d"' % (n + 1) if n else ""))
+        n += 1
+        out.append('          <li id="%sdef%s">' % (id_prefix, pairs[i][0].get("defn")))
+        out += inner(i)
+        out.append('          </li>')
+    if run is not None:
+        out.append('        </ol>')
+    return out
+
+
+def _sense_body(s_no, s_en, mk, strict, strings, number_subs=False, see_lines=False,
+                marks=None):
     return (_unit_inner(s_no, s_en, mk, strict, strings, see_lines=see_lines)
             + _subs_html(s_no.get("subs") or [], (s_en or {}).get("subs") or [],
-                         mk, strict, strings, numbered=number_subs, see_lines=see_lines))
+                         mk, strict, strings, numbered=number_subs, see_lines=see_lines,
+                         marks=marks))
 
 
 def expr_anchor_prefix(eid):
@@ -663,7 +750,7 @@ def expr_anchor_prefix(eid):
     return "x%s-" % eid
 
 
-def _expr_html(e_no, e_en, mk, strict, strings, level=None):
+def _expr_html(e_no, e_en, mk, strict, strings, level=None, marks=None):
     """One expression sub-article inlined in full, both faces (`ordbok_gen._expr_html`'s
     shape: the bold term, then its senses; the `Se: …` line dropped, as the embedded view
     always does). Its sense anchors are prefixed (`expr_anchor_prefix`).
@@ -671,7 +758,11 @@ def _expr_html(e_no, e_en, mk, strict, strings, level=None):
     `level` (site decisions 187): the set phrase's own CEFR level, its box the last thing in the
     term's line, after its sound icon (`audio.js` puts the icon before the box); and (site decisions
     188) on the block itself, `data-level`, by which the sheet orders the blocks by level while the
-    setting `phraseorder` asks for it. None: the block as before."""
+    setting `phraseorder` asks for it. None: the block as before.
+
+    `marks` (site decisions 220): the set phrase's own subsense marks (`subsenses.for_row`, one
+    list per sense), by which a set phrase with one sense numbers its subsenses as ordbokene does
+    (`_subs_html`); None numbers them as the deck does."""
     prefix = expr_anchor_prefix(e_no.get("id"))
     term = html.escape((e_no.get("lemmas") or [{}])[0].get("form", ""), quote=False)
     if level:
@@ -691,7 +782,8 @@ def _expr_html(e_no, e_en, mk, strict, strings, level=None):
         out += _unit_inner(s, s_en, mk, strict, strings, drop_see_also=True)
         out += _subs_html(s.get("subs") or [], (s_en or {}).get("subs") or [],
                           mk, strict, strings, drop_see_also=True, numbered=not multi,
-                          id_prefix=prefix)
+                          id_prefix=prefix,
+                          marks=marks[i] if marks and i < len(marks) else None)
         if multi:
             out.append('        </li>')
     if multi:
@@ -711,7 +803,8 @@ def norwegian_only(mk):
 
 
 def fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict=True,
-             untranslated_exprs=(), see_lines=False, site=False, levels=None):
+             untranslated_exprs=(), see_lines=False, site=False, levels=None,
+             exprs_by_level=False, sub_marks=None):
     """`_fragment`, an untranslated page (`row_en` None) rendered inside `norwegian_only`: every
     link on it a Norwegian-only unit's (decisions 119); a translated page's untranslated set
     phrases are scoped in `_fragment` itself.
@@ -729,28 +822,42 @@ def fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict=
     `levels` (site decisions 187): `{article id: level}`, the CEFR levels the site draws — a box
     after the headword (`head_html`) and on each embedded set phrase's line (`_expr_html`), each
     looked up by its own id. The site's page build passes them (`build_site.py --levels`); with
-    none, the default, the markup is as before, so the deck's cards stay as they are.
+    none, the default, the markup is as before.
 
     Site decisions 188: each levelled set phrase's block carries its level (`data-level`), and the
     set-phrase section, where any block does, the class `ordpar-exprs`; the sheet orders those
     blocks by level, A1 first, while `<html>` carries `ordpar-levels-on` and
     `ordpar-phraseorder-level` (`page.SITE_CSS`), so the page itself keeps the alphabetical order
-    and nothing moves after the first paint."""
+    and nothing moves after the first paint.
+
+    `exprs_by_level` (the Anki deck's, deck release, Robin 2026-11-15): the embedded set phrases
+    ordered by their level in `levels` (A1, A2, B1, B2, C), a stable sort over the alphabetical
+    order, so the alphabetical order holds within a level; a set phrase with no level last, in that
+    order. The deck's cards set it (`deck/render.py`); the default, False, leaves the order as
+    before, and the site never sets it.
+
+    `sub_marks` (site decisions 220): `{article id: marks}`, each the `subsenses.for_row` of that
+    article's row (the page's own, an embedded set phrase's) or None. With an article's marks, a
+    sense that stands alone numbers its subsenses as ordbokene.no does (`_subs_html`); without,
+    as the deck does. The site's page build passes them (`build_site.Builder.page`); the deck's
+    cards do not."""
     was = _SITE[0]
     _SITE[0] = bool(site)
     try:
         if row_en is None:
             with norwegian_only(mk):
                 return _fragment(row_no, row_en, lib, mk, strings, data, paradigm, strict,
-                                 untranslated_exprs, see_lines, levels)
+                                 untranslated_exprs, see_lines, levels, exprs_by_level,
+                                 sub_marks)
         return _fragment(row_no, row_en, lib, mk, strings, data, paradigm, strict,
-                         untranslated_exprs, see_lines, levels)
+                         untranslated_exprs, see_lines, levels, exprs_by_level, sub_marks)
     finally:
         _SITE[0] = was
 
 
 def _fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict=True,
-              untranslated_exprs=(), see_lines=False, levels=None):
+              untranslated_exprs=(), see_lines=False, levels=None, exprs_by_level=False,
+              sub_marks=None):
     """The whole article, `<div class="ordbok">` and all.
 
     `row_en` is the same row with its reference pairs completed for English (`None` on an
@@ -768,13 +875,22 @@ def _fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict
     page every expression renders alike, as on ordbokene.
     """
     bilingual = row_en is not None
-    gloss = ((row_en.get("summary") or {}).get("gloss") or []) if bilingual else []
+    # site decisions 193: a headword found only in set phrases gets no gloss line here, neither
+    # the label (the article itself shows it) nor any gloss the row still stores
+    # site decisions 196: each entry drawn from its pieces (`glossmarks.head_entries`), the
+    # qualifiers and an explanation entry in their spans, the mention expansion as before
+    # site decisions 196: a summary gloss holds no link, so its only `<em>` is a mention, a
+    # Norwegian word, marked as Norwegian as everywhere else the site draws a gloss
+    gloss = (glossmarks.head_entries(
+        row_en, lambda t: mk.expand(t, norwegian=False, strict=strict).replace(
+            "<em>", '<em lang="nb">'))
+             if bilingual and not deck.markup.only_in_set_phrases(row_en) else [])
     # the root carries the fragment's language either way (the size report's caveat to item 8,
     # 2026-10-20): the search page lifts the fragment out of the page, and a future interface
     # language puts its own code on <html>
     p = ['<div class="ordbok ordpar-article" lang="%s">' % ("en" if bilingual else "nb"),
          head_html(row_no, strings, data,
-                   gloss=[mk.expand(x, norwegian=False, strict=strict) for x in gloss],
+                   gloss=gloss,
                    level=(levels or {}).get(row_no.get("id")))]
     if paradigm and data is not None:
         block = paradigm_block(data, strings)
@@ -821,10 +937,13 @@ def _fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict
                 p.append('      </li>')
             p.append('    </ol>')
         else:
-            # a solo top sense renders flush, unnumbered; its subs may take the numbering
+            # a solo top sense renders flush, unnumbered; its subs may take the numbering, where
+            # ordbokene numbers them (site decisions 220, the marks) or, without marks, as the
+            # deck does
+            marks = (sub_marks or {}).get(row_no.get("id"))
             p.append('    <div id="def%s">' % senses[0].get("defn"))
             p += _sense_body(senses[0], en_of(0), mk, strict, strings, number_subs=True,
-                             see_lines=see_lines)
+                             see_lines=see_lines, marks=marks[0] if marks else None)
             p.append('    </div>')
         p.append('  </section>')
     elif not row_no.get("exprs"):
@@ -835,7 +954,11 @@ def _fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict
 
     if row_no.get("exprs"):
         blocks, untr, levelled = [], [], False
-        for eid in g._expr_order(row_no["exprs"], lib):
+        order = g._expr_order(row_no["exprs"], lib)
+        if exprs_by_level:          # the deck's (`fragment`): by level, stable, the unlevelled last
+            rank = {lv: i for i, lv in enumerate(levels_mod.SHOWN)}
+            order = sorted(order, key=lambda e: rank.get((levels or {}).get(e), len(rank)))
+        for eid in order:
             erow = lib.get(eid)
             if erow is None:
                 continue          # counted by the build; never a flag on a shipped page
@@ -845,11 +968,13 @@ def _fragment(row_no, row_en, lib, mk, strings, data=None, paradigm=True, strict
                 # Norwegian-only unit, so its links take their targets' English (decisions 119)
                 with norwegian_only(mk):
                     untr.append(_expr_html(mk.pair_view(erow, "no"), None, mk, strict, strings,
-                                           level=(levels or {}).get(eid)))
+                                           level=(levels or {}).get(eid),
+                                           marks=(sub_marks or {}).get(eid)))
                 continue
             blocks.append(_expr_html(mk.pair_view(erow, "no"),
                                      mk.pair_view(erow, "en") if bilingual else None,
-                                     mk, strict, strings, level=(levels or {}).get(eid)))
+                                     mk, strict, strings, level=(levels or {}).get(eid),
+                                     marks=(sub_marks or {}).get(eid)))
         if untr:
             label = ('    <p class="ordpar-untr-head" lang="en">%s</p>'
                      % site_label(UNTRANSLATED_HEAD if blocks else UNTRANSLATED_NOTE))
@@ -902,11 +1027,26 @@ def _unique_sense_ids(text):
     return _SENSE_ID_RE.sub(sub, text)
 
 
+def gloss_items(row):
+    """The summary gloss as the site shows it on a translated row: its headline items, rendered
+    (`gloss.headline_rendered`) — or, for a row with no senses of its own and at least one set
+    phrase, the library's label alone, whatever gloss the row still stores (site decisions 193;
+    `markup.only_in_set_phrases` and `markup.SET_PHRASE_LABEL`, as `markup.row_headline` gives
+    it). `[]` for no row, or a row with neither. For the description, the snippet and what reads
+    them; the article's own head shows no gloss line for such a row (`_fragment`)."""
+    if deck.markup.only_in_set_phrases(row):
+        return [deck.markup.SET_PHRASE_LABEL]
+    # site decisions 200: a fixed expression reads as having no gloss (`sitegloss.block`)
+    return deck.gloss.headline_rendered(sitegloss.block(row))
+
+
 def meta_description(row_no, row_en, mk):
     """The `<meta name="description">`: the summary gloss where one exists (its items joined by
-    " · ", `markup.HEADLINE_SEP`, as the article head — 2026-10-19), else the first
-    sense's Norwegian, plain (markers reduced to their visible words)."""
-    gloss = ((row_en or row_no).get("summary") or {}).get("gloss") or []
+    " · ", `markup.HEADLINE_SEP`, as the article head — 2026-10-19; on a translated page
+    `gloss_items`, so a headword found only in set phrases gives the label, site decisions 193),
+    else the first sense's Norwegian, plain (markers reduced to their visible words)."""
+    gloss = (gloss_items(row_en) if row_en is not None
+             else deck.gloss.headline_rendered(sitegloss.block(row_no)))
     if gloss:
         text = deck.markup.HEADLINE_SEP.join(gloss)     # " · ", as the article head joins it
     else:
@@ -925,18 +1065,35 @@ def snippet(row_no, row_en):
     where authored"): on a translated article the summary gloss, its items joined by " · "
     (`markup.HEADLINE_SEP`, as the article head and everywhere else — Robin, 2026-10-19),
     else the first sense's English; on an untranslated one the first sense's Norwegian, as
-    ordbokene's rows show its definitions. Plain text, uncut: the index build cuts it
+    ordbokene's rows show its definitions. The summary gloss is `gloss_items`'s, so a translated
+    headword found only in set phrases gives the label (site decisions 193). Plain text, uncut:
+    the index build cuts it
     (`build_index.snippet_text`). The Norwegian line drops its cross-references' homograph and
     sense numbers (`drop_ref_numbers`, site decisions 144).
     Returns `(text, lang)` with `lang` "en" or "nb"."""
     if row_en is not None:
-        gloss = (row_en.get("summary") or {}).get("gloss") or []
+        gloss = gloss_items(row_en)
         if gloss:
             return _plain(deck.markup.HEADLINE_SEP.join(gloss)), "en"
         text = _first_line(row_en, "en")
         if text:
             return _plain(text), "en"
     return _plain(drop_ref_numbers(_first_line(row_no, "no"))), "nb"
+
+
+def snippet_marks(row_no, row_en):
+    """The marks of `snippet`'s text where it is the summary gloss (site decisions 196,
+    `glossmarks.plain_marks`, encoded: ``"p9-41 m14-17"``): the qualifiers, the explanation
+    entries and the mentions as ranges in the plain snippet, so the rows draw them as the article
+    head does. '' for any other snippet (an English definition line, a Norwegian one, the
+    set-phrase label, `markup.SET_PHRASE_LABEL`) and for a gloss with nothing to mark."""
+    if row_en is None or deck.markup.only_in_set_phrases(row_en):
+        return ""
+    block = sitegloss.block(row_en)         # site decisions 200: none for a fixed expression
+    if not deck.gloss.has_gloss(block):
+        return ""
+    text, _lang = snippet(row_no, row_en)
+    return glossmarks.encode(glossmarks.plain_marks(deck.gloss.headline(block), text))
 
 
 def snippet_nb(row_no):
@@ -969,8 +1126,13 @@ def drop_ref_numbers(text):
 def snippet_is_gloss(row_no, row_en):
     """Whether `snippet` is the article's SUMMARY GLOSS (decisions 42) rather than its first
     English sense or its Norwegian: site decisions 116 (Robin, 2026-10-24) sets only the summary
-    glosses semibold in the rows, so `snip/` names them (`build_index.snippet_files` "_g")."""
-    return row_en is not None and bool((row_en.get("summary") or {}).get("gloss"))
+    glosses semibold in the rows, so `snip/` names them (`build_index.snippet_files` "_g"). The
+    label of a headword found only in set phrases takes the gloss's place and style (site
+    decisions 193, `gloss_items`)."""
+    if row_en is None:
+        return False
+    return (deck.markup.only_in_set_phrases(row_en)
+            or sitegloss.has_gloss(row_en))      # site decisions 200: never a fixed expression's
 
 
 def dropdown_text(row_no, row_en):
@@ -985,7 +1147,7 @@ def dropdown_text(row_no, row_en):
         return None
     if (row_en.get("pos_en") or row_no.get("pos_en")) != "fixed expression":
         return None
-    if (row_en.get("summary") or {}).get("gloss"):
+    if sitegloss.has_gloss(row_en):     # site decisions 200: a fixed expression's gloss is not read
         return None
     return _plain(first_idiom(row_en))
 

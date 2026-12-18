@@ -5,11 +5,23 @@
    {
     "elements": [
      {
+      "attest": [],
+      "content": "negativ side",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "uheldig virkning",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "content": "$, $",
       "items": [
        {
         "article_id": 66585,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -22,7 +34,8 @@
        },
        {
         "article_id": 23616,
-        "definition_id": null,
+        "definition_id": 4,
+        "definition_order": 2,
         "lemmas": [
          {
           "hgno": 0,
@@ -37,12 +50,62 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 16044,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 18606,
+          "lemma": "fordel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
       },
       "quote": {
-       "content": "veie fordeler og $ mot hverandre",
+       "content": "endringen er til ulempe for elevene",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "ordningen har mange ulemper",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "vi må veie fordeler og $ mot hverandre",
        "items": [
         {
          "text": "ulemper",
@@ -54,16 +117,17 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "$ $($)$",
+    "content": "av $ $($)$",
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "un",
@@ -78,18 +142,17 @@
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ $",
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "article_id": 34804,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 1,
@@ -103,8 +166,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -113,49 +175,10 @@
    "id": 73412,
    "inflection_class": "m1, f1",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "ulempe",
+   "mo_link": 0,
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "ulempe"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "ulempen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "ulemper"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "ulempene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 566,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -196,13 +219,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ulempe"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ulempen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ulemper"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ulempene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:44",
- "suggest": [
-  "ulempe"
- ]
+ "submitted": "2026-09-02 13:06:52"
 }

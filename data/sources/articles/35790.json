@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$ fra dyr eller mennesker",
         "items": [
          {
           "article_id": 12025,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -27,6 +27,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
@@ -59,27 +60,6 @@
          }
         ],
         "type_": "explanation"
-       },
-       {
-        "elements": [
-         {
-          "article_id": 39575,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 46362,
-            "lemma": "muselort",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
-        "intro": {
-         "content": "som etterledd i ord som",
-         "items": []
-        },
-        "type_": "compound_list"
        },
        {
         "article": {
@@ -118,20 +98,43 @@
          "opp som en hjort og ned som en lort"
         ],
         "type_": "sub_article"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 39575,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 46362,
+            "lemma": "muselort",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "som etterledd i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 52930,
           "definition_id": 5,
-          "definition_order": 2,
+          "definition_order": 1,
           "lemmas": [
            {
             "hgno": 1,
@@ -144,7 +147,6 @@
          },
          {
           "article_id": 54874,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -159,6 +161,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -176,22 +179,23 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "lort",
    "hgno": 0,
    "id": 41576,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "lort",
    "paradigm_info": [
     {
@@ -239,8 +243,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-01-10 13:13:43",
- "suggest": [
-  "lort"
- ]
+ "submitted": "2026-11-13 09:30:08"
 }

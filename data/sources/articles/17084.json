@@ -7,16 +7,18 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$: som er skilt fra Gud",
         "items": [
          {
           "id": "i_rel",
-          "type_": "domain"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -34,20 +36,21 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$: $",
         "items": [
          {
           "id": "i_bibl",
-          "type_": "domain"
+          "type_": "entity"
          },
          {
           "article_id": 7102,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -68,6 +71,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -85,36 +89,25 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "som det ikke er håp for",
         "items": [],
         "type_": "explanation"
        },
        {
-        "content": "$",
-        "items": [
-         {
-          "article_id": 14368,
-          "definition_id": 10,
-          "definition_order": 3,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 16640,
-            "lemma": "ferdig",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
+        "attest": [],
+        "content": "ferdig",
+        "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -131,6 +124,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -147,6 +141,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -243,16 +238,17 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 39271,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -271,7 +267,6 @@
          },
          {
           "article_id": 49508,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -286,6 +281,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -303,22 +299,23 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "fortapt",
    "hgno": 0,
    "id": 19829,
    "inflection_class": "a2",
+   "is_standard": true,
    "lemma": "fortapt",
    "paradigm_info": [
     {
@@ -382,8 +379,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-05-06 15:57:13",
- "suggest": [
-  "fortapt"
- ]
+ "submitted": "2026-11-13 09:18:52"
 }

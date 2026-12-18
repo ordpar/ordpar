@@ -1,0 +1,133 @@
+{
+ "article_id": 49873,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "medlem av et $, med bestemte rettigheter og plikter",
+      "items": [
+       {
+        "article_id": 49871,
+        "definition_id": 5,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 57219,
+          "lemma": "samfunn",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 56763,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 65275,
+          "lemma": "statsborger",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "være en god $",
+       "items": [
+        {
+         "items": [],
+         "text": "samfunnsborger",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "borger",
+   "hgno": 0,
+   "id": 57221,
+   "inflection_class": "m2",
+   "initial_lexeme": "samfunn",
+   "junction": "s",
+   "lemma": "samfunnsborger",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "samfunnsborger"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "samfunnsborgeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "samfunnsborgere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "samfunnsborgerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-04-11 08:15:50",
+ "suggest": [
+  "samfunnsborger"
+ ]
+}

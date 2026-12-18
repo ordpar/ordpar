@@ -1,0 +1,113 @@
+{
+ "article_id": 123705,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "preparat som ligner et legemiddel, men som ikke inneholder medisinsk virksomme stoffer, oftest brukt for å teste virkningen av et legemiddel",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 45095,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 52070,
+          "lemma": "placebo",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 158168,
+          "lemma": "plasebo",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "i dette forsøket fikk halvparten ekte medisin  og halvparten narremedisin",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "medisin",
+   "hgno": 0,
+   "id": 125318,
+   "inflection_class": "m1",
+   "initial_lexeme": "narre",
+   "lemma": "narremedisin",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "narremedisin"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "narremedisinen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "narremedisiner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "narremedisinene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-11-15 07:25:34",
+ "suggest": [
+  "narremedisin"
+ ]
+}

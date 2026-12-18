@@ -53,7 +53,7 @@ THANKS_HREF = "/thanks/"
 PRIVACY_HREF = "/privacy/"
 #: The three change lists' pages (site decisions 175, 177; `about.changes_page` and its siblings):
 #: the site's, the dictionary's, the Anki decks' — reached by the about pages' Changes tab
-#: (`about_tabs`), the update note's "What's new" (`offline.js`) and each other's links
+#: (`about_tabs`) and each other's links
 CHANGES_HREF = "/changes/"
 DICTIONARY_CHANGES_HREF = "/dictionary-changes/"
 DECK_CHANGES_HREF = "/deck-changes/"
@@ -107,6 +107,15 @@ def counting(path=None):
         raise ValueError("events.js: no `var RECEIVER = '…';` line, so the build cannot tell "
                          "whether the counting is on")
     return bool(m.group(2).strip())
+
+
+#: THE DAY THE COUNTING BEGAN (site decisions 104, 2026-11-29): "YYYY-MM-DD", filled in at the
+#: go-live, the day `events.js`'s `RECEIVER` is set. The privacy page promises that a change in what
+#: we collect is shown with its date, and the counting is such a change: with the counting on, the
+#: page carries a dated line (`privacy.md` `{counting_since}`, `about.privacy_text`), and the build
+#: refuses the page while this is empty (`about.privacy_page`, as for any `[[…]]` left). Empty while
+#: the counting is off.
+COUNTING_SINCE = "2026-12-02"
 #: THE REPORTS' SWITCH (site decisions 166, 2026-11-05): the receiver's `/report` address, the one
 #: place it is set. Empty, as committed: reports are off. It decides everything readers see of
 #: reports, so the site states only what is true:

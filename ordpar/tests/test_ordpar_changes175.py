@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Site decisions 175, 176 and 177 (Robin, 2026-11-07): the three change lists as public pages, the
-tabs over the about pages, the footer's "About", and "What's new" in the update note. Brief:
-`docs/sessions/2026-09-19-ordpar-site-review/evidence/brief-changes-tabs-175-177-2026-11-07.md`.
+tabs over the about pages, the footer's "About", and "What's new" in the update note (gone since site
+decisions 194, with the note).
 
 * **The three pages** (175, 177): `/changes/` from `ordpar/changes.md`, `/dictionary-changes/` from
   `ordpar/library-changes.md`, `/deck-changes/` from `ordpar/deck-changes.md` (`about.changes_page`,
@@ -25,8 +25,10 @@ tabs over the about pages, the footer's "About", and "What's new" in the update 
   The pressed look in `shell.css`.
 * **The footer's "About"** (176): `strings.py` `about_link` "About"; "About and licence" nowhere in
   the site's code or strings.
-* **"What's new"** (175): the update note's link to `/changes/` (`offline.js` `showNote`, the words
-  `offline.noteWhatsNew`); its behaviour in a stand-in: `test_ordpar_offline94.py`.
+* **"What's new"** (175): the update note's link to `/changes/` — removed with the note by site
+  decisions 194 (2026-11-21), which turned the class `WhatsNew` round: no "What's new" in
+  `offline.js`, its string or the shipped string table; `/changes/` stays reached by the about
+  pages' Changes tab. The note's absence in a stand-in: `test_ordpar_offline94.py`.
 
 `ORDPAR_TEST_ROOT` names another copy of the repository's `ordpar/` parent (`git archive HEAD
 ordpar` unpacked) to show the source half failing on the version before the change; the built half
@@ -85,9 +87,13 @@ _NAV = re.compile(r'<nav class="ordpar-tabs" aria-label="([^"]*)">\n<ul class="o
 _TAB = re.compile(r'<li><a href="([^"]+)"( aria-current="page")?>([^<]*)</a></li>')
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 def _read(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 def _source(path):
@@ -224,7 +230,8 @@ class Indexing(unittest.TestCase):
     def test_the_build_writes_them(self):
         src = _read(ORDPAR, "build_site.py")
         for path, name in FUNCS.items():
-            self.assertIn('write(os.path.join(a.out, "%s", "index.html"), page_mod.%s(stamp, EN))'
+            # written packed (`write_page`, site decisions 156)
+            self.assertIn('write_page(os.path.join(a.out, "%s", "index.html"), page_mod.%s(stamp, EN))'
                           % (path.strip("/"), name), src)
 
 
@@ -310,13 +317,18 @@ class Footer(unittest.TestCase):
 
 class WhatsNew(unittest.TestCase):
 
-    def test_the_words_and_the_link(self):
+    def test_no_whats_new_without_the_note(self):
+        # site decisions 194 turned this round: until then it pinned the note's link
         s = json.loads(_read(SITE, "strings", "en.json"))
-        self.assertEqual(s["offline.noteWhatsNew"], "What's new")
+        self.assertNotIn("offline.noteWhatsNew", s)
         js = _read(SITE, "offline.js")
-        self.assertIn("tr('offline.noteWhatsNew')", js)
-        self.assertIn("setAttribute('href', '/changes/')", js)
-        self.assertIn('"offline.noteWhatsNew":"What\'s new"', page.shipped(page.JS_ALL_HREF))
+        self.assertFalse("offline.noteWhatsNew" in js)
+        self.assertFalse("/changes/" in js)
+        self.assertFalse('"offline.noteWhatsNew"' in page.shipped(page.JS_ALL_HREF))
+
+    def test_changes_still_reached_by_the_tabs(self):
+        # site decisions 194: the note was one way in; the Changes tab stays
+        self.assertIn((chrome.CHANGES_HREF, "about.tab.changes"), chrome.ABOUT_TABS)
 
 
 BUILT = os.path.exists(os.path.join(OUT, "build.json"))
@@ -352,7 +364,8 @@ class Built(unittest.TestCase):
                     self.assertIn('id="%s"' % frag, _read(target), (path, h))
 
     def test_the_sitemap(self):
-        locs = re.findall(r"<loc>([^<]+)</loc>", _read(OUT, "sitemap.xml"))
+        from ordpar.sitegen import sitemap as SM   # site decisions 156: through the index
+        locs = SM.read_locs(SM.from_folder(OUT))
         self.assertEqual(locs[:len(INDEXED)], ["https://ordpar.no" + p for p in INDEXED])
 
     def test_the_offline_manifest(self):

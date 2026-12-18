@@ -1,0 +1,215 @@
+{
+ "article_id": 126066,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som oppstår etter én $ flere $ hendelser",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 61942,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 70841,
+          "lemma": "traumatisk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "traumatiske"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "noen av barna har slitt med posttraumatiske plager etter ulykken",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 126270,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "angstlidelse som skyldes svært skremmende opplevelser som en ikke får bearbeidet tilstrekkelig i etterkant",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "content": "forkortet $",
+            "items": [
+             {
+              "article_id": 115628,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 165535,
+                "lemma": "PTSD",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "lide av posttraumatisk stresslidelse etter de forferdelige opplevelsene",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2859806,
+         "lemma": "posttraumatisk stresslidelse",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 126270,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "posttraumatisk stresslidelse"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 45724,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 52729,
+        "lemma": "post-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "traumatisk",
+   "hgno": 0,
+   "id": 2150215,
+   "inflection_class": "a2",
+   "initial_lexeme": "post",
+   "is_standard": true,
+   "lemma": "posttraumatisk",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "posttraumatisk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "posttraumatiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "posttraumatiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "posttraumatisk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-01-17 14:10:43"
+}

@@ -9,6 +9,7 @@ never grows a history.
     python ordpar/deploy.py status      # what the clone holds, what is live, what a rollback would restore
     python ordpar/deploy.py readme --out FILE   # write the README prepare would publish, nothing else
     python ordpar/deploy.py test        # the gate alone: every test file against out/, nothing copied (for builds)
+    python ordpar/deploy.py files       # is every file the clone's snapshot names served by the files Worker?
 
 **The change lists (decisions 95, 109).** `prepare` first checks, in seconds, that this deploy's
 entries were written and committed (on the repository's current branch, HEAD) since the last
@@ -52,14 +53,37 @@ nothing: it prints the failing files and the rollback commands. `verify` runs th
 (for the snapshot last pushed); `push --no-verify` skips it.
 
 **The rollback.** `rollback` takes the previous good published snapshot (the deploy log, or the
-remote-tracking branch's reflog; never one a rollback left, never one whose check failed; `--to REV`
+remote-tracking branch's reflog; never one a rollback left, never one whose latest check failed; `--to REV`
 names one) and commits its files unchanged, build id included, as a new snapshot: an installed
 offline copy updates whenever `version.json` names a build different from its own, so a copy that
 took the bad build goes back, and one that never took it sees its own build and does nothing
 (`docs/offline-app.md` § 6; the session's change of 2026-10-23, after the build found a new id
 needless). Like `prepare`, it never pushes; `push` publishes it.
 
-What is published: every file of `out/` except EXCLUDE (prototypes and the build's own report,
+**Two hosts (site decisions 156).** The offline copy's packs (`offline/*.bin`) and the audio names
+files (`audio/o/<k>.<hash>.json`) are served by the files Worker (FILES_SITE, Workers static assets
+on Cloudflare, `ordpar/files-worker/`), not by GitHub Pages, wherever the build's own scripts say
+so (its `site/audio.js` and `site/offline.js` name FILES_SITE; a build from before the move, or a
+snapshot of one, is published whole, as before). For such a build:
+  * `prepare` fills the Worker's assets folder (ASSETS: `files_assets` in the local paths, else
+    `ordpar-files` beside the clone; `--assets DIR`) with every pack and names file the build names,
+    plus every one named by the snapshots `push` keeps a ref to (`refs/ordpar/pushed/*`), the live one
+    and the one `rollback` would restore, so an open tab, an installed copy updating or a rollback
+    never misses a file (for such a snapshot from before the move, its packs, written from the
+    snapshot itself: a copy already on a later build fetches a restored snapshot's packs from the
+    Worker); it removes from the folder what none of them names (never from Cloudflare:
+    an earlier version keeps its files there); writes the Worker's `_headers` and `files.json` (every
+    file with its size and SHA-256: what the Worker serves, read back by the check below); refuses
+    above Cloudflare's FILE_CAP files or FILE_SIZE_CAP bytes a file; leaves the moved files out of the
+    Pages snapshot (`moved`); and prints the one `wrangler deploy` command that uploads the folder
+    (`files_command`), which is run before `push`;
+  * `push` refuses unless the files Worker serves every file the snapshot names (`files_check`: its
+    `files.json`, then a few HEAD requests, with this tool's own User-Agent, since workers.dev answers
+    a default library agent with error 1010), and says what to run; `rollback` makes the same check
+    for the snapshot it restores, and for one from before the move, once a build after the move has
+    been published (`worker_used`), checks its packs; `files` makes it alone.
+
+What is published: every file of `out/` except EXCLUDE and the moved files (prototypes and the build's own report,
 which names local paths), plus `.nojekyll` (GitHub must not run Jekyll over the files) and `CNAME`
 (`ordpar.no`; the docs are silent on a force-pushed branch without it, so every snapshot carries it —
 `docs/sessions/2026-09-19-ordpar-site-review/evidence/reports/github-pages-deploy-2026-10-20-lookup-web.md`),
@@ -78,10 +102,11 @@ snapshots it published (`refs/ordpar/pushed/*`) and a line for each in the clone
 For tests: `--clone DIR` (an existing scratch clone with its own `origin`; `prepare` initialises
 only the real one), `--out DIR`, `--log FILE` (the override log), `--test-dir DIR` (repeatable;
 replaces the two test folders, and says so), `--site URL`, `--repo DIR` (the repository whose change
-lists are checked).
+lists are checked), `--assets DIR` (the files Worker's folder), `--files-site URL` (the files Worker
+checked).
 """
 import argparse, concurrent.futures, datetime, glob, hashlib, io, ipaddress, json, os, re, shutil, subprocess, sys, time
-import urllib.parse, urllib.request
+import urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "ordpar", "out")
@@ -118,6 +143,21 @@ JOBS = min(8, os.cpu_count() or 4)    # the gate's test files run at once
 #: until then; each file serves the build on its own free port and starts its own Edge profile)
 BROWSER_JOBS = 3
 POLL = 15                             # seconds between two looks at the site's version.json
+#: Site decisions 156: the files Worker, which serves the packs and the names files to the site
+#: (the same address as in `ordpar/site/offline.js` and `audio.js` FILES), its source folder, and
+#: Cloudflare's limits on Workers static assets (Workers limits page: "Files per Worker version |
+#: 20,000", "Individual file size | 25 MiB")
+FILES_SITE = "https://ordpar-files.ordpar.workers.dev"
+FILES_WORKER = os.path.join(ROOT, "ordpar", "files-worker")
+FILES_LIST = "files.json"             # in the assets folder: every file served, its size and SHA-256
+FILE_CAP = 20_000
+FILE_SIZE_CAP = 25 * 1024 * 1024
+#: the assets folder (`--assets`, `files_assets` in the local paths); None: `ordpar-files` beside the clone
+ASSETS = local_paths.get("files_assets")
+#: workers.dev refuses a default library User-Agent (error 1010) before the Worker answers
+USER_AGENT = "ordpar-deploy/1 (+https://ordpar.no)"
+#: the HEAD requests `files_check` makes after the list: the files it samples
+FILES_SAMPLE = 4
 
 
 def now_iso():
@@ -170,8 +210,10 @@ def readme_text(build_json=None):
 
 
 #: The shipped scripts that carry the reports' switch (site decisions 166: `report.js`, written into
-#: both bundles by the article build, `sitegen/page.py` `report_js`)
-REPORT_SCRIPTS = ("site/report.js", "site/ordpar.js", "site/shell-pages.js")
+#: both bundles by the article build, `sitegen/page.py` `report_js`), in the long class names and
+#: in the short ones the pages link (`site/c/`, site decisions 156 part B)
+REPORT_SCRIPTS = ("site/report.js", "site/ordpar.js", "site/shell-pages.js",
+                  "site/c/report.js", "site/c/ordpar.js", "site/c/shell-pages.js")
 _REPORT_ASSIGN = re.compile(r"""\bREPORT_RECEIVER\s*=\s*(["'])(.*?)\1""")
 #: Host names that never reach the public: this computer, the home network's own names
 _LOCAL_NAMES = ("localhost",)
@@ -501,6 +543,293 @@ def is_scratch():
     return REAL_CLONE is None or os.path.abspath(CLONE) != os.path.abspath(REAL_CLONE)
 
 
+# ---------------------------------------------------------------------- the files Worker (156)
+
+_NAMES_HASH = re.compile(r"\bNAMES_HASH\s*=\s*(\[[^\]]*\])")
+
+
+def moved(rel):
+    """True for a path of `out/` (forward slashes) that the files Worker serves instead of GitHub
+    Pages, for a build that fetches from it (site decisions 156): an offline pack or bundle
+    (`offline/*.bin`) and every names file (`audio/…json`). `offline/version.json` and
+    `offline/manifest.json` stay on Pages."""
+    rel = rel.replace("\\", "/")
+    return (rel.startswith("offline/") and rel.endswith(".bin") and rel.count("/") == 1) or \
+        (rel.startswith("audio/") and rel.endswith(".json"))
+
+
+def out_reader(out):
+    """A reader of a built folder: rel path -> its text, or None."""
+    def read(rel):
+        try:
+            with io.open(os.path.join(out, rel), encoding="utf-8") as f:
+                return f.read()
+        except OSError:
+            return None
+    return read
+
+
+def rev_reader(rev):
+    """A reader of a snapshot in the clone: rel path -> its text at `rev`, or None."""
+    def read(rel):
+        r = git("show", "%s:%s" % (rev, rel), check=False, capture=True)
+        return r.stdout if r.returncode == 0 else None
+    return read
+
+
+def rev_bytes(rev, rel):
+    """The bytes of `rel` in the clone's snapshot `rev`, or None."""
+    r = subprocess.run(["git", "-C", CLONE, "cat-file", "blob", "%s:%s" % (rev, rel)], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def manifest_packs(read):
+    """{`offline/<name>`: its SHA-256 or None} for every bundle and pack the manifest of a build or
+    snapshot (`read`) names, whatever its scripts fetch from."""
+    try:
+        man = json.loads(read("offline/manifest.json") or "null") or {}
+    except ValueError:
+        man = {}
+    return {"offline/" + p["name"]: p.get("sha256")
+            for p in (man.get("bundles") or []) + (man.get("packs") or []) if p.get("name")}
+
+
+def named_files(read):
+    """(files, fetches) for a build or snapshot (`read`, `out_reader` or `rev_reader`): `fetches`
+    True when its scripts fetch from the files Worker (`site/audio.js` and `site/offline.js` name
+    FILES_SITE), and then `files` every path the Worker must serve for it: each bundle and pack its
+    `offline/manifest.json` names (`offline/<name>`), and each names file in order the map in its
+    `site/audio.js` names (`audio/o/<k>.<hash>.json`). A build from before the move: (set(), False),
+    its files being in the snapshot itself."""
+    js, off = read("site/audio.js"), read("site/offline.js")
+    if not js or not off or FILES_SITE not in js or FILES_SITE not in off:
+        return set(), False
+    files = set(manifest_packs(read))
+    m = _NAMES_HASH.search(js)
+    if m:
+        for k, h in enumerate(json.loads(m.group(1))):
+            if h:
+                files.add("audio/o/%d.%s.json" % (k, h))
+    return files, True
+
+
+def assets_dir():
+    """The files Worker's assets folder: `--assets`, `files_assets` in the local paths, or
+    `ordpar-files` beside the clone."""
+    return ASSETS or os.path.join(os.path.dirname(os.path.abspath(CLONE)), "ordpar-files")
+
+
+def kept_snapshots():
+    """The snapshots whose files the assets folder keeps: those `push` keeps a ref to
+    (`refs/ordpar/pushed/*`, the last KEEP), the live one, and the one `rollback` would restore."""
+    if not os.path.isdir(os.path.join(CLONE, ".git")):
+        return []
+    revs = (git_out("for-each-ref", "--format=%(objectname)", "refs/ordpar/pushed/") or "").split()
+    live = live_commit()
+    if live:
+        revs.append(live)
+        try:
+            revs.append(rollback_target()[0])
+        except SystemExit:                             # nothing to roll back to
+            pass
+    out = []
+    for r in revs:
+        if r not in out:
+            out.append(r)
+    return out
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+#: the environment variable that holds the files Worker's Cloudflare token (never a file here)
+TOKEN_VAR = "ORDPAR_FILES_TOKEN"
+
+
+def files_command(assets):
+    """The one command that uploads the assets folder (Bash, from anywhere): Wrangler under Node,
+    never `bun x` (under bun, `deploy` exits with nothing done), first on PATH (the folder of the
+    `node` this process finds, else a placeholder), from the Worker's folder, with the account's
+    token from TOKEN_VAR for this command only (`ordpar/files-worker/README.md` § Deploying)."""
+    node = shutil.which("node")
+    node = os.path.dirname(node).replace("\\", "/") if node else "<the folder holding node.exe>"
+    if re.match(r"[A-Za-z]:/", node):              # Bash's PATH separates by ":": /e/… not E:/…
+        node = "/" + node[0].lower() + node[2:]
+    return ('cd "%s" && env -u CLOUDFLARE_ACCOUNT_ID PATH="%s:$PATH" CLOUDFLARE_API_TOKEN="$%s" '
+            'npx wrangler deploy --assets "%s"' % (
+                FILES_WORKER.replace("\\", "/"), node, TOKEN_VAR,
+                os.path.abspath(assets).replace("\\", "/")))
+
+
+def fill_assets(out, assets):
+    """Fill the files Worker's assets folder for the build in `out` (site decisions 156; the module
+    doc): every file the build names, copied from `out/`; every file a kept snapshot from after the
+    move names (`kept_snapshots`), kept from the folder; and every pack a kept snapshot from before
+    the move names (`manifest_packs`), written from the snapshot itself (`rev_bytes`) where the
+    folder lacks it and checked against its manifest's SHA-256, because a copy already on a later
+    build fetches the packs of a restored snapshot from the Worker. What none names is removed from
+    the folder. Writes `_headers` (from `ordpar/files-worker/`) and `files.json`. -> {files, bytes,
+    copied, removed, from_snapshots, lost: {snapshot: [paths the folder lacks]}, problems: [why it
+    cannot be deployed]}."""
+    need, problems, lost = {}, [], {}
+    files, _fetches = named_files(out_reader(out))
+    for rel in sorted(files):
+        src = os.path.join(out, rel)
+        if not os.path.isfile(src):
+            problems.append("the build names %s, which out/ does not hold" % rel)
+        need[rel] = src
+    from_snapshots = 0
+    for rev in kept_snapshots():
+        read = rev_reader(rev)
+        snap, fetches = named_files(read)
+        if fetches:
+            for rel in sorted(snap - set(need)):
+                have = os.path.join(assets, rel)
+                if os.path.isfile(have):
+                    need[rel] = have
+                else:
+                    lost.setdefault(rev[:11], []).append(rel)
+            continue
+        # a snapshot from before the move: its packs, which it holds itself
+        for rel, sha in sorted(manifest_packs(read).items()):
+            if rel in need:
+                continue
+            have = os.path.join(assets, rel)
+            if not os.path.isfile(have):
+                body = rev_bytes(rev, rel)
+                if body is None:
+                    lost.setdefault(rev[:11], []).append(rel)
+                    continue
+                if sha and hashlib.sha256(body).hexdigest() != sha:
+                    problems.append("%s in the snapshot %s is not its manifest's SHA-256" % (rel, rev[:11]))
+                    continue
+                os.makedirs(os.path.dirname(have), exist_ok=True)
+                with open(have, "wb") as fh:
+                    fh.write(body)
+                from_snapshots += 1
+            need[rel] = have
+    copied = removed = 0
+    for rel, src in sorted(need.items()):
+        dst = os.path.join(assets, rel)
+        if os.path.abspath(src) == os.path.abspath(dst) or not os.path.isfile(src):
+            continue
+        if not os.path.isfile(dst) or os.path.getsize(dst) != os.path.getsize(src):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+            copied += 1
+    for top in ("offline", "audio"):
+        for dp, _dn, fn in os.walk(os.path.join(assets, top)):
+            for f in fn:
+                rel = os.path.relpath(os.path.join(dp, f), assets).replace(os.sep, "/")
+                if rel not in need:
+                    os.remove(os.path.join(dp, f))
+                    removed += 1
+    os.makedirs(assets, exist_ok=True)
+    shutil.copy2(os.path.join(FILES_WORKER, "_headers"), os.path.join(assets, "_headers"))
+    listing, total = {}, 0
+    for rel in sorted(need):
+        path = os.path.join(assets, rel)
+        if not os.path.isfile(path):
+            continue
+        size = os.path.getsize(path)
+        total += size
+        if size > FILE_SIZE_CAP:
+            problems.append("%s is %d bytes, over the Workers static assets limit of %d a file"
+                            % (rel, size, FILE_SIZE_CAP))
+        listing[rel] = {"size": size, "sha256": _sha256(path)}
+    with io.open(os.path.join(assets, FILES_LIST), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"files": listing}, fh, sort_keys=True, separators=(",", ":"))
+    count = len(listing) + 2                           # _headers, files.json
+    if count > FILE_CAP:
+        problems.append("%d files is over the Workers static assets limit of %d a version"
+                        % (count, FILE_CAP))
+    return {"files": count, "bytes": total, "copied": copied, "removed": removed,
+            "from_snapshots": from_snapshots, "lost": lost, "problems": problems}
+
+
+def _request(url, method="GET"):
+    req = urllib.request.Request(url, method=method, headers={
+        "User-Agent": USER_AGENT, "Cache-Control": "no-cache"})
+    return urllib.request.urlopen(req, timeout=30)
+
+
+def worker_files(read, restore=False):
+    """(files, needed): what the files Worker must serve for the build or snapshot `read`, and
+    whether it must serve anything. A build whose scripts fetch from it: `named_files`. One from
+    before the move: nothing to publish it; but to RESTORE it (`restore`, a rollback), its packs
+    (`manifest_packs`), since a copy already on a later build fetches them from the Worker."""
+    files, fetches = named_files(read)
+    if fetches or not restore:
+        return files, fetches
+    files = set(manifest_packs(read))
+    return files, bool(files)
+
+
+def files_check(read, site=None, restore=False):
+    """Why the files Worker does not yet serve every file the build or snapshot `read` needs
+    (`worker_files`; `restore` for a snapshot a rollback restores), or [] when it does or when
+    nothing is needed (site decisions 156). Reads the Worker's `files.json` (each file and, for a
+    pack, its SHA-256 against the manifest's), then HEADs up to FILES_SAMPLE of the files, which
+    must answer 200."""
+    site = (site or FILES_SITE).rstrip("/")
+    files, fetches = worker_files(read, restore)
+    if not fetches:
+        return []
+    try:
+        with _request("%s/%s?t=%d" % (site, FILES_LIST, int(time.time() * 1000))) as r:
+            served = json.loads(r.read().decode("utf-8")).get("files") or {}
+    except Exception as e:                             # not deployed yet, the network, a bad answer
+        return ["cannot read %s/%s: %s" % (site, FILES_LIST, e)]
+    shas = manifest_packs(read)
+    missing = sorted(f for f in files if f not in served)
+    wrong = sorted(f for f in files if f in served and shas.get(f)
+                   and served[f].get("sha256") != shas[f])
+    problems = []
+    if missing:
+        problems.append("%d file(s) the snapshot names are not served by %s: %s%s" % (
+            len(missing), site, ", ".join(missing[:8]), " …" if len(missing) > 8 else ""))
+    if wrong:
+        problems.append("%d pack(s) served with another SHA-256 than the manifest's: %s"
+                        % (len(wrong), ", ".join(wrong[:8])))
+    if problems:
+        return problems
+    names = sorted(files)
+    step = max(1, len(names) // FILES_SAMPLE)
+    for rel in names[::step][:FILES_SAMPLE]:
+        try:
+            with _request("%s/%s" % (site, rel), "HEAD") as r:
+                status = r.status
+        except urllib.error.HTTPError as e:
+            status = e.code
+        except Exception as e:
+            status = "unreachable (%s)" % e
+        if status != 200:
+            problems.append("HEAD %s/%s answered %s" % (site, rel, status))
+    return problems
+
+
+def check_files(read, what, site=None, command=None, restore=False):
+    """`files_check`, printed; exits naming the problems and what to run when there are any."""
+    problems = files_check(read, site, restore)
+    if problems:
+        sys.exit("refused: the files Worker does not serve every file %s names:\n%s\nUpload the assets "
+                 "folder first (the command prepare printed%s), then run this again." % (
+                     what, "\n".join("- " + p for p in problems),
+                     ":\n    " + command if command else ""))
+    files, fetches = worker_files(read, restore)
+    if fetches and not named_files(read)[1]:
+        print("files Worker: serves all %d packs of %s (a build from before the move), for the copies "
+              "on a later build" % (len(files), what))
+    else:
+        print("files Worker: %s" % ("serves all %d files %s names" % (len(files), what) if fetches
+                                    else "%s fetches nothing from it (a build from before the move)" % what))
+
+
 # ---------------------------------------------------------------------------------- the snapshot
 
 def init_clone():
@@ -532,6 +861,14 @@ def pending_path():
     return os.path.join(CLONE, ".git", PENDING)
 
 
+def _moved_ignore(out):
+    """A `copytree` ignore that leaves out every file `moved` names (site decisions 156)."""
+    def ignore(folder, names):
+        rel = os.path.relpath(folder, out).replace(os.sep, "/")
+        return {n for n in names if moved(n if rel == "." else rel + "/" + n)}
+    return ignore
+
+
 def prepare(skip_reason=None, dirs=None, jobs=JOBS, override_log=None, skip_changes=None):
     if not os.path.isfile(os.path.join(OUT, "index.html")):
         sys.exit("no built site at %s" % OUT)
@@ -561,6 +898,27 @@ def prepare(skip_reason=None, dirs=None, jobs=JOBS, override_log=None, skip_chan
                  "--skip-tests \"<reason>\" (logged)." % (len(failing), ", ".join(failing)))
     if skip_reason:
         log_override(override_log or OVERRIDE_LOG, OUT, skip_reason, failing, seconds)
+    # site decisions 156: the files Worker's folder, before the clone is touched
+    files, fetches = named_files(out_reader(OUT))
+    command = None
+    if fetches:
+        assets = assets_dir()
+        t0 = time.time()
+        got = fill_assets(OUT, assets)
+        if got["problems"]:
+            sys.exit("refused: the files Worker's folder cannot be deployed:\n%s"
+                     % "\n".join("- " + p for p in got["problems"]))
+        for rev, rels in sorted(got["lost"].items()):
+            print("WARNING: snapshot %s names %d file(s) the assets folder no longer holds (a rollback "
+                  "to it will be refused): %s" % (rev, len(rels), ", ".join(rels[:5])))
+        command = files_command(assets)
+        print("files Worker: %d files, %.1f MB in %s (%d copied, %d from snapshots before the move, "
+              "%d removed) in %.0f s; the build names %d" % (
+                  got["files"], got["bytes"] / 1e6, assets, got["copied"], got["from_snapshots"],
+                  got["removed"], time.time() - t0, len(files)))
+    else:
+        print("files Worker: this build fetches nothing from it (its scripts are from before the move); "
+              "published whole")
     init_clone()
     for name in os.listdir(CLONE):                     # the old snapshot's files, not .git
         if name == ".git":
@@ -572,7 +930,11 @@ def prepare(skip_reason=None, dirs=None, jobs=JOBS, override_log=None, skip_chan
         if name in EXCLUDE:
             continue
         src, dst = os.path.join(OUT, name), os.path.join(CLONE, name)
-        shutil.copytree(src, dst) if os.path.isdir(src) else shutil.copy2(src, dst)
+        if os.path.isdir(src):
+            # site decisions 156: the files the files Worker serves stay out of the Pages snapshot
+            shutil.copytree(src, dst, ignore=_moved_ignore(OUT) if fetches else None)
+        else:
+            shutil.copy2(src, dst)
     open(os.path.join(CLONE, ".nojekyll"), "w").close()
     with open(os.path.join(CLONE, "CNAME"), "w", newline="\n") as fh:
         fh.write(DOMAIN + "\n")
@@ -591,8 +953,13 @@ def prepare(skip_reason=None, dirs=None, jobs=JOBS, override_log=None, skip_chan
         pend["override"] = skip_reason
     if fails:
         pend["skip_changes"] = skip_changes
+    if command:
+        pend["files_command"] = command
     with io.open(pending_path(), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(pend, fh)
+    if command:
+        print("NEXT, before push: upload the files Worker's folder (Node first on PATH, a Cloudflare "
+              "token; ordpar/files-worker/README.md § Deploying):\n    %s" % command)
 
 
 # ----------------------------------------------------------------------------- the deploy log
@@ -633,17 +1000,19 @@ def live_commit():
 
 # ------------------------------------------------------------------------------- push and verify
 
-def push(verify_after=True, site=None, wait=900, dirs=None):
+def push(verify_after=True, site=None, wait=900, dirs=None, files_site=None):
     if not os.path.isdir(os.path.join(CLONE, ".git")):
         sys.exit("no clone at %s: run prepare first" % CLONE)
     head = git_out("rev-parse", BRANCH)
     before = live_commit()
-    print("pushing %s to %s" % (git("log", "--oneline", "-1", BRANCH, capture=True).stdout.strip(),
-                                git_out("remote", "get-url", "origin")))
-    git("push", "--force", "origin", BRANCH)
     pend = read_json(pending_path()) or {}
     if pend.get("commit") != head:
         pend = {"kind": "snapshot"}
+    # site decisions 156: never a snapshot whose packs or names files the files Worker lacks
+    check_files(rev_reader(head), "the snapshot %s" % head[:11], files_site, pend.get("files_command"))
+    print("pushing %s to %s" % (git("log", "--oneline", "-1", BRANCH, capture=True).stdout.strip(),
+                                git_out("remote", "get-url", "origin")))
+    git("push", "--force", "origin", BRANCH)
     entry = {"at": now_iso(), "pushed": head, "kind": pend.get("kind", "snapshot"),
              "build": (version_at(head) or {}).get("build"), "replaced": before}
     for k in ("restored", "left", "override", "skip_changes", "library", "library_totals"):
@@ -750,7 +1119,8 @@ def pushed_history():
 
 def rollback_target(to=None):
     """(commit, why) — the snapshot a rollback restores. Skips the live one, any that a rollback
-    left, any whose check failed, and any whose objects are gone."""
+    left, any whose latest check failed (a check run again that passed makes it good again), and
+    any whose objects are gone."""
     live = live_commit()
     if not live:
         sys.exit("nothing pushed from %s yet: nothing to roll back" % CLONE)
@@ -761,7 +1131,11 @@ def rollback_target(to=None):
         return c, "named by --to"
     log = read_log()
     left = {e.get("left") for e in log if e.get("kind") == "rollback"}
-    failed = {e.get("verified") for e in log if e.get("verify") == "failed"}
+    latest = {}
+    for e in log:                           # the log is in time order: the last check of each wins
+        if e.get("verify") in ("failed", "passed"):
+            latest[e.get("verified")] = e["verify"]
+    failed = {c for c, v in latest.items() if v == "failed"}
     live_tree = git_out("rev-parse", live + "^{tree}")
     for c, e in pushed_history():
         if c == live or c in left or c in failed:
@@ -776,7 +1150,18 @@ def rollback_target(to=None):
              "origin/%s hold none); name one with --to" % BRANCH)
 
 
-def rollback(to=None):
+def worker_used():
+    """True once any published snapshot (`pushed_history`) fetched from the files Worker (site
+    decisions 156): from then on a reader's copy may run an `offline.js` that fetches the packs of
+    whatever is published from the Worker, so a snapshot from before the move can be restored only
+    while the Worker serves its packs too. Before that, no copy fetches anything from it."""
+    for c, _e in pushed_history():
+        if named_files(rev_reader(c))[1]:
+            return True
+    return False
+
+
+def rollback(to=None, files_site=None):
     if not os.path.isdir(os.path.join(CLONE, ".git")):
         sys.exit("no clone at %s" % CLONE)
     live = live_commit()
@@ -785,6 +1170,9 @@ def rollback(to=None):
     live_build = (version_at(live) or {}).get("build")
     if not old:
         sys.exit("refused: %s has no offline/version.json" % target[:11])
+    # site decisions 156: the restored snapshot's packs and names files must still be served
+    check_files(rev_reader(target), "the snapshot %s" % target[:11], files_site,
+                files_command(assets_dir()), restore=worker_used())
     print("rolling back: live %s (build %s)\n         to: %s (build %s), %s" % (
         git("log", "--format=%h %s", "-1", live, capture=True).stdout.strip(), live_build,
         git("log", "--format=%h %s", "-1", target, capture=True).stdout.strip(), old, why))
@@ -823,16 +1211,21 @@ def status():
         print("log:", json.dumps(e))
     size, files = tree_bytes(CLONE)
     print("%d files, %.1f MB in the working tree" % (files, size / 1e6))
+    assets = assets_dir()
+    if os.path.isdir(assets):
+        size, files = tree_bytes(assets)
+        print("files Worker's folder %s: %d files, %.1f MB" % (assets, files, size / 1e6))
 
 
 def main(argv=None):
-    global CLONE, OUT, BUILD_JSON, REPO
+    global CLONE, OUT, BUILD_JSON, REPO, ASSETS
     # a test's tail may hold any character; under Windows' cp1252 a pipe or file refused one (2026-10-27)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=("prepare", "push", "verify", "rollback", "status", "readme", "test"))
+    ap.add_argument("step", choices=("prepare", "push", "verify", "rollback", "status", "readme", "test",
+                                     "files"))
     ap.add_argument("--skip-tests", metavar="REASON",
                     help="prepare: publish even if tests fail; the reason is required and logged")
     ap.add_argument("--skip-changes", metavar="REASON",
@@ -857,6 +1250,10 @@ def main(argv=None):
                     "checked (default this one)" % (CHANGES, LIBRARY_CHANGES))
     ap.add_argument("--test-dir", action="append", metavar="DIR",
                     help="for tests: the test folder(s) instead of tests/ and ordpar/tests/")
+    ap.add_argument("--assets", metavar="DIR", help="prepare, rollback, status: the files Worker's assets "
+                    "folder (default: files_assets in ordpar/local-paths.json, else ordpar-files beside the clone)")
+    ap.add_argument("--files-site", metavar="URL", help="push, rollback, files: the files Worker checked "
+                    "(default %s)" % FILES_SITE)
     args = ap.parse_args(argv)
     if args.clone:
         CLONE = args.clone.replace("\\", "/")
@@ -881,6 +1278,8 @@ def main(argv=None):
         ap.error("--skip-changes is for prepare (rollback never needs it)")
     if args.repo:
         REPO = os.path.abspath(args.repo)
+    if args.assets:
+        ASSETS = os.path.abspath(args.assets)
     dirs = [os.path.abspath(d) for d in args.test_dir] if args.test_dir else None
     if args.step == "test":
         failing, _seconds = gate(OUT, dirs or TEST_DIRS, args.jobs)
@@ -889,11 +1288,17 @@ def main(argv=None):
         prepare(args.skip_tests and args.skip_tests.strip(), dirs, args.jobs, args.log,
                 args.skip_changes and args.skip_changes.strip())
     elif args.step == "push":
-        return push(not args.no_verify, args.site, args.wait, dirs)
+        return push(not args.no_verify, args.site, args.wait, dirs, args.files_site)
     elif args.step == "verify":
         return verify(args.site, args.wait, dirs)
     elif args.step == "rollback":
-        rollback(args.to)
+        rollback(args.to, args.files_site)
+    elif args.step == "files":
+        if not os.path.isdir(os.path.join(CLONE, ".git")):
+            sys.exit("no clone at %s" % CLONE)
+        pend = read_json(pending_path()) or {}
+        check_files(rev_reader("HEAD"), "the snapshot %s" % (git_out("rev-parse", "HEAD") or "")[:11],
+                    args.files_site, pend.get("files_command"))
     else:
         status()
     return 0

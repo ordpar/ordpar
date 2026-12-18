@@ -7,8 +7,10 @@ decisions 147 (2026-10-29) the default is *second* (a second box, then steps in 
 `test_ordpar_browser_nestminis147.py`), so the in-place cases here name *inplace*; *stacked* has no
 limit (`nestlimit` went); and nothing in a box scrolls the page (Robin's rule). Through
 `browser/nestminis139.js`, with real mouse clicks and real keys, on *båt* (8608) -> *skip (II)*
-(52833) -> *slagskip* (54202) -> *krigsskip* (32118) -> *orlogsskip* (43359), all translated, and *lang* (33770) -> *sid* (51277)
--> *fotsid* (17409), Norwegian-only:
+(52833) -> *slagskip* (54202) -> *krigsskip* (32118) -> *orlogsskip* (43359), all translated, and *knøvlete* (134129) ->
+*knøvle* (134128), both translated, -> *knø* (136504), Norwegian-only (among the last articles the admission order
+reaches; until 2026-12-17 *skam* (52446) -> *vanære* I (66618) -> *æreløshet* (1236), and until 2026-12-11 *lang* (33770)
+-> *sid* (51277) -> *fotsid* (17409), each until its last was translated):
 
 * in place, where the reader was (Robin, 2026-10-27, amended by his rule of 2026-10-29, decisions
   147): back (the line, two levels; Escape) restores the box's own scroll on a computer, each level
@@ -26,7 +28,8 @@ limit (`nestlimit` went); and nothing in a box scrolls the page (Robin's rule). 
 * a Norwegian-only target nested (`lang="nb"`), in place and stacked;
 * the keyboard: Tab reaches a link inside the box, Enter opens it; the focus moves into the new box
   (stacked: its headword; in place: the back line), and Escape brings it back to the word;
-* under the default (147: a second box, then a step in it) on the search page's lifted *båt*
+* under `second` (147's default until site decisions 224, 2026-12-17, made it `inplace`: saved
+  here, with the one-time move's mark) — a second box, then a step in it — on the search page's lifted *båt*
   (`/bm-en/#q=båt`), on the word page `/bm-en/båt/` (117), and in an opened list-view row
   (`/bm-en/skip/`, *slagskip*'s panel);
 * at 390 px (a phone, touch): in place and stacked, every box inside the window;
@@ -43,8 +46,13 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import examplepins  # noqa: E402  (the Norwegian-only target still untranslated)
 
-IDS = dict(bat=8608, skip=52833, two=54202, three=32118, four=43359, lang=33770, sid=51277, fotsid=17409)
+# the Norwegian-only chain under its old names: lang = *knøvlete*, sid = *knøvle*, fotsid = *knø*
+# since 2026-12-17 (*skam*, *vanære* I, *æreløshet* from 2026-12-11; *lang*, *sid*, *fotsid* until
+# then; see the docstring)
+IDS = dict(bat=8608, skip=52833, two=54202, three=32118, four=43359, lang=134129, sid=134128, fotsid=136504)
 URLS = dict(searchUrl="/bm-en/#q=b%C3%A5t", wordUrl="/bm-en/b%C3%A5t/", rowsUrl="/bm-en/skip/")
 RUNS = {
     "computer": dict(w=1280, h=900, groups=["inplace", "scroll", "stacked1", "stacked2", "off", "nbonly",
@@ -65,6 +73,7 @@ def setUpModule():
     if SKIP:
         print("test_ordpar_browser_nestminis139: skipped —", SKIP)
         return
+    examplepins.untranslated(__file__, (IDS["fotsid"], "knø"))
     SITE = harness.Site()
     shots = os.environ.get("ORDPAR_SHOTS")
     for name, a in RUNS.items():
@@ -229,7 +238,7 @@ class Nest(unittest.TestCase):
         self.assertEqual(g["row"]["rows"], 2, where)
         for case in ("search", "word", "row"):
             self.assertTrue(g[case]["found"], case + ": " + where)
-            # the default (147): a second box, then a step inside it, the back line there
+            # `second` (147's default until 224, saved): a second box, then a step inside it, the back line there
             self.assertEqual([b["nest"] for b in g[case]["second"]["boxes"]], [False, True], case + ": " + where)
             self.assertEqual([b["nest"] for b in g[case]["step"]["boxes"]], [False, True], case + ": " + where)
             self.assertIsNotNone(g[case]["step"]["back"], case + ": " + where)
@@ -244,10 +253,11 @@ class Nest(unittest.TestCase):
             self.assertNotIn("nestlimit", st["order"], where)      # 147: the limit went
             self.assertEqual(st["sub"], "Small articles", where)
             self.assertEqual(st["title"], "A link inside a small article", where)
-            # 147: four choices, `second` the default (their words: test_ordpar_nestminis147.py)
+            # 147: four choices; `inplace` the default since site decisions 224, listed first
+            # (their words: test_ordpar_nestminis147.py)
             self.assertEqual([[v, c] for v, c, _w in st["choices"]],
-                             [["second", True], ["inplace", False], ["stacked", False], ["off", False]], where)
-            self.assertEqual(st["choices"][1][2], "Opens its small article in the same box", where)
+                             [["inplace", True], ["second", False], ["stacked", False], ["off", False]], where)
+            self.assertEqual(st["choices"][0][2], "Opens its small article in the same box", where)
             self.assertEqual(st["choices"][3][2], "Opens its whole article", where)
             self.assertTrue(st["hint"], where)
             self.assertEqual(g["stored"], "stacked", where)

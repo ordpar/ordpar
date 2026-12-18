@@ -62,7 +62,6 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "lys",
    "hgno": 0,
    "id": 2007919,
@@ -70,7 +69,6 @@
    "initial_lexeme": "sør",
    "is_standard": true,
    "lemma": "sørlys",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -155,9 +153,102 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "lys",
+   "hgno": 0,
+   "id": 2087067,
+   "inflection_class": "n.",
+   "initial_lexeme": "syd",
+   "is_standard": true,
+   "lemma": "sydlys",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "sydlys"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "sydlyset"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "sydlys"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "sydlysa"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "sydlys"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "sydlyset"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "sydlys"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "sydlysene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 679,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2025-01-02 13:54:14"
+ "submitted": "2026-10-30 09:21:50"
 }

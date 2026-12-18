@@ -1,0 +1,102 @@
+{
+ "article_id": 124611,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "dokumentasjon om en pasient i forbindelse med behandling i helsevesenet",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 58940,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 67472,
+          "lemma": "sykejournal",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 59777,
+          "lemma": "sjukejournal",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "journal",
+   "hgno": 0,
+   "id": 129539,
+   "inflection_class": "m1",
+   "initial_lexeme": "pasient",
+   "lemma": "pasientjournal",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "pasientjournal"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "pasientjournalen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "pasientjournaler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "pasientjournalene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-10-03 05:34:47",
+ "suggest": [
+  "pasientjournal"
+ ]
+}

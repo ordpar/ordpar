@@ -1,0 +1,144 @@
+{
+ "article_id": 107154,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "person som har en $ som er forskjellig fra kjønnet som ble registrert ved fødselen",
+      "items": [
+       {
+        "article_id": 117841,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 113258,
+          "lemma": "kjønnsidentitet",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 125058,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2010149,
+          "lemma": "transkjønnet",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 2010150,
+          "lemma": "transkjønna",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forskj_fra",
+        "type_": "entity"
+       },
+       {
+        "article_id": 107153,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160693,
+          "lemma": "cisperson",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "person",
+   "hgno": 0,
+   "id": 160694,
+   "inflection_class": "m1",
+   "initial_lexeme": "trans",
+   "lemma": "transperson",
+   "paradigm_info": [
+    {
+     "from": "2018-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "transperson"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "transpersonen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "transpersoner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "transpersonene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-12-09 12:50:00",
+ "suggest": [
+  "transperson"
+ ]
+}

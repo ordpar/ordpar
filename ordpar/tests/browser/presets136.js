@@ -4,7 +4,8 @@
 // For one viewport (args.w; args.mobile: a phone, the buttons tapped; else clicked), in a fresh
 // context, on /settings/: a reader with the defaults before site decisions 174 stored (`emph` en,
 // `formulas` en) — which button is pressed; then, with a dark theme chosen first: each preset pressed
-// in turn (Concise, Default, English emphasized, For learners, Concise) — the stored value of every Article setting, which buttons are
+// in turn (Concise, Default, Plain, English emphasized, For learners, Concise; Plain since site
+// decisions 227) — the stored value of every Article setting, which buttons are
 // pressed, the status line, the theme still dark, the radios in step; one Article setting changed
 // after Concise (a real click on its radio) leaves none pressed; For learners pressed, then a
 // reload keeps it pressed; a setting changed from another document of the site (a same-origin
@@ -34,7 +35,9 @@ const STATE = `(() => {
     return !!r && r.checked;
   });
   const st = document.querySelector('.ordpar-settings-status');
+  // site decisions 227: Plain names the spoken words (a layer setting), stored apart from the keys
   return { stored, pressed, status: st ? st.textContent : null, theme: localStorage.getItem('theme'),
+    audio: localStorage.getItem('audio'),
     night: document.documentElement.classList.contains('nightMode'), radiosInStep: inStep,
     effective: Object.fromEntries(keys.map(k => [k, ordparShell.getSetting(k)])) };
 })()`;
@@ -47,6 +50,19 @@ async function press(p, sel) {
   if (args.mobile) await p.tap(at.x, at.y); else await p.click(at.x, at.y);
   await sleep(250);
   await p.frames();
+}
+
+// site decisions 199: Article's groups on /settings/ are folded and closed when the page opens, so a
+// control inside one is reached as a reader reaches it: its group opened first by a press on the
+// group's heading. Nothing happens on a build without the folds, or with the group already open.
+async function openGroup(p, sel) {
+  const fold = await p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)});
+    const d = e && e.closest('details.ordpar-settings-subfold');
+    return d && !d.open ? d.getAttribute('data-fold') : null; })()`);
+  if (!fold) return false;
+  await press(p, `details[data-fold="${fold}"] > summary`);
+  await sleep(150);
+  return true;
 }
 
 async function shot(p, name, js) {
@@ -124,7 +140,7 @@ run(async () => {
   // a dark theme first, by its radio
   await press(p, '#ordpar-theme-dark');
   res.darkChosen = await p.eval(STATE);
-  for (const id of ['concise', 'default', 'english', 'learners', 'concise']) {
+  for (const id of ['concise', 'default', 'plain', 'english', 'learners', 'concise']) {
     await press(p, `button[data-preset="${id}"]`);
     res.steps.push(Object.assign({ preset: id }, await p.eval(STATE)));
   }
@@ -138,6 +154,7 @@ run(async () => {
     return { pressed: cs('button[data-preset="concise"]'), other: cs('button[data-preset="default"]'), primary };
   })()`);
   // one Article setting changed afterwards, by its radio: no preset pressed, the rest kept
+  await openGroup(p, '#ordpar-defs-both');
   await press(p, '#ordpar-defs-both');
   res.changed = await p.eval(STATE);
   // For learners, then a reload
@@ -150,12 +167,20 @@ run(async () => {
     f.style.display = 'none'; f.onload = () => { f.contentWindow.localStorage.setItem('emph', 'en'); setTimeout(() => r(true), 400); };
     document.body.appendChild(f); })`);
   res.otherTab = await p.eval(STATE);
+  // site decisions 227 (2026-12-18): the sound turned off by hand stays off through Plain and the
+  // preset after it (only a sound a preset turned off comes back on)
+  await openGroup(p, '#ordpar-audio-off');
+  await press(p, '#ordpar-audio-off');
+  await press(p, 'button[data-preset="plain"]');
+  res.byHandPlain = await p.eval(STATE);
+  await press(p, 'button[data-preset="default"]');
+  res.byHandDefault = await p.eval(STATE);
 
   // the pictures: each preset pressed, light and dark
   if (args.shots) {
     for (const theme of ['light', 'dark']) {
       await p.eval(`ordparShell.setSetting('theme', '${theme}'); true`);
-      for (const id of ['default', 'english', 'concise', 'learners']) {
+      for (const id of ['default', 'plain', 'english', 'concise', 'learners']) {
         await press(p, `button[data-preset="${id}"]`);
         res.shots[theme + '-' + id] = await shot(p, 'settings-' + theme + '-' + id, TOP);
       }

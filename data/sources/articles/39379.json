@@ -1,0 +1,175 @@
+{
+ "article_id": 39379,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som har $",
+      "items": [
+       {
+        "article_id": 103997,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1146790,
+          "lemma": "multippel sklerose",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 39378,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 590,
+          "lemma": "MS",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 46132,
+          "lemma": "ms",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "pasient",
+   "hgno": 0,
+   "id": 592,
+   "inflection_class": "m1",
+   "initial_lexeme": "MS",
+   "junction": "-",
+   "lemma": "MS-pasient",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "MS-pasient"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "MS-pasienten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "MS-pasienter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "MS-pasientene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "pasient",
+   "hgno": 0,
+   "id": 46133,
+   "inflection_class": "m1",
+   "initial_lexeme": "ms",
+   "junction": "-",
+   "lemma": "ms-pasient",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ms-pasient"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ms-pasienten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ms-pasienter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ms-pasientene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-04 13:12:42",
+ "suggest": [
+  "MS-pasient",
+  "ms-pasient"
+ ]
+}

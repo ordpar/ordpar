@@ -183,6 +183,7 @@
    "hgno": 0,
    "id": 5944,
    "initial_lexeme": "beint",
+   "is_standard": true,
    "lemma": "beintfram",
    "paradigm_info": [
     {
@@ -307,8 +308,66 @@
    "hgno": 0,
    "id": 157212,
    "initial_lexeme": "beint",
+   "is_standard": true,
    "lemma": "beintfrem",
    "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "beintfrem"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "beintfremme"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "beintfremme"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "beintfrem"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 486,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    },
     {
      "from": "2005-01-01",
      "inflection": [
@@ -365,7 +424,18 @@
       "ADJ"
      ],
      "to": null
-    },
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "fram",
+   "hgno": 0,
+   "id": 6252,
+   "initial_lexeme": "bent",
+   "is_standard": true,
+   "lemma": "bentfram",
+   "paradigm_info": [
     {
      "from": "2005-01-01",
      "inflection": [
@@ -376,14 +446,14 @@
         "Ind",
         "Sing"
        ],
-       "word_form": "beintfrem"
+       "word_form": "bentfram"
       },
       {
        "tags": [
         "Pos",
         "Plur"
        ],
-       "word_form": "beintfremme"
+       "word_form": "bentframme"
       },
       {
        "tags": [
@@ -391,7 +461,7 @@
         "Def",
         "Sing"
        ],
-       "word_form": "beintfremme"
+       "word_form": "bentframme"
       },
       {
        "tags": [
@@ -400,7 +470,7 @@
         "Ind",
         "Sing"
        ],
-       "word_form": "beintfrem"
+       "word_form": "bentfram"
       },
       {
        "tags": [],
@@ -422,17 +492,7 @@
       "ADJ"
      ],
      "to": null
-    }
-   ],
-   "split_inf": false
-  },
-  {
-   "final_lexeme": "fram",
-   "hgno": 0,
-   "id": 6252,
-   "initial_lexeme": "bent",
-   "lemma": "bentfram",
-   "paradigm_info": [
+    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -489,63 +549,6 @@
       "ADJ"
      ],
      "to": null
-    },
-    {
-     "from": "2005-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Pos",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "bentfram"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Plur"
-       ],
-       "word_form": "bentframme"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Def",
-        "Sing"
-       ],
-       "word_form": "bentframme"
-      },
-      {
-       "tags": [
-        "Pos",
-        "Neuter",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "bentfram"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      }
-     ],
-     "inflection_group": "ADJ_regular",
-     "paradigm_id": 486,
-     "standardisation": "STANDARD",
-     "tags": [
-      "ADJ"
-     ],
-     "to": null
     }
    ],
    "split_inf": false
@@ -555,6 +558,7 @@
    "hgno": 0,
    "id": 6254,
    "initial_lexeme": "bent",
+   "is_standard": true,
    "lemma": "bentfrem",
    "paradigm_info": [
     {
@@ -675,11 +679,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2020-09-05 11:58:49",
- "suggest": [
-  "beintfram",
-  "beintfrem",
-  "bentfram",
-  "bentfrem"
- ]
+ "submitted": "2020-09-05 11:58:49"
 }

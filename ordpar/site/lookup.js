@@ -21,10 +21,9 @@
  * `rewrites`). Accents fold one way (decisions 41 (a)): what is typed
  * without an accent matches a form with one (en -> én), never the reverse.
  *
- * No request leaves the origin from this file: a search the reader made is handed to
- * `events.js` (`window.ordparEvents`: a hit, or a miss held until a similar word is chosen —
- * site decisions 62), which alone decides whether anything is sent. Nothing is stored by this
- * file.
+ * No request leaves the origin from this file but the fetches of the site's own files, and no
+ * search is reported to anyone: the counting sends a visit and an install only, never a search
+ * (`events.js`, site decisions 104). Nothing is stored by this file.
  */
 (function (global) {
   'use strict';
@@ -493,30 +492,81 @@
   var GLOSS_CLASS = 'ordpar-sgloss';
   var SEP_CLASS = 'ordpar-gsep';
 
-  /** Append `text` to `node`, each " · " in it a separator span (`SEP_CLASS`). */
-  function appendGlossText(node, text) {
-    var doc = node.ownerDocument;
-    String(text).split(' · ').forEach(function (part, i) {
-      if (i) {
-        var sep = node.appendChild(doc.createElement('span'));
-        sep.className = SEP_CLASS;
-        sep.textContent = ' · ';
-      }
-      if (part) { node.appendChild(doc.createTextNode(part)); }
+  /**
+   * Site decisions 196: the MARKS of a summary gloss's snippet — its qualifiers, explanation
+   * entries and mentions as character ranges in the plain text (build_index.py `snippet_files`
+   * "_q", `glossmarks.py`): the file's string for `id` ('' where it has none, or the file is
+   * from before 196). A text that is not the file's snippet for `id` (a set-phrase box, a
+   * Norwegian line) takes none; a prefix of it (the suggestions' first gloss) takes the ranges
+   * that fall in it (`appendGlossText` clips them).
+   */
+  function glossMarks(snips, id) {
+    var q = snips && snips._q;
+    return q && Object.prototype.hasOwnProperty.call(q, String(id)) ? String(q[String(id)] || '') : '';
+  }
+
+  /** The nested ranges a marked gloss is drawn with (as `glossmarks.py` `_ranges`): every
+   *  " · " a separator (`s`), then each mark — a bracketed qualifier (`p`) as its opening
+   *  bracket (`b`), its words (`q`) and its closing bracket where `text` still has it; an
+   *  explanation entry (`x`); a mention (`m`) — clipped to `text`. */
+  function glossRanges(text, marks) {
+    var n = text.length, out = [], i = text.indexOf(' \u00b7 ');
+    while (i >= 0) { out.push(['s', i, i + 3]); i = text.indexOf(' \u00b7 ', i + 3); }
+    String(marks || '').split(' ').forEach(function (tok) {
+      var m = /^([pxm])(\d+)-(\d+)$/.exec(tok);
+      if (!m) { return; }
+      var s = +m[2], e = Math.min(+m[3], n);
+      if (s >= e) { return; }
+      if (m[1] !== 'p') { out.push([m[1], s, e]); return; }
+      var close = e - s > 1 && text.charAt(e - 1) === ')';
+      out.push(['b', s, s + 1]);
+      if ((close ? e - 1 : e) > s + 1) { out.push(['q', s + 1, close ? e - 1 : e]); }
+      if (close) { out.push(['b', e - 1, e]); }
     });
+    return out.sort(function (a, b) { return a[1] - b[1] || b[2] - a[2]; });
+  }
+
+  /** The element a range is drawn in (site decisions 196; the classes `glossmarks.py` writes). */
+  var RANGE_CLASS = { s: SEP_CLASS, b: 'ordpar-gb', q: 'ordpar-gq', x: 'ordpar-gexpl' };
+
+  /** Append `text` to `node`, each " · " in it a separator span (`SEP_CLASS`), and with `marks`
+   *  (site decisions 196, `glossMarks`) its qualifiers' words and brackets in `ordpar-gq` /
+   *  `ordpar-gb`, an explanation entry in `ordpar-gexpl` and a mention in `<em>` — text nodes
+   *  and elements only, never HTML from the data. A range that would cross the one around it is
+   *  left out. */
+  function appendGlossText(node, text, marks) {
+    var doc = node.ownerDocument;
+    text = String(text);
+    var stack = [{ node: node, end: text.length }], at = 0;
+    function to(p) {
+      if (p > at) { stack[stack.length - 1].node.appendChild(doc.createTextNode(text.slice(at, p))); at = p; }
+    }
+    glossRanges(text, marks).forEach(function (r) {
+      while (stack.length > 1 && stack[stack.length - 1].end <= r[1]) { to(stack[stack.length - 1].end); stack.pop(); }
+      if (r[2] > stack[stack.length - 1].end) { return; }
+      to(r[1]);
+      var e = doc.createElement(r[0] === 'm' ? 'em' : 'span');
+      if (RANGE_CLASS[r[0]]) { e.className = RANGE_CLASS[r[0]]; }
+      if (r[0] === 'm') { e.lang = 'nb'; }   // site decisions 196: a mention is Norwegian
+      stack[stack.length - 1].node.appendChild(e);
+      stack.push({ node: e, end: r[2] });
+    });
+    while (stack.length > 1) { to(stack[stack.length - 1].end); stack.pop(); }
+    to(text.length);
   }
 
   /**
    * Write a row's gloss or snippet text into `node` (site decisions 116): a summary gloss
-   * (`gloss` true) marked `GLOSS_CLASS`, its " · " separators faded (`appendGlossText`);
+   * (`gloss` true) marked `GLOSS_CLASS`, its " · " separators faded and, with `marks` (196,
+   * `glossMarks`), its qualifiers, explanation entries and mentions drawn (`appendGlossText`);
    * anything else — an English definition line, a Norwegian one, a set-phrase box — as plain
    * text, the class removed.
    */
-  function writeGloss(node, text, gloss) {
+  function writeGloss(node, text, gloss, marks) {
     node.textContent = '';
     if (gloss) {
       node.classList.add(GLOSS_CLASS);
-      appendGlossText(node, text);
+      appendGlossText(node, text, marks);
     } else {
       node.classList.remove(GLOSS_CLASS);
       node.textContent = text;
@@ -624,7 +674,25 @@
     return ((b.translated ? 1 : 0) - (a.translated ? 1 : 0)) || homographOrder(a, b);
   }
 
+  /** A shard's level steps (site decisions 208): `l`, one digit per article of `words` in the
+   *  order of their ids as numbers, ascending — A1 0, A2 1, B1 2, B2 3, C 4, 5 for no level —
+   *  read once into {id: step}, kept on the shard in memory; null for a shard without `l` (built
+   *  before the levels), whose articles then carry no step. build_index.py `nb_steps`. */
+  function nbSteps(shard) {
+    if (shard._nbSteps !== undefined) { return shard._nbSteps; }
+    var steps = null, digits = shard.l || '';
+    if (digits) {
+      steps = Object.create(null);
+      Object.keys(shard.words || {}).map(Number).sort(function (x, y) { return x - y; }).forEach(function (id, n) {
+        steps[id] = n < digits.length ? Number(digits.charAt(n)) : 5;
+      });
+    }
+    try { Object.defineProperty(shard, '_nbSteps', { value: steps, enumerable: false }); } catch (e) { shard._nbSteps = steps; }
+    return steps;
+  }
+
   function group(shard, foldedMap, sourceMap, folded, matched) {
+    var steps = nbSteps(shard);
     var forms = (foldedMap[bare(folded)] || []).filter(function (form) {
       return accentMatch(folded, fold(form));      // one way: én never finds en
     }).sort();
@@ -635,6 +703,8 @@
         // an expression written in alternation notation shows the variant that matched
         var w = shard.words[String(id)];
         if (matched && w && w[3]) { a.word = form; delete a.hgs; }
+        // site decisions 208: the article's CEFR level step, for the order by level
+        if (steps) { a.step = steps[id] == null ? 5 : steps[id]; }
         return a;
       });
       // a headword group in `resultOrder`; an inflected form's articles keep the order the
@@ -649,9 +719,11 @@
    * Answer one query.
    * -> {query, folded, heads: [{form, articles}], forms: [{form, articles}], count}
    * `heads` are the articles the string is the HEADWORD of (all homographs, decisions 18);
-   * `forms` the articles it is an inflected form of. Both may be non-empty.
+   * `forms` the articles it is an inflected form of. Both may be non-empty. `typed`: the spelling
+   * the inflected-form sections are ordered by (site decisions 219), the query as typed by
+   * default; '' for none (the index's order).
    */
-  function lookup(q) {
+  function lookup(q, typed) {
     var g = guard(q);
     if (!g.ok) { return Promise.resolve({ query: q, folded: '', heads: [], forms: [], count: 0, guard: g.reason }); }
     var folded = fold(g.query);
@@ -675,9 +747,16 @@
       };
       heads = dedupe(heads);
       forms = dedupe(forms);
-      var count = 0;
-      heads.concat(forms).forEach(function (grp) { count += grp.articles.length; });
-      var res = { query: g.query, folded: folded, heads: heads, forms: forms, count: count };
+      // the first section's form in the index's own order: a form page's headline (`pageTitle`)
+      var firstForm = forms.length ? forms[0].form : null;
+      forms = oneListing(heads, forms, typed == null ? g.query : String(typed).trim());
+      // the count counts each article once (site decisions 219: *a-en*'s one article was two)
+      var ids = Object.create(null), count = 0;
+      heads.concat(forms).forEach(function (grp) {
+        grp.articles.forEach(function (a) { if (!ids[a.id]) { ids[a.id] = 1; count++; } });
+      });
+      var res = { query: g.query, folded: folded, heads: heads, forms: forms, count: count,
+        firstForm: firstForm };
       if (!forms.length || !shard.t) { return res; }
       // site decisions 117: each inflected-form row's label ("plural indefinite"), its code
       // from the shard's `t`, its words from `labels.json`
@@ -693,6 +772,27 @@
         });
         return res;
       });
+    });
+  }
+
+  /**
+   * Site decisions 219 (build_index.py `one_listing`): the inflected-form sections each list an
+   * article once, the one spelled as typed first. Several sections are a capital and a small
+   * spelling of one search (*Essen*, *essen*): the section whose form is `typed` exactly (NFC)
+   * comes first, the others keep their order; each keeps only the articles not listed above it
+   * (a headword's, or an earlier section's), and is dropped when none are left. No section
+   * spelled as typed (*ESSEN*): the index's order. -> the sections.
+   */
+  function oneListing(heads, forms, typed) {
+    var want = String(typed || '').normalize('NFC');
+    var first = forms.filter(function (grp) { return grp.form.normalize('NFC') === want; });
+    var rest = forms.filter(function (grp) { return grp.form.normalize('NFC') !== want; });
+    var seen = Object.create(null);
+    heads.forEach(function (grp) { grp.articles.forEach(function (a) { seen[a.id] = 1; }); });
+    return first.concat(rest).filter(function (grp) {
+      grp.articles = grp.articles.filter(function (a) { return !seen[a.id]; });
+      grp.articles.forEach(function (a) { seen[a.id] = 1; });
+      return grp.articles.length > 0;
     });
   }
 
@@ -800,7 +900,7 @@
         hits = merged;
       }
       // brief 59b item 11: one article's word class rides along (`pos`, '' for several)
-      return mergeArticles(hits).slice(0, limit).map(function (h) {
+      var items = mergeArticles(hits).slice(0, limit).map(function (h) {
         var one = h.ids.length === 1 ? h.shard.words[String(h.ids[0])] : null;
         var item = { word: h.w, ids: h.ids, translated: h.translated, pos: (one && one[2]) || '' };
         if (one) {
@@ -811,7 +911,111 @@
         }
         return item;
       });
+      return addFormRows(items, r[0], sq, p, limit);
     });
+  }
+
+  /** A shard's inflected forms as [{w, f, b}] (the form, folded, bare), built once and kept on
+   *  the shard in memory, as `headList` is for the headwords (site decisions 209). */
+  function formList(shard) {
+    if (shard._formList) { return shard._formList; }
+    var list = Object.keys(shard.forms || {}).map(function (w) { return { w: w, f: fold(w), b: bare(w) }; });
+    try { Object.defineProperty(shard, '_formList', { value: list, enumerable: false }); } catch (e) { shard._formList = list; }
+    return list;
+  }
+
+  /**
+   * The inflected forms among the suggestions (site decisions 209, Robin 2026-12-07): rule 1
+   * below, and the other forms always at the bottom. `items` are the headword rows as
+   * ranked, merged and cut to `limit`; the forms come from the same shard (`forms`), so nothing more
+   * is fetched. A form row is {word: the form, ids, translated (any of its articles), pos '',
+   * form: 'top' | 'bottom', heads: [{w, translated}]}: the headwords it is a form of, each word
+   * once (its first spelling), in the stored order (the most common first, decisions 143).
+   *
+   * - **Rule 1, the top**: where the typed text is spelled exactly as an inflected form (bare-equal,
+   *   accents one way, as a headword's exact match) and NO headword is, the form's row goes first,
+   *   where an exact headword stands; it takes one of the `limit` rows, so the last row goes.
+   * - **The bottom**: the forms continuing the text, in the rows the headwords leave free under
+   *   `limit` (never pushing a headword off), after the headwords, under their label.
+   * - **One row per article**: a one-article form row whose article already has a one-article row
+   *   (a headword's, or an earlier form's) is left out, rule 1's too (*tenk* beside *tenke*), so
+   *   the forms of one article collapse to its first. A form spelled as a headword of the shard
+   *   is never a form row (its headword's row already searches it: *hus*).
+   * - **Their order**: as the headwords' tie order, a form having no frequency: the continuations
+   *   reached only through the accent fold last; then the forms of a translated article first;
+   *   then length, capitalisation against the text as typed, folded, as spelled.
+   * - **The set phrases after the forms** when no space is typed: from the first row with a space
+   *   on, the headword rows (the phrases, then the accent-fold continuations) move below the form
+   *   rows; where not all fit, the phrases give way. After a trailing space the order is today's.
+   *
+   * build_index.py `Index.suggest` (`form_rows`) is the same. -> the rows, at most `limit`.
+   */
+  function addFormRows(items, shard, sq, p, limit) {
+    var bp = bare(p);
+    var heads = Object.create(null), exactHead = false;
+    shard.headList.forEach(function (h) {
+      heads[h.f] = 1;
+      if (h.b === bp && accentMatch(p, h.f)) { exactHead = true; }
+    });
+    var exact = [], cont = [];
+    formList(shard).forEach(function (x) {
+      if (x.b.lastIndexOf(bp, 0) !== 0 || !accentMatch(p, x.f) || heads[x.f]) { return; }
+      var ids = shard.forms[x.w] || [];
+      var seen = Object.create(null), hw = [], anyTr = false;
+      ids.forEach(function (id) {
+        var on = !!(translated && translated.has(id));
+        anyTr = anyTr || on;
+        var w = lemmaOf({ word: (shard.words[String(id)] || [''])[0] });
+        if (!w) { return; }
+        if (!seen[w]) { seen[w] = { w: w, translated: false }; hw.push(seen[w]); }
+        if (on) { seen[w].translated = true; }
+      });
+      var h = { w: x.w, f: x.f, ids: ids, heads: hw, tr: anyTr,
+        later: x.b.length > p.length && x.f.slice(0, p.length) !== p ? 1 : 0,
+        phrase: sq.trailing && x.f.lastIndexOf(p + ' ', 0) === 0 ? 0 : 1,
+        cd: caseDistance(sq.query, x.w) };
+      (x.b === bp ? exact : cont).push(h);
+    });
+    if (!exact.length && !cont.length) { return items; }
+    var order = function (x, y) {
+      return (x.later - y.later) || (x.phrase - y.phrase) || ((y.tr ? 1 : 0) - (x.tr ? 1 : 0)) ||
+        (x.w.length - y.w.length) || (x.cd - y.cd) ||
+        (x.f < y.f ? -1 : x.f > y.f ? 1 : 0) || (x.w < y.w ? -1 : x.w > y.w ? 1 : 0);
+    };
+    exact.sort(order);
+    cont.sort(order);
+    var have = Object.create(null);           // the articles that have a one-article row
+    items.forEach(function (it) { if (it.ids && it.ids.length === 1) { have[it.ids[0]] = 1; } });
+    var take = function (h) {
+      if (h.ids.length !== 1) { return true; }
+      if (have[h.ids[0]]) { return false; }
+      have[h.ids[0]] = 1;
+      return true;
+    };
+    var row = function (h, place) {
+      return { word: h.w, ids: h.ids.slice(), translated: h.tr, pos: '', form: place,
+        heads: h.heads.map(function (x) { return { w: x.w, translated: x.translated }; }) };
+    };
+    var top = [], shown = Object.create(null);
+    if (!exactHead) {
+      exact.forEach(function (h) { if (take(h)) { top.push(row(h, 'top')); shown[h.w] = 1; } });
+    }
+    var pool = exact.filter(function (h) { return !shown[h.w]; }).concat(cont);
+    var bottom = [];
+    for (var i = 0; i < pool.length && bottom.length < limit; i++) {
+      if (take(pool[i])) { bottom.push(row(pool[i], 'bottom')); }
+    }
+    var base = items, after = [];
+    if (bottom.length && !sq.trailing && !/\s/.test(sq.query)) {
+      for (var k = 0; k < base.length; k++) {
+        if (/\s/.test(base[k].word)) { after = base.slice(k); base = base.slice(0, k); break; }
+      }
+    }
+    var room = limit - top.length;
+    base = base.slice(0, Math.max(0, room));
+    bottom = bottom.slice(0, Math.max(0, room - base.length));
+    after = after.slice(0, Math.max(0, room - base.length - bottom.length));
+    return top.concat(base, bottom, after);
   }
 
   /**
@@ -852,8 +1056,33 @@
    * returns, and its Python twin, are unchanged, and the rows are not copied or marked.
    * -> {rows, start, end}: the rows in the order to draw them, the section `rows[start..end)`
    * (`start` -1, and `end` -1, when there is none).
+   *
+   * **The inflected forms** (site decisions 209, `addFormRows`): a rule-1 form row stays at the
+   * top, before everything; the headword rows between it and the first form row at the bottom are
+   * sectioned as above; the form rows at the bottom are their own section, drawn under the label
+   * "Inflected forms" (never inside the "Norwegian only" one), and the rows after them (the set
+   * phrases moved below the forms) follow it, after a rule. Where there are form rows at the
+   * bottom the answer also has `fstart` and `fend`, their section `rows[fstart..fend)`.
    */
   function suggestSections(items, typed) {
+    var all = items || [], top = [], base = [], bottom = [], after = [];
+    all.forEach(function (it) {
+      if (it.form === 'top') { top.push(it); }
+      else if (it.form) { bottom.push(it); }
+      else { (bottom.length ? after : base).push(it); }
+    });
+    var sec = headSections(base, typed), k = top.length;
+    var out = { rows: top.concat(sec.rows, bottom, after), start: sec.start >= 0 ? sec.start + k : -1,
+      end: sec.end >= 0 ? sec.end + k : -1 };
+    if (bottom.length) {
+      out.fstart = k + sec.rows.length;
+      out.fend = out.fstart + bottom.length;
+    }
+    return out;
+  }
+
+  /** `suggestSections` over the headword rows alone (decisions 86, as before 209). */
+  function headSections(items, typed) {
     var raw = typed == null ? '' : String(typed);
     var sq = suggestQuery(raw);
     var bq = sq ? bare(fold(sq.query)) : null;
@@ -1233,6 +1462,46 @@
       todo: all.filter(function (a) { return !a.translated; })
     };
   }
+  /** `list` by each article's CEFR level step (`step`, from `lookup`; none counts as 5), A1
+   *  first, the list's own order kept within a step (site decisions 208). A new array.
+   *  build_index.py `level_sorted`. */
+  function levelSorted(list) {
+    return list.map(function (a, i) { return [a, i]; }).sort(function (x, y) {
+      var sx = x[0].step == null ? 5 : x[0].step, sy = y[0].step == null ? 5 : y[0].step;
+      return (sx - sy) || (x[1] - y[1]);
+    }).map(function (x) { return x[0]; });
+  }
+
+  /**
+   * The articles a search draws, in the order `render` draws them: `done` and `todo`, the results
+   * (`shownOrder`: the translated before the untranslated), and `forms`, the "is an inflected form
+   * of" groups, [{form, articles}], each in its stored order. With `byLevel` (site decisions 208:
+   * the level boxes on and the order setting at "By CEFR level", `levelOrder`) `done`, `todo` and
+   * each form group's articles are each `levelSorted`, A1 first, so the translated still come
+   * first and a tie keeps the order above. `firstShown` (Random word's pool, a word page's title)
+   * keeps the order without levels. build_index.py `shown_order`.
+   */
+  function drawnOrder(res, byLevel) {
+    var o = shownOrder(res);
+    var forms = ((res && res.forms) || []).map(function (grp) {
+      return { form: grp.form, articles: byLevel ? levelSorted(grp.articles) : grp.articles.slice() };
+    });
+    return {
+      done: byLevel ? levelSorted(o.done) : o.done,
+      todo: byLevel ? levelSorted(o.todo) : o.todo,
+      forms: forms
+    };
+  }
+
+  /** Site decisions 208: does the reader's setting order a search's results by CEFR level? Only
+   *  while the level boxes are on (`levels`) and the order of set phrases and search results
+   *  (`phraseorder`) is at `level`; the full view's boxes show the levels, the list's rows carry none. */
+  function levelOrder() {
+    var shell = global.ordparShell;
+    if (!shell || !shell.getSetting) { return false; }
+    return shell.getSetting('levels') === 'on' && shell.getSetting('phraseorder') === 'level';
+  }
+
   /** The id of the article a search shows first, or null (decisions 115). */
   function firstShown(res) {
     var o = shownOrder(res), a = o.done[0] || o.todo[0];
@@ -1321,8 +1590,10 @@
         }).map(function (grp) { return grp.form; });
         word = heads.filter(function (f) { return holds.indexOf(f) !== -1; })[0] || heads[0];
       } else {
+        // the build's headline (`page_plan`): the first section in the index's order, whatever
+        // spelling was typed (site decisions 219 puts the typed one first)
         var rows = res.forms.filter(function (grp) { return grp.articles.length; });
-        word = rows.length ? rows[0].form : null;
+        word = rows.length ? (res.firstForm || rows[0].form) : null;
       }
       return word ? { title: word + ' — ' + t('dictionary_name') } : null;
     }, function () { return null; });
@@ -1449,11 +1720,15 @@
   /** One article of an English shard as the rows draw it: `word` the headword text (" / "
    *  between spellings, as `article`), `hg` / `hgs` as `article`, `first` its first spelling and
    *  `firstHg` that spelling's numeral (decisions 148: the Norwegian
-   *  headword alone is enough), `band`, `rank`, `units` its summary gloss as the site draws it. */
+   *  headword alone is enough), `band`, `rank`, `units` its summary gloss as the site draws it,
+   *  `marks` its units' mention marks (site decisions 196: `{"<unit number>": "m30-33"}`, a
+   *  seventh element only where a unit names a Norwegian word; null for none, or a file built
+   *  before them). */
   function enArticle(shard, id) {
     var x = shard.a[String(id)] || ['', 0, '', 0, 0, []];
     var a = { id: Number(id), word: x[0], pos: x[2] || '', translated: true,
-              band: x[3] || 0, rank: x[4] || 0, units: x[5] || [] };
+              band: x[3] || 0, rank: x[4] || 0, units: x[5] || [],
+              marks: x[6] && typeof x[6] === 'object' ? x[6] : null };
     if (Array.isArray(x[1])) {
       a.hgs = x[1].slice();
       a.hg = formHg(x, null);
@@ -1463,19 +1738,35 @@
     return a;
   }
 
-  /** Order (c) (decisions 148, the compromise of the three orders): the equivalents in the
-   *  gloss's units 1 and 2 as one tier, then those in unit 3 on; inside a tier the Norwegian
-   *  word's band, highest first; then the earlier unit, the place in the unit, the article's rank
-   *  (the suggestions' own tie-break). build_index.py `EnglishIndex.order`. */
+  /** An English file's level steps (site decisions 207): `l`, one digit per article of `a` in
+   *  the order of their ids as numbers, ascending — A1 0, A2 1, B1 2, B2 3, C 4, 5 for no level
+   *  — read once into {id: step}, kept on the file in memory. A file built without levels (no
+   *  `l`) gives every article 5. build_index.py `en_steps`. */
+  function enSteps(shard) {
+    if (shard._steps) { return shard._steps; }
+    var digits = shard.l || '', ids = Object.keys(shard.a || {}).map(Number).sort(function (x, y) { return x - y; });
+    var steps = Object.create(null);
+    ids.forEach(function (id, n) { steps[id] = n < digits.length ? Number(digits.charAt(n)) : 5; });
+    try { Object.defineProperty(shard, '_steps', { value: steps, enumerable: false }); } catch (e) { shard._steps = steps; }
+    return steps;
+  }
+
+  /** The results' order (site decisions 207): a score, lowest first — the entry number of the
+   *  gloss the word is in, less one, plus the article's level step (`enSteps`), the two weighed
+   *  equally; then the Norwegian word's band, highest first; then the earlier entry, the place
+   *  in the entry, the article's rank (the suggestions' own tie-break). build_index.py
+   *  `EnglishIndex.order`. */
   function enOrder(shard) {
+    var steps = enSteps(shard);
+    function score(m) { var s = steps[m.id]; return m.unit - 1 + (s == null ? 5 : s); }
     return function (x, y) {
       var ax = shard.a[String(x.id)], ay = shard.a[String(y.id)];
-      return ((x.unit <= 2 ? 0 : 1) - (y.unit <= 2 ? 0 : 1)) || (ay[3] - ax[3]) ||
+      return (score(x) - score(y)) || (ay[3] - ax[3]) ||
         (x.unit - y.unit) || (x.pos - y.pos) || (ax[4] - ay[4]);
     };
   }
 
-  /** The articles of one key, each once at its best place, in order (c). */
+  /** The articles of one key, each once at its best place, in the results' order. */
   function enArticlesOf(shard, key) {
     var seen = Object.create(null), list = [];
     (shard.e[key] || []).forEach(function (e) {
@@ -1493,7 +1784,7 @@
   /**
    * Answer one English search: the articles whose summary gloss has the query as an equivalent,
    * exact equivalents only (Robin's pick in the lab), the British form of an American spelling
-   * too, in order (c). -> {query, key, shard, matches: [{id, unit, pos, spans, article}], count}
+   * too, in the results' order (`enOrder`). -> {query, key, shard, matches: [{id, unit, pos, spans, article}], count}
    * — `spans` every matched equivalent's [unit, start, end] (the list view's bold).
    */
   function englishLookup(q) {
@@ -1630,7 +1921,7 @@
       out.forEach(function (x) { seen[x.k] = 1; });
       vs.forEach(function (v) { seen[v] = 1; });
       var second = got[3], c2 = b.charAt(1);
-      var pools = [got[1], got[2], { e: second.e, a: second.a, d: second.d || {}, only: function (k) {
+      var pools = [got[1], got[2], { e: second.e, a: second.a, d: second.d || {}, _steps: enSteps(second), only: function (k) {
         return k.indexOf(' ') === -1 && k.indexOf('-') === -1 && bare(k).charAt(0) === c2;
       } }];
       pools.forEach(function (pool) {
@@ -1679,11 +1970,11 @@
     loadTranslated: loadTranslated, loadRandom: loadRandom, loadSnippets: loadSnippets,
     loadedSnippets: loadedSnippets,                                 // site decisions 185
     nbDef: nbDef, nbRows: nbRows, rowView: rowView,                 // site decisions 152
-    isGloss: isGloss, writeGloss: writeGloss, appendGlossText: appendGlossText,
+    isGloss: isGloss, glossMarks: glossMarks, writeGloss: writeGloss, appendGlossText: appendGlossText,
     GLOSS_CLASS: GLOSS_CLASS, SEP_CLASS: SEP_CLASS,
     lookup: lookup, suggest: suggest, similar: similar, formHg: formHg, headParts: headParts, headText: headText, homographOrder: homographOrder, resultOrder: resultOrder, rankSuggestions: rankSuggestions, mergeArticles: mergeArticles, suggestSections: suggestSections, headLine: headLine, typedLine: typedLine,
     randomHeadword: randomHeadword, randomEnglish: randomEnglish, enPool: enPool,
-    shownOrder: shownOrder, firstShown: firstShown,
+    shownOrder: shownOrder, firstShown: firstShown, drawnOrder: drawnOrder, levelSorted: levelSorted, levelOrder: levelOrder,
     articleUrl: articleUrl, searchUrl: searchUrl,
     pagePath: pagePath, pageFor: pageFor, address: address, searchAddress: searchAddress,
     pathWord: pathWord, loadLabels: loadLabels,
@@ -1875,6 +2166,24 @@
     return sec;
   }
 
+  /** An inflected-form section with its heading (site decisions 219; wordpages.py
+   *  `inflected_heading`): "<i>buffer</i> is also an inflected form of:", the searched word in
+   *  italics (`.ordpar-searched`, marked Norwegian) in place of quotation marks; "also" when an
+   *  article is listed above it on the page. */
+  function inflectedSection(form, also) {
+    var sec = section('ordpar-inflected', '');
+    var h = sec.firstChild;
+    t(also ? 'results.inflectedAlso' : 'results.inflected').split('{q}').forEach(function (part, i) {
+      if (i) {
+        var w = el('i', 'ordpar-searched', form);
+        w.lang = 'nb';
+        h.appendChild(w);
+      }
+      if (part) { h.appendChild(global.document.createTextNode(part)); }
+    });
+    return sec;
+  }
+
   /** The inflected-form rows: each a link row with, under it, the article's one-line
    *  snippet — held empty until its `snip/` file fills it (`fillSnippets`; brief 59b item 9,
    *  Robin 2026-10-19), in both views. Opening one records its headword in the history (site
@@ -1926,17 +2235,23 @@
    * Since site decisions 128 (2026-10-25) it also returns the page's own `<title>` as `title`
    * ("abstrakt (adjective) — Norwegian–English dictionary"), which a one-article search sets as
    * the search page's title (`render`), so the two never differ ('' when the page has none).
+   * Each tag is read with its class quoted or not (the build writes a one-word value without
+   * quotes, `slim.drop_quotes`, site decisions 156), in this script's own class names: the build
+   * writes the names short (`sitegen/classes.py`), and a page in the other set is turned into
+   * this script's before it gets here (`ownClasses`).
    * -> {caption, fragment, notice, meta, title} or null when the page does not have that shape.
    */
   function extractArticle(page) {
-    var start = page.indexOf('<div class="ordbok');
-    var end = page.indexOf('<footer class="ordpar-card-foot">', start);
-    if (end < 0) { end = page.indexOf('<footer class="ordpar-attr">', start); }
+    var s = /<div class="?ordbok[\s">]/.exec(page);
+    var start = s ? s.index : -1;
+    var f = start < 0 ? null : FOOT_TAG.exec(page.slice(start))
+      || /<footer class="?ordpar-attr"?>/.exec(page.slice(start));
+    var end = f ? start + f.index : -1;
     if (start < 0 || end < 0) { return null; }
-    var cap = /<p class="ordpar-caption">[\s\S]*?<\/p>/.exec(page.slice(0, start));
+    var cap = /<p class="?ordpar-caption"?>[\s\S]*?<\/p>/.exec(page.slice(0, start));
     var fe = page.indexOf('</footer>', end);
     var foot = page.slice(end, fe < 0 ? page.length : fe);
-    var notice = /<p class="ordpar-change">[\s\S]*?<\/p>/.exec(foot);
+    var notice = /<p class="?ordpar-change"?>[\s\S]*?<\/p>/.exec(foot);
     var ttl = /<title>([\s\S]*?)<\/title>/.exec(page.slice(0, start));
     return { caption: cap ? cap[0] : '', fragment: page.slice(start, end).replace(/\s+$/, ''),
       notice: notice ? notice[0] : '', meta: pageMeta(page),
@@ -2004,12 +2319,15 @@
     level = level || 3;
     var p = 'r' + id + '-';
     var self = '/bm-en/' + id + '/#';
+    // each value quoted or not: the build writes a value that needs no quotes without them
+    // (`slim.drop_quotes`, site decisions 156), `href` among them
     html = html.replace(/<[a-zA-Z][^>]*>/g, function (tag) {
       return tag
-        .replace(/(\s)(id|for|data-for|data-paradigm)="([^"]*)"/g, function (m, s, a, v) {
-          return s + a + '="' + p + v + '"';
+        .replace(/(\s)(id|for|data-for|data-paradigm)=(?:"([^"]*)"|([^\s"'=<>`]+))/g, function (m, s, a, q, u) {
+          return s + a + '="' + p + (q != null ? q : u) + '"';
         })
-        .replace(/(\s)href="([^"]*)"/g, function (m, s, v) {
+        .replace(/(\s)href=(?:"([^"]*)"|([^\s"'=<>`]+))/g, function (m, s, q, u) {
+          var v = q != null ? q : u;
           return v.indexOf(self) === 0 ? s + 'href="#' + p + v.slice(self.length) + '"' : m;
         });
     });
@@ -2017,21 +2335,72 @@
     // icon made a press a little short of the icon leave the page (site decisions 160, Robin
     // 2026-11-02). Copy link and Share under the article carry its page's address; the "Article
     // page" link that went there is gone (site decisions 168, re-ruled 2026-11-06 (everywhere))
-    html = html.replace(/<h1 class="ordpar-hw"([^>]*)>([\s\S]*?)<\/h1>/, function (m, attrs, inner) {
+    html = html.replace(/<h1 class=("?)ordpar-hw\1(?=[\s>])([^>]*)>([\s\S]*?)<\/h1>/, function (m, q, attrs, inner) {
       return '<h3 class="ordpar-hw"' + attrs + ' id="' + p + 'hw"'
         + (level !== 3 ? ' aria-level="' + level + '"' : '') + '>' + inner + '</h3>';
     });
     return html.replace(/<h3 lang="en">/g, '<h3 lang="en" aria-level="' + (level + 1) + '">');
   }
 
+  /* ------------------------------------- the class names (site decisions 156, part B) */
+
+  /** The foot of the article's card, in this script's own class names: the build writes this
+   *  file twice (`sitegen/classes.py`), `/site/<file>` in the long names and `/site/c/<file>` in
+   *  the short ones, and renames the name in this line with the rest. */
+  var FOOT_CLASS = 'ordpar-card-foot';
+  var FOOT_TAG = new RegExp('<footer class="?' + FOOT_CLASS + '"?>');
+  var classTable = null;                    // Promise<{name: name in this script's set} | null>
+
+  /** The map (`/site/classmap.json`, long -> short) turned to give this script's names: as it is
+   *  for a script in short names, reversed for one in long names; fetched once, null on failure
+   *  (retried next time). */
+  function classNames() {
+    if (classTable) { return classTable; }
+    classTable = (global.fetch ? global.fetch('/site/classmap.json', { credentials: 'omit' })
+      : Promise.reject(new Error('no fetch')))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (data) {
+        var map = data && data.map;
+        if (!map) { classTable = null; return null; }
+        var back = Object.create(null);
+        for (var k in map) { if (Object.prototype.hasOwnProperty.call(map, k)) { back[map[k]] = k; } }
+        if (map[FOOT_CLASS]) { return back; }      // this script is in long names: short -> long
+        return back[FOOT_CLASS] ? map : null;      // in short names: long -> short
+      });
+    return classTable;
+  }
+
+  /** `page` with its class names in this script's set (site decisions 156, the changeover): a page
+   *  and this script can come from two builds — a page an installed copy still holds, or one the
+   *  browser cached, beside a script that came after a deploy, or the other way round — and the
+   *  sheets and this script's cuts read one set. A page whose card foot is already in this script's
+   *  names is returned as it is; any other has each token of each `class` attribute put through
+   *  the map (a token in neither set stays as it is). -> Promise<text>. */
+  function ownClasses(page) {
+    if (!page || FOOT_TAG.test(page)) { return Promise.resolve(page); }
+    return classNames().then(function (table) {
+      if (!table) { return page; }
+      return page.replace(/<[a-zA-Z][^>]*>/g, function (tag) {
+        return tag.replace(/(\sclass=)(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/, function (m, a, q, s, u) {
+          var v = q != null ? q : s != null ? s : u;
+          var w = v.split(/\s+/).map(function (x) { return table[x] || x; }).join(' ');
+          return a + '"' + w + '"';
+        });
+      });
+    });
+  }
+
   var articleCache = Object.create(null);   // id -> Promise<{caption, fragment} | null>
 
-  /** Fetch an article's page once per page view and take its fragment (`extractArticle`). */
+  /** Fetch an article's page once per page view and take its fragment (`extractArticle`), in this
+   *  script's class names (`ownClasses`). */
   function fetchArticle(id) {
     if (articleCache[id]) { return articleCache[id]; }
     var p = (global.fetch ? global.fetch(articleUrl(id), { credentials: 'omit' })
       : Promise.reject(new Error('no fetch')))
       .then(function (r) { return r.ok ? r.text() : null; })
+      .then(ownClasses)
       .then(function (text) { return text ? extractArticle(text) : null; })
       .catch(function () { return null; })
       .then(function (got) {
@@ -2271,10 +2640,11 @@
    * Record a search that found something in the history (brief 60b items 1–2): the query as
    * typed, trimmed (`g.query`), the number of distinct articles whose OWN headword it matched
    * (the headword hits, an accent-folded group's included) and, when that is one, its display
-   * fields. The inflected-form rows are not counted, and a search that found only those records
-   * nothing (site decisions 88 as amended: a search with only inflected-form
-   * results records nothing until one is opened; opening one records its headword,
-   * `recordOpened`). Several articles: written at once. One untranslated article: at once too.
+   * fields. The inflected-form rows are not counted (site decisions 88 as amended; opening one
+   * records its headword, `recordOpened`), and a search that found only those is recorded as
+   * the form typed with `n` 0 (site decisions 209, Robin 2026-12-07: a form chosen from the
+   * suggestions shows under Recent; drawn as the form rows are, shell.js `fillFormSide`).
+   * Several articles: written at once. One untranslated article: at once too.
    * One translated article: written at once without its right-hand text, so a page left before
    * the article arrives still has its entry (site decisions 129, 2026-10-25: a reader on a slow
    * connection who opened another page right after the results heading lost the entry; as
@@ -2295,7 +2665,7 @@
     res.heads.forEach(function (grp) {
       grp.articles.forEach(function (a) { if (!ids[a.id]) { ids[a.id] = 1; n++; one = a; } });
     });
-    if (!n) { return Promise.resolve(); }
+    if (!n) { P.recordSearch({ q: q, n: 0 }, t); return Promise.resolve(); }   // site decisions 209
     if (n > 1) { P.recordSearch({ q: q, n: n }, t); return Promise.resolve(); }
     var write = function (text) {
       P.recordSearch({ q: q, n: 1, word: one.word || String(one.id), hg: one.hg || 0,
@@ -2379,7 +2749,7 @@
       var id = spans[i].getAttribute('data-snip');
       var text = snips && snips[id];
       if (text) {
-        writeGloss(spans[i], text, isGloss(snips, id));     // site decisions 116
+        writeGloss(spans[i], text, isGloss(snips, id), glossMarks(snips, id));     // site decisions 116, 196
         if (nb) { spans[i].lang = 'nb'; }
         spans[i].classList.remove('is-pending');
       } else if (last) {
@@ -2436,7 +2806,7 @@
     return f;
   }
 
-  var last = null;          // {root, query, mode}: what a change of the list-view setting re-renders
+  var last = null;          // {root, query, mode, level}: what a change of the list-view setting re-renders
   var watching = false;
   function watchSetting() {
     var shell = global.ordparShell;
@@ -2449,7 +2819,11 @@
       // site decisions 152: nor a change of Norwegian only, its settings or the labels, which
       // the rows, drawn by script in the language in force, must follow
       var layer = ['nbonly', 'nbequiv', 'nbrows', 'nbhover', 'labels'].indexOf(key) !== -1;
-      if (last && !last.en && (layer || listMode() !== last.mode)) { render(last.root, last.query); }
+      // site decisions 208: nor a change of the level boxes or the order setting that turns the
+      // order by level on or off (`levelOrder`), which the results and the form rows follow
+      if (last && !last.en && (layer || listMode() !== last.mode || levelOrder() !== last.level)) {
+        render(last.root, last.query, { typed: last.typed });
+      }
     });
   }
 
@@ -2468,7 +2842,7 @@
   function searching(root, query) {
     if (!root || !guard(query).ok) { return; }
     var results = root.querySelector('[data-ordpar-results]') || root;
-    last = { root: root, query: query, mode: listMode() };
+    last = { root: root, query: query, mode: listMode(), level: levelOrder() };
     watchSetting();
     results.textContent = '';
     results.appendChild(searchingLine());
@@ -2488,10 +2862,14 @@
   function render(root, query, opts) {
     if (opts && opts.en) { return renderEnglish(root, query, opts); }     // site decisions 148
     var record = !!(opts && opts.record);     // a search the reader made: it goes into the history
+    // site decisions 219: the spelling the form sections follow, when not the query's own (a word
+    // page opened without a search: its headline, `wordPage`)
+    var typed = opts && opts.typed != null && fold(opts.typed) === fold(query) ? opts.typed : null;
     var results = root.querySelector('[data-ordpar-results]') || root;
     var mode = listMode();
+    var byLevel = levelOrder();      // site decisions 208: the results and form rows by CEFR level
     var list = false;          // set once the lookup has said how many headword hits there are
-    last = { root: root, query: query, mode: mode };
+    last = { root: root, query: query, mode: mode, level: byLevel, typed: typed };
     watchSetting();
     var mine = last;
     results.textContent = '';
@@ -2508,7 +2886,7 @@
       return Promise.resolve(null);
     }
     results.appendChild(searchingLine());
-    return lookup(g.query).then(function (res) {
+    return lookup(g.query, typed).then(function (res) {
       if (mine !== last) { return res; }          // a newer search has started
       results.textContent = '';
       var seen = Object.create(null);
@@ -2519,8 +2897,10 @@
         var hits = el('section', 'ordpar-hits');
         hits.appendChild(resultsHeading(res.count));
         // translated first across the groups too (item 12; each group is in `resultOrder`):
-        // `shownOrder`, the order Random word's pool is built from (decisions 115)
-        var order = shownOrder(res), all = order.all, done = order.done, todo = order.todo;
+        // `shownOrder`, the order Random word's pool is built from (decisions 115); with the
+        // order by level (site decisions 208) each part by level, A1 first (`drawnOrder`)
+        var order = shownOrder(res), all = order.all, drawn = drawnOrder(res, byLevel);
+        var done = drawn.done, todo = drawn.todo;
         var ids = Object.create(null), n = 0;
         all.forEach(function (a) { if (!ids[a.id]) { ids[a.id] = 1; n++; } });
         list = useList(mode, n, formHits(res));     // site decisions 158: the form rows count under 'forms'
@@ -2548,8 +2928,12 @@
         }
         results.appendChild(spaced(hits));
       }
-      res.forms.forEach(function (grp) {
-        var sec = section('ordpar-inflected', t('results.inflected', { q: grp.form }));
+      // the "is an inflected form of" rows: by level too under the order by level (`drawnOrder`)
+      // site decisions 219: "also" when an article is listed above (a headword's, or an earlier
+      // section's), the searched word in italics
+      var above = res.heads.some(function (grp) { return grp.articles.length; });
+      drawnOrder(res, byLevel).forms.forEach(function (grp, i) {
+        var sec = inflectedSection(grp.form, above || i > 0);
         sec.appendChild(articleList(grp.articles));
         results.appendChild(spaced(sec));
       });
@@ -2590,12 +2974,6 @@
       // the search into the history (brief 60b) — only one the reader made: not a re-render on
       // a setting, not back / forward, not the 404 page's search of a mistyped address
       if (record) { recordSearch(g.query, res, shown); }
-      // decisions 62: one event per search the reader made — a hit, or a miss held until a
-      // similar word is chosen below or the page is left (events.js)
-      var E = global.ordparEvents;
-      if (record && E) {
-        try { if (res.count) { E.hit(g.query); } else { E.missStart(g.query); } } catch (e) { /* not ours to break */ }
-      }
       if (!res.count) {
         var miss = el('section', 'ordpar-miss');
         miss.appendChild(el('h2', 'ordpar-section-title', t('results.none', { q: g.query })));
@@ -2636,12 +3014,6 @@
             // (the mark of a search the reader made, as the `#q=` link was), else its search
             a.href = s.page ? s.page + '#q=' + encodeURIComponent(s.word) : searchUrl(s.word);
             if (!rows) { a.lang = 'nb'; }       // a row marks its word, its English is not
-            // decisions 62 (1): the similar word chosen after a miss, and its position
-            if (record && !res.count && E) {
-              var choose = function () { try { E.missChoose(g.query, s.word, i + 1); } catch (e) { /* lost */ } };
-              a.addEventListener('click', choose);
-              a.addEventListener('auxclick', function (ev) { if (ev.button === 1) { choose(); } });
-            }
             ul.appendChild(li).appendChild(a);
           });
           sec.appendChild(spaced(ul));
@@ -2720,11 +3092,8 @@
    * yet, with the build's numbers (`englishNumbers`). Then the similar English words
    * (`englishSimilar`): the suggestion rows after a miss (`ordparShell.englishRow`), the bare
    * list after a hit, each a link to its English search (`#en=`). A hit the reader made goes into
-   * History, marked English (`recordEnglish`); a miss never. The search's event (decisions 62, as
-   * the Norwegian search sends it; and counted, 148's follow-up): a
-   * search the reader made sends a hit, or a miss held until a similar English word is chosen (its
-   * place from 1) or the page is left, each marked English (`events.js`, `lang` 'en'); a re-render
-   * sends none. -> the lookup's answer.
+   * History, marked English (`recordEnglish`); a miss never. No search is sent anywhere (site
+   * decisions 104). -> the lookup's answer.
    */
   function renderEnglish(root, query, opts) {
     var record = !!(opts && opts.record);
@@ -2749,12 +3118,6 @@
       var on = Object.create(null);
       var arts = res.matches.map(function (m) { on[m.id] = 1; return m.article; });
       var done = Promise.resolve();
-      // decisions 62, for the English search too (148's follow-up): one event per search the
-      // reader made, marked English
-      var E = global.ordparEvents;
-      if (record && E) {
-        try { if (res.count) { E.hit(g.query, true); } else { E.missStart(g.query, true); } } catch (e) { /* not ours to break */ }
-      }
       if (res.count) {
         var hits = el('section', 'ordpar-hits ordpar-hits-en');
         hits.appendChild(resultsHeading(res.count));
@@ -2775,7 +3138,7 @@
             snip.textContent = '';
             snip.lang = 'en';
             snip.classList.remove('is-pending');
-            englishGloss(snip, m.article.units, m.spans);
+            englishGloss(snip, m.article.units, m.spans, m.article.marks);
           });
         }
         results.appendChild(spaced(hits));
@@ -2808,12 +3171,6 @@
             var a = rows ? S.englishRow('a', it, 'ordpar-similar-row') : el('a', null, it.word);
             if (!rows) { a.lang = 'en'; }
             a.href = englishUrl(it.word);
-            // decisions 62 (1), English: the similar word chosen after a miss, and its place
-            if (record && !res.count && E) {
-              var choose = function () { try { E.missChoose(g.query, it.word, i + 1, true); } catch (e) { /* lost */ } };
-              a.addEventListener('click', choose);
-              a.addEventListener('auxclick', function (ev) { if (ev.button === 1) { choose(); } });
-            }
             ul.appendChild(li).appendChild(a);
             if (rows) { drawn.push(a); }
           });
@@ -2829,22 +3186,79 @@
 
   /** A summary gloss into `node` as an English result row shows it (site decisions 148 item 5):
    *  the units as the site draws them, the faded " · " between them (`SEP_CLASS`), in normal
-   *  text, and every matched equivalent (`spans`: [unit, start, end]) in `ordpar-en-hit` (700). */
-  function englishGloss(node, units, spans) {
+   *  text, and every matched equivalent (`spans`: [unit, start, end]) in `ordpar-en-hit` (700).
+   *  With `marks` (site decisions 196, `enArticle`): each Norwegian word a unit mentions in an
+   *  `em` with `lang="nb"`, as the other rows draw a mention in italics. A match and a mention
+   *  may touch or overlap: the text is cut at every edge of either, a stretch in a match goes
+   *  into that match's one `ordpar-en-hit` span and a stretch in a mention into an `em` (inside
+   *  the match's span where both hold), so neither is lost. Without marks the drawing is the
+   *  one it always was. */
+  function englishGloss(node, units, spans, marks) {
     var doc = node.ownerDocument;
     (units || []).forEach(function (u, i) {
-      if (i) { node.appendChild(el('span', SEP_CLASS, ' \u00b7 ')); }
+      u = String(u);
+      if (i) {
+        var sep = doc.createElement('span');
+        sep.className = SEP_CLASS;
+        sep.appendChild(doc.createTextNode(' \u00b7 '));
+        node.appendChild(sep);
+      }
       var hs = (spans || []).filter(function (s) { return s[0] === i + 1; })
         .sort(function (a, b) { return a[1] - b[1]; });
-      var at = 0;
+      var hits = [], at = 0;
       hs.forEach(function (s) {
         if (s[1] < at) { return; }
-        if (s[1] > at) { node.appendChild(doc.createTextNode(u.slice(at, s[1]))); }
-        node.appendChild(el('span', 'ordpar-en-hit', u.slice(s[1], s[2])));
+        var e = Math.min(s[2], u.length);
+        if (e > s[1]) { hits.push([s[1], e]); }
         at = s[2];
       });
-      if (at < u.length) { node.appendChild(doc.createTextNode(u.slice(at))); }
+      var ms = enMentions(marks, i + 1, u.length);
+      var cuts = [0, u.length];
+      hits.concat(ms).forEach(function (r) { cuts.push(r[0], r[1]); });
+      cuts = cuts.filter(function (c, j) { return cuts.indexOf(c) === j; })
+        .sort(function (a, b) { return a - b; });
+      var hitNo = -1, hitNode = null, em = null;
+      for (var j = 0; j + 1 < cuts.length; j++) {
+        var a = cuts[j], b = cuts[j + 1];
+        if (b <= a) { continue; }
+        var h = -1, inM = false, k;
+        for (k = 0; k < hits.length; k++) { if (hits[k][0] <= a && b <= hits[k][1]) { h = k; break; } }
+        for (k = 0; k < ms.length; k++) { if (ms[k][0] <= a && b <= ms[k][1]) { inM = true; break; } }
+        if (h !== hitNo) {
+          hitNo = h;
+          em = null;
+          hitNode = null;
+          if (h >= 0) {
+            hitNode = doc.createElement('span');
+            hitNode.className = 'ordpar-en-hit';
+            node.appendChild(hitNode);
+          }
+        }
+        var parent = hitNode || node;
+        if (!inM) { em = null; parent.appendChild(doc.createTextNode(u.slice(a, b))); continue; }
+        if (!em) {
+          em = doc.createElement('em');
+          em.lang = 'nb';
+          parent.appendChild(em);
+        }
+        em.appendChild(doc.createTextNode(u.slice(a, b)));
+      }
     });
+  }
+
+  /** The mention ranges of unit `n` (1, 2, …) in `marks` (`enArticle`'s; site decisions 196),
+   *  clipped to the unit's `len` characters, in order; [] where it has none. Other kinds of
+   *  mark (none is written for these units today) are left out. */
+  function enMentions(marks, n, len) {
+    var q = marks && Object.prototype.hasOwnProperty.call(marks, String(n)) ? String(marks[String(n)] || '') : '';
+    var out = [];
+    q.split(' ').forEach(function (tok) {
+      var m = /^m(\d+)-(\d+)$/.exec(tok);
+      if (!m) { return; }
+      var s = +m[1], e = Math.min(+m[2], len);
+      if (e > s) { out.push([s, e]); }
+    });
+    return out.sort(function (x, y) { return x[0] - y[0]; });
   }
 
   /** An English search that found something into the history (site decisions 148 item 9): the
@@ -2915,10 +3329,11 @@
    * The row of a similar word that is only an INFLECTED form (site decisions 144; `similar`
    * offers one only where a spelling rule lands on it in the query's own shard, already loaded):
    * the form, then what its search would answer — "inflected form of" and the headwords it is a
-   * form of, in the rows' stored order (site decisions 143), each word once, at most
-   * `FORM_ROW_MAX`; the form in the accent where one of those articles is translated.
+   * form of, in the rows' stored order (site decisions 143), each word once, at most three, in
+   * the one style of every form row (site decisions 209: `ordparShell.formOf`, the headwords
+   * semibold, in the accent where translated, joined by " · "); the form in the text colour, as
+   * the suggestions' form rows (site decisions 210).
    */
-  var FORM_ROW_MAX = 3;
   function formRow(a, word) {
     var S = global.ordparShell;
     a.classList.add('ordpar-similar-form');
@@ -2927,23 +3342,14 @@
     spaced(a);                                  // site decisions 154: a flex row
     var text = side.appendChild(el('span', 'ordpar-option-gloss is-pending', '\u00a0'));
     lookup(word).then(function (res) {
-      var arts = [];
-      ((res && res.forms) || []).forEach(function (grp) { arts = arts.concat(grp.articles); });
-      var seen = Object.create(null), heads = [];
-      arts.forEach(function (x) {
-        var w = lemmaOf(x);
-        if (w && !seen[w]) { seen[w] = 1; heads.push(w); }
-      });
+      // site decisions 209: one style with the suggestions' form rows (`ordparShell.formOf`):
+      // the headwords semibold, in the accent where translated, joined by " \u00b7 "
+      var heads = S.formHeads((res && res.forms) || []);
       if (!heads.length) { side.removeChild(text); return; }
-      if (arts.some(function (x) { return x.translated; })) { a.classList.add('is-translated'); }
+      // site decisions 210: the form in the text colour whether or not its articles are
+      // translated, as the suggestions' form rows (it is not a headword); its headwords coloured
       text.textContent = '';
-      text.appendChild(el('span', 'ordpar-option-formof', t('similar.formOf') + ' '));
-      heads.slice(0, FORM_ROW_MAX).forEach(function (w, i) {
-        if (i) { text.appendChild(global.document.createTextNode(', ')); }
-        var span = text.appendChild(el('span', 'ordpar-option-formhead', w));
-        span.lang = 'nb';
-      });
-      if (heads.length > FORM_ROW_MAX) { text.appendChild(global.document.createTextNode(', \u2026')); }
+      S.formOf(text, heads);
       text.classList.remove('is-pending');
     }, function () { side.removeChild(text); });
     return a;
@@ -3069,6 +3475,7 @@
     recordSearch: recordSearch, recordOpened: recordOpened, recordOnOpen: recordOnOpen,
     wireRandom: wireRandom,
     drawAhead: drawAhead, randomEnglishOn: randomEnglishOn,     // site decisions 180 (ahead.js)
+    englishGloss: englishGloss,   // the English search's rows (site decisions 148, 196)
     /** The search in the page's address: the fragment's `#q=` (decisions 104), else an old
      *  address's `?q=` (a link or bookmark from before; `fragmentAddress` rewrites it). */
     queryFromLocation: function () {
@@ -3103,7 +3510,7 @@
     DRAWN_MARK: DRAWN_MARK,
     hashQuery: hashQuery, hashEnglish: hashEnglish,
     /** Whether the search in the address is a Random word draw, not a search the reader made
-     *  (decisions 115: not recorded in History, no search event). A draw from another page
+     *  (decisions 115: not recorded in History). A draw from another page
      *  arrives with DRAWN_MARK after the query: taken off the address here with
      *  `history.replaceState`, no new entry, the mark moved into the entry's state
      *  (`{q, random: true}`), where a draw answered in place puts it too (the search page's
@@ -3296,12 +3703,17 @@
     var S = global.ordparShell;
     return Promise.resolve(S && S.ready).then(function () {
       var h = global.history, loc = global.location, q = word, record = false;
+      // site decisions 219: a page opened without a search of its own orders its inflected-form
+      // sections as if its headline were typed (`page_plan` builds it so)
+      var title = main.querySelector('.ordpar-word-title');
+      var typed = title ? title.textContent : null;
       var hash = loc.hash || '';
       var drawn = ordparSearch.takeDrawn();
       var asked = ordparSearch.queryFromLocation();
       if (hashQuery(hash) != null) {
         if (asked && fold(asked) === fold(word)) {
           q = asked;
+          typed = null;
           record = !drawn && !cameByHistory();
         }
         try {
@@ -3313,6 +3725,7 @@
         try { st = h.state; } catch (e) { st = null; }
         if (st && typeof st.q === 'string' && fold(st.q) === fold(word)) {
           q = st.q;
+          typed = null;
           record = !!st.search && !st.random && !cameByHistory();
         }
       }
@@ -3320,7 +3733,7 @@
       var box = d.getElementById('ordpar-q');
       if (box && !box.value) { box.value = q; }
       answerInPlace(main);
-      return render(main, q, { record: record });
+      return render(main, q, { record: record, typed: typed });
     });
   }
 

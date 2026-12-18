@@ -5,55 +5,95 @@
    {
     "elements": [
      {
-      "content": "ordenstall til fem (5.)",
-      "items": [],
+      "content": "som er nummer $ i en rekkefølge",
+      "items": [
+       {
+        "article_id": 14242,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 16496,
+          "lemma": "fem",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ til fem (5.)",
+      "items": [
+       {
+        "article_id": 43231,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 50088,
+          "lemma": "ordenstall",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      },
      {
       "explanation": {
-       "content": "5. april",
+       "content": "",
        "items": []
       },
       "quote": {
-       "content": "$ april",
-       "items": [
-        {
-         "text": "femte",
-         "type_": "usage"
-        }
-       ]
+       "content": "femte april",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "kong Olav den femte",
+       "items": []
       },
       "type_": "example"
      },
      {
       "article": {
-       "article_id": 101786,
+       "article_id": 106357,
        "body": {
         "definitions": [
          {
           "elements": [
            {
-            "content": "føle seg eller være overflødig",
+            "attest": [],
+            "content": "(kjenne seg som eller være) til overs",
             "items": [],
             "type_": "explanation"
            }
           ],
           "id": 2,
+          "sub_definition": false,
           "type_": "definition"
          }
-        ],
-        "pronunciation": []
+        ]
        },
        "lemmas": [
         {
          "hgno": 0,
-         "id": 1147339,
+         "id": 1143791,
          "lemma": "femte hjul på vogna",
          "type_": "lemma"
         }
        ]
       },
-      "article_id": 101786,
+      "article_id": 106357,
       "intro": {
        "content": "",
        "items": []
@@ -71,16 +111,41 @@
          {
           "elements": [
            {
+            "attest": [],
             "content": "i løse lufta",
             "items": [],
             "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "de satt og stirret i femte veggen",
+             "items": []
+            },
+            "type_": "example"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "hun kastet bøkene i femte veggen",
+             "items": []
+            },
+            "type_": "example"
            }
           ],
           "id": 2,
+          "sub_definition": false,
           "type_": "definition"
          }
-        ],
-        "pronunciation": []
+        ]
        },
        "lemmas": [
         {
@@ -103,6 +168,7 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -112,24 +178,23 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fimti",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "femte",
    "hgno": 0,
    "id": 16539,
+   "is_standard": true,
    "lemma": "femte",
    "paradigm_info": [
     {
@@ -194,8 +259,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:45:11",
- "suggest": [
-  "femte"
- ]
+ "submitted": "2024-03-11 13:10:01"
 }

@@ -1,0 +1,148 @@
+{
+ "article_id": 120000,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ med $ på en eller begge sider, $ som inngang til en bygning eller mellom to bygninger",
+      "items": [
+       {
+        "article_id": 19034,
+        "definition_id": 11,
+        "definition_order": 4,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 22260,
+          "lemma": "gang",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 59438,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68120,
+          "lemma": "søyle",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "søyler"
+       },
+       {
+        "id": "f_eks",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 45665,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 52669,
+          "lemma": "portikus",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 52668,
+          "lemma": "portiko",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 30877,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 36367,
+          "lemma": "kolonnade",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "gang",
+   "hgno": 0,
+   "id": 135338,
+   "inflection_class": "m1",
+   "initial_lexeme": "søyle",
+   "is_standard": true,
+   "lemma": "søylegang",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "søylegang"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "søylegangen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "søyleganger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "søylegangene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-02-20 14:56:35"
+}

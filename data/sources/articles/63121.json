@@ -7,51 +7,147 @@
      {
       "elements": [
        {
-        "content": "som består av to, dobbelt",
+        "attest": [],
+        "content": "som det er to av",
         "items": [],
         "type_": "explanation"
-       }
-      ],
-      "id": 2,
-      "type_": "definition"
-     },
-     {
-      "elements": [
+       },
        {
-        "content": "brukt $ med samme $ som $, i ord som",
+        "attest": [],
+        "content": "i ord som $",
         "items": [
          {
-          "id": "forst",
-          "type_": "grammar"
-         },
-         {
-          "id": "bet",
-          "type_": "relation"
-         },
-         {
-          "text": "ni-",
-          "type_": "usage"
+          "article_id": 63153,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72260,
+            "lemma": "tvisyn",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
         "type_": "explanation"
        },
        {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "tviholde",
-         "items": []
-        },
-        "type_": "example"
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 63072,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72170,
+            "lemma": "tve-",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt $",
+        "items": [
+         {
+          "id": "forst",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "i ord som $, $",
+        "items": [
+         {
+          "article_id": 63124,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72228,
+            "lemma": "tviholde",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 63126,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 158639,
+            "lemma": "tvikrøket",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 72233,
+            "lemma": "tvikrøkt",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 63072,
+          "definition_id": 3,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72170,
+            "lemma": "tve-",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 40793,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 47746,
+            "lemma": "ni-",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -61,11 +157,10 @@
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "article_id": 63072,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -79,15 +174,16 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "tvi-",
    "hgno": 0,
    "id": 72226,
+   "is_standard": true,
    "lemma": "tvi-",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -109,8 +205,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26",
- "suggest": [
-  "tvi-"
- ]
+ "submitted": "2024-06-28 13:26:10"
 }

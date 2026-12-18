@@ -1,0 +1,166 @@
+{
+ "article_id": 66841,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "førsteledd i ord som gjelder vann",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "i ord som $, $ og $",
+      "items": [
+       {
+        "article_id": 66464,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76313,
+          "lemma": "vannfiltrering",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 76982,
+          "lemma": "vassfiltrering",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 66483,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76353,
+          "lemma": "vannholdig",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 77026,
+          "lemma": "vassholdig",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 66496,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76379,
+          "lemma": "vannkraft",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 77076,
+          "lemma": "vasskraft",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $, $ av $",
+    "items": [
+     {
+      "id": "norr.",
+      "type_": "entity"
+     },
+     {
+      "text": "vaz",
+      "type_": "usage"
+     },
+     {
+      "id": "gen",
+      "type_": "entity"
+     },
+     {
+      "text": "vatn",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "vann-",
+   "hgno": 0,
+   "id": 160046,
+   "inflection_class": "i sms.",
+   "is_standard": true,
+   "lemma": "vann-",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2015-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "vann-"
+      }
+     ],
+     "inflection_group": "COMPPFX",
+     "paradigm_id": 42,
+     "standardisation": "STANDARD",
+     "tags": [
+      "COMPPFX"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "vass-",
+   "hgno": 0,
+   "id": 76845,
+   "inflection_class": "i sms.",
+   "is_standard": true,
+   "lemma": "vass-",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2015-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "vass-"
+      }
+     ],
+     "inflection_group": "COMPPFX",
+     "paradigm_id": 42,
+     "standardisation": "STANDARD",
+     "tags": [
+      "COMPPFX"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2025-01-06 10:25:47"
+}

@@ -40,12 +40,12 @@ const TABLES = sel => `(() => {
   const round = x => Math.round(x * 10) / 10;
   const groups = [...card.querySelectorAll('.ordpar-inflection-tables')].filter(g => g.getClientRects().length).map(g => {
     const shown = [...g.querySelectorAll('.ordpar-infl-wrap')].filter(w => w.getClientRects().length);
-    const layout = [...new Set(shown.map(w => /--narrow/.test(w.className) ? 'narrow' : 'wide'))].join('+');
+    const layout = [...new Set(shown.map(w => w.classList.contains('ordpar-infl-wrap--narrow') ? 'narrow' : 'wide'))].join('+');
     const right = Math.max(...shown.map(w => w.getBoundingClientRect().right),
       ...shown.map(w => { const t = w.querySelector('table'); return t ? Math.min(t.getBoundingClientRect().right, w.getBoundingClientRect().right) : -1e9; }));
     // the wide tables' unwrapped (max-content) and stacked (min-content) widths, and the width
     // each is drawn at, read with the wide layout shown for the moment
-    const had = g.className;
+    const had = g.getAttribute('class');
     g.classList.remove('ordpar-force-narrow'); g.classList.add('ordpar-force-wide');
     const read = (t, width) => { const w = t.style.width, mw = t.style.maxWidth; t.style.width = width; t.style.maxWidth = 'none';
       const x = t.getBoundingClientRect().width; t.style.width = w; t.style.maxWidth = mw; return round(x); };
@@ -56,7 +56,7 @@ const TABLES = sel => `(() => {
     const stacked = ts.map(t => read(t, 'min-content'));
     held.forEach(x => x.classList.add('ordpar-col-whole'));
     const drawn = ts.map(t => round(t.getBoundingClientRect().width));
-    g.className = had;
+    g.setAttribute('class', had);
     const box = round(g.getBoundingClientRect().width);
     return { layout, box, wide, stacked, drawn, fits: stacked.every(x => x <= box + 0.5),
       unwrappedFits: wide.map(x => x <= box + 0.5), right: round(right),

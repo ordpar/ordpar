@@ -165,7 +165,9 @@ class SiteStatsCountsOnlyShown(unittest.TestCase):
 class TheBuiltSite(unittest.TestCase):
     # over the real build (`ordpar/out/`, skipped without one): the three with no headword
     # anywhere have no page; the three set phrases whose data has `lemmas: []` but whose
-    # translated library rows give the line keep theirs (the session, 2026-11-04)
+    # translated library rows give the line keep theirs (the session, 2026-11-04); their title is
+    # the headword, then its English after a colon, since site decisions 214 (the headword and a
+    # dash until the build of 2026-12-15)
     def test_pages(self):
         out = os.path.join(ORDPAR, "out", "bm-en")
         if not os.path.isfile(os.path.join(out, "1", "index.html")):
@@ -174,7 +176,7 @@ class TheBuiltSite(unittest.TestCase):
             self.assertFalse(os.path.exists(os.path.join(out, str(aid), "index.html")), aid)
         for aid, word in ((131994, "på tide"), (132570, "til topps"), (135850, "til vanns")):
             with open(os.path.join(out, str(aid), "index.html"), encoding="utf-8") as f:
-                self.assertIn("<title>%s — " % word, f.read(), aid)
+                self.assertIn("<title>%s: " % word, f.read(), aid)
 
 
 if __name__ == "__main__":

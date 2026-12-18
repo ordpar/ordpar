@@ -7,6 +7,13 @@
      {
       "elements": [
        {
+        "attest": [],
+        "content": "elektronisk system for overføring av levende bilder med lyd",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -34,6 +41,34 @@
      {
       "elements": [
        {
+        "attest": [],
+        "content": "institusjon som produserer eller driver med $",
+        "items": [
+         {
+          "article_id": 63047,
+          "definition_id": 4,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72134,
+            "lemma": "tv",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 708,
+            "lemma": "TV",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -61,17 +96,40 @@
      {
       "elements": [
        {
-        "content": "$",
+        "attest": [],
+        "content": "sending på tv",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
         "items": [
          {
-          "article_id": 15060,
-          "definition_id": 6,
-          "definition_order": 3,
+          "article_id": 112893,
           "lemmas": [
            {
             "hgno": 0,
-            "id": 17469,
-            "lemma": "fjernsyn",
+            "id": 98493,
+            "lemma": "fjernsynssending",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 63161,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72143,
+            "lemma": "tv-program",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 717,
+            "lemma": "TV-program",
             "type_": "lemma"
            }
           ],
@@ -81,23 +139,13 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "se på tv",
-         "items": []
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "farge-tv",
+         "content": "han var på tv i går",
          "items": []
         },
         "type_": "example"
@@ -110,17 +158,28 @@
      {
       "elements": [
        {
+        "attest": [],
+        "content": "apparat som mottar og viser tv",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "content": "$",
         "items": [
          {
-          "article_id": 15060,
-          "definition_id": 7,
-          "definition_order": 4,
+          "article_id": 63070,
           "lemmas": [
            {
             "hgno": 0,
-            "id": 17469,
-            "lemma": "fjernsyn",
+            "id": 72136,
+            "lemma": "tv-apparat",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 710,
+            "lemma": "TV-apparat",
             "type_": "lemma"
            }
           ],
@@ -130,6 +189,19 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "se på tv",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -161,7 +233,6 @@
      },
      {
       "article_id": 60229,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -190,7 +261,9 @@
    "hgno": 0,
    "id": 72134,
    "inflection_class": "m.",
+   "is_standard": true,
    "lemma": "tv",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -241,7 +314,9 @@
    "hgno": 0,
    "id": 708,
    "inflection_class": "m.",
+   "is_standard": true,
    "lemma": "TV",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -288,9 +363,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-08-25 15:29:08",
- "suggest": [
-  "tv",
-  "TV"
- ]
+ "submitted": "2026-07-30 06:23:20"
 }

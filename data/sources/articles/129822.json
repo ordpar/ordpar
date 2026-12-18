@@ -1,0 +1,112 @@
+{
+ "article_id": 129822,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som stiller $, $ i en debatt, en spørrekonkurranse $",
+      "items": [
+       {
+        "article_id": 56521,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 65034,
+          "lemma": "spørsmål",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "f_eks",
+        "type_": "entity"
+       },
+       {
+        "id": "e_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "spørsmålsstilleren hadde flere gode spørsmål til ministeren",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "stiller",
+   "hgno": 0,
+   "id": 141450,
+   "inflection_class": "m2",
+   "initial_lexeme": "spørsmål",
+   "is_standard": true,
+   "junction": "s",
+   "lemma": "spørsmålsstiller",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "spørsmålsstiller"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "spørsmålsstilleren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "spørsmålsstillere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "spørsmålsstillerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-05-03 07:25:03"
+}

@@ -1,0 +1,256 @@
+{
+ "article_id": 270,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "$ om mikroorganismer: som lever og vokser (bare) der det fins oksygen",
+        "items": [
+         {
+          "id": "saerl",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ $",
+        "items": [
+         {
+          "id": "mots",
+          "type_": "relation"
+         },
+         {
+          "article_id": 1591,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2060,
+            "lemma": "anaerob",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "$ bakterier",
+         "items": [
+          {
+           "text": "aerobe",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 2,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "om prosess: som går for seg under påvirkning av oksygen, med oksygen til stede",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "article": {
+         "article_id": 107403,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "kapasitet til å utvikle energi ved forbrenning av oksygen over lengre tid",
+              "items": [],
+              "type_": "explanation"
+             }
+            ],
+            "id": 2,
+            "type_": "definition"
+           }
+          ],
+          "pronunciation": []
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1146904,
+           "lemma": "aerob kapasitet",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 107403,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "aerob kapasitet"
+        ],
+        "type_": "sub_article"
+       },
+       {
+        "article": {
+         "article_id": 107404,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "content": "trening med innpusting av mye oksygen som fører til større utholdenhet",
+              "items": [],
+              "type_": "explanation"
+             }
+            ],
+            "id": 2,
+            "type_": "definition"
+           }
+          ],
+          "pronunciation": []
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1141355,
+           "lemma": "aerob trening",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 107404,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "aerob trening"
+        ],
+        "type_": "sub_article"
+       }
+      ],
+      "id": 4,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘luft’ $ ‘liv’",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "language"
+     },
+     {
+      "text": "aer",
+      "type_": "usage"
+     },
+     {
+      "text": "bios",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "aeroˊb",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "aerob",
+   "hgno": 0,
+   "id": 1056,
+   "inflection_class": "a1",
+   "lemma": "aerob",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "aerob"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "aerobe"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "aerobe"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "aerobt"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 441,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-19 07:43:41",
+ "suggest": [
+  "aerob"
+ ]
+}

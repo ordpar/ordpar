@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "skudd fra en pistol",
       "items": [],
       "type_": "explanation"
@@ -23,7 +24,9 @@
    "id": 130217,
    "inflection_class": "n1",
    "initial_lexeme": "pistol",
+   "is_standard": true,
    "lemma": "pistolskudd",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -109,10 +112,101 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "skott",
+   "hgno": 0,
+   "id": 2173431,
+   "initial_lexeme": "pistol",
+   "is_standard": true,
+   "lemma": "pistolskott",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "pistolskott"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "pistolskottet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "pistolskott"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "pistolskotta"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "pistolskott"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "pistolskottet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "pistolskott"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "pistolskottene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 679,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2022-10-07 11:50:58",
- "suggest": [
-  "pistolskudd"
- ]
+ "submitted": "2025-10-30 11:44:43"
 }

@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 10021,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -22,19 +22,47 @@
        }
       ],
       "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "tverrmålet i sirkelen er to meter",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "den største eika hadde et tverrmål på over tre meter",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "av $",
+    "content": "$ $",
     "items": [
      {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
       "article_id": 39943,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 1,
@@ -48,8 +76,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -58,7 +85,9 @@
    "id": 72200,
    "inflection_class": "n1",
    "initial_lexeme": "tverr",
+   "is_standard": true,
    "lemma": "tverrmål",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -146,8 +175,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26",
- "suggest": [
-  "tverrmål"
- ]
+ "submitted": "2024-11-04 12:38:26"
 }

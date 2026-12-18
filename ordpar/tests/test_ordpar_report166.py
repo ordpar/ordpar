@@ -128,10 +128,10 @@ class Switch(unittest.TestCase):
             self.assertNotIn("var REPORT_RECEIVER = '';", shipped)
 
     def test_the_counting_untouched(self):
-        # the counting's line stays empty (chrome.PRIVACY is the privacy page's switch since the
-        # privacy build of 2026-11-05, no longer the counting's; on since 166's go-live)
-        self.assertEqual(_read(SITE, "events.js").count("var RECEIVER = '';"), 1)
-        self.assertIs(chrome.counting(), False)
+        # the counting's line is the counting's alone (on since site decisions 104's go-live,
+        # 2026-12-02); a report never goes through it
+        self.assertEqual(_read(SITE, "events.js").count("var RECEIVER = 'https://ordpar-receiver.ordpar.workers.dev/e';"), 1)
+        self.assertIs(chrome.counting(), True)
         self.assertNotIn("ordparEvents", _read(SITE, "report.js"))
 
     def test_not_held_back_by_the_countings_rules(self):
@@ -228,9 +228,17 @@ class Privacy(unittest.TestCase):
         # test_ordpar_privacy166.py's)
         text = " ".join(about.privacy_text(counting=True, reports=True).split())
         self.assertIn("## Reporting a mistake", text)
-        per_hour = int(re.search(r"export const REPORTS_PER_HOUR = (\d+);",
-                                 _read(RECEIVER, "src", "reports.js")).group(1))
-        self.assertIn("it accepts at most %d reports an hour from everyone together" % per_hour, text)
+        # site decisions 203 (2026-12-02): the hourly cap on reports is not about anyone's data and left
+        # the page (it keeps one number an hour, nothing about who sent what); the code keeps it
+        self.assertTrue(re.search(r"export const REPORTS_PER_HOUR = (\d+);", _read(RECEIVER, "src", "reports.js")))
+        for gone in ("reports an hour", "To stop a flood", "try again later", "once the hour is over"):
+            self.assertNotIn(gone, text, gone)
+        worker = _read(RECEIVER, "src", "worker.js")
+        cap = worker[worker.index("async function withinCap("):worker.index("async function takeMessage(")]
+        self.assertIn("await env.DB.prepare(SQL.CLEAR_HOURS).bind(hour).run();", cap)
+        run = worker[worker.index("export async function daily("):]
+        self.assertIn("await env.DB.prepare(SQL.CLEAR_HOURS).bind(hourOf(now)).run();", run)
+        self.assertIn('"5 0 * * *"', _read(RECEIVER, "wrangler.jsonc"))
         self.assertIn("delete it once we have dealt with the report", text)
         self.assertIn("We delete it once we have dealt with your report.",
                       json.loads(_read(SITE, "strings", "en.json"))["report.replyHint"])
@@ -240,7 +248,8 @@ class Privacy(unittest.TestCase):
                       "version of the site", text)
         self.assertIn("nothing else apart from a report of a mistake, if you send one", text)
         # no placeholder of its own: the page's only one stays the receiver's address
-        sect = text[text.index("## Reporting a mistake"):text.index("## Offline and the installed app")]
+        start = text.index("## Reporting a mistake")
+        sect = text[start:text.index("## ", start + 3)]
         self.assertNotIn("[[", sect)
         # 166's follow-up: no per-sender limit, so no scrambled code and no daily secret for reports
         for gone in ("scrambled code", "from one sender", "day's secret", "rate"):

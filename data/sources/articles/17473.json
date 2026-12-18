@@ -1,0 +1,100 @@
+{
+ "article_id": 17473,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "vind som blåser fra land",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "mots",
+        "type_": "relation"
+       },
+       {
+        "article_id": 47091,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 54113,
+          "lemma": "pålandsvind",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "vind",
+   "hgno": 0,
+   "id": 20247,
+   "inflection_class": "m1",
+   "initial_lexeme": "fralands",
+   "lemma": "fralandsvind",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "fralandsvind"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "fralandsvinden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "fralandsvinder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "fralandsvindene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-11-03 13:39:13",
+ "suggest": [
+  "fralandsvind"
+ ]
+}

@@ -7,22 +7,26 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "kjede av melde- og vaktstasjoner langs kysten",
         "items": [],
         "type_": "explanation"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "i bestemt form entall: organisasjon innenfor Sjøforsvaret som utfører oppsynstjenste i Norges økonomiske sone",
+        "attest": [],
+        "content": "i bestemt form entall: organisasjon innenfor Sjøforsvaret som utfører oppsynstjeneste i Norges økonomiske sone",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -35,14 +39,15 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -51,49 +56,9 @@
    "id": 39176,
    "inflection_class": "m1, f1",
    "initial_lexeme": "kyst",
+   "is_standard": true,
    "lemma": "kystvakt",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "kystvakt"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "kystvakten"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "kystvakter"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "kystvaktene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -134,13 +99,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kystvakt"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kystvakten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kystvakter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kystvaktene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2022-02-16 07:27:37",
- "suggest": [
-  "kystvakt"
- ]
+ "submitted": "2026-11-17 13:05:14"
 }

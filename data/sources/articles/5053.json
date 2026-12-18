@@ -1,0 +1,260 @@
+{
+ "article_id": 5053,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "med slike $ så mange $ som førsteleddet nevner",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 5026,
+        "definition_id": 13,
+        "definition_order": 4,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 5886,
+          "lemma": "bein",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 6147,
+          "lemma": "ben",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "i ord som $, $ og $",
+      "items": [
+       {
+        "article_id": 14817,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 17145,
+          "lemma": "firbeint",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 17147,
+          "lemma": "firbent",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 17165,
+          "lemma": "firebeint",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 17167,
+          "lemma": "firebent",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 23919,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 28231,
+          "lemma": "hjulbeint",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 28232,
+          "lemma": "hjulbent",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 28374,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33598,
+          "lemma": "kalvbeint",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 33599,
+          "lemma": "kalvbent",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "-beint",
+   "hgno": 0,
+   "id": 35,
+   "inflection_class": "a2",
+   "lemma": "-beint",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "-beint"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "-beinte"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "-beinte"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "-beint"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "-bent",
+   "hgno": 0,
+   "id": 37,
+   "inflection_class": "a2",
+   "lemma": "-bent",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "-bent"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "-bente"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "-bente"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "-bent"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-02-04 08:04:52",
+ "suggest": [
+  "-beint",
+  "-bent"
+ ]
+}

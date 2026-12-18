@@ -19,14 +19,28 @@
  *                           held 404 shell (it redirects, as the host's 404 does) and any other
  *                           page the notice
  *
- * The pure parts (`parsePack`, `restore`, `prepare`, `route`, `typeOf`, `noticeHtml`) are
- * exported for `ordpar/tests/test_ordpar_offline61.py`, which runs them under bun.
+ * With or without a copy, on the site itself (`https://ordpar.no`) only, a GET of a pack,
+ * `/offline/<name>.bin`, is fetched from the files Worker (`FILES`, Cloudflare), which serves the
+ * packs at the same paths, and its answer returned (`packFrom`; site decisions 156). The pages'
+ * own `offline.js` fetches the packs from the files Worker itself; only an `offline.js` from
+ * before the move, kept in a copy that has not updated since, asks the site for them, so this is
+ * how such a copy still updates. Every other path under `/offline/` (`version.json`,
+ * `manifest.json`), and every request on any other origin, goes to the network.
+ *
+ * The pure parts (`parsePack`, `restore`, `prepare`, `route`, `typeOf`, `noticeHtml`,
+ * `packFrom`) are exported for `ordpar/tests/test_ordpar_offline61.py` and
+ * `test_ordpar_offline94.py`, which run them under bun.
  */
 'use strict';
 
 var CACHE = 'ordpar-offline-1';               // the packs and the manifest in use
 var CURRENT = '/offline/__current.json';      // the key the manifest in use is stored under
 var PACKS = '/offline/';                      // a pack's key: PACKS + its file name
+// site decisions 156: the site itself, and the files Worker, which serves the packs to it (the
+// same addresses as `site/offline.js` and `site/audio.js` SITE and FILES, and `deploy.py`)
+var SITE = 'https://ordpar.no';
+var FILES = 'https://ordpar-files.ordpar.workers.dev';
+var PACK_FILE = /^\/offline\/[^\/]+\.bin$/;     // a pack or bundle, `/offline/<name>.bin`
 /** Unpacked packs kept in memory, least recently used dropped first, by their unpacked size.
  *  Since decisions 92 an article bundle holds 500 pages and unpacks to about 2 MB (8 MB at
  *  2,000 a bundle until then), so 20 MB (40 MB until then) holds about ten of them besides
@@ -144,6 +158,15 @@ function route(st, url, navigate) {
     }
   }
   return { kind: 'network', fallback: fallback };
+}
+
+/** Where the worker fetches a GET of `url` made on a page at `origin` from, or null to leave it
+ *  to the network: a pack (`/offline/<name>.bin`) on the site itself comes from the files Worker,
+ *  at the same path (site decisions 156). An `offline.js` from before the move asks the site for
+ *  each pack it updates, and the site no longer holds them. */
+function packFrom(origin, url) {
+  return origin === SITE && url.origin === SITE && PACK_FILE.test(url.pathname)
+    ? FILES + url.pathname : null;
 }
 
 /** The offline notice: a page the copy does not hold, or no copy at all, with no network. */
@@ -309,6 +332,13 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
     if (req.method !== 'GET') { return; }
     var url = new URL(req.url);
     if (url.origin !== self.location.origin) { return; }
+    // site decisions 156: a pack an offline.js from before the move asks the site for, from the
+    // files Worker, fetched as offline.js fetches one (CORS, no credentials, not into the cache)
+    var moved = packFrom(self.location.origin, url);
+    if (moved) {
+      e.respondWith(fetch(moved, { mode: 'cors', credentials: 'omit', cache: 'no-store' }));
+      return;
+    }
     // the download's own requests, and the worker itself, always go to the network
     if (url.pathname.indexOf(PACKS) === 0 || url.pathname === '/sw.js') { return; }
     var navigate = req.mode === 'navigate';
@@ -320,6 +350,6 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { parsePack: parsePack, restore: restore, prepare: prepare, route: route,
                      bundleFor: bundleFor, fileKey: fileKey, typeOf: typeOf, noticeHtml: noticeHtml,
-                     WORD_PAGE: WORD_PAGE,
+                     WORD_PAGE: WORD_PAGE, packFrom: packFrom, SITE: SITE, FILES: FILES,
                      CACHE: CACHE, CURRENT: CURRENT, KEEP_BYTES: KEEP_BYTES };
 }

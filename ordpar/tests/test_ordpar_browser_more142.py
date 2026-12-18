@@ -2,7 +2,8 @@
 Edge, `browser/more142.js`), at 1,280 px and at 390 px (a phone: touch, a phone's user agent), each
 light and dark.
 
-* **The home page's line**: under Random word, the main's first thing shown, below the header (not
+* **The home page's line**: under Random word, the main's first thing shown (after the front page's
+  announcement box when there is one, site decisions 206), below the header (not
   in it), its words "Look words up from any web page, or practise them in Anki: more ways to use
   Ordpar", the link only on "more ways to use Ordpar", to `/more/`, underlined, the line in the muted
   colour; the results area empty (no "Type a Norwegian word…", no box, no height); the search box
@@ -10,11 +11,13 @@ light and dark.
   does Random word; the link (clicked, or tapped on a phone) opens `/more/`.
 * **`/more/`**: the footer's links Home · Settings · Favourites · History · Help · More ways to use
   Ordpar · About ("About and licence" until site decisions 176), the new link marked the current page (and only it); the sections
-  `anki`, `popup`, `offline` (site decisions 178: Anki first), 3 and 8 steps; `/more/#anki` scrolls to its section; a click on each
+  `anki`, `popup`, `offline` (site decisions 178: Anki first), 3 and 6 steps; `/more/#anki` scrolls to its section; a click on each
   code line selects the whole line (`user-select: all`). Since site decisions 146 the URL's line
   carries the saved settings: this check saves only the theme, so it reads
-  `https://ordpar.no/bm-en/#theme=light&q={{str}}` (or `dark`); the Copy buttons are
-  `test_ordpar_browser_settingsaddr146.py`'s.
+  `https://ordpar.no/bm-en/#popup=on&theme=light&q={{str}}` (or `dark`); the Copy buttons are
+  `test_ordpar_browser_settingsaddr146.py`'s. Site decisions 191 (2026-11-18) changed this: the
+  compact mode's flag `popup=on` first in the address, and the two CSS steps gone, so 6 Definer
+  steps (8 before) and one code line (the CSS line before as the second).
 * **The dropped line**: not on `/bm-en/` with no search, nor on a missing page (the 404 shell); no
   `.ordpar-empty` there, and no home line.
 
@@ -40,10 +43,8 @@ LINE = "Look words up from any web page, or practise them in Anki: more ways to 
 LINK = "more ways to use Ordpar"
 FOOTER = ["Home", "Settings", "Favourites", "History", "Help", "More ways to use Ordpar",
           "About"]   # "About and licence" until site decisions 176
-URL = "https://ordpar.no/bm-en/#q={{str}}"
-# site decisions 152: a second rule, the headword's Norwegian-only icon in the pop-up
-CSS = (".ordpar-header, .ordpar-footer, .ordpar-devnote { display: none !important; } "
-       ".ordpar-nbhw { display: inline-flex !important; }")
+#: site decisions 191: the compact mode's flag first (`#q={{str}}` before), and no CSS line after it
+URL = "https://ordpar.no/bm-en/#popup=on&q={{str}}"
 
 
 def setUpModule():
@@ -81,7 +82,10 @@ class More(unittest.TestCase):
                 self.assertEqual(h["link"]["href"], "/more/")
                 self.assertEqual(h["linkOnly"], LINE[:-len(LINK)])
                 self.assertIn("underline", h["link"]["underline"])
-                self.assertEqual(h["firstShown"], "ordpar-more-line", h)
+                # the main's first thing shown, after the front page's announcement box when there
+                # is one (site decisions 206: the box sits above the line)
+                self.assertIn(h["firstShown"], ("ordpar-more-line", "ordpar-news"), h)
+                self.assertEqual(h["firstAfterNews"], "ordpar-more-line", h)
                 self.assertFalse(h["inHeader"])
                 self.assertTrue(h["belowHeader"], h)
                 self.assertTrue(h["belowRandom"], h)
@@ -119,7 +123,7 @@ class More(unittest.TestCase):
                 self.assertEqual(m["current"], "page")
                 self.assertEqual(m["currentAll"], ["More ways to use Ordpar"])
                 self.assertEqual(m["ids"], ["anki", "popup", "offline"])
-                self.assertEqual(m["steps"], [3, 8])     # Anki's three, then Definer's eight (178)
+                self.assertEqual(m["steps"], [3, 6])     # Anki's three, then Definer's six (178; 191: eight before)
 
     def test_e_anki_scrolled_to(self):
         for name, r in R.items():
@@ -134,8 +138,8 @@ class More(unittest.TestCase):
             with self.subTest(view=name):
                 # site decisions 146: the URL's line carries the saved theme, the one setting saved here
                 theme = "dark" if VIEWS[name]["dark"] else "light"
-                url = URL.replace("#q=", "#theme=%s&q=" % theme)
-                self.assertEqual([c["text"] for c in r["code"]], [url, CSS])
+                url = URL.replace("&q=", "&theme=%s&q=" % theme)
+                self.assertEqual([c["text"] for c in r["code"]], [url])     # 191: the CSS line gone
                 for c in r["code"]:
                     self.assertEqual(c["selected"].strip(), c["text"], c)
                     self.assertEqual(c["userSelect"], "all", c)

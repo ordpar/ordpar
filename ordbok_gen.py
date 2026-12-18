@@ -99,50 +99,9 @@ def _head_lemmas(row):
 
 # --- shared field rendering (markers -> HTML via markup) ---------------------
 
-# A segment that is WHOLLY a compare-collapse: the connective, then wrapped references and
-# nothing else. `gloss — compare {X} and {Y}` does NOT match — it carries visible English of
-# its own and belongs where the source put it.
-_WHOLE_COLLAPSE = re.compile(
-    r"^\s*compare\s+(?:\{[^{}]*\}(?:\s*(?:,|and)\s*)?)+[.;]?\s*$", re.IGNORECASE)
-
-
-def is_collapse_segment(seg):
-    """Is this `en` segment nothing but a compare-collapse?"""
-    return bool(_WHOLE_COLLAPSE.match(seg or ""))
-
-
-def collapse_order(en):
-    """The order a unit's def-line segments RENDER in: a **leading** compare-collapse moves to
-    the end, and nothing else moves (Robin, 2026-08-12).
-
-    The collapse points back at English the sense has already printed, so opening with it
-    gives the reader a pointer to something not yet said — `gjenstand` def 4 printed "compare
-    *emne (I, 3)*" above "topic, subject matter". Six units are in that position, all of them
-    arrivals of the 2026-08-12 A16 containment sweep, where the repeating reference is
-    sometimes the sense's first line.
-
-    **Only a leading one moves.** A collapse sitting mid-list is already after the prose it
-    refers to, and the segments behind it are trailing tags the source puts last — a Latin
-    taxon (`brunbjørn`: prose, collapse, `{Ursus arctos}`), an abbreviation note, an "as
-    distinct from" gloss. Sorting every collapse to the end would push it past those and
-    invent a worse order than the one ordbokene gives, in twelve units that read correctly
-    today.
-
-    **It applies to a source `jamfør` line too, and that is a deliberate Core Idea 6
-    divergence** (four of the six: `han`/`hun`/`det` def 2/6/3 and `min` def 2, where
-    ordbokene itself opens the sense with `jamfør` and puts the grammatical tag second). The
-    rendered shape is identical either way — the reader cannot tell our collapse from the
-    source's own cross-reference line — so keying the rule on provenance would give one
-    visible shape two behaviours for a reason no reader can see.
-
-    This is a **rendering** rule, not a data one: `no` and `en` stay index-paired in the row,
-    the Norwegian keeps ordbokene's order on disk, and `_def_line` applies the same order to
-    both sides so the preview's two columns stay aligned. Reordering the stored segments
-    instead would break that pairing and be undone by the next derive."""
-    idx = list(range(len(en or [])))
-    if not idx or not is_collapse_segment(en[0]):
-        return idx
-    return sorted(idx, key=lambda i: 1 if is_collapse_segment(en[i]) else 0)
+# The def-line segments render in STORED order, both sides. Until 2026-11-17 a leading
+# collapse (and a leading source `compare` line, a Core Idea 6 divergence) was drawn last
+# (`collapse_order`, Robin, 2026-08-12); it went with the collapse (decisions 121 and 122).
 
 
 def _def_line(unit, side, mk, strict, drop_see_also=False):
@@ -154,22 +113,15 @@ def _def_line(unit, side, mk, strict, drop_see_also=False):
     block) removes the ``Se: …`` see-also segment — keyed off the Norwegian face, so the parallel
     English segment drops with it (``docs/rendering.md`` § Fixed expressions)."""
     no = unit.get("no") or []
-    en_all = unit.get("en")
     if side == "no":
-        # The English decides the order (`collapse_order`), and the Norwegian follows it, so
-        # the preview's source column stays opposite the segment it explains. Only where the
-        # two sides are index-paired — an unauthored or mismatched unit keeps source order.
-        order = (collapse_order(en_all)
-                 if isinstance(en_all, list) and len(en_all) == len(no) else range(len(no)))
-        segs = [no[i] for i in order if not (drop_see_also and mk.is_see_also(no[i]))]
+        segs = [seg for seg in no if not (drop_see_also and mk.is_see_also(seg))]
         return ";<br>".join(mk.expand(s, norwegian=True, strict=strict) for s in segs)
-    en = en_all
+    en = unit.get("en")
     if en is None:
         return '<span class="ordbok-flag">unauthored</span>'
     # en == [] is a stripped see-only unit (see-line deferral, 2026-07-14): empty by
     # construction, not unauthored
     pairs = list(zip(en, no)) if len(en) == len(no) else [(seg, "") for seg in en]
-    pairs = [pairs[i] for i in collapse_order(en)]
     segs = [seg for seg, n in pairs if not (drop_see_also and mk.is_see_also(n))]
     if not segs:
         return ""
@@ -236,13 +188,31 @@ def _ex_list(exs, mk, strict, side, added=None):
             % "\n          ".join(items))
 
 
-def _sub_inner(sub, mk, strict, side, drop_see_also=False):
+def unit_phrase(unit, row=None):
+    """The set phrase drawn in a unit's Eng. phrase box: ``gloss.unit_phrase``, the stored
+    ``idiom`` or ``None``. ``row``, the library row that owns the unit, is passed on and no
+    longer read (the fallback to a phrase-marked gloss entry retired 2026-11-18, way-back piece
+    4). Shared with ``mini._idiom_line``.
+
+    A box that repeats its unit's visible English (``setphrase.box_repeats_line``, advisory 24's
+    test) is not drawn: ``None``. Computed here, nothing stored, so it is drawn again by itself
+    once the line changes (Robin, 2026-11-29; ``docs/rendering.md`` § Idiom lines)."""
+    import gloss  # lazy, like markup: scripts/ is on the path wherever a card renders
+    import setphrase
+    if setphrase.box_repeats_line(unit):
+        return None
+    return gloss.unit_phrase(row, unit)
+
+
+def _sub_inner(sub, mk, strict, side, drop_see_also=False, row=None):
     """The def line + optional set phrase + examples of one subsense, without a wrapper — so it can
-    sit either in a bordered ``.ordbok-sub`` div or as a numbered ``<li>``."""
+    sit either in a bordered ``.ordbok-sub`` div or as a numbered ``<li>``. ``row`` owns the sub
+    (passed to ``unit_phrase``)."""
     out = ['          <span class="ordbok-def">%s</span>'
            % _def_line(sub, side, mk, strict, drop_see_also)]
-    if side == "en" and sub.get("idiom"):
-        out.append('          %s' % idiom(sub["idiom"]))
+    phrase = unit_phrase(sub, row) if side == "en" else None
+    if phrase:
+        out.append('          %s' % idiom(phrase))
     el = _ex_list(sub.get("ex"), mk, strict, side, added=sub.get("ex_added"))
     if el:
         out.append('          ' + el)
@@ -251,13 +221,13 @@ def _sub_inner(sub, mk, strict, side, drop_see_also=False):
     return out
 
 
-def _sub_html(sub, mk, strict, side, drop_see_also=False):
+def _sub_html(sub, mk, strict, side, drop_see_also=False, row=None):
     return "\n".join(['        <div class="ordbok-sub">']
-                     + _sub_inner(sub, mk, strict, side, drop_see_also)
+                     + _sub_inner(sub, mk, strict, side, drop_see_also, row=row)
                      + ['        </div>'])
 
 
-def _subs_html(subs, mk, strict, side, drop_see_also=False, numbered=False):
+def _subs_html(subs, mk, strict, side, drop_see_also=False, numbered=False, row=None):
     """Render a sense's subsenses. **Numbered** (decimal, as ordbokene's pages number them) only
     when the parent is a *solo, unnumbered* top sense and the group has ≥2 members — the outermost
     definition group carries the numbers, so a lone top sense hands them to its subs
@@ -270,11 +240,11 @@ def _subs_html(subs, mk, strict, side, drop_see_also=False, numbered=False):
         out = ['        <ol class="ordbok-senses ordbok-subsenses">']
         for sub in subs:
             out.append('          <li>')
-            out += _sub_inner(sub, mk, strict, side, drop_see_also)
+            out += _sub_inner(sub, mk, strict, side, drop_see_also, row=row)
             out.append('          </li>')
         out.append('        </ol>')
         return out
-    return [_sub_html(sub, mk, strict, side, drop_see_also) for sub in subs]
+    return [_sub_html(sub, mk, strict, side, drop_see_also, row=row) for sub in subs]
 
 
 def _comp_html(comp, mk, strict, side):
@@ -303,18 +273,20 @@ def _comp_html(comp, mk, strict, side):
             '        </div>' % line)
 
 
-def _sense_body(s, mk, strict, side, number_subs=False):
+def _sense_body(s, mk, strict, side, number_subs=False, row=None):
     """The inner HTML of one sense: def line, set phrase, examples, subs, then the sense's own
     compound lists (``comp`` is per-sense — ordbokene attaches each list to the sense it sits
     under; ``schemas.md`` § comp). ``number_subs`` is set only for a *solo* top sense, whose
-    subs then carry the decimal numbering (``_subs_html``)."""
+    subs then carry the decimal numbering (``_subs_html``). ``row`` owns the sense (passed to
+    ``unit_phrase``)."""
     out = ['        <span class="ordbok-def">%s</span>' % _def_line(s, side, mk, strict)]
-    if side == "en" and s.get("idiom"):
-        out.append('        %s' % idiom(s["idiom"]))
+    phrase = unit_phrase(s, row) if side == "en" else None
+    if phrase:
+        out.append('        %s' % idiom(phrase))
     el = _ex_list(s.get("ex"), mk, strict, side, added=s.get("ex_added"))
     if el:
         out.append('        ' + el)
-    out += _subs_html(s.get("subs", []), mk, strict, side, numbered=number_subs)
+    out += _subs_html(s.get("subs", []), mk, strict, side, numbered=number_subs, row=row)
     for blk in s.get("comp") or []:
         out += [h for h in [_comp_html(blk, mk, strict, side)] if h]  # "" for an empty list (151)
     return out
@@ -362,13 +334,14 @@ def _expr_html(erow, mk, strict, side):
             out.append('        <li>')
         out.append('        <span class="ordbok-def">%s</span>'
                    % _def_line(s, side, mk, strict, drop_see_also=True))
-        if side == "en" and s.get("idiom"):
-            out.append('        %s' % idiom(s["idiom"]))
+        phrase = unit_phrase(s, erow) if side == "en" else None
+        if phrase:
+            out.append('        %s' % idiom(phrase))
         el = _ex_list(s.get("ex"), mk, strict, side, added=s.get("ex_added"))
         if el:
             out.append('        ' + el)
         out += _subs_html(s.get("subs", []), mk, strict, side, drop_see_also=True,
-                          numbered=not multi)
+                          numbered=not multi, row=erow)
         for blk in s.get("comp") or []:
             out += [h for h in [_comp_html(blk, mk, strict, side)] if h]  # "" for an empty list (151)
         if multi:
@@ -417,7 +390,11 @@ def render_card(row, library, salt=None, strict=True, side="en"):
     salts reveal ids for byte-stable rebuilds; ``strict`` raises on a broken cross-reference (a
     live build) vs. flags it (the preview). ``side='en'`` is the card (authored English);
     ``side='no'`` renders the **derived-Norwegian source view** in the same layout — for the
-    preview's source column (no reveals, no set-phrase lines)."""
+    preview's source column (no reveals, no set-phrase lines).
+
+    Has no production caller since article-first piece 3 (2026-12-01) retired
+    `build_cards.py` and `preview.py`; kept with the drawing code, which the site and the deck
+    still use (tests call it)."""
     import markup as mk  # lazy: markup imports this module, so bind it at call time
     mk.set_library(library)
     mk.set_card(row["id"] if salt is None else salt)
@@ -446,13 +423,13 @@ def render_card(row, library, salt=None, strict=True, side="en"):
             p.append('    <ol class="ordbok-senses">')
             for s in senses:
                 p.append('      <li>')
-                p += _sense_body(s, mk, strict, side)
+                p += _sense_body(s, mk, strict, side, row=row)
                 p.append('      </li>')
             p.append('    </ol>')
         else:
             # A solo top sense is rendered flush, unnumbered (ordbokene drops the number when a
             # sense stands alone); its own subs may become the numbered level (`_subs_html`).
-            p += _sense_body(senses[0], mk, strict, side, number_subs=True)
+            p += _sense_body(senses[0], mk, strict, side, number_subs=True, row=row)
         p.append('  </section>')
     elif not row.get("exprs"):
         # ordbokene registers words it has not yet defined — a headword, a paradigm, and in

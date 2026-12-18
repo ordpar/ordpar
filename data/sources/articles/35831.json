@@ -304,30 +304,51 @@
  },
  "lemmas": [
   {
-   "added_norm": true,
    "final_lexeme": "lov",
    "hgno": 2,
    "id": 81705,
-   "inflection_class": "m., n.",
+   "inflection_class": "m1,n.",
    "is_standard": true,
    "lemma": "lov",
-   "mo_link": 2,
    "paradigm_info": [
     {
      "from": "1996-01-01",
      "inflection": [
       {
-       "tags": [],
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
        "word_form": "lov"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "loven"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lover"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lovene"
       }
      ],
-     "inflection_group": "NOUN_uninfl",
-     "paradigm_id": 758,
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
-      "Neuter",
-      "Uninfl"
+      "Masc"
      ],
      "to": null
     },
@@ -335,23 +356,86 @@
      "from": "1996-01-01",
      "inflection": [
       {
-       "tags": [],
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
        "word_form": "lov"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lovet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lov"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lova"
       }
      ],
-     "inflection_group": "NOUN_uninfl",
-     "paradigm_id": 665,
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
-      "Masc",
-      "Uninfl"
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lov"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lovet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lov"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lovene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 679,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
      ],
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 2
+   "split_inf": false
   }
  ],
  "submitted": "2022-08-23 07:07:30"

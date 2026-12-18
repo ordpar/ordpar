@@ -1,7 +1,47 @@
 {
  "article_id": 827,
  "body": {
-  "definitions": [],
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$, overdrevet inntak av $ (over lengre tid)",
+      "items": [
+       {
+        "article_id": 38600,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 45261,
+          "lemma": "misbruk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 808,
+        "definition_id": 5,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1639,
+          "lemma": "alkohol",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
   "pronunciation": []
  },
  "lemmas": [
@@ -11,6 +51,7 @@
    "id": 1660,
    "inflection_class": "m1, n.",
    "initial_lexeme": "alkohol",
+   "is_standard": true,
    "lemma": "alkoholmisbruk",
    "paradigm_info": [
     {
@@ -140,8 +181,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:40:55",
- "suggest": [
-  "alkoholmisbruk"
- ]
+ "submitted": "2021-09-17 13:31:57"
 }

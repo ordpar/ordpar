@@ -187,7 +187,7 @@ class Survey(unittest.TestCase):
         self.assertEqual(by["level"]["label"], "How well do you know Norwegian?")
         self.assertEqual([c[0] for c in by["level"]["choices"]], ["radio"] * 5)
         self.assertEqual(by["level"]["choices"][-1][1:], [NATIVE, NATIVE])
-        self.assertEqual([c[0] for c in by["ideas"]["choices"]], ["checkbox"] * 7)
+        self.assertEqual([c[0] for c in by["ideas"]["choices"]], ["checkbox"] * 5)   # two removed, site decisions 212
         self.assertEqual([c[1] for c in by["devices"]["choices"]], ["Phone", "Tablet", "Computer"])
         self.assertEqual(by["looked_up"]["hint"], "A few words you searched for, and whether the result helped.")
         self.assertEqual((by["follow"]["tag"], by["follow"]["max"]), ("input", 254))

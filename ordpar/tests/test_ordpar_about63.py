@@ -37,9 +37,9 @@ APPROVED = os.path.join(ROOT, "docs", "sessions", "2026-09-19-ordpar-site-review
                         "about-page-final-2026-10-22.md")
 REPO_NOTE = ("This is the built site that GitHub Pages serves at ordpar.no: generated pages, styles, "
              "scripts and search files. It is replaced in full each time the site is updated and "
-             "keeps no history, so changes made here would be lost. The code that builds the site "
-             "will be published in a repository of its own, with its own licence; until then, no "
-             "licence is given for the scripts and styles here.")
+             "keeps no history, so changes made here would be lost. The scripts and styles here are built "
+             "from the code in [ordpar/ordpar](https://github.com/ordpar/ordpar) and, to the extent we "
+             "have any rights in them, are given under the same licence as that code, MIT-0.")  # site decisions 212
 
 #: site decisions 172 (Robin, 2026-11-07), the approved words
 AUDIO_172 = ("You may reuse the recordings on the same terms as the text, CC BY 4.0: credit the recordings "
@@ -47,8 +47,13 @@ AUDIO_172 = ("You may reuse the recordings on the same terms as the text, CC BY 
 DATA_172 = ("If you would like the dictionary's data as files, the articles or the recordings, write to us "
             "there too.")
 #: site decisions 184 (Robin, 2026-11-13): the English's licence in the code's wording
-ENGLISH_184 = ("The English is written with AI (Claude, by Anthropic) under Robin Fauskanger's direction and "
-               "review. Whatever rights exist in it are given on the same terms as the Norwegian, CC BY 4.0: "
+#: site decisions 212: who wrote the English and how it was checked (its first sentence back to
+#: "direction and review" on 2026-12-18)
+ENGLISH_212 = ("The English is written with AI (Claude, by Anthropic) under "
+               "Robin Fauskanger's direction and review. Each article is checked by further AI "
+               "passes and by automatic "
+               "checks; not every article has been read by a person.")
+ENGLISH_184 = (ENGLISH_212 + " Whatever rights exist in it are given on the same terms as the Norwegian, CC BY 4.0: "
                "credit the English to Ordpar (ordpar.no), and the Norwegian to Bokmålsordboka.")
 
 
@@ -97,7 +102,7 @@ class Source(unittest.TestCase):
         self.assertEqual(about.numbers(_stats(all=94150))["articles"][1], "94,200")
         _t, body = about.page(S)
         self.assertIn("Bokmålsordboka has about 94,200 articles, and 21,873 of them", body)
-        self.assertIn("about 36 % of it", body)
+        self.assertNotIn("counted in running words", body)   # the share's sentence removed, site decisions 212
         self.assertIn("added where a sense had no example: 450 in 271 articles", body)
 
     def test_unknown_number_raises(self):
@@ -106,15 +111,18 @@ class Source(unittest.TestCase):
         with self.assertRaises(KeyError):
             about.fill("# T\n\n[if nonesuch]x[/if]\n", S)
 
-    def test_summary_clause(self):
+    def test_headword_and_expression_split(self):
+        """Site decisions 202 (Robin, 2026-11-30): the translated articles split into headword and
+        expression articles, not "complete" and "summary still to come" (an expression has no
+        summary by design); the approved words, without a line on the headword articles still
+        waiting for a summary."""
         _t, body = about.page(S)
-        self.assertIn("translated so far: 10,132 complete, with the short summary at the top, and "
-                      "the rest with every definition and example in English, their summary still "
-                      "to come. The translated articles", body)
-        _t, body = about.page(_stats(complete=21873, no_summary=0))
-        self.assertIn("21,873 of them have been translated so far. The translated articles", body)
+        self.assertIn("21,873 of them have been translated so far: 17,012 articles for single words "
+                      "and 4,861 for set phrases. We intend to translate", body)   # site decisions 212
         self.assertNotIn("summary still to come", body)
         self.assertNotIn("complete", body)
+        _t, body = about.page(_stats(complete=21873, no_summary=0))
+        self.assertIn("17,012 articles for single words and 4,861 for set phrases.", body)
 
     def test_same_words_as_approved(self):
         """The page with today's numbers is the approved box word for word, but for "Our changes to
@@ -144,6 +152,12 @@ class Source(unittest.TestCase):
         title, body = about.page(S)
 
         def cut(text):
+            # the split of the translated articles, reworded by site decisions 202 (headword and
+            # expression articles); the box has the older clause; pinned by
+            # test_headword_and_expression_split above
+            a = text.index(" of them have been translated so far")
+            b = text.index(" We intend to translate", a)   # the share sentence went too (212)
+            text = text[:a] + text[b:]
             i = text.index("Our changes to the Norwegian")
             j = text.index("Search ", i)
             text = text[:i] + text[j:]
@@ -154,10 +168,21 @@ class Source(unittest.TestCase):
             if p >= 0:
                 end = "what stays on your device: Privacy."
                 text = text[:p] + text[text.index(end, p) + len(end):]
+            # the section "The code", added by site decisions 212; not in the approved box
+            text = text.replace(" The code The code that builds the site, with its tests and technical docs, "
+                                "is published at github.com/ordpar/ordpar under the MIT-0 licence.", "")
             text = text.replace(" " + DATA_172, "")
             # the English's licence, reworded by site decisions 184 (Robin, 2026-11-13: the code's
             # wording); the box has the older sentence; pinned by
             # test_the_englishs_licence_in_the_codes_wording below
+            # site decisions 212: the English's sentence and the Contact line
+            # reworded; pinned by test_the_englishs_licence_in_the_codes_wording and test_ordpar_site131.py
+            text = text.replace(ENGLISH_212, "The English is written with AI (Claude, by Anthropic) "
+                                "under Robin Fauskanger's direction and review.")
+            text = text.replace("To report a mistake in an article, use the \"Suggest a correction\" "
+                                "button at its foot. Write to us at post@ordpar.no about the Anki deck or "
+                                "anything else about Ordpar.", "Write to us at post@ordpar.no about a "
+                                "mistake in an article, the Anki deck, or anything else about Ordpar.")
             text = text.replace("Whatever rights exist in it are given on the same terms",
                                 "You may reuse it on the same terms")
             # the deck sentence under "Thanks", reworded by site decisions 178 (both
@@ -203,13 +228,15 @@ class Readme(unittest.TestCase):
         self.assertNotIn("<!--", md)
         title, body = about.page(S)
         page_words = about.plain("<h1>%s</h1>%s" % (title, body))
-        readme_words = about.plain(md).replace("This repository " + REPO_NOTE + " ", "")
+        readme_words = about.plain(md).replace("This repository " + about.plain(REPO_NOTE) + " ", "")
         self.assertEqual(readme_words, page_words)
         # its links as Markdown, as the source has them
         self.assertIn("[ordbokene.no](https://ordbokene.no/)", md)
 
-    def test_readme_summary_clause_follows(self):
-        self.assertNotIn("summary still to come", about.readme(_stats(no_summary=0)))
+    def test_readme_split_follows(self):
+        md = about.readme(S)
+        self.assertIn("17,012 articles for single words and 4,861 for set phrases.", md)
+        self.assertNotIn("summary still to come", md)
 
     def test_deploy_readme_out(self):
         tmp = tempfile.mkdtemp()

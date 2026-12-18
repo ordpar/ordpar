@@ -7,16 +7,19 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "etter reglene",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "som angår den ytre formen",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -28,6 +31,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -39,6 +43,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -102,16 +107,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "som holder strengt på formene",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $, $",
         "items": [
          {
@@ -160,6 +168,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -176,6 +185,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -188,10 +198,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -201,27 +213,26 @@
     "items": [
      {
       "id": "fr.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "fra $",
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "samme opprinnelse som $",
     "items": [
      {
       "article_id": 16519,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -235,15 +246,14 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "formell",
    "hgno": 0,
    "id": 19193,
+   "is_standard": true,
    "lemma": "formell",
    "paradigm_info": [
     {
@@ -307,8 +317,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-09-17 10:15:20",
- "suggest": [
-  "formell"
- ]
+ "submitted": "2026-11-13 09:17:35"
 }

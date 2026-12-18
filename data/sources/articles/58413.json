@@ -1,0 +1,208 @@
+{
+ "article_id": 58413,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "i latin: bøyingsform av verbet, brukt til å uttrykke formål eller hensyn",
+        "items": [],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "i $: verbalform som sammen med hjelpeverbet ‘ha’ blir brukt til å lage de sammensatte temporaene $ og $, og som har samme form som nøytrum av $",
+        "items": [
+         {
+          "id": "no",
+          "type_": "entity"
+         },
+         {
+          "article_id": 125391,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2010697,
+            "lemma": "presens perfektum",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 125388,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2010694,
+            "lemma": "preteritum perfektum",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 124581,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2009340,
+            "lemma": "perfektum partisipp",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "i setningen ‘hun har ødelagt sykkelen’ er ‘ødelagt’ supinum",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $, av $, opprinnelig ‘bøyd bakover’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "text": "supinus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "supinum",
+   "hgno": 0,
+   "id": 66873,
+   "inflection_class": "n.",
+   "lemma": "supinum",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "supinum"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "supinumet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "supiner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "supina"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 727,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "supinum"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "supinumet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "supiner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "supinene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 728,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-06-17 06:46:31",
+ "suggest": [
+  "supinum"
+ ]
+}

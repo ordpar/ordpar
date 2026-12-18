@@ -1,0 +1,124 @@
+{
+ "article_id": 98548,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ som gir en $ som resultat",
+      "items": [
+       {
+        "article_id": 98478,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 158197,
+          "lemma": "put",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 2,
+          "id": 54019,
+          "lemma": "putt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 98484,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 157239,
+          "lemma": "birdie",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "avgjøre med en $ på siste hullet",
+       "items": [
+        {
+         "text": "birdieput",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "putt",
+   "hgno": 0,
+   "id": 157240,
+   "inflection_class": "m1",
+   "initial_lexeme": "birdie",
+   "is_standard": true,
+   "lemma": "birdieputt",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "birdieputt"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "birdieputten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "birdieputter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "birdieputtene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-17 10:26:17"
+}

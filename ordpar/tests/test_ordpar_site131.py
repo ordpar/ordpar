@@ -62,12 +62,14 @@ DECK_HTML = ("<p>The same list, blended with how often each word is used in film
              "<a href=\"https://ankiweb.net/shared/info/879167685\">Part 2</a>), whose cards show each word's Ordpar "
              "article. Because their word order comes from these two lists, the decks are licensed CC BY-SA 4.0, as "
              "the lists are; the dictionary itself stays under CC BY 4.0.</p>")
-CONTACT = ("Write to us at [post@ordpar.no](mailto:post@ordpar.no) about a mistake in an article, the "
-           "Anki deck, or anything else about Ordpar. If you would like the dictionary's data as files, "
+CONTACT = ("To report a mistake in an article, use the \"Suggest a correction\" button at its foot. "
+           "Write to us at [post@ordpar.no](mailto:post@ordpar.no) about the Anki deck or anything "
+           "else about Ordpar. If you would like the dictionary's data as files, "
            "the articles or the recordings, write to us there too.")  # the last sentence: decisions 172
-CONTACT_HTML = ('<h2 id="contact">Contact</h2>\n<p>Write to us at <a href="mailto:post@ordpar.no">'
-                "post@ordpar.no</a> about a mistake in an article, the Anki deck, or anything else "
-                "about Ordpar. If you would like the dictionary's data as files, the articles or the "
+CONTACT_HTML = ('<h2 id="contact">Contact</h2>\n<p>To report a mistake in an article, use the '
+                '"Suggest a correction" button at its foot. Write to us at '
+                '<a href="mailto:post@ordpar.no">post@ordpar.no</a> about the Anki deck or anything '
+                "else about Ordpar. If you would like the dictionary's data as files, the articles or the "
                 "recordings, write to us there too.</p>")
 COMING_LINK = "What we have decided to build next: [Coming to Ordpar](https://ordpar.no/coming/)."
 COMING_TITLE = "Coming to Ordpar"
@@ -77,17 +79,18 @@ COMING_ITEMS = [
     # "English to Norwegian search." went with its build (site decisions 148, 2026-10-29)
     # "Norwegian you can listen to." went with the audio (site decisions 159, live 2026-11-02),
     # moved to Built 2026-11-07
-    ("Ordpar in Norwegian.", "The menus, the settings and the articles' labels in Norwegian, as a "
-     "choice.", "the site's first full version (1.0), when its building stage ends."),
+    ("Ordpar in Norwegian.", "Everything at ordpar.no in Norwegian, as a choice: the menus, the "
+     "settings and the pages themselves. The labels inside an article can already be shown in "
+     "Norwegian, in Settings.",  # site decisions 212
+      "the site's first full version (1.0), when its building stage ends."),
     ("More languages.", "Bokmålsordboka's articles in other languages than English.",
      "the English to be complete."),
     ("More example sentences.", "New examples for the articles and senses that have none yet, each "
      "one checked by hand before it is added.", "time to check them."),
     # Robin's sixth item, 2026-10-26 (decisions 131), the words the session's
-    ("Better English equivalents.", "Every English equivalent under a headword reviewed, and each "
-     "linked to the sense of the article it translates; pointing at one, or pressing it, will show its "
-     "senses in the article.", "the revision of the lexicographical principles our work builds on, then "
-     "time to do the work."),
+    ("Better English equivalents.", "Every English equivalent under a headword linked to the sense "
+     "of the article it translates; pointing at one, or pressing it, will show its senses in the "
+     "article.", "time to build it on the site."),  # site decisions 212
 ]
 EYE_WORDS = {
     "settings.exeye": "An eye button for the examples' English",
@@ -101,9 +104,13 @@ EYE_WORDS = {
 }
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 def _read(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 class PollyLink(unittest.TestCase):
@@ -290,7 +297,8 @@ class Built(unittest.TestCase):
         self.assertEqual(t.count("<em>Waiting for:</em>"), len(COMING_ITEMS))
 
     def test_sitemap(self):
-        locs = re.findall(r"<loc>([^<]+)</loc>", _read(OUT, "sitemap.xml"))
+        from ordpar.sitegen import sitemap as SM   # site decisions 156: through the index
+        locs = SM.read_locs(SM.from_folder(OUT))
         self.assertEqual(locs[:4], ["https://ordpar.no/", "https://ordpar.no/about/",
                                     "https://ordpar.no/help/", "https://ordpar.no/coming/"])
 

@@ -7,7 +7,29 @@
      {
       "elements": [
        {
-        "content": "liten due(art) med rødt bryst og hvit buk, $",
+        "attest": [],
+        "content": "liten brunspraglet $ med rødt bryst og hvit buk",
+        "items": [
+         {
+          "article_id": 11086,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 12926,
+            "lemma": "due",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
         "items": [
          {
           "text": "Streptopelia turtur",
@@ -18,23 +40,26 @@
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "$:",
+        "attest": [],
+        "content": "$: hver av to i et par som er svært lykkelig (ny)forelsket",
         "items": [
          {
           "id": "overf",
-          "type_": "rhetoric"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
-         "content": "i et idyllisk kjærlighetsforhold",
+         "content": "",
          "items": []
         },
         "quote": {
@@ -47,13 +72,27 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "turtelduene satt tett omslynget i sofaen",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -62,46 +101,49 @@
     "content": "$ $",
     "items": [
      {
-      "id": "norr.",
-      "type_": "language"
-     },
-     {
-      "text": "turturi",
-      "type_": "usage"
-     }
-    ],
-    "type_": "etymology_language"
-   },
-   {
-    "content": "$ $",
-    "items": [
-     {
       "id": "gj",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
-    "content": "fra $ $, etter fuglens lyd",
+    "content": "fra $ $ etter fuglens lyd",
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "turtur",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "$ $ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "id": "norr.",
+      "type_": "entity"
+     },
+     {
+      "text": "turturi",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -109,49 +151,10 @@
    "hgno": 0,
    "id": 72039,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "turteldue",
+   "mo_link": 0,
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "turteldue"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "turtelduen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "turtelduer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "turtelduene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 566,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -192,13 +195,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "turteldue"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "turtelduen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "turtelduer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "turtelduene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:23",
- "suggest": [
-  "turteldue"
- ]
+ "submitted": "2024-11-04 10:00:09"
 }

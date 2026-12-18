@@ -1,0 +1,213 @@
+{
+ "article_id": 31043,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "skribent som $",
+        "items": [
+         {
+          "article_id": 31044,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 36562,
+            "lemma": "kompilere",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "kompilerer"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "oversettelsesprogram for datamaskiner, som oversetter fra et $ til $",
+        "items": [
+         {
+          "article_id": 25310,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 30284,
+            "lemma": "høynivåspråk",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 29935,
+            "lemma": "høgnivåspråk",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 107647,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 122286,
+            "lemma": "maskinkode",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "til forskjell fra $",
+        "items": [
+         {
+          "article_id": 107645,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 87179,
+            "lemma": "assembler",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "i betydningen ‘program som kompilerer’ av $ $",
+    "items": [
+     {
+      "id": "eng.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "compiler",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "kompilaˊtor, $ kompilaˊtorer",
+    "items": [
+     {
+      "content": "i $",
+      "items": [
+       {
+        "id": "fl",
+        "type_": "grammar"
+       }
+      ],
+      "type_": "pronunciation_guide"
+     }
+    ],
+    "type_": "pronunciation"
+   },
+   {
+    "content": "kompilatoˊrer",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kompilator",
+   "hgno": 0,
+   "id": 36561,
+   "inflection_class": "m1",
+   "lemma": "kompilator",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kompilator"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kompilatoren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kompilatorer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kompilatorene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-04-08 09:10:32",
+ "suggest": [
+  "kompilator"
+ ]
+}

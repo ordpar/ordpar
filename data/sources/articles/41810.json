@@ -1,0 +1,156 @@
+{
+ "article_id": 41810,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er utdannet i $ studerer $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 41811,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 48901,
+          "lemma": "odontologi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 59864,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68525,
+          "lemma": "tannlege",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ , av $ ($ $) ‘tann’, $ $",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "odous",
+      "type_": "usage"
+     },
+     {
+      "id": "gen",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "odontos",
+      "type_": "usage"
+     },
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 35650,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 212,
+        "lemma": "-log",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "odontolog",
+   "hgno": 0,
+   "id": 48900,
+   "inflection_class": "m1",
+   "lemma": "odontolog",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "odontolog"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "odontologen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "odontologer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "odontologene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-09-25 08:07:22",
+ "suggest": [
+  "odontolog"
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "article_id": 60482,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ for magnetisk $",
+      "items": [
+       {
+        "article_id": 39953,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46631,
+          "lemma": "målenhet",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 46626,
+          "lemma": "måleenhet",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 26072,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 31053,
+          "lemma": "induksjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "symbol $",
+      "items": [
+       {
+        "text": "T",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "etter $ til den amerikanske fysikeren $, 1856–1943",
+    "items": [
+     {
+      "id": "navnet",
+      "type_": "entity"
+     },
+     {
+      "text": "N. Tesla",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "tesla",
+   "hgno": 0,
+   "id": 69162,
+   "inflection_class": "m.",
+   "lemma": "tesla",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "tesla"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "teslaen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "tesla"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "teslaene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 579,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-09-02 06:38:52",
+ "suggest": [
+  "tesla"
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "article_id": 67786,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ $: vurdering av den moralske, etiske $ estetiske $ noe har",
+      "items": [
+       {
+        "id": "saerl",
+        "type_": "entity"
+       },
+       {
+        "id": "i_filos",
+        "type_": "entity"
+       },
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 67784,
+        "definition_id": 6,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 78248,
+          "lemma": "verdi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "verdien"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 10576,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 12369,
+        "lemma": "dom",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "dom",
+   "hgno": 0,
+   "id": 78250,
+   "inflection_class": "m.",
+   "initial_lexeme": "verdi",
+   "lemma": "verdidom",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "verdidom"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "verdidommen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "verdidommer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "verdidommene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 589,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-12-05 07:48:04",
+ "suggest": [
+  "verdidom"
+ ]
+}

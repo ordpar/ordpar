@@ -1,0 +1,168 @@
+{
+ "article_id": 14529,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "økt mengde bindevev i organ $ $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 68120,
+        "definition_id": 2,
+        "definition_order": 0,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 78648,
+          "lemma": "vev",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 112905,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "medfødt sykdom som gir forstyrrelse i organer som lunger, tarm og bukspyttkjertel og fører til produksjon av seigt slim som tetter igjen kjertler og utførselsganger",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1142247,
+         "lemma": "cystisk fibrose",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 112905,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "cystisk fibrose"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 14524,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 16829,
+        "lemma": "fiber",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 43415,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 269,
+        "lemma": "-ose",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "fibrose",
+   "hgno": 0,
+   "id": 16835,
+   "inflection_class": "m1",
+   "lemma": "fibrose",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "fibrose"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "fibrosen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "fibroser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "fibrosene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-12-21 11:25:48",
+ "suggest": [
+  "fibrose"
+ ]
+}

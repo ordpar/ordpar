@@ -1,0 +1,212 @@
+{
+ "article_id": 124096,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som produserer $",
+      "items": [
+       {
+        "article_id": 26084,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 31064,
+          "lemma": "industri",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 41418,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 48410,
+          "lemma": "nytelsesmiddel",
+          "markdown_lemma": "nytelsesmiddel",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 48426,
+          "lemma": "nytingsmiddel",
+          "markdown_lemma": "nytingsmiddel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "nytelsesmidler"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 41508,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 48597,
+          "lemma": "næringsmiddelindustri",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "nærings- og nytelsesmiddelindustrien er en viktig industri i landet",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "nytelsesmiddelindustrien produserer varer som alkohol, tobakk og sjokolade",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "industri",
+   "hgno": 0,
+   "id": 2008567,
+   "inflection_class": "m1",
+   "initial_lexeme": "nytelsesmiddel",
+   "lemma": "nytelsesmiddelindustri",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nytelsesmiddelindustri"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nytelsesmiddelindustrien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nytelsesmiddelindustrier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nytelsesmiddelindustriene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "industri",
+   "hgno": 0,
+   "id": 2008568,
+   "inflection_class": "m1",
+   "initial_lexeme": "nytingsmiddel",
+   "lemma": "nytingsmiddelindustri",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nytingsmiddelindustri"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nytingsmiddelindustrien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nytingsmiddelindustrier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nytingsmiddelindustriene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-02-17 08:31:49",
+ "suggest": [
+  "nytelsesmiddelindustri",
+  "nytingsmiddelindustri"
+ ]
+}

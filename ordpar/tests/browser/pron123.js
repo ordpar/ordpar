@@ -65,7 +65,9 @@ run(async () => {
   }
   await p.goto(base + '/help/', 400);
   const help = await p.eval(`(() => { const h = document.getElementById('pronunciation');
-    if (!h) return null; const n = h.nextElementSibling;
+    // since site decisions 198 the heading is the summary of its section's fold, and the
+    // paragraph after it the first thing after the summary
+    if (!h) return null; const s = h.closest('summary'); const n = (s || h).nextElementSibling;
     return { head: h.textContent.trim(), note: n ? n.textContent.trim() : null }; })()`);
   const footer = {};
   for (const path of args.footer) {

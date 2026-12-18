@@ -14,9 +14,11 @@ The source side: `test_ordpar_settingsaddr146.py`.
 * **`/settings/`** opened with settings in its address (in the visit's tab): the saved ones,
   drawn and applied (the session's call, 2026-10-28). **`/more/`** opened so: its step-4 line
   still the saved settings' address (the session's second call).
-* **`/more/`**: the step-4 line the saved settings' address (`theme=…&defs=no&exlimit=2&listview=multi`,
+* **`/more/`**: the step-4 line the saved settings' address (`popup=on&theme=…&defs=no&exlimit=2&listview=multi`,
   `{{str}}` last; `listview` saved as `multi` since site decisions 158, so that *hus* opens its
-  article), the CSS line as written; a Copy button beside each, alike; each click copies
+  article), the page's only line of code (site decisions 191, 2026-11-18, changed it: the compact mode's
+  flag `popup=on` first, and the CSS line, the second until then, gone); a Copy button beside it (a
+  button beside each line, alike, while there were two); each click copies
   its line (read back from the clipboard) and says "Copied", "Copy" again a few seconds later;
   one click on a line still selects it whole.
 * **Settings**: "Copy the address for a pop-up dictionary" at the bottom, after "Reset settings"'s
@@ -44,9 +46,6 @@ VIEWS = {"computer-light": {"w": 1280, "h": 800, "mobile": False, "dark": False}
          "computer-dark": {"w": 1280, "h": 800, "mobile": False, "dark": True},
          "phone-light": {"w": 390, "h": 844, "mobile": True, "dark": False},
          "phone-dark": {"w": 390, "h": 844, "mobile": True, "dark": True}}
-# site decisions 152: a second rule, the headword's Norwegian-only icon in the pop-up
-CSS = (".ordpar-header, .ordpar-footer, .ordpar-devnote { display: none !important; } "
-       ".ordpar-nbhw { display: inline-flex !important; }")
 NOTE = ("An address that opens Ordpar with your current settings, for a pop-up dictionary such as "
         "Definer. How to set one up: More ways to use Ordpar.")
 
@@ -146,11 +145,10 @@ class SettingsAddress(unittest.TestCase):
         for name, r in R.items():
             with self.subTest(view=name):
                 m = r["more"]
-                self.assertEqual(m["lines"], [r["expect"], CSS])
+                self.assertEqual(m["lines"], [r["expect"]])                # 191: the CSS line gone
                 self.assertTrue(m["popupMarked"])
-                self.assertEqual(m["buttons"], ["Copy", "Copy"])
-                self.assertEqual(m["looks"][0], m["looks"][1])             # one style
-                self.assertEqual(m["beside"], [True, True], m)
+                self.assertEqual(m["buttons"], ["Copy"])
+                self.assertEqual(m["beside"], [True], m)
                 self.assertEqual(m["night"], VIEWS[name]["dark"])
                 for i, c in enumerate(m["clicks"]):
                     self.assertEqual(c["label"], "Copied", c)

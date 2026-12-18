@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 68222,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -22,13 +22,25 @@
        }
       ],
       "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "kamera med en vidvinkel på 35 millimeter",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -37,6 +49,7 @@
    "id": 78753,
    "inflection_class": "m.",
    "initial_lexeme": "vid",
+   "is_standard": true,
    "lemma": "vidvinkel",
    "paradigm_info": [
     {
@@ -84,8 +97,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:02:00",
- "suggest": [
-  "vidvinkel"
- ]
+ "submitted": "2026-11-05 15:53:08"
 }

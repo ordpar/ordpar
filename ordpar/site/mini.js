@@ -33,9 +33,11 @@
  * "Example" heading before each kept sense's own examples, as on the article; and under
  * `examples = no` (decisions 111) its `ordparExCues` puts the "Show English" cue before each kept
  * example's English, which the sheet hides until the cue is clicked, as on the article. The
- * kept texts' sound icons (site decisions 159) come along as the target page's marks (`data-a`);
- * `ordparAudio.mount` (`audio.js`) makes them buttons, named with the target's own names, before
- * the box is fitted, and a click on one plays it and does nothing else (no box closed).
+ * kept texts' sound icons (site decisions 159) come along as the target page's marks: each voiced
+ * text numbered in the target's own order first (`ordparAudio.index`, site decisions 156), or its
+ * `data-a` on a page built before; `ordparAudio.mount` (`audio.js`) makes them buttons, named with
+ * the target's own names, before the box is fitted, and a click on one plays it and does nothing
+ * else (no box closed).
  *
  * When to fetch (`minifetch`): point (default) — when the pointer has rested on a link for
  * `REST_MS` without moving (a pointer crossing the page fetches nothing), and on a touch; click
@@ -60,9 +62,10 @@
  * live in one place. On a phone the box keeps the deck's 19rem and `fit` sets nothing.
  *
  * A small article inside a small article (site decisions 139, Robin 2026-10-26, built from the
- * nested-mini lab; four choices since site decisions 147 (by default, a top link inside a
- * small article opens its small article in a second box, and a link inside the second box
- * opens in place): a link inside an open mini is upgraded
+ * nested-mini lab; four choices since site decisions 147; by default since site decisions 224
+ * (2026-12-17) a link inside a small article opens its small article in the same box, and from
+ * 147 until then in a second box, a link inside the second box opening in place): a link inside
+ * an open mini is upgraded
  * too, as the setting `nestminis` says (`target`, `depthOf`). Two ways a link can open, and the
  * choice says from which box on a link changes the box it is in (`inPlaceAt`):
  *   a box    a new box (`.ordpar-mnest`) below its word inside the box it is in. It hangs in that
@@ -78,8 +81,8 @@
  *            that steps back one word at a time (`stepBack`; the word stepped from comes back at
  *            the box's own scroll position). Each box keeps its own steps (`c.steps`), so the same
  *            code serves the first box and a second one.
- *   inplace  every link inside a box is a step in the first box.
- *   second   (default) a link in the first box opens a second box; a link inside the second box
+ *   inplace  (default, site decisions 224) every link inside a box is a step in the first box.
+ *   second   a link in the first box opens a second box; a link inside the second box
  *            is a step in it.
  *   stacked  every link opens one more box, over the one before.
  *   off      depth one: a link in a mini keeps its peek, and a click opens its page.
@@ -146,9 +149,10 @@
     return m === 'page' && c && c.saveData ? 'click' : m;
   }
   function slim() { return setting('minicontent', ['full', 'slim'], 'full') === 'slim'; }
-  // decisions 139, 147: a link inside a mini — its mini in the same box, a second box then that box
-  // (the default), a box of its own each time, or its page; no limit
-  function nestMode() { return setting('nestminis', ['second', 'inplace', 'stacked', 'off'], 'second'); }
+  // decisions 139, 147: a link inside a mini — its mini in the same box (the default since site
+  // decisions 224), a second box then that box (the default from 147 until 224), a box of its own
+  // each time, or its page; no limit
+  function nestMode() { return setting('nestminis', ['inplace', 'second', 'stacked', 'off'], 'inplace'); }
   /** From which depth a link inside a box changes the box it is in (a step) rather than opening a
    *  box (decisions 147): in place from the first box, `second` from the second, stacked never. */
   function inPlaceAt(mode) { return mode === 'inplace' ? 1 : mode === 'second' ? 2 : 0; }
@@ -197,9 +201,15 @@
 
   var pages = Object.create(null);     // id -> Promise<Element (.ordpar-article) | null>
 
+  /** The article's fragment in a fetched page, from `<div class="ordbok` to its card's foot, each
+   *  class quoted or not (`slim.drop_quotes`, site decisions 156). Only where `lookup.js` is not
+   *  loaded (`fetchFragment`); its `fetchArticle`, which the site's pages use, also reads a page in
+   *  the other set of class names (`ownClasses`). A page this cut cannot read gives null, and the
+   *  link is followed instead (`open`). */
   function fragmentOf(text) {
-    var s = text.indexOf('<div class="ordbok'), e = text.indexOf('<footer class="ordpar-card-foot">', s);
-    return s < 0 || e < 0 ? null : text.slice(s, e);
+    var s = /<div class="?ordbok[\s">]/.exec(text);
+    var e = s ? /<footer class="?ordpar-card-foot"?>/.exec(text.slice(s.index)) : null;
+    return s && e ? text.slice(s.index, s.index + e.index) : null;
   }
 
   function fetchFragment(id) {
@@ -213,9 +223,14 @@
       .then(function (text) { return text ? fragmentOf(text) : null; });
   }
 
+  /** The fragment parsed as a standards-mode document, as the page it came from: without the
+   *  doctype the parser falls into quirks mode, where a class selector ignores case, and the short
+   *  class names (site decisions 156) differ by case alone (`aB` ordbok-expr, `ab` ordbok-inline):
+   *  a senseless page's etymology section was taken for a set phrase (site decisions 211). */
   function parse(html) {
     if (!html || !global.DOMParser) { return null; }
-    return new global.DOMParser().parseFromString(html, 'text/html').querySelector('.ordpar-article');
+    return new global.DOMParser().parseFromString('<!doctype html>' + html, 'text/html')
+      .querySelector('.ordpar-article');
   }
 
   /** The target's article, fetched and parsed once per page view (a failure is retried). */
@@ -262,12 +277,15 @@
   }
 
   /** A sense's subsenses: its `div.ordbok-sub` that are not compound lists, and the items of a
-   *  numbered `ol.ordbok-subsenses`. */
+   *  numbered `ol.ordbok-subsenses`, each followed by the bulleted subsenses nested under it
+   *  (site decisions 220: one the source holds deeper, `sitegen/article.py` `_subs_marked`), so
+   *  each is a unit of its own when the examples are shared out. */
   function subsOf(sense) {
     var out = [];
+    function add(u) { out.push(u); out = out.concat(subsOf(u)); }
     kids(sense).forEach(function (k) {
-      if (has(k, 'ordbok-sub') && !isComp(k)) { out.push(k); }
-      if (k.tagName === 'OL' && has(k, 'ordbok-subsenses')) { out = out.concat(kids(k)); }
+      if (has(k, 'ordbok-sub') && !isComp(k)) { add(k); }
+      if (k.tagName === 'OL' && has(k, 'ordbok-subsenses')) { kids(k).forEach(add); }
     });
     return out;
   }
@@ -335,14 +353,15 @@
     return root;
   }
 
-  /** A page with no senses: its etymology, its set phrases with one example each (the deck's
-   *  mini for a senseless row), or its "not defined" note. */
+  /** A page with no senses: its etymology under its "Etymology" heading, as on the article, the
+   *  line the `ety` setting picks (site decisions 211); its set phrases with one example each (the
+   *  deck's mini for a senseless row); or its "not defined" note. */
   function senseless(art, body) {
     kids(art).forEach(function (sec) {
       if (sec.tagName !== 'SECTION') { return; }
       // the pronunciation (decisions 123) is not a mini's: a mini is the senses, or this
       if (has(sec, 'ordbok-inline') && !has(sec, 'ordpar-pron') && !sec.querySelector('.ordbok-nodef')) {
-        kids(sec).forEach(function (k) { if (k.tagName !== 'H3') { body.appendChild(k.cloneNode(true)); } });
+        body.appendChild(sec.cloneNode(true));
       }
     });
     Array.prototype.forEach.call(art.querySelectorAll('.ordbok-expr'), function (x) {
@@ -444,6 +463,9 @@
     var word = a.textContent.replace(/\s+/g, ' ').trim();
     var gloss = peek ? peek.textContent.replace(/\s+/g, ' ').trim() : '';
     var nb = norwegian(a);
+    // site decisions 196: a peek that is the target's summary gloss carries its markup (the
+    // qualifiers, an explanation entry, a mention: `face.py` `marked_peek`); the header copies it
+    var marked = !!(gloss && nb && peek.firstElementChild);
     if (gloss && !nb) { var w = word; word = gloss; gloss = w; nb = true; }
     var head = el('div', 'mini-head'), hw = el('span', 'mini-hw'), link = el('a');
     hw.lang = nb ? 'nb' : 'en';
@@ -451,7 +473,12 @@
     link.textContent = word;
     hw.appendChild(link);
     head.appendChild(hw);
-    if (gloss && gloss.indexOf(' \u00b7 ') < 0) {
+    if (marked) {
+      var mg = head.appendChild(el('span', 'mini-gloss'));
+      mg.lang = 'en';
+      mg.appendChild(doc.createTextNode(' \u2014 '));
+      markedCopy(mg, peek);
+    } else if (gloss && gloss.indexOf(' \u00b7 ') < 0) {
       var one = head.appendChild(el('span', 'mini-gloss'));
       one.lang = 'en';
       one.textContent = ' \u2014 ' + gloss;
@@ -465,6 +492,20 @@
       });
     }
     return head;
+  }
+
+  /** Copy the marked peek `from` into `to` (site decisions 196): its elements cloned, its
+   *  whitespace runs made single spaces, and each " \u00b7 " between glosses faded as the header
+   *  fades it (`ordpar-gsep`, site decisions 116). Elements and text nodes only. */
+  function markedCopy(to, from) {
+    [].forEach.call(from.childNodes, function (n) {
+      if (n.nodeType === 1) { to.appendChild(n.cloneNode(true)); return; }
+      if (n.nodeType !== 3) { return; }
+      n.data.replace(/\s+/g, ' ').split(' \u00b7 ').forEach(function (part, i) {
+        if (i) { to.appendChild(el('span', 'ordpar-gsep')).textContent = ' \u00b7 '; }
+        if (part) { to.appendChild(doc.createTextNode(part)); }
+      });
+    });
   }
 
   /* ------------------------------------------------------------ open, close */
@@ -663,6 +704,11 @@
   /** The fetched page cut into a box (the first, a nested one, or a step in place). */
   function fill(m, box, art, t) {
     m.setAttribute('lang', art.getAttribute('lang') || 'en');
+    // site decisions 156 (P7): the target's voiced texts numbered in its own page's order before
+    // the cut, so each one kept keeps its place in the target's names (`audio.js` `index`)
+    if (global.ordparAudio && global.ordparAudio.index) {
+      try { global.ordparAudio.index(art); } catch (e) { /* the audio script's own bug */ }
+    }
     box.appendChild(cut(art, t.def, slim()));
     // the layout closer to ordbokene.no (decisions 87): the "Example" headings, as the article's
     if (typeof global.ordparExHeads === 'function') {

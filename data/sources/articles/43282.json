@@ -1,0 +1,117 @@
+{
+ "article_id": 43282,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "mengde med $ som en ikke har tatt seg av",
+      "items": [
+       {
+        "article_id": 43276,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 50139,
+          "lemma": "ordre",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "ordrer"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 48221,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 55385,
+          "lemma": "reserve",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "reserve",
+   "hgno": 0,
+   "id": 50145,
+   "inflection_class": "m1",
+   "initial_lexeme": "ordre",
+   "lemma": "ordrereserve",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ordrereserve"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ordrereserven"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ordrereserver"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ordrereservene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-09-07 08:15:44",
+ "suggest": [
+  "ordrereserve"
+ ]
+}

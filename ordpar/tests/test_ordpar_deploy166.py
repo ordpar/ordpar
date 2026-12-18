@@ -37,7 +37,9 @@ deploy = t103.deploy
 LOOK = "http://192.168.0.100:8787/report"
 LIVE = "https://ordpar-receiver.ordpar.workers.dev/report"
 #: the shipped scripts that carry the switch (`deploy.REPORT_SCRIPTS`; here too, so the file runs on the code before it)
-SCRIPTS = ("site/report.js", "site/ordpar.js", "site/shell-pages.js")
+SCRIPTS = ("site/report.js", "site/ordpar.js", "site/shell-pages.js",
+           # and their copies in short class names, which the pages link (site decisions 156, part B)
+           "site/c/report.js", "site/c/ordpar.js", "site/c/shell-pages.js")
 THANKS_LINE = "Thank you to the readers who tell us about mistakes"
 
 

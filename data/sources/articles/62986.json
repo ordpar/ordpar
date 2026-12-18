@@ -5,11 +5,17 @@
    {
     "elements": [
      {
+      "attest": [],
+      "content": "pengeseddel verdt 1000 kroner",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 62983,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -25,16 +31,20 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "av $",
+    "content": "$ $",
     "items": [
      {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
       "article_id": 33877,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 1,
@@ -48,8 +58,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -58,7 +67,9 @@
    "id": 72062,
    "inflection_class": "m1",
    "initial_lexeme": "tusen",
+   "is_standard": true,
    "lemma": "tusenlapp",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -105,8 +116,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:24",
- "suggest": [
-  "tusenlapp"
- ]
+ "submitted": "2024-11-04 10:03:55"
 }

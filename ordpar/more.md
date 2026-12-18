@@ -14,7 +14,9 @@ rule, `.ordpar-nbhw { display: inline-flex !important; }`, which shows the Norwe
 the headword in the pop-up, whose header the first rule hides (Robin's pick (a)); the sentence after
 step 8 on copying the line again is a DRAFT for Robin. Site decisions 178 (Robin, 2026-11-08): the
 Anki section first, rewritten for the one-deck edition (Ordpar: Norwegian Core Vocabulary), the
-two-part deck kept in its last paragraph; the opening's list reordered (the approved draft, A36). -->
+two-part deck kept in its last paragraph; the opening's list reordered (the approved draft, A36). Site decisions 191
+(2026-11-18): the address carries `popup=on` (the site's compact mode), so steps 6 and 7 (the CSS) are gone and the
+CSS paragraph is replaced; the six steps and the new paragraph are Robin's approved words. -->
 
 # More ways to use Ordpar
 
@@ -30,7 +32,7 @@ Anki is a free flashcard program that shows you the cards you find hard more oft
 
 On a phone, AnkiDroid for Android is free, and AnkiMobile for iPhone and iPad is paid. In AnkiDroid you can add the deck directly: open its Shared Decks, search for "Ordpar", and choose *Ordpar: Norwegian Core Vocabulary*. On an iPhone or iPad, add the deck on your computer and sync both through a free AnkiWeb account. The deck's page on AnkiWeb says how to practise with it, and [Changes to the Ordpar Anki decks](https://ordpar.no/deck-changes/) lists what each update changed.
 
-The same cards also come as *6000 Most Frequent Norwegian Words*, in two parts ([Part 1](https://ankiweb.net/shared/info/1989661164), [Part 2](https://ankiweb.net/shared/info/879167685)), which carry more of the audio in the download, for studying offline. If you already study the two parts, the new deck's page says how to switch and keep your progress.
+The same cards also come as *6000 Most Frequent Norwegian Words*, in two parts ([Part 1](https://ankiweb.net/shared/info/1989661164), [Part 2](https://ankiweb.net/shared/info/879167685)). If you already study the two parts, the new deck's page says how to switch and keep your progress.
 
 ## Look up words on any web page {#popup}
 
@@ -40,16 +42,13 @@ With Definer, a pop-up dictionary extension for Chrome, Edge and Firefox, you ca
 2. Right-click Definer's icon and choose Options.
 3. Choose Sources, then + NEW SOURCE, then CONSTRUCTOR.
 4. In the URL field, paste the address below. If you have changed any settings on ordpar.no, the address carries them, so the pop-up shows articles the way you see them here:
-   `https://ordpar.no/bm-en/#q={{str}}`
+   `https://ordpar.no/bm-en/#popup=on&q={{str}}`
 5. Choose ADD SOURCE.
-6. Find Custom in the list of sources and open its settings.
-7. In the CSS field, paste:
-   `.ordpar-header, .ordpar-footer, .ordpar-devnote { display: none !important; } .ordpar-nbhw { display: inline-flex !important; }`
-8. Select a word on a page and press Definer's icon.
+6. Select a word on a page and press Definer's icon.
 
 If you change your settings later, copy the address again, here or at the bottom of Settings, and paste it over the old one in Definer's URL field.
 
-The CSS line also shows a button beside the headword in the pop-up that switches *Norwegian only* on or off, for that pop-up only. If your CSS field holds the line without its `.ordpar-nbhw` part, paste the line again to get the button.
+The pop-up shows the article without the site's header and footer. If you set Definer up earlier with a CSS line, it keeps working; to leave the CSS field empty, paste the address above into the URL field again.
 
 A word with several articles shows them as a list, and an inflected form, such as *husene*, says which word it is a form of. The pop-up follows your browser's light or dark mode, unless you have chosen one in Settings. In a PDF, open the file in Definer's own PDF reader: the pop-up does not work in the browser's built-in PDF viewer.
 

@@ -39,14 +39,18 @@ ORDPAR = os.path.join(ROOT, "ordpar")
 SITE = os.path.join(ORDPAR, "site")
 sys.path.insert(0, ROOT)
 
-from ordpar.sitegen import chrome, colours, head, page  # noqa: E402
+from ordpar.sitegen import chrome, colours, head, page, slim  # noqa: E402
 from ordpar import build_index as B  # noqa: E402
 from ordpar import build_offline as BO  # noqa: E402
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 def _read(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 def _runner():
@@ -89,7 +93,8 @@ class Chrome(unittest.TestCase):
         self.assertIn(body, art)
         self.assertIn(body, page.about_page("ordpar build: t", page.EN, page.about_mod.SAMPLE))
         for rel, html in self.shells.items():
-            self.assertIn(body, html, rel)
+            # a built page has no default attributes (site decisions 156, `slim.drop_default_attrs`)
+            self.assertIn(slim.drop_default_attrs(body), html, rel)
             self.assertEqual(html.count('<header class="ordpar-header">'), 1, rel)
         # the shell sources hold the marker only; shell.js enhances, never draws, the header
         for name in ("search.html", "404.html", "favourites.html", "history.html", "settings.html"):
@@ -291,7 +296,20 @@ class Colours(unittest.TestCase):
         self.assertEqual(o["name"], "ordbokene.no's maroon")
         self.assertIn("Ordpar is independent of ordbokene.no", o["note"])
         self.assertEqual(colours.by_id("wine")["day"], "#6b0f2e")
-        self.assertEqual(colours.by_id("burnt-orange")["day"], "#b13a0b")
+        # site decisions 221 (2026-12-17): Wine named "Ordpar's red", no note; Burnt orange became
+        # norsk-ordbok.no's orange, Norsk Ordbok's header colour, its night the computed tint, a
+        # note as ordbokene's; both ids kept, so a stored choice keeps its scheme
+        w = colours.by_id("wine")
+        self.assertEqual(w["name"], "Ordpar's red")
+        self.assertNotIn("note", w)
+        b = colours.by_id("burnt-orange")
+        self.assertEqual(b["name"], "norsk-ordbok.no's orange")
+        self.assertEqual((b["day"], b["night"]), ("#a92200", "#e3c0b7"))
+        self.assertEqual(b["night"], colours.tint("#a92200"))
+        self.assertNotIn("night_line", b)
+        self.assertEqual(b["note"], "The colour norsk-ordbok.no uses. Ordpar is independent of norsk-ordbok.no.")
+        self.assertEqual([c["name"] for c in colours.COLOURS],
+                         ["Ordpar's red", "norsk-ordbok.no's orange", "ordbokene.no's maroon"])
         self.assertNotIn("oxblood", ids)                            # 167: removed (Robin)
         for c in ("wine", "burnt-orange"):                       # our own: the hue at today's tint
             self.assertEqual(colours.by_id(c)["night"], colours.tint(colours.by_id(c)["day"]))
@@ -300,14 +318,14 @@ class Colours(unittest.TestCase):
                       "--ordpar-tint:#e3b7c9;--ordpar-tint-rgb:227,183,201}", css)
         for c in ids:
             self.assertIn('html[data-accent="%s"]{' % c, css)
-        self.assertIn('html[data-accent="burnt-orange"]{--ordpar-maroon:#b13a0b;--ordpar-maroon-rgb:177,58,11;'
-                      '--ordpar-tint:%s;' % colours.tint("#b13a0b"), css)
+        self.assertIn('html[data-accent="burnt-orange"]{--ordpar-maroon:#a92200;--ordpar-maroon-rgb:169,34,0;'
+                      '--ordpar-tint:#e3c0b7;--ordpar-tint-rgb:227,192,183;--ordpar-night-line:initial}', css)
         self.assertIn("--ordpar-night-line:initial", css)    # our own schemes: no ordbokene line
         self.assertEqual(css.count("#560027"), 1)              # ordbokene's scheme only
         saved = colours.DEFAULT
         try:
             colours.DEFAULT = "burnt-orange"
-            self.assertIn(":root{--ordpar-maroon:#b13a0b;--ordpar-maroon-rgb:177,58,11;"
+            self.assertIn(":root{--ordpar-maroon:#a92200;--ordpar-maroon-rgb:169,34,0;"
                           "--ordpar-tint:#e3b7c9;", colours.css())
             self.assertIn('html[data-accent="wine"]{--ordpar-maroon:#6b0f2e;--ordpar-maroon-rgb:107,15,46;'
                           '--ordpar-tint:%s;' % colours.tint("#6b0f2e"), colours.css())
@@ -317,6 +335,14 @@ class Colours(unittest.TestCase):
             colours.DEFAULT = saved
         js = json.loads(colours.settings_json())
         self.assertEqual([e["id"] for e in js if e.get("default")], ["wine"])
+        # the settings page's list (221): the names, and the notes of the two borrowed colours only
+        self.assertEqual([(e["name"], e.get("note")) for e in js],
+                         [("Ordpar's red", None),
+                          ("norsk-ordbok.no's orange",
+                           "The colour norsk-ordbok.no uses. Ordpar is independent of norsk-ordbok.no."),
+                          ("ordbokene.no's maroon",
+                           "The colour ordbokene.no uses. Ordpar is independent of ordbokene.no.")])
+        self.assertEqual((js[1]["day"], js[1]["night"]), ("#a92200", "#e3c0b7"))
 
     def test_the_default_drives_head_manifest_icon(self):
         self.assertEqual(head.THEME_COLOR, colours.default()["day"])
@@ -454,6 +480,7 @@ class SettingsPage(unittest.TestCase):
                           ("minispacing", "article", "mini"), ("minitext", "article", "mini"),   # 114
                           ("miniscroll", "article", "mini"),
                           ("minihw", "article", "mini"),
+                          ("audio", "article", "audio"),   # site decisions 201
                           ("audiospeed", "article", "audio"),   # site decisions 159
                           ("listview", "search", ""),
                           ("suggestrows", "search", ""),    # decisions 86 (2026-10-22)

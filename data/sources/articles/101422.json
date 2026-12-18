@@ -5,9 +5,191 @@
    {
     "elements": [
      {
-      "content": "dovne seg",
-      "items": [],
-      "type_": "explanation"
+      "elements": [
+       {
+        "attest": [],
+        "content": "dovne seg",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "ligge og dra seg til langt på dag",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "kare seg",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "turlaget dro seg opp fjellet",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "om morgenen er det bare å dra seg opp av senga",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "ettåringen dro seg bortover gulvet",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "fjerne seg fra et sted, en situasjon, et selskap eller lignende",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "troppene dro seg tilbake til en sikrere stilling",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hen dro seg ofte unna vennene sine",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "ulven dro seg vekk mellom trærne",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "dra deg vekk, din pøbel!",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "forløpe, $",
+        "items": [
+         {
+          "article_id": 35060,
+          "definition_id": 3,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 40796,
+            "lemma": "li",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "dagen drar seg mot kveld",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "kampen begynner å dra seg mot slutten",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 5,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
       "content": "Se: $",
@@ -25,18 +207,20 @@
       "type_": "explanation"
      }
     ],
-    "id": 2,
+    "id": 1,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "dra seg",
    "hgno": 0,
    "id": 1140775,
+   "is_standard": true,
    "lemma": "dra seg",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2019-01-01",
@@ -58,8 +242,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:03:24",
- "suggest": [
-  "dra seg"
- ]
+ "submitted": "2026-05-12 06:01:11"
 }

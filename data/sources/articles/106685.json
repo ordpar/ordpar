@@ -1,0 +1,184 @@
+{
+ "article_id": 106685,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "(person tilsatt i) tidsavgrenset, vitenskapelig stilling som krever $",
+      "items": [
+       {
+        "article_id": 10544,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12336,
+          "lemma": "doktorgrad",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 106686,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160339,
+          "lemma": "postdok",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "være postdoktor ved universitetet",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "lyse ut en postdoktor",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘som skjer etter doktorgraden’",
+    "items": [
+     {
+      "id": "eng",
+      "type_": "entity"
+     },
+     {
+      "text": "postdoctoral",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "av $ $ ‘etter’ og $ ‘doktor, person med doktorgrad’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "article_id": 45719,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 81782,
+        "lemma": "post",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 10501,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 12274,
+        "lemma": "doctor",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "doktor",
+   "hgno": 0,
+   "id": 159845,
+   "inflection_class": "m1",
+   "initial_lexeme": "post",
+   "is_standard": true,
+   "lemma": "postdoktor",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2017-06-02",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "postdoktor"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "postdoktoren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "postdoktorer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "postdoktorene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-03-31 07:24:49"
+}

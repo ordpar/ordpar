@@ -1,0 +1,163 @@
+{
+ "article_id": 8963,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "i en rettvinklet trekant: forholdet mellom $ som er med og danner en spiss vinkel og $",
+      "items": [
+       {
+        "article_id": 29010,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 34277,
+          "lemma": "katet",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "kateten"
+       },
+       {
+        "article_id": 24996,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 29511,
+          "lemma": "hypotenus",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "hypotenusen"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "symbol $",
+      "items": [
+       {
+        "text": "cos",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "til forskjell fra $",
+      "items": [
+       {
+        "article_id": 51676,
+        "definition_id": 4,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 59402,
+          "lemma": "sinus",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ for $ $ ‘sinus til komplementvinkelen’",
+    "items": [
+     {
+      "id": "fork_ing",
+      "type_": "entity"
+     },
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "text": "complimenti sinus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "koˊsinus",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "cosinus",
+   "hgno": 0,
+   "id": 10614,
+   "inflection_class": "m1",
+   "lemma": "cosinus",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "cosinus"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "cosinusen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "cosinuser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "cosinusene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-09-11 07:27:34",
+ "suggest": [
+  "cosinus"
+ ]
+}

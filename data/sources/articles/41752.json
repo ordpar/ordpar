@@ -1,0 +1,117 @@
+{
+ "article_id": 41752,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "del av $ som inneholder reglene om personlige fordringer og forpliktelser",
+      "items": [
+       {
+        "article_id": 16612,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 19258,
+          "lemma": "formuerett",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "formueretten"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 41749,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 48837,
+          "lemma": "obligasjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "rett",
+   "hgno": 0,
+   "id": 48840,
+   "inflection_class": "m1",
+   "initial_lexeme": "obligasjon",
+   "junction": "s",
+   "lemma": "obligasjonsrett",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "obligasjonsrett"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "obligasjonsretten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "obligasjonsretter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "obligasjonsrettene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-07-26 12:19:52",
+ "suggest": [
+  "obligasjonsrett"
+ ]
+}

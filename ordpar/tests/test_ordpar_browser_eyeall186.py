@@ -42,6 +42,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import examplepins  # noqa: E402  (the untranslated example still untranslated)
 
 ALL = "All the English of its article but the etymology, each line behind its own \"Show English\""
 SITE = None
@@ -54,6 +56,9 @@ def setUpModule():
     if SKIP:
         print("test_ordpar_browser_eyeall186: skipped —", SKIP)
         return
+    # the untranslated case (eyeall186.js): tics since 2026-12-18 (reached by nothing in the admission
+    # order), tiggerstav (60666) until then
+    examplepins.untranslated(__file__, (137164, "tics"))
     SITE = harness.Site()
     for mobile in (False, True):
         RESULTS["phone" if mobile else "computer"] = SITE.check("eyeall186.js", {"mobile": mobile})["cases"]

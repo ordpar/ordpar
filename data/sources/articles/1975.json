@@ -1,0 +1,232 @@
+{
+ "article_id": 1975,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "underste fiolinstemme i et ensemble",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 107478,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "være den underlegne $ den som ikke får prioritet eller styring",
+            "items": [
+             {
+              "id": "el",
+              "type_": "entity"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "content": "til forskjell fra $",
+            "items": [
+             {
+              "article_id": 18761,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 21946,
+                "lemma": "førstefiolin",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "veteranen må finne seg i å spille andrefiolin på fotballaget denne sesongen",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1144391,
+         "lemma": "spille andrefiolin",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 107478,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "spille andrefiolin"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 107465,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 2180,
+        "lemma": "andre",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 2,
+        "id": 161792,
+        "lemma": "annen",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "fiolin",
+   "hgno": 0,
+   "id": 2185,
+   "inflection_class": "m1",
+   "initial_lexeme": "andre",
+   "lemma": "andrefiolin",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "andrefiolin"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "andrefiolinen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "andrefioliner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "andrefiolinene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "fiolin",
+   "hgno": 0,
+   "id": 2479,
+   "inflection_class": "m1",
+   "initial_lexeme": "annen",
+   "lemma": "annenfiolin",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "annenfiolin"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "annenfiolinen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "annenfioliner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "annenfiolinene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-10-31 05:44:25",
+ "suggest": [
+  "andrefiolin",
+  "annenfiolin"
+ ]
+}

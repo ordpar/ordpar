@@ -7,43 +7,18 @@
      {
       "elements": [
        {
-        "content": "brukt til å sideordne ord, setningsledd og setninger og uttrykke motsetning, innvending, innskrenkning:",
-        "items": [],
+        "attest": [],
+        "content": "brukt til å sideordne ord, setningsledd eller setninger som uttrykker motsetning, innvending, innskrenkning $",
+        "items": [
+         {
+          "id": "e_l",
+          "type_": "entity"
+         }
+        ],
         "type_": "explanation"
        },
        {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "arbeide raskt, $ unøyaktig",
-         "items": [
-          {
-           "text": "men",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "jeg kunne ha gjort det, $ jeg ville ikke",
-         "items": [
-          {
-           "text": "men",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -60,61 +35,107 @@
         "type_": "example"
        },
        {
-        "elements": [
-         {
-          "content": "og (likevel)",
-          "items": [],
-          "type_": "explanation"
-         },
-         {
-          "explanation": {
-           "content": "",
-           "items": []
-          },
-          "quote": {
-           "content": "sist, $ ikke minst",
-           "items": [
-            {
-             "text": "men",
-             "type_": "usage"
-            }
-           ]
-          },
-          "type_": "example"
-         },
-         {
-          "explanation": {
-           "content": "",
-           "items": []
-          },
-          "quote": {
-           "content": "lite, $ godt",
-           "items": [
-            {
-             "text": "men",
-             "type_": "usage"
-            }
-           ]
-          },
-          "type_": "example"
-         }
-        ],
-        "id": 3,
-        "sub_definition": true,
-        "type_": "definition"
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "jeg kunne ha gjort det, $ jeg ville ikke",
+         "items": [
+          {
+           "text": "men",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hun arbeider langsomt, $ nøyaktig",
+         "items": [
+          {
+           "text": "men",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "brukt til å innlede et brudd på sammenhengen:",
+        "attest": [],
+        "content": "brukt for å uttrykke at noe er tilfelle til tross for det som er nevnt før",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "content": "og likevel",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "lite, $ godt",
+         "items": [
+          {
+           "text": "men",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "sist, $ ikke minst",
+         "items": [
+          {
+           "text": "men",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt til å innlede en forklaring, en begrunnelse, et vilkår eller en forutsetning, ofte som et brudd på sammenhengen:",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -129,19 +150,80 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "unnskyld at jeg forstyrrer, men kan jeg stille noen spørsmål",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "beklager, men sånn er det bare",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det går bra, men ikke la det gjenta seg",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "brukt i uttrykk for undring, oppfordring, utålmodighet:",
-        "items": [],
+        "attest": [],
+        "content": "brukt i utrop som uttrykker undring, oppfordring, utålmodighet $",
+        "items": [
+         {
+          "id": "e_l",
+          "type_": "entity"
+         }
+        ],
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "$ i all verden, hva er dette?",
+         "items": [
+          {
+           "text": "men",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -158,87 +240,161 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "$ i all verden, hva er dette?",
-         "items": [
+         "content": "men så ta deg sammen da, mann!",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 135882,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "brukt for å uttrykke at noe ikke er så viktig",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "content": "$",
+              "items": [
+               {
+                "article_id": 47013,
+                "lemmas": [
+                 {
+                  "hgno": 2,
+                  "id": 54059,
+                  "lemma": "pytt",
+                  "type_": "lemma"
+                 }
+                ],
+                "type_": "article_ref"
+               }
+              ],
+              "type_": "explanation"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
           {
-           "text": "men",
-           "type_": "usage"
+           "hgno": 0,
+           "id": 3045388,
+           "lemma": "men, men",
+           "type_": "lemma"
           }
          ]
         },
-        "type_": "example"
+        "article_id": 135882,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "men, men"
+        ],
+        "type_": "sub_article"
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "fra $ og",
+    "content": "fra $ og $",
     "items": [
      {
       "id": "sv.",
-      "type_": "language"
-     }
-    ],
-    "type_": "etymology_language"
-   },
-   {
-    "content": "$",
-    "items": [
+      "type_": "entity"
+     },
      {
       "id": "da.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
-    "content": "$ $ $ ‘mens’, påvirket av $ $ ‘bare, unntatt’",
+    "content": "$ $ $ ‘mens’",
     "items": [
      {
       "id": "sm_o_s",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "meðan",
       "type_": "usage"
-     },
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "påvirket av $ $ ‘bare, unntatt’",
+    "items": [
      {
-      "id": "lty",
-      "type_": "language"
+      "id": "l.ty.",
+      "type_": "entity"
      },
      {
       "text": "men, man",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "samme opprinnelse som $",
+    "items": [
+     {
+      "article_id": 37492,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 43948,
+        "lemma": "med",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "men",
    "hgno": 3,
    "id": 44423,
+   "is_standard": true,
    "lemma": "men",
+   "mo_link": 3,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -260,8 +416,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:52:29",
- "suggest": [
-  "men"
- ]
+ "submitted": "2026-06-26 12:45:07"
 }

@@ -1,0 +1,210 @@
+{
+ "article_id": 61702,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som ferdes i $",
+      "items": [
+       {
+        "article_id": 61703,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 70573,
+          "lemma": "trafikk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "trafikken"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 105890,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "fotgjengere og syklister",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $",
+            "items": [
+             {
+              "id": "t_forsk_f",
+              "type_": "entity"
+             },
+             {
+              "article_id": 105891,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1147361,
+                "lemma": "harde trafikanter",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1141876,
+         "lemma": "myke trafikanter",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 105890,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "myke trafikanter"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 105891,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "bilister",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "til forskjell fra $",
+            "items": [
+             {
+              "article_id": 104018,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1143132,
+                "lemma": "myke trafikanter",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1147361,
+         "lemma": "harde trafikanter",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 105891,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "harde trafikanter"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "trafikant",
+   "hgno": 0,
+   "id": 70572,
+   "inflection_class": "m1",
+   "lemma": "trafikant",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "trafikant"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "trafikanten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "trafikanter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "trafikantene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-04-10 05:47:46",
+ "suggest": [
+  "trafikant"
+ ]
+}

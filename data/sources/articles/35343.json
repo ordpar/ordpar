@@ -1,0 +1,147 @@
+{
+ "article_id": 35343,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "gulvbelegg som består av en masse av $ $ og $ som blir presset på en vev av $",
+      "items": [
+       {
+        "id": "bl_a",
+        "type_": "entity"
+       },
+       {
+        "article_id": 35346,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 41120,
+          "lemma": "linolje",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 22468,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 26332,
+          "lemma": "harpiks",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 28074,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33263,
+          "lemma": "jute",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ av $ $ ‘lin’ og $ ‘olje’",
+    "items": [
+     {
+      "id": "nyd",
+      "type_": "entity"
+     },
+     {
+      "id": "lat",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "linum",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "oleum",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "linoleum",
+   "hgno": 0,
+   "id": 41117,
+   "inflection_class": "m1",
+   "lemma": "linoleum",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "linoleum"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "linoleumen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "linoleumer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "linoleumene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-06-02 12:56:51",
+ "suggest": [
+  "linoleum"
+ ]
+}

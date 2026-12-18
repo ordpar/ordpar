@@ -5,117 +5,6 @@
    {
     "elements": [
      {
-      "elements": [
-       {
-        "content": "om tid: $, $",
-        "items": [
-         {
-          "article_id": 21740,
-          "definition_id": 20,
-          "definition_order": 9,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 25369,
-            "lemma": "gå",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         },
-         {
-          "article_id": 53584,
-          "definition_id": 5,
-          "definition_order": 3,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 61757,
-            "lemma": "skride",
-            "type_": "lemma"
-           },
-           {
-            "hgno": 1,
-            "id": 61750,
-            "lemma": "skri",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
-        "type_": "explanation"
-       },
-       {
-        "content": "være kommet til et visst punkt",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "det lir mot kveld",
-         "items": []
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "du kan plante løkene når det lir på høsten",
-         "items": []
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 3,
-      "type_": "definition"
-     },
-     {
-      "elements": [
-       {
-        "content": "være langt framskreden",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "content": "nærme seg slutten",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "dagen lir",
-         "items": []
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "det led mot slutten med henne",
-         "items": []
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 4,
-      "type_": "definition"
-     },
-     {
       "article": {
        "article_id": 121576,
        "body": {
@@ -163,9 +52,131 @@
        "lakke og li"
       ],
       "type_": "sub_article"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "om tid: $, $",
+        "items": [
+         {
+          "article_id": 21740,
+          "definition_id": 20,
+          "definition_order": 9,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 25369,
+            "lemma": "gå",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 53584,
+          "definition_id": 5,
+          "definition_order": 3,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 61757,
+            "lemma": "skride",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 1,
+            "id": 61750,
+            "lemma": "skri",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "være kommet til et visst punkt",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det lir mot kveld",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "du kan plante løkene når det lir på høsten",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "være langt framskreden",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "nærme seg slutten",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "dagen lir",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det led mot slutten med henne",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -175,25 +186,24 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "líða",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "li",
    "hgno": 2,
    "id": 40796,
    "inflection_class": "v4, verb",
+   "is_standard": true,
    "lemma": "li",
    "paradigm_info": [
     {
@@ -548,8 +558,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-13 12:49:29",
- "suggest": [
-  "li"
- ]
+ "submitted": "2026-11-17 13:21:05"
 }

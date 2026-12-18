@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$, $, $",
       "items": [
        {
         "article_id": 62315,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -22,7 +22,6 @@
        },
        {
         "article_id": 62860,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -51,6 +50,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -67,6 +67,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -78,6 +79,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -95,6 +97,7 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -104,13 +107,12 @@
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -118,6 +120,7 @@
    "hgno": 0,
    "id": 13339,
    "inflection_class": "a5",
+   "is_standard": true,
    "lemma": "dyster",
    "paradigm_info": [
     {
@@ -189,8 +192,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-04-07 11:24:12",
- "suggest": [
-  "dyster"
- ]
+ "submitted": "2026-11-17 08:24:41"
 }

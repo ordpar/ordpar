@@ -26,23 +26,37 @@ addressed, labelled, drawn, described, listed and linked). The doc of record is
   (`ordparSearch.wordPage`) replaces it at once by the search itself, under the reader's
   settings; the built rows are what a crawler without script, or a reader without JavaScript,
   reads.
-* **Title, description, canonical** (decisions 117, "The word pages' title, description and
-  canonical settled"): one article — the article page's own title and description, read from its
-  built page, and the word page is canonical (the article page's canonical points to it,
-  `patch_article`); several — "word — <dictionary name>" and "N entries in the <dictionary
-  name>: I … · II … · III Norwegian only", every page its own canonical; a form page — the
-  several-entry title and "“tær” is an inflected form of: tå, noun (plural indefinite): toe ·
-  tære, verb (imperative): Norwegian only." (the session's proposal, Robin's to change).
-* **The sitemap** (`write_sitemap`): the home page, About, Help, Coming (decisions 131), More (142),
-  the three change lists (175, 177), every canonical word page,
-  every form page, and every translated article page whose canonical is still itself.
+* **Title, description** (decisions 117, "The word pages' title, description and canonical
+  settled"): one article — the article page's own title and description, read from its built
+  page (since decisions 214 that title names the article's first summary gloss, "bru, bro
+  (noun): bridge — Norwegian–English dictionary"); several — "word — <dictionary name>" and "N entries in the <dictionary name>: I … · II …
+  · III Norwegian only"; a form page — the several-entry title and "“tær” is an inflected form
+  of: tå, noun (plural indefinite): toe · tære, verb (imperative): Norwegian only." (the
+  session's proposal, Robin's to change).
+* **The canonical** (decisions 190, which amended 117's: the article pages are search engines'
+  main version): a word page whose word has ONE article — every spelling's page, *bru* and *bro*
+  alike — names that article's page `/bm-en/<id>/` as canonical and `og:url`; a word page with
+  several articles and a form page name themselves; every article page names itself
+  (`patch_article` sets it back where an earlier build had sent it to a word page).
+  `build_index.write_word_pages` decides it.
+* **Search engines** (decisions 214): a word page is indexed (its canonical decides which
+  address counts); a form page carries `noindex` (links still followed: `head.head_tags`) and
+  keeps its own canonical. The form pages are the thinnest pages the site has.
+* **The sitemap** (`write_sitemap`, decisions 190, 156, 214): the home page, About, Help, Coming
+  (decisions 131), More (142), the three change lists (175, 177) and every translated article
+  page; no word page, one article or several, and no form page. A sitemap index over
+  `sitemap-pages.xml` and `sitemap-articles-<n>.xml` (`sitemap.py`).
 """
 import html
+import json
 import os
 import re
 from urllib.parse import quote, unquote
 
 from . import chrome, head as head_mod, page as page_mod
+from . import glossmarks
+from . import classes
+from . import sitemap as sitemap_mod
 
 PAIR = "bm-en"
 SITE_URL = head_mod.SITE_URL
@@ -413,26 +427,30 @@ def pos_html(pos, s):
                 '<span class="ordpar-w-nb" lang="nb" data-nosnippet>%s</span></span>' % (_e(en), _e(nb)))
 
 
-def _gloss_html(text, gloss):
-    """`lookup.js` `writeGloss`: a summary gloss marked semibold, its " · " faded."""
+def _gloss_html(text, gloss, marks=""):
+    """`lookup.js` `writeGloss`: a summary gloss marked semibold, its " · " faded, and its
+    `marks` drawn (site decisions 196, `glossmarks.marked_html`: the qualifiers and explanation
+    entries in their spans, a mention in italics)."""
     if not gloss:
         return _e(text)
-    return '<span class="ordpar-gsep"> · </span>'.join(_e(p) for p in text.split(" · "))
+    return glossmarks.marked_html(text, marks or "", " · ")
 
 
 def _snip_span(cls, a, snip):
     """The row's one-line snippet; for a translated article with a first Norwegian definition
     (site decisions 152, `snip`'s third value) a second line beside it, `ordpar-nbsnip`, hidden
     but under Norwegian only's rows on "Norwegian definition" (`page.SITE_CSS`), with
-    `data-nosnippet` (the copy the default hides, 154)."""
+    `data-nosnippet` (the copy the default hides, 154). A fourth value, the summary gloss's
+    marks clipped to the cut (site decisions 196), is drawn into it (`_gloss_html`)."""
     got = snip(a) if snip else ("", False)
     text, gloss = got[0], got[1]
     nb = got[2] if len(got) > 2 else ""
+    marks = got[3] if len(got) > 3 else ""
     if not text:
         return ""
     out = '<span class="%s%s" lang="%s">%s</span>' % (
         cls, " ordpar-sgloss" if gloss else "", "en" if a.get("translated") else "nb",
-        _gloss_html(text, gloss))
+        _gloss_html(text, gloss, marks))
     if nb and a.get("translated"):
         out += '\n<span class="%s ordpar-nbsnip" lang="nb" data-nosnippet>%s</span>' % (cls, _e(nb))
     return out
@@ -518,16 +536,30 @@ def main_html(word, page, s, snip):
         if page["arts"]:
             hits += "\n" + list_rows(page["arts"], s, snip)
         out.append('<section class="ordpar-hits">%s</section>' % hits)
-    for form, arts in page["forms"]:
+    for i, (form, arts) in enumerate(page["forms"]):
+        # site decisions 219: "also" when an article is listed above (a headword row, or an
+        # earlier form section)
+        also = bool(page["arts"]) or i > 0
         out.append('<section class="ordpar-inflected"><h2 class="ordpar-section-title">%s</h2>\n%s</section>'
-                   % (_e(s["results.inflected"].replace("{q}", form)), form_rows(arts, s, snip)))
+                   % (inflected_heading(form, also, s), form_rows(arts, s, snip)))
     return "\n".join(out)
+
+
+def inflected_heading(form, also, s):
+    """The heading over an inflected-form section as HTML (site decisions 219, `lookup.js`
+    `inflectedSection`): "<i>buffer</i> is also an inflected form of:" — the searched word in
+    italics (`.ordpar-searched`, marked Norwegian), no quotation marks; "also" when an article
+    is listed above it on the page."""
+    before, _, after = s["results.inflectedAlso" if also else "results.inflected"].partition("{q}")
+    return '%s<i class="ordpar-searched" lang="nb">%s</i>%s' % (_e(before), _e(form), _e(after))
 
 
 def render(*, fq, word, page, title, description, canonical, s, assets, snip):
     """One word or form page: the article page's frame around the built results. `fq` the
     search (`data-ordpar-word`, which `lookup.js` `wordPage` answers); `word` its headline;
-    `page` `{count, arts, forms}`; `canonical` a site path; `assets` `{href: href?v=…}`."""
+    `page` `{count, arts, forms}`; `canonical` a site path; `assets` `{href: href?v=…}`. A word
+    page (headword rows, `arts`) may be indexed; a form page (inflected-form rows only) carries
+    `noindex` (`is_form_page`; decisions 214)."""
     cs = page_mod.chrome_strings(s)
     return page_mod.finish("""<!doctype html>
 <html lang="en">
@@ -550,11 +582,19 @@ def render(*, fq, word, page, title, description, canonical, s, assets, snip):
 </body>
 </html>
 """ % {"title": _e(title), "canonical": SITE_URL + canonical, "description": _a(description),
-       "head": head_mod.head_tags(indexed=True, social={"url": canonical, "title": title,
+       "head": head_mod.head_tags(indexed=not is_form_page(page),
+                                  social={"url": canonical, "title": title,
                                                          "description": description}),
        "theme": assets[head_mod.THEME_JS_HREF], "css": assets[page_mod.CSS_ALL_HREF],
        "header": chrome.header(cs), "footer": chrome.footer(cs), "fq": _a(fq),
        "results": main_html(word, page, s, snip), "js": assets[page_mod.JS_ALL_HREF]})
+
+
+def is_form_page(page):
+    """Whether `page` (`{count, arts, forms}`, as `render` takes it) is a form page: no headword
+    rows, only "is an inflected form of" rows (`build_index.page_plan` gives a form page no
+    `arts`)."""
+    return not page.get("arts")
 
 
 # --------------------------------------------------------------------------- the words
@@ -620,60 +660,66 @@ def form_description(form, arts, gloss_text, s, word=False):
         items.append(bits)
     if word:
         return "%s%s." % (s["form_page_lead"].replace("{q}", form), " · ".join(items))
-    return "%s %s." % (s["results.inflected"].replace("{q}", form), " · ".join(items))
+    # plain text, which cannot carry the heading's italics (site decisions 219): the word quoted
+    return "%s %s." % (s["results.inflected"].replace("{q}", "“%s”" % form), " · ".join(items))
 
 
 # --------------------------------------------------------------------------- sitemap and links
 
-def write_sitemap(path, paths):
-    """`/sitemap.xml` (decisions 128, 117): the site paths given, absolute, in order, each once;
-    no `<lastmod>`. -> {"urls", "bytes"}."""
-    seen, urls = set(), []
-    for p in paths:
-        if p not in seen:
-            seen.add(p)
-            urls.append(SITE_URL + p)
-    body = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join("<url><loc>%s</loc></url>\n" % _e(u) for u in urls) + "</urlset>\n")
-    blob = body.encode("utf-8")
-    with open(path, "wb") as f:
-        f.write(blob)
-    return {"urls": len(urls), "bytes": len(blob)}
+def write_sitemap(out, paths, article_ids):
+    """The sitemap (decisions 128, 117, 190, 156, 214): `out/sitemap.xml`, a sitemap index, and
+    its files, through the one writer `sitemap.write` — the site paths given (the site pages; no
+    form page since 214) in `sitemap-pages.xml`, every article id's page in its band's
+    `sitemap-articles-<n>.xml`; absolute, each once; no `<lastmod>`. -> `sitemap.write`'s
+    result."""
+    return sitemap_mod.write(out, paths, article_ids)
 
 
-def sitemap_articles(path):
+def sitemap_articles(out, json_path):
     """The article pages the article build's sitemap lists (`build_site.write_sitemap`: the
-    translated ones), as ids — the index build rewrites the file with the word pages."""
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as f:
-        return [int(m) for m in re.findall(r"<loc>%s/%s/(\d+)/</loc>" % (re.escape(SITE_URL), PAIR), f.read())]
+    translated ones), as ids: from `json_path` (`build_index.SITEMAP_ARTICLES_PATH`, which the
+    article build writes), or, when that file is missing, from the article files
+    (`sitemap-articles-<n>.xml`) the index in `out` lists — never from the index itself, which
+    the index build rewrites."""
+    if os.path.exists(json_path):
+        with open(json_path, encoding="utf-8") as f:
+            return json.load(f)
+    return sitemap_mod.article_ids(out)
 
 
-_CANON_RE = re.compile(r'(<link rel="canonical" href=")([^"]*)(">)')
+#: The page's canonical, its link-preview address, its "Article view" line: as the article build
+#: writes them, quoted or not (`slim.pack` drops the quotes HTML needs none for, site decisions 156;
+#: the link-preview tags stay quoted), the line's class in its long name or the short one the
+#: article build writes (`classes.py`, part B)
+_CANON_RE = re.compile(r'(<link rel=(?:"canonical"|canonical) href=)(?:"[^"]*"|[^\s">]+)(>)')
 _OGURL_RE = re.compile(r'(<meta property="og:url" content=")([^"]*)(">)')
-_VIEWLINE_RE = re.compile(r'<p class="ordpar-viewline">.*?</p>', re.S)
+_VIEWLINE_RE = re.compile(r'<p class=("?)(?:%s)\1>.*?</p>'
+                          % "|".join(re.escape(n) for n in classes.names("ordpar-viewline")), re.S)
 #: The "N more entries for …" link in the "Article view" line: a search (`#q=<form>`) as the
-#: article build writes it, or a word page as this one patched it
-_MORE_RE = re.compile(r'(<a href=")/%s/(?:#q=([^"]*)|([^"/#]+)/)(">)' % PAIR)
+#: article build writes it, or a word page as this one patched it; its address quoted or not
+_MORE_RE = re.compile(r'(<a href=)(?:"/%s/(?:#q=([^"]*)|([^"/#]+)/)"|/%s/([^"\s/#>=]+)/)(>)'
+                      % (PAIR, PAIR))
 
 
 def patch_article(text, aid, canonical, has_page):
     """An article page's canonical and link-preview address set to `canonical` (a site path;
-    its own `/bm-en/<id>/` or a word page), and its "N more entries for …" link sent to the
+    since decisions 190 always its own `/bm-en/<id>/`), and its "N more entries for …" link sent to the
     word's page where it has one (`has_page(fq)`), else to the word's search (`face.lemma_url`,
-    the one place that address is made). -> the new text, or None when nothing changes."""
+    the one place that address is made). The page is read quoted or not, and written as the
+    article build writes it (`slim.pack`, site decisions 156). -> the new text, or None when
+    nothing changes."""
     from . import face as site_face
+    from . import slim
     url = SITE_URL + canonical
-    new = _CANON_RE.sub(lambda m: m.group(1) + url + m.group(3), text, count=1)
+    new = _CANON_RE.sub(lambda m: m.group(1) + '"' + url + '"' + m.group(2), text, count=1)
     new = _OGURL_RE.sub(lambda m: m.group(1) + url + m.group(3), new, count=1)
 
     def more(m):
-        form = unquote(m.group(2) if m.group(2) is not None else m.group(3))
-        return m.group(1) + site_face.lemma_url(form, has_page) + m.group(4)
+        got = next(g for g in (m.group(2), m.group(3), m.group(4)) if g is not None)
+        return m.group(1) + '"' + site_face.lemma_url(unquote(got), has_page) + '"' + m.group(5)
 
     def viewline(m):
         return _MORE_RE.sub(more, m.group(0), count=1)
     new = _VIEWLINE_RE.sub(viewline, new, count=1)
+    new = slim.pack(new)
     return None if new == text else new

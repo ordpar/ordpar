@@ -5,30 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "omslag rundt brev",
       "items": [],
       "type_": "explanation"
      },
      {
-      "content": "$",
-      "items": [
-       {
-        "article_id": 32929,
-        "definition_id": null,
-        "lemmas": [
-         {
-          "hgno": 0,
-          "id": 38621,
-          "lemma": "kuvert",
-          "type_": "lemma"
-         }
-        ],
-        "type_": "article_ref"
-       }
-      ],
-      "type_": "explanation"
-     },
-     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -46,6 +29,7 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -55,17 +39,16 @@
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "convolvere",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -73,6 +56,7 @@
    "hgno": 0,
    "id": 37057,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "konvolutt",
    "paradigm_info": [
     {
@@ -120,8 +104,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-10-20 12:58:05",
- "suggest": [
-  "konvolutt"
- ]
+ "submitted": "2026-11-13 09:36:55"
 }

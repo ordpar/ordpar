@@ -1,7 +1,7 @@
 // Decisions 112 (Robin, 2026-10-23): how many examples show under each sense, as a setting.
 //
 // For one viewport (args.mobile: a phone, the line tapped; else a computer, the line clicked), in a
-// fresh context, on *gå* (args.id; its first sense has 15 examples): the setting `exlimit`
+// fresh context, on *gå* (args.id; its first sense has 12 examples, 15 until 2026-12-09): the setting `exlimit`
 // (all | 1 … 10) cuts every example list outside a mini to its first n items, and, while `exmore`
 // is on (the default), a line "Show N more examples" under a cut list opens the rest in place. Read
 // in the article (set in place, then after a reload; args.sub's subsenses), a full search result, a list-view row and a

@@ -164,15 +164,31 @@ class Mirror(object):
 
 
 def snapshot_stamp(mirror_path):
-    """The snapshot's date from the mirror folder's `manifest.json` (its `created_at`), or
-    None when the manifest is missing — the build stamps every page with it."""
-    man = os.path.join(os.path.dirname(os.path.abspath(mirror_path)), "manifest.json")
+    """The date of the mirror's data: its latest update, or None when nothing says.
+
+    The folder's `manifest.json` (`created_at`) is written once, by the full download; the
+    nightly updates commit to the folder's own git repository and leave the manifest alone. So
+    the later of the two is the data's date: the last commit's (`%cI`), where the folder has a
+    repository of its own and its commit is newer, else the manifest's (site decisions 212).
+    The build puts it in its report and on the About page."""
+    folder = os.path.dirname(os.path.abspath(mirror_path))
+    created = None
     try:
-        with open(man, encoding="utf-8") as f:
-            m = json.load(f)
+        with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as f:
+            created = json.load(f).get("created_at")
     except (OSError, ValueError):
-        return None
-    return m.get("created_at")
+        pass
+    updated = None
+    if os.path.isdir(os.path.join(folder, ".git")):     # its own, never a parent's
+        try:
+            import subprocess
+            updated = subprocess.run(["git", "-C", folder, "log", "-1", "--format=%cI"],
+                                     capture_output=True, text=True, timeout=30).stdout.strip() or None
+        except (OSError, subprocess.SubprocessError):
+            updated = None
+    if updated and (not created or updated[:10] > created[:10]):
+        return updated
+    return created
 
 
 # --- listed, unlisted, kept (decisions 46) -----------------------------------

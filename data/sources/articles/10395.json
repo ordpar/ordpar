@@ -1,0 +1,147 @@
+{
+ "article_id": 10395,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "det som skal deles",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "tall som blir $ med et annet",
+      "items": [
+       {
+        "article_id": 10397,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12140,
+          "lemma": "dividere",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "dividert"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "jamfør $",
+      "items": [
+       {
+        "article_id": 10402,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12145,
+          "lemma": "divisor",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ ‘som skal deles’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "language"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 10397,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 12140,
+        "lemma": "dividere",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "dividend",
+   "hgno": 0,
+   "id": 12138,
+   "inflection_class": "m1",
+   "lemma": "dividend",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "dividend"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "dividenden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "dividender"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "dividendene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-23 10:00:28",
+ "suggest": [
+  "dividend"
+ ]
+}

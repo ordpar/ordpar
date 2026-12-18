@@ -1,0 +1,232 @@
+{
+ "article_id": 2646,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som gjelder $",
+      "items": [
+       {
+        "article_id": 2645,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3181,
+          "lemma": "aritmetikk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 100722,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "summen av en rekke tall dividert med deres antall",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$",
+            "items": [
+             {
+              "article_id": 19856,
+              "definition_id": 3,
+              "definition_order": 1,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 23143,
+                "lemma": "gjennomsnitt",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1144202,
+         "lemma": "aritmetisk middeltall",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 100722,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "aritmetisk middeltall"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 100723,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "tallrekke der differansen mellom to ledd som følger etter hverandre, alltid er den samme, for eksempel 3, 6, 9, 12",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $",
+            "items": [
+             {
+              "id": "t_forsk_f",
+              "type_": "entity"
+             },
+             {
+              "article_id": 102279,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1146514,
+                "lemma": "geometrisk rekke",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1143324,
+         "lemma": "aritmetisk rekke",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 100723,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "aritmetisk rekke"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "aritmeˊtisk",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "aritmetisk",
+   "hgno": 0,
+   "id": 3182,
+   "inflection_class": "a2",
+   "lemma": "aritmetisk",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "aritmetisk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "aritmetiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "aritmetiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "aritmetisk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-06 10:21:43",
+ "suggest": [
+  "aritmetisk"
+ ]
+}

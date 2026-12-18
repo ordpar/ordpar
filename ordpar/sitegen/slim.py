@@ -380,6 +380,227 @@ def drop_redundant_lang(page):
     return "".join(out), len(cuts)
 
 
+# --------------------------------------------------------------------------- the written page
+
+#: An attribute value that HTML reads the same with or without its quotes: no white space, no
+#: quote, no `=`, `<`, `>` or backtick (the unquoted attribute-value syntax), and not empty
+_UNQUOTABLE = re.compile(r"""[^\s"'=<>`]+\Z""")
+#: A double-quoted attribute inside a start tag (the builds write no other kind)
+_DQ_ATTR = re.compile(r"""(\s)([^\s"'>/=]+)="([^"]*)\"""")
+#: A start or end tag, a comment, or a raw-text element's body (`<script>`, `<style>`): what
+#: `_tags` walks. Group 1 the slash of an end tag, 2 the name, 3 the attributes.
+_TAG_OR_COMMENT = re.compile(r"<!--.*?-->|<(/?)([a-zA-Z][a-zA-Z0-9-]*)((?:[^>\"']|\"[^\"]*\"|'[^']*')*)>",
+                             re.S)
+
+#: Attributes kept quoted on every element, for the scripts that read a fetched page as TEXT:
+#: `lookup.js` `scopeArticle` prefixes `id`, `for`, `data-for` and `data-paradigm` and
+#: `pageMeta` reads `data-snip` and `data-drop` with a regular expression; the copies of those
+#: scripts in a tab opened before a deploy (or held by an installed copy until it updates) read
+#: only the quoted form, so the quotes stay where they read them. `id="reporting-a-mistake"` is
+#: also what `deploy.py` looks for on the privacy page.
+KEEP_QUOTED_ATTRS = frozenset(("id", "for", "data-for", "data-paradigm", "data-snip", "data-drop"))
+#: Start tags kept exactly as written, for the same readers: a section heading's
+#: `<h3 lang="en">` (`scopeArticle` gives it its `aria-level`). The tags those scripts find by a
+#: class — the card's foot, the caption, the change notice, the headword's `h1` — are no longer
+#: kept: the class names are short since part B (`classes.py`), which an older script cannot read
+#: whatever the quotes, and today's scripts read them quoted or not.
+KEEP_QUOTED_TAGS = ('<h3 lang="en">',)
+#: A `<meta>` kept exactly as written: the link-preview tags (`og:…`, `twitter:…` — Signal's
+#: parser reads them only double-quoted; site decisions 156) and the meta description
+#: (`lookup.js` `pageMeta`, `wordpages.article_meta`)
+_KEEP_META = re.compile(r'''\s(?:property="og:|name="twitter:|name="description")''')
+
+
+def _tags(page):
+    """Each start tag of `page` outside comments and raw-text bodies, in order:
+    (start, end, name, attrs start, attrs end, is end tag)."""
+    raw = None
+    for m in _TAG_OR_COMMENT.finditer(page):
+        if m.group(0).startswith("<!--"):
+            continue
+        close, name = m.group(1), m.group(2).lower()
+        if raw:
+            if close and name == raw:
+                raw = None
+                yield (m.start(), m.end(), name, m.start(3), m.end(3), True)
+            continue
+        yield (m.start(), m.end(), name, m.start(3), m.end(3), bool(close))
+        if not close and name in ("script", "style"):
+            raw = name
+
+
+def _edit_tags(page, fn):
+    """`page` with each start tag outside raw text passed through `fn(name, tag) -> tag`."""
+    out, last = [], 0
+    for start, end, name, _a, _b, close in _tags(page):
+        if close:
+            continue
+        tag = page[start:end]
+        new = fn(name, tag)
+        if new != tag:
+            out.append(page[last:start])
+            out.append(new)
+            last = end
+    if not out:
+        return page
+    out.append(page[last:])
+    return "".join(out)
+
+
+def _unquote_tag(name, tag):
+    if tag.startswith(KEEP_QUOTED_TAGS) or (name == "meta" and _KEEP_META.search(tag)):
+        return tag
+
+    def one(m):
+        attr, value = m.group(2), m.group(3)
+        if attr.lower() in KEEP_QUOTED_ATTRS or not _UNQUOTABLE.match(value):
+            return m.group(0)
+        if tag.startswith("/", m.end()):
+            return m.group(0)               # `fill="x"/>` would read as the value `x/`
+        return "%s%s=%s" % (m.group(1), attr, value)
+    return _DQ_ATTR.sub(one, tag)
+
+
+def drop_quotes(page):
+    """P2 of the savings package (site decisions 156): every attribute value that needs no quotes
+    in HTML written without them (`class="ordbok-def"` -> `class=ordbok-def`), except those the
+    scripts read as text (`KEEP_QUOTED_ATTRS`, `KEEP_QUOTED_TAGS`) and the link-preview and
+    description `<meta>` tags, which stay exactly as written. A value with a space, a quote, `=`
+    (the `?v=` tokens), `<`, `>` or a backtick, and an empty one, keeps its quotes. Tags inside
+    `<script>` and `<style>` are not touched. The parsed page is the same."""
+    return _edit_tags(page, _unquote_tag)
+
+
+_TYPE_TEXT = re.compile(r'\stype=(?:"text"|text)(?=[\s>/])')
+_METHOD_GET = re.compile(r'\smethod=(?:"get"|get)(?=[\s>/])')
+
+
+def drop_default_attrs(page):
+    """P5: the attributes that only repeat HTML's default: an `<input>`'s `type="text"` and a
+    `<form>`'s `method="get"` (no sheet selects on either, and no script reads them as
+    attributes: an input's `.type` is "text" and a form's `.method` "get" without them)."""
+    def fn(name, tag):
+        if name == "input":
+            return _TYPE_TEXT.sub("", tag, count=1)
+        if name == "form":
+            return _METHOD_GET.sub("", tag, count=1)
+        return tag
+    return _edit_tags(page, fn)
+
+
+_HEAD = re.compile(r"<head>(.*?)(?:</head>|(?=<body[\s>]))", re.S)
+
+
+def join_head_lines(page):
+    """P3: the line breaks between the elements of `<head>`, after `<head>` and before `</head>`
+    (`>\\n<` -> `><`); white space in the head is never drawn, and no head element holds a line
+    break in its text."""
+    m = _HEAD.search(page)
+    if not m:
+        return page
+    head = m.group(0).replace(">\n<", "><")
+    if head.endswith(">\n"):                # a head already without `</head>`: up to `<body`
+        head = head[:-1]
+    return page if head == m.group(0) else page[:m.start()] + head + page[m.end():]
+
+
+def drop_end_tags(page):
+    """P4: the optional `</head>`, `</body>` and `</html>` (each with the line break after it):
+    HTML closes all three by itself, and the parsed page is the same (the parser puts the white
+    space after `</body>` into the body either way)."""
+    for tag in ("</head>", "</body>", "</html>"):
+        i = page.rfind(tag) if tag != "</head>" else page.find(tag)
+        if i < 0:
+            continue
+        j = i + len(tag)
+        if page.startswith("\n", j):
+            j += 1
+        page = page[:i] + page[j:]
+    return page
+
+
+_NOSNIPPET = re.compile(r'\sdata-nosnippet(?:=(?:""|\'\'))?(?=[\s/]|\Z)')
+#: Google reads `data-nosnippet` on these elements only ("on span, div, and section elements")
+_NOSNIPPET_HOSTS = ("span", "div", "section")
+
+
+def drop_nested_nosnippet(page):
+    """N1: `data-nosnippet` left off an element inside a `span`, `div` or `section` that already
+    carries it — the level box's screen-reader line, a hover's peek inside a Norwegian definition
+    line. Google's and Bing's documentation both have the attribute cover the element's whole
+    content, descendants included. Kept where a small article (`ordbok-xmini`, which the page
+    script moves) stands between the two. A page whose tags do not nest as the parser would read
+    them comes back unchanged (`drop_redundant_lang`'s rule)."""
+    stack = []                  # (name, covered: inside or on a nosnippet host, xmini between)
+    cuts = []
+    for start, end, name, a0, a1, close in _tags(page):
+        if close:
+            if name in ("script", "style") and stack and stack[-1][0] == name:
+                stack.pop()
+                continue
+            if not stack or stack[-1][0] != name:
+                return page
+            stack.pop()
+            continue
+        attrs = page[a0:a1]
+        names = [s[0] for s in stack]
+        if (name in _CLOSES_P and "p" in names) or (name == "li" and names and names[-1] == "li"):
+            return page
+        covered = bool(stack and stack[-1][1])
+        m = _NOSNIPPET.search(attrs)
+        is_mini = any(c in _mini_names() for c in _classes_any(attrs))
+        if m and covered:
+            cuts.append((a0 + m.start(), a0 + m.end()))
+        here = (covered or (m is not None and name in _NOSNIPPET_HOSTS)) and not is_mini
+        if name in _VOID or attrs.rstrip().endswith("/"):
+            continue
+        stack.append((name, here))
+    if stack:
+        return page
+    if not cuts:
+        return page
+    out, last = [], 0
+    for a, b in cuts:
+        out.append(page[last:a])
+        last = b
+    out.append(page[last:])
+    return "".join(out)
+
+
+_CLASS_ANY = re.compile(r"""\sclass=(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""")
+_MINI = []
+
+
+def _mini_names():
+    """A small article's class, long and as a written page names it (`classes.py`): N1 runs on a
+    page in either (`wordpages.patch_article` packs a written page again)."""
+    if not _MINI:
+        from . import classes
+        _MINI.extend(classes.names("ordbok-xmini"))
+    return _MINI
+
+
+def _classes_any(attrs):
+    m = _CLASS_ANY.search(attrs)
+    if not m:
+        return []
+    return next(g for g in m.groups() if g is not None).split()
+
+
+def pack(page):
+    """A page as the site build writes it (site decisions 156, the savings package's part A),
+    after every pass that reads the markup (the audio marks, `audio.mark`, among them): the
+    nested `data-nosnippet` dropped (N1), the default attributes (P5), the quotes HTML needs
+    none for (P2), the line breaks in `<head>` (P3) and the optional end tags (P4). Nothing a
+    browser, a search engine or a link preview reads changes. Applied at write time only, so the
+    deck (`deck/`), which renders with the same code, never gets it; idempotent."""
+    page = drop_nested_nosnippet(page)
+    page = drop_default_attrs(page)
+    page = drop_quotes(page)
+    page = join_head_lines(page)
+    return drop_end_tags(page)
+
+
 # --------------------------------------------------------------------------- the island
 
 #: Characters of a shape id (base 36) and how many: 55 shapes in the whole dictionary

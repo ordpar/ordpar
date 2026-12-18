@@ -1,0 +1,113 @@
+{
+ "article_id": 8793,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "slik at ombordbringing og frakt betales av selgeren, mens transporten skjer på kjøperens risiko",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "fraktfritt",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 8867,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 10516,
+          "lemma": "cif",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "varen leveres cf",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ for $ $ ‘omkostning’ og $ ‘frakt’",
+    "items": [
+     {
+      "id": "fork_ing",
+      "type_": "entity"
+     },
+     {
+      "id": "eng.",
+      "type_": "language"
+     },
+     {
+      "text": "cost",
+      "type_": "usage"
+     },
+     {
+      "text": "freight",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "cf",
+   "hgno": 0,
+   "id": 10448,
+   "lemma": "cf",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "cf"
+      }
+     ],
+     "inflection_group": "ADV",
+     "paradigm_id": 560,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADV"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-06-30 10:28:53",
+ "suggest": [
+  "cf"
+ ]
+}

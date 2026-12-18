@@ -12,18 +12,22 @@ Pins:
   `both`, its values `both`, `en`, `no` — the default first (decisions 107: the page draws the
   choices in `values` order), each choice's note keyed by its value, so it travels with it.
 * **The presets** (`site/settings.js` `PRESETS`): Default, English emphasized, Concise, For learners,
-  in that order; English emphasized names exactly `emph` en and `formulas` en; Concise names both
-  old values, so it is what it was; For learners and Default unchanged.
-* **The words** (`site/strings/en.json`): Default's new note, the new preset's name and note, byte
-  for byte; For learners' and Concise's notes unchanged.
-* **Help** (`ordpar/help.md`): "four buttons … *Default*, *English emphasized*, *Concise* and *For
-  learners*", and the new paragraph straight after "Presets", before "Shorter articles: Concise".
+  in that order (Plain second among them since site decisions 227, 2026-12-17); English emphasized
+  names exactly `emph` en and `formulas` en; Concise names both old values, so it is what it was;
+  For learners and Default unchanged (`nestminis` inplace in both since site decisions 224).
+* **The words** (`site/strings/en.json`): Default's new note (with the levels' clause since site
+  decisions 226), the new preset's name and note, byte for byte; For learners' and Concise's notes
+  unchanged.
+* **Help** (`ordpar/help.md`): "five buttons … *Default*, *Plain*, *English emphasized*, *Concise* and
+  *For learners*" (four until 227), and the new paragraph after "Presets" (and since 227 after
+  Plain's), before "Shorter articles: Concise".
 * **The page, run under bun or node** (the stand-in of `test_ordpar_settingsaddr146.py`, with
   `settings.js` loaded): the head script draws `ordpar-emph-no` and `ordpar-formulas-both` for a
   reader with nothing stored (or a value the setting does not take), none of them for one on the old
   defaults, and `shell.js` draws the same; `ordparSettings.matching()` is Default for nothing stored
   or the new defaults stored, English emphasized for a reader with the old defaults stored; the
-  pop-up address (146) names `emph=en&formulas=en` for the old defaults and nothing for the new.
+  pop-up address (146) names `emph=en&formulas=en` for the old defaults and nothing for the new
+  (after the compact mode's flag `popup=on`, which site decisions 191 put first, 2026-11-18).
 
 Stdlib unittest; the JS parts skipped without bun or node.
 """
@@ -53,10 +57,12 @@ SETTINGS_JS = _read(SITE, "settings.js")
 STRINGS = json.loads(_read(SITE, "strings", "en.json"))
 HELP_MD = _read(ORDPAR, "help.md")
 
-#: Robin's words, 2026-11-07 (site decisions 174), approved "Yes, as drafted"
+#: The words of 2026-11-07 (site decisions 174), approved as drafted; Default's note since site
+#: decisions 226 (2026-12-17) with the levels' clause, approved with the settings build's brief
 DEFAULT_NOTE = ("Ordpar as it starts: each definition in Norwegian and English, the Norwegian in full "
                 "colour and the English faded; short formula lines in both languages; every example "
-                "with its English; small articles in full.")
+                "with its English; small articles in full; each word's CEFR level in a small box after "
+                "the headword, with the set phrases and the search results ordered by level, A1 first.")
 ENGLISH_NAME = "English emphasized"
 ENGLISH_NOTE = ("for when you read mostly for the English: in each definition the English in full "
                 "colour and the Norwegian faded; short formula lines in English only.")
@@ -66,10 +72,11 @@ CONCISE_NOTE = ("for when you only need the meaning: each definition in English 
 LEARNERS_NOTE = ("for reading the Norwegian first: an eye beside the headword hides the examples' "
                  "English; in each definition the Norwegian in full colour and the English faded; "
                  "short formula lines in both languages; each word's CEFR level in a small box "
-                 "after the headword, with the set phrases ordered by level, A1 first.")
+                 "after the headword, with the set phrases and the search results ordered by level, "
+                 "A1 first; the spoken words at the slower speed.")   # site decisions 204, 208
 # site decisions 187: the level box's clause; 188: the set phrases' order, a draft for Robin
-HELP_PRESETS = ("four buttons set all the article settings at once: *Default*, *English emphasized*, "
-                "*Concise* and *For learners*.")
+HELP_PRESETS = ("five buttons set all the article settings at once: *Default*, *Plain*, "
+                "*English emphasized*, *Concise* and *For learners*.")   # site decisions 227: five
 HELP_ENGLISH = ("**The English first: English emphasized.** For when you read mostly for the English. "
                 "In each definition the English is in the full text colour and the Norwegian is faded, "
                 "and short formula lines, such as \"used as an adverb:\", show in English only. The "
@@ -77,13 +84,15 @@ HELP_ENGLISH = ("**The English first: English emphasized.** For when you read mo
 
 RULED = [
     ("default", {}),
+    ("plain", {"levels": "off", "phraseorder": "alpha", "audio": "off"}),   # site decisions 227
     ("english", {"emph": "en", "formulas": "en"}),
     ("concise", {"defs": "en", "exlimit": "2", "exmore": "on", "minicontent": "slim",
-                 "minispacing": "article", "nestminis": "second", "emph": "en", "formulas": "en"}),
+                 "minispacing": "article", "nestminis": "inplace", "emph": "en", "formulas": "en"}),   # 224
     ("learners", {"exeye": "on", "emph": "no", "examples": "both", "subsenses": "defs",
-                  "formulas": "both", "nestminis": "second",
+                  "formulas": "both", "nestminis": "inplace",
                   "levels": "on",   # site decisions 187
-                  "phraseorder": "level"}),   # site decisions 188
+                  "phraseorder": "level",   # site decisions 188
+                  "audiospeed": "90"}),   # site decisions 204: Slower
 ]
 
 
@@ -119,7 +128,7 @@ class TheDefaults(unittest.TestCase):
 
 class ThePresets(unittest.TestCase):
 
-    def test_a_four_in_order(self):
+    def test_a_in_order(self):
         self.assertEqual([(p["id"], p["values"]) for p in _presets()], RULED)
 
     def test_b_the_words(self):
@@ -134,8 +143,10 @@ class ThePresets(unittest.TestCase):
         self.assertNotIn("three buttons", HELP_MD)
         blocks = [b.strip() for b in HELP_MD.split("\n\n")]
         i = [n for n, b in enumerate(blocks) if b.startswith("**Presets.**")][0]
-        self.assertEqual(blocks[i + 1], HELP_ENGLISH)
-        self.assertTrue(blocks[i + 2].startswith("**Shorter articles: Concise.**"), blocks[i + 2][:60])
+        # site decisions 227: Plain's paragraph first, as its button is second
+        self.assertTrue(blocks[i + 1].startswith("**An ordinary dictionary: Plain.**"), blocks[i + 1][:60])
+        self.assertEqual(blocks[i + 2], HELP_ENGLISH)
+        self.assertTrue(blocks[i + 3].startswith("**Shorter articles: Concise.**"), blocks[i + 3][:60])
 
 
 class ThePage(unittest.TestCase):
@@ -189,7 +200,7 @@ console.log(JSON.stringify(out));""" % json.dumps(os.path.join(SITE, "settings.j
         self.assertIsNone(self.r["formulasNo"]["matching"])
 
     def test_e_the_popup_address(self):
-        self.assertEqual(self.r["oldDefaults"]["address"], "https://ordpar.no/bm-en/#emph=en&formulas=en&q={{str}}")
+        self.assertEqual(self.r["oldDefaults"]["address"], "https://ordpar.no/bm-en/#popup=on&emph=en&formulas=en&q={{str}}")
         self.assertEqual(self.r["newDefaults"]["address"], T146.PLAIN)
         self.assertEqual(self.r["none"]["address"], T146.PLAIN)
 

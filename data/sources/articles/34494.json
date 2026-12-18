@@ -1,0 +1,130 @@
+{
+ "article_id": 34494,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "målenhet for sammenlagt lengde",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $ og $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 32952,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 82825,
+          "lemma": "kvadratmeter",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 32561,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 82814,
+          "lemma": "kubikkmeter",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "betale trelast per $",
+       "items": [
+        {
+         "items": [],
+         "text": "løpemeter",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "meter",
+   "hgno": 0,
+   "id": 42634,
+   "inflection_class": "m2",
+   "initial_lexeme": "løpe",
+   "lemma": "løpemeter",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "løpemeter"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "løpemeteren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "løpemetere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "løpemeterne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-21 13:19:37",
+ "suggest": [
+  "løpemeter"
+ ]
+}

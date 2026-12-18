@@ -6,8 +6,35 @@
     "elements": [
      {
       "attest": [],
-      "content": "advare, varsle",
-      "items": [],
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 247,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1033,
+          "lemma": "advare",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 66790,
+        "definition_id": 1,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76793,
+          "lemma": "varsle",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      },
      {
@@ -95,12 +122,13 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "vare",
    "hgno": 3,
    "id": 76609,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "vare",
+   "mo_link": 3,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -222,8 +250,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-08-26 05:32:06",
- "suggest": [
-  "vare"
- ]
+ "submitted": "2026-08-24 11:19:54"
 }

@@ -170,7 +170,7 @@ function measure(sel) {
     const breaks = layout === 'wide' ? [].concat(...[...g.querySelectorAll('.ordpar-infl-wrap--wide td')].map(formBreaks)) : [];
     const drawn = wideTables.map(t => round(t.getBoundingClientRect().width));
     const cols = layout === 'wide' ? wideTables.map(columns) : [];
-    const had = g.className;
+    const had = g.getAttribute('class');
     g.classList.remove('ordpar-force-narrow'); g.classList.add('ordpar-force-wide');
     const read = (t, width) => { const w = t.style.width, mw = t.style.maxWidth; t.style.width = width; t.style.maxWidth = 'none';
       const x = t.getBoundingClientRect().width; t.style.width = w; t.style.maxWidth = mw; return round(x); };
@@ -184,7 +184,7 @@ function measure(sel) {
     const held = [...g.querySelectorAll('.ordpar-col-whole')]; held.forEach(x => x.classList.remove('ordpar-col-whole'));
     const stacked = wideTables.map(t => read(t, 'min-content'));
     held.forEach(x => x.classList.add('ordpar-col-whole'));
-    g.className = had;
+    g.setAttribute('class', had);
     return { layout, box, wide, stacked, drawn, cells, cols, colWide, breaks, iconParts, icons,
       pastContent: round(right - contentRight), pastCard: round(right - cr.right) };
   });
@@ -219,11 +219,11 @@ run(async () => {
         // his shot 5 made exact: the mount narrowed to `squeeze` px less than the participle
         // table's unwrapped width (where his screen's fonts put it); the fit re-decides on the resize
         await p.eval(`(() => { const h = document.querySelector('article.ordpar-card .ordpar-inflection');
-          const g = h.querySelector('.ordpar-inflection-tables'), had = g.className;
+          const g = h.querySelector('.ordpar-inflection-tables'), had = g.getAttribute('class');
           g.classList.remove('ordpar-force-narrow'); g.classList.add('ordpar-force-wide');
           const t = g.querySelectorAll('.ordpar-infl-wrap--wide table')[1];
           const w = t.style.width, mw = t.style.maxWidth; t.style.width = 'max-content'; t.style.maxWidth = 'none';
-          const x = t.getBoundingClientRect().width; t.style.width = w; t.style.maxWidth = mw; g.className = had;
+          const x = t.getBoundingClientRect().width; t.style.width = w; t.style.maxWidth = mw; g.setAttribute('class', had);
           h.style.width = (x - ${+c.squeeze}) + 'px'; return x; })()`);
         await sleep(300); await p.frames();
       }

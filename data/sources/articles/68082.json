@@ -1,0 +1,172 @@
+{
+ "article_id": 68082,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "fellesbetegnelse for $ og $",
+      "items": [
+       {
+        "article_id": 68072,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 78597,
+          "lemma": "vestlandsk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 41039,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 48009,
+          "lemma": "nordnorsk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "relation"
+       },
+       {
+        "article_id": 42897,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 81197,
+          "lemma": "østnorsk",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 3883,
+          "lemma": "austnorsk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 68083,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 78607,
+        "lemma": "vestnorsk",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "norsk",
+   "hgno": 1,
+   "id": 78608,
+   "inflection_class": "m1, n.",
+   "initial_lexeme": "vest",
+   "lemma": "vestnorsk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "vestnorsk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "vestnorsken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "vestnorsker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "vestnorskene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "vestnorsk"
+      }
+     ],
+     "inflection_group": "NOUN_uninfl",
+     "paradigm_id": 758,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter",
+      "Uninfl"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2016-12-05 02:01:57",
+ "suggest": [
+  "vestnorsk"
+ ]
+}

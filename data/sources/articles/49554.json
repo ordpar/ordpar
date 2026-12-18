@@ -1,0 +1,155 @@
+{
+ "article_id": 49554,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "tørrfisk oppskåret på langs slik at de to halvdelene bare henger sammen i sporden",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 49099,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 56379,
+          "lemma": "rundfisk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $($)",
+    "items": [
+     {
+      "id": "m.no.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "ráskerð",
+      "type_": "usage"
+     },
+     {
+      "items": [],
+      "text": "ing",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 49456,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 82115,
+        "lemma": "rå",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 52528,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 60585,
+        "lemma": "skar",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "skjær",
+   "hgno": 0,
+   "id": 56686,
+   "inflection_class": "m1",
+   "initial_lexeme": "rå",
+   "lemma": "råskjær",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "råskjær"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "råskjæren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "råskjærer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "råskjærene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-03-29 14:07:53",
+ "suggest": [
+  "råskjær"
+ ]
+}

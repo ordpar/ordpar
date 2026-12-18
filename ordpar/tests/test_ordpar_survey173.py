@@ -120,10 +120,7 @@ QUESTIONS = [
      "just before you're likely to forget it.",
      ["Make Anki flashcards from words you've saved — one by one or all at once, kept up to date as the "
       "dictionary improves",
-      "A short description of how a word's meanings fit together, for words with many meanings (on the "
-      "flashcards, and optional on the site)",
-      "Common pitfalls for English speakers: false friends, tricky grammar, words that don't translate the "
-      "way you'd expect (on the flashcards, and optional on the site)",
+      # two ideas removed 2026-12-11 (site decisions 212): the learner notes and traps, retired
       "Example sentences for the words and meanings that don't have any yet",
       "Ask a question about a word, answered later (not straight away) by other readers, or by an AI with "
       "the answer checked before it is shown",
@@ -149,14 +146,17 @@ SECTION = [
     "you press Send, and only then: your answers, and an email address or name if you gave one so that we "
     "can ask you a follow-up question. Nothing else goes with it: no cookie, no identifier, and not the "
     "address of the page you were on. As for a report, the receiver does not use or store your IP address "
-    "or your browser's name, though Cloudflare keeps records of requests to it (see \"Audio\" above), and "
-    "the limit of 30 an hour counts reports and answers together. The answers are kept in Cloudflare's "
+    "or your browser's name, though Cloudflare keeps records of requests to it (see \"Audio\" above). "
+    # site decisions 203 (2026-12-02): the shared hourly limit no longer named
+    "The answers are kept in Cloudflare's "
     "database service, in the EU, as reports are (see \"Where it is kept\" above).",   # decisions 173, 2026-11-07
     "Robin reads the answers, to improve Ordpar, and may go through them with the help of an AI assistant, "
     "as for reports (see \"Reporting a mistake\"); your email address or name is never shared with it. We "
     "use them only to ask you a follow-up question, and delete them once we have, or once we have decided "
     "not to; like any deletion in that database, they can still be restored by us for 7 days after that. "
-    "The rest of your answers is kept with no end date, as our record of what readers have asked for. "
+    # site decisions 104 (2026-11-29): the days kept with the answers named, the day done among them
+    "The rest of your answers, with the day they arrived and the day we dealt with them, is kept with no "
+    "end date, as our record of what readers have asked for. "
     "Please do not write anything you would not want us to keep.",
     "The legal basis is our legitimate interest in improving the dictionary (GDPR Article 6(1)(f)); for "
     "your email address or name, your choice to give it so that we can ask you a follow-up question (GDPR "
@@ -245,7 +245,7 @@ class Page(SurveyOn, unittest.TestCase):
         self.assertEqual(html.count('<form class="ordpar-survey"'), 1)
         self.assertEqual(len(re.findall(r'data-q="', html)), len(QUESTIONS))
         self.assertEqual(len(re.findall(r'type="radio"', html)), 5)
-        self.assertEqual(len(re.findall(r'type="checkbox"', html)), 7 + 3)
+        self.assertEqual(len(re.findall(r'type="checkbox"', html)), 5 + 3)   # two ideas removed, site decisions 212
         self.assertIn('data-q="first_language" data-kind="short" data-skip-q="level" '
                       'data-skip-v="%s"' % NATIVE, html)
         self.assertIn('id="ordpar-survey-hp" name="website" tabindex="-1"', html)
@@ -408,7 +408,8 @@ class Privacy(unittest.TestCase):
     def test_every_case_renders_whole(self):
         for c, r, s in self.CASES:
             with self.subTest(counting=c, reports=r, survey=s):
-                _title, body = about.privacy_page(counting=c, reports=r, survey=s)
+                # with the counting on, the day it began is needed (site decisions 104, 2026-11-29)
+                _title, body = about.privacy_page(counting=c, reports=r, survey=s, since="2026-12-01")
                 for left in ("[[", "[if", "[/if]", "<!--"):
                     self.assertNotIn(left, body)
                 self.assertNotRegex(body, r" [,.;:]")
@@ -475,7 +476,9 @@ class Privacy(unittest.TestCase):
     def test_the_claims_against_the_code(self):
         rec = _read(RECEIVER, "src", "reports.js")
         cap = int(re.search(r"export const REPORTS_PER_HOUR = (\d+);", rec).group(1))
-        self.assertIn("the limit of %d an hour counts reports and answers together" % cap, SECTION[1])
+        self.assertTrue(cap)
+        # site decisions 203 (2026-12-02): the page no longer names the shared hourly limit
+        self.assertNotIn("an hour", SECTION[1])
         worker = _read(RECEIVER, "src", "worker.js")
         part = worker[worker.index("async function takeMessage("):worker.index("/** POST /report (site")]
         self.assertIn("withinCap(env, now)", part)                          # one cap, both kinds

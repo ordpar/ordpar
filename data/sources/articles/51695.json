@@ -1,0 +1,116 @@
+{
+ "article_id": 51695,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: tittel foran navn på geistlige:",
+      "items": [
+       {
+        "id": "o_norr_forh",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 23365,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 27552,
+          "lemma": "herre",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ Eirik",
+       "items": [
+        {
+         "items": [],
+         "text": "sira",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "sm_o_s",
+      "type_": "entity"
+     },
+     {
+      "article_id": 51694,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 59428,
+        "lemma": "sir",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "sira",
+   "hgno": 0,
+   "id": 59430,
+   "is_standard": true,
+   "lemma": "sira",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "sira"
+      }
+     ],
+     "inflection_group": "NOUN_uninfl",
+     "paradigm_id": 801,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Uninfl"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-06-13 08:06:05"
+}

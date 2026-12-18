@@ -3,9 +3,9 @@
 Ordpar runs its own receiver rather than a third party's: a Cloudflare Worker on its free
 `workers.dev` address ([26](../../docs/decisions.md#d26)). It does three things:
 
-- **the counting**: page views, offline-app installs and search events, for daily reader numbers
-  and the commonest searches and misses ([62](../../docs/decisions.md#d62),
-  [104](../../docs/decisions.md#d104));
+- **the counting**: daily readers, page views per hour and offline-app installs, and nothing else
+  ([104](../../docs/decisions.md#d104)): no searches, no suggestions chosen, no page
+  addresses;
 - **reports**: a reader's "Suggest a correction" on an article
   ([166](../../docs/decisions.md#d166));
 - **the survey**: the readers' survey page's answers ([173](../../docs/decisions.md#d173)).
@@ -21,79 +21,88 @@ Where things are:
 | the words for readers | `ordpar/privacy.md`, published as `/privacy/` |
 | how the build wires them in | `ordpar/docs/build-site.md` |
 
-**What is on.** Reports and the survey are live. **The counting is off**, by two switches:
+**What is on.** Reports, the survey and the counting are live. The counting has two switches:
 
-- on the site, `events.js`'s `RECEIVER` is empty, and while it is, the site sends nothing;
-- on the Worker, `COUNTING` (`wrangler.jsonc` `vars`) is `"0"`. Then `/e` is not served (it answers
-  400 and stores nothing) and the daily run makes no totals and makes or reads no secret.
+- on the site, `events.js`'s `RECEIVER` holds the receiver's `/e` address; while it is empty, the site
+  sends nothing;
+- on the Worker, `COUNTING` (`wrangler.jsonc` `vars`) is `"1"`. With `"0"`, `/e` is not served (it
+  answers 400 and stores nothing) and the daily run counts nothing and makes or reads no secret.
 
-So the Worker can serve reports and the survey while the counting stays off. Without the Worker's
-switch, a Worker deployed for reports would store any well-formed event sent with the header
+So the Worker could serve reports and the survey with the counting off. Without the Worker's switch, a Worker deployed for reports would store any well-formed event sent with the header
 `Origin: https://ordpar.no`, which any program, not only a browser, can set.
 
 ## The counting
 
 ### What is collected
 
-One endpoint, `POST /e`, one small JSON event per request, from `https://ordpar.no` only. The page
-sends exactly these fields; the Worker drops any other before storage.
+One endpoint, `POST /e`, one small JSON event per request, from `https://ordpar.no` only. There are
+two kinds, and each message is its kind and nothing else; the Worker drops any other field before
+it acts.
 
 | Event | Sent when | Fields | Stored as |
 |---|---|---|---|
-| `view` | once per page, after 2 s visible or at the first scroll, tap or key | `path` (the path only) | `views`: day, minute of the day (UTC), path, the day's code |
+| `view` (a visit) | once per page, after 2 s visible or at the first scroll, tap or key | none | one line per reader per day in `reader_codes`: the day and the day's code (a second visit with the same code that day stores nothing new there); and one more in the UTC hour's count of page views in `hourly_views`, for every visit |
 | `install` | the offline app installed (`appinstalled`) | none | `installs`: a count per day |
-| `hit` | a search the reader made found something (a Random word draw is not a search: no `hit` or `miss` for it) | `query`, `lang` | `searches`: day, `hit`, lang, query |
-| `miss` | a search found nothing; sent when a similar word is chosen, or with none when the page is hidden, left, or a new search starts | `query`, `word`, `position` (or both null), `lang` | `searches`: day, `miss`, lang, query, word, position |
-| `pick` | a suggestion chosen while typing (Enter or a press) | `query` (typed so far), `word`, `position`, `lang` | `searches`: day, `pick`, lang, query, word, position |
 
-A chosen suggestion also runs a search, so it is counted as a `pick` and its search as a `hit` or
-`miss`.
+A visit carries no page address, no query and no language: the message is `{"type":"view"}` from
+every page. The search sends nothing at all, in Norwegian or in English: no search, no similar word
+chosen after a miss, no suggestion chosen. Only `install.js` calls into `events.js`, which sends the
+visit itself (`ordpar/tests/test_ordpar_events104.py` checks both, through the real search).
 
-**The search's language.** The English search sends the same three events as the Norwegian one,
-by the same rules, and every search event carries `lang`: `'en'` for the English search, `'nb'` for
-the Norwegian one. The Worker stores it in `searches.lang`; a message without it is stored as
-`'nb'` (a page from before the English search); any other value is refused (400). A view and an
-install carry none (a `lang` sent with them is dropped). The language is **not carried into the
-counts kept past 30 days** (`search_kept`): the privacy page lists what such a count keeps (the
-kind, the words, the word chosen and its place), not the language, so English and Norwegian lines
-of the same words fold into one count. Carrying it would need a column in `search_kept`, a line in
-`FOLD_SEARCHES` and a sentence on the privacy page.
+**One line per reader per day.** `reader_codes` has two columns, the day and the code, and its key
+is the two together (`WITHOUT ROWID`, so the rows sit in the key's order and keep no order of
+arrival). No minute, no page, no count of visits (`ordpar/receiver/migrations/0004_readers_only.sql`;
+`sql.js` `INSERT_READER`, an insert that does nothing on a second visit). The bun tests check that
+no table of the counting has a column that could hold a path, a query, a word or a minute, and
+that only `reader_codes` holds a code.
+
+**Page views per hour.** Every visit the receiver accepts (after the origin, the crawler list, the
+data-centre networks and Global Privacy Control) also raises `hourly_views`: one row per UTC hour,
+keyed by the hour as text (`"2026-12-05T14"`, `reports.js` `hourOf`), holding only the count
+(`WITHOUT ROWID`; no code, no path, no minute). A second visit by a code already seen that day
+raises it too. The reader line and the hour's count are written in one batch (`worker.js` `store`,
+`sql.js` `INSERT_READER` and `COUNT_HOUR_VIEW`), so a visit is stored whole or not at all. The
+counts are kept with no end date; the daily run does not touch them. **Nothing corrects them for
+robots**: a robot past the checks counts as one reader a day but can add many page views, which show
+as a spike in an hour, judged by eye when a number is used.
+
+**What could still date a line.** D1's Time Travel (below) restores the database to any minute of
+the last 7 days, so comparing restore points would show the minute each day's line was first
+stored, that is the minute a device's first visit that day arrived, and the minute an hour's count
+of page views or a day's install count went up, which is the time of a visit or an install and
+nothing more. Cloudflare's own records of each request to the Worker hold the IP address and the
+time for 32 days. Set side by side, the two could tie a day's code, a page view or an install to an
+IP address;
+they would show nothing beyond what Cloudflare's records show alone (that a device at that address
+opened a page of the site at that time). Only the operator can do that, and it is not used; the
+privacy page says so.
 
 **Dropped** (answered 204, nothing stored):
 
-- a query or word with a digit (in any script, `\p{N}`), a query over 40 characters, or a word
-  over 60 (`MAX_QUERY`, `MAX_WORD`);
 - anything from a crawler or a data-centre network (below);
 - any request carrying `Sec-GPC: 1` (Global Privacy Control; the receiver checks it as well as the
   page).
 
-A view's path that is not one of the site's own (`/`, `/bm-en/`, `/bm-en/<id>/`, `/about/`,
-`/privacy/`, `/settings/`, `/favourites/`, `/history/`) is stored as `/other`, since a mistyped
-address can hold a word. The page already sends it as `/other` (`events.js` `cleanPath`, the same
-pattern as `rules.js` `PATH`). Queries and chosen words are stored NFC, spaces collapsed and
-**lower-cased**, so *Hus* and *hus* are one string for the counts and the three-times rule.
-
 **Refused** (400, no body, nothing echoed): another origin, another path or method, a body over
-512 bytes, anything that is not one of the five events.
+512 bytes, anything that is not one of the two kinds. The search messages of the earlier design
+(`hit`, `miss`, `pick`) are refused like any other unknown kind.
 
 **Never sent, never stored:** an identifier of any kind, a cookie (`credentials: 'omit'`), the
-page's full address (`referrerPolicy: 'no-referrer'`), the reader's IP address or the browser's
-name. Search events carry no code and no time of day, and `searches` keeps **no order of
-arrival**: each line is keyed by 32 random hex digits (`worker.js` `randomKey`) in a
-`WITHOUT ROWID` table, so the rows sit in the key's order and no insertion-order `rowid` exists to
-match against the view lines' minutes. No key links a search to page views. One way to date a line
-remains: D1's Time Travel restores the database to any minute of the last 7 days, so comparing
-restore points would show when a line arrived. Only the operator can do that, and it is not used.
+page's address (`referrerPolicy: 'no-referrer'`, and none in the message), what the reader searched
+for, the reader's IP address or the browser's name.
 
 **When the page sends nothing:** under `navigator.webdriver`, with no connection, with Global
 Privacy Control or Do Not Track, while `RECEIVER` is empty, and when the reader has opted out. The
-opt-out is one switch for everything: the setting "Send usage statistics" off (`stats` = `off` in
-the browser's storage, `events.js` `optedOut`, read at every event) stops page views, searches,
-suggestions chosen and installs alike; "Delete stored data" turns it back on. The setting shows in
+opt-out is one switch for both kinds: the setting "Send usage statistics" off (`stats` = `off` in
+the browser's storage, `events.js` `optedOut`, read at every message) stops visits and installs
+alike; "Reset settings" and "Delete stored data" turn it back on.
+A pop-up dictionary's frame (Definer) does not see the saved settings: it follows the settings its
+address carries, so a reader who turned the sending off copies the pop-up's address again
+(`shell.js` `popupAddress` puts `stats=off` in it). The setting shows in
 Settings only while the counting is live (`chrome.counting()`, true exactly when `events.js`'s
 `RECEIVER` is set); a stored Off is honoured either way. The receiver sees no difference: an
-opted-out browser simply sends nothing. The installed app sends like the website while it has a
-connection, and the privacy page says so.
+opted-out browser simply sends nothing. Nothing is queued while offline. The installed app sends
+like the website while it has a connection, and the privacy page says so.
 
 ### The daily code
 
@@ -110,12 +119,13 @@ change). Only if that failed does a request make today's itself; then two locati
 one, and a reader seen by both would count twice that day. Each isolate keeps the day's HMAC key in
 memory, so KV is read about once per isolate per day.
 
-**What the count means:** distinct codes in a day = readers that day. Two people behind one
-address with the same browser count once; one person on two devices, or whose address changes
-during the day, counts more than once. Codes cannot be linked across days, so there is **no weekly
-or monthly unique-reader count**: only daily readers and their averages.
+**What the count means:** the lines of a day (its distinct codes) = readers that day. Two people
+behind one address with the same browser count once; one person on two devices, or whose address
+changes during the day, counts more than once. Codes cannot be linked across days, so there is
+**no weekly or monthly unique-reader count**: only daily readers and their averages. Page views
+are counted per hour (above), with nothing about who or which page.
 
-### Against bots: six layers
+### Against bots: five layers
 
 1. **Only the page's script sends**: a scraper without JavaScript sends nothing, and the Worker
    takes only `Origin: https://ordpar.no`.
@@ -125,7 +135,7 @@ or monthly unique-reader count**: only daily readers and their averages.
    of 29 September 2026; its licence in `ordpar/receiver/data/crawlers.LICENSE.txt`). An empty
    User-Agent counts as a bot. The match costs about 0.2 ms per request.
 3. **`navigator.webdriver`**: the page sends nothing, so automated browser tests send nothing either.
-4. **Visible about 2 seconds**, or the first scroll, tap or key, before a view is sent; nothing while
+4. **Visible about 2 seconds**, or the first scroll, tap or key, before a visit is sent; nothing while
    the page is hidden or prerendered.
 5. **Data-centre networks skipped**, by `request.cf.asn` (which Workers get on every plan) against
    [brianhama/bad-asn-list](https://github.com/brianhama/bad-asn-list), under the MIT licence
@@ -134,73 +144,59 @@ or monthly unique-reader count**: only daily readers and their averages.
    big clouds (AWS, Google, Microsoft, DigitalOcean, Hetzner, OVH …) and not Cloudflare, Akamai or
    Fastly, whose networks carry iCloud Private Relay. A reader on a VPN hosted in a data centre is
    skipped too.
-6. **The pace rule at counting time**: a code with 100 or more views inside any 10 minutes (a window
-   sliding by the minute) is left out of that day's totals. Its raw lines stay, and the totals
-   record how many codes and views were left out. The constants are in `ordpar/receiver/src/rules.js` (`PACE_MAX`,
-   `PACE_MINUTES`); a day can be totalled again while its lines are kept (below).
+
+There is no pace rule: a line has no minute, so nothing stored can tell a fast reader from a slow
+one. A robot that gets past the five layers counts as one reader a day, however many pages it
+opens, but each of its pages raises the hour's count of page views; nothing corrects that
+automatically, and an unusual hour is judged by eye.
 
 `ordpar/receiver/tools/refresh-lists.mjs` remakes both lists from their upstream files.
 
-### Retention and the daily run
+### The daily run
 
 A Cron Trigger at **00:05 UTC** (`wrangler.jsonc`) runs `daily` (`ordpar/receiver/src/worker.js`). All its work is
 SQL on D1's side, because a Cron Trigger has 10 ms of CPU on the Free plan and waiting on D1 does
-not count. In order:
+not count. With the counting on, in order:
 
 1. **the secret**: yesterday's deleted, today's and tomorrow's made if missing;
-2. **totals** for every finished day not yet totalled (yesterday, or any day a failed run left):
-   `daily_views` (views, readers, `paced_codes`, `paced_views`) and `daily_paths` (views per page),
-   with the pace rule applied;
-3. **retention**:
-   - **view lines older than 1 day** before today are deleted (`VIEW_DAYS`). Their totals, made in
-     step 2 first, stay. A day's view lines are each device's pages that day to the minute, a
-     reading trail, so they are kept only through the next day, which leaves that day to total
-     them again.
-   - **search lines older than 30 days** (`RETAIN_DAYS`; a search can name something personal) are
-     folded: a line is kept as a count in `search_kept` (kind, query, word, position, n; no date)
-     only if its query string has been seen at least 3 times (`KEEP_MIN`) across all raw lines and
-     what was kept before. The rest are deleted.
-   - Installs are counts already, and kept.
+2. **the count**: for every finished day that still has lines (yesterday, or any day a failed run
+   left), its number of readers is its number of lines, stored in `daily_readers` (added to any
+   number already there for the day, so a line that arrived after its day was counted is not
+   lost); then **the day's lines are deleted**. The two statements run in one batch, a single
+   transaction on D1, so a day is counted and its lines deleted together, or neither
+   (`sql.js` `COUNT_READERS`, `DELETE_COUNTED`). Nothing needs the lines again. The hourly counts
+   of page views are not touched.
 
 Then, with the counting off or on, the total cap's counts of past hours are deleted (§ Reports).
 
 | Table | Holds | Kept |
 |---|---|---|
-| `views` | day, minute, path, code | 1 day after its day |
-| `searches` | random key, day, kind, language (`en` / `nb`), query, word, position | 30 days, then folded |
+| `reader_codes` | day, code (key: the two; `WITHOUT ROWID`) | until the day is counted, at 00:05 UTC the next morning |
+| `daily_readers` | day, readers | kept |
+| `hourly_views` | hour (`"2026-12-05T14"`, UTC), views (no code, no path, no minute; `WITHOUT ROWID`) | kept |
 | `installs` | day, count | kept |
-| `daily_views` | day, views, readers, paced codes and views | kept |
-| `daily_paths` | day, path, views | kept |
-| `search_kept` | kind, query, word, position, count (no language) | kept |
-
-**Totalling a day again** (after changing the pace rule, while its lines are kept, that is through
-the day after): delete its row from `daily_views` and its rows from `daily_paths`; the next run
-totals it again.
 
 ### Reading the numbers
 
 From `ordpar/receiver/`, with a Cloudflare API token in `CLOUDFLARE_API_TOKEN`. Every command below
 only reads. The prefix is `npx wrangler d1 execute ordpar-events --remote --command` under Node
 (see the README on Wrangler under bun). A number used outside the project, such as in a funding
-application, should carry its method: daily distinct codes from a salted daily hash, the six
-layers, and the known biases above.
+application, should carry its method: daily distinct codes from a salted daily hash, the five
+layers, and the known biases above. **Page views count every page opened**, not only words looked
+up (the front page, Settings, an article opened from another), and robots that get past the checks
+lean them high; an unusual hour should be looked at before a total is used.
 
 | Number | `--command` |
 |---|---|
-| Readers and page views per day, last 30 days, with what the pace rule left out | `"SELECT day, readers, views, paced_codes, paced_views FROM daily_views ORDER BY day DESC LIMIT 30"` |
-| Average daily readers and total views per month | `"SELECT substr(day,1,7) AS month, round(avg(readers)) AS daily_readers, sum(views) AS views FROM daily_views GROUP BY month ORDER BY month"` |
-| Today so far (raw, before the pace rule) | `"SELECT count(*) AS views, count(DISTINCT code) AS readers FROM views WHERE day = date('now')"` |
-| The most-viewed pages, last 30 days | `"SELECT path, sum(views) AS views FROM daily_paths WHERE day >= date('now','-30 days') GROUP BY path ORDER BY views DESC LIMIT 50"` |
+| Readers per day, last 30 days | `"SELECT day, readers FROM daily_readers ORDER BY day DESC LIMIT 30"` |
+| Average daily readers per month | `"SELECT substr(day,1,7) AS month, round(avg(readers)) AS daily_readers FROM daily_readers GROUP BY month ORDER BY month"` |
+| Today so far | `"SELECT count(*) AS readers FROM reader_codes WHERE day = date('now')"` |
+| Page views per day, last 30 days (the sum of the day's hours) | `"SELECT substr(hour,1,10) AS day, sum(views) AS views FROM hourly_views GROUP BY day ORDER BY day DESC LIMIT 30"` |
+| Pages per reader per day, last 30 days | `"SELECT r.day, r.readers, h.views, round(1.0 * h.views / r.readers, 1) AS pages_per_reader FROM daily_readers r JOIN (SELECT substr(hour,1,10) AS day, sum(views) AS views FROM hourly_views GROUP BY day) h ON h.day = r.day ORDER BY r.day DESC LIMIT 30"` |
+| Page views per hour, last 48 hours (to see a spike) | `"SELECT hour, views FROM hourly_views ORDER BY hour DESC LIMIT 48"` |
 | Installs per month | `"SELECT substr(day,1,7) AS month, sum(n) AS installs FROM installs GROUP BY month ORDER BY month"` |
-| The commonest searches that found something, last 30 days | `"SELECT q, count(*) AS n FROM searches WHERE kind='hit' GROUP BY q ORDER BY n DESC LIMIT 50"` |
-| The commonest misses, last 30 days | `"SELECT q, count(*) AS n FROM searches WHERE kind='miss' GROUP BY q ORDER BY n DESC LIMIT 50"` |
-| The same for the English search only (`lang='nb'` for the Norwegian) | `"SELECT q, count(*) AS n FROM searches WHERE kind='miss' AND lang='en' GROUP BY q ORDER BY n DESC LIMIT 50"` |
-| English and Norwegian searches per day | `"SELECT day, lang, count(*) AS n FROM searches WHERE kind IN ('hit','miss') GROUP BY day, lang ORDER BY day DESC, lang LIMIT 60"` |
-| Misses and the similar word chosen, with its position | `"SELECT q, word, pos, count(*) AS n FROM searches WHERE kind='miss' AND word IS NOT NULL GROUP BY q, word, pos ORDER BY n DESC LIMIT 50"` |
-| Misses where no similar word was chosen | `"SELECT q, count(*) AS n FROM searches WHERE kind='miss' AND word IS NULL GROUP BY q ORDER BY n DESC LIMIT 50"` |
-| Suggestions chosen, by position | `"SELECT pos, count(*) AS n FROM searches WHERE kind='pick' GROUP BY pos ORDER BY pos"` |
-| What was typed before a suggestion was chosen | `"SELECT q, word, pos, count(*) AS n FROM searches WHERE kind='pick' GROUP BY q, word, pos ORDER BY n DESC LIMIT 50"` |
-| Searches past 30 days (counts, strings seen 3+ times) | `"SELECT kind, q, word, pos, n FROM search_kept ORDER BY n DESC LIMIT 50"` |
+
+The Statistics tab of the project's local reports page shows these numbers without Wrangler: it reads the receiver's `GET /stats`, behind the same token as `GET /reports` (counts only, read only; site decisions 229) — the readers and page views of the last 30 days and the months with their installs; page views per day, not per hour. The queries above stay, for anything the tab lacks (the hourly page views among them).
 
 ## Reports
 
@@ -233,7 +229,8 @@ reader pressed Send.
 read for a report (not `CF-Connecting-IP`, not `User-Agent`, no code made from them), so reports
 use no KV and no secret, and there is no per-sender limit. The count is one row per hour in
 `report_hours` (hour, count), never joined with a report; the rows of earlier hours are deleted at
-the next report and by the daily run (at the latest 00:05 UTC). Why 30: far above what a
+the next report or set of survey answers in a later hour, and by the daily run (at the latest
+00:05 UTC), so an hour's count can stay until shortly after midnight. Why 30: far above what a
 dictionary's readers send by hand (a report takes a minute to write, and each is read by a
 person), and low enough that a script past the trap adds at most 720 reports a day. The cost: a
 flood fills the hour for everyone, and a real reader in that hour is asked to try again later

@@ -1,0 +1,95 @@
+{
+ "article_id": 40112,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "skade som oppstår $ $",
+      "items": [
+       {
+        "id": "pga",
+        "type_": "entity"
+       },
+       {
+        "article_id": 40111,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46969,
+          "lemma": "nakkesleng",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "skade",
+   "hgno": 0,
+   "id": 46970,
+   "inflection_class": "m1",
+   "initial_lexeme": "nakkesleng",
+   "lemma": "nakkeslengskade",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nakkeslengskade"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nakkeslengskaden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nakkeslengskader"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nakkeslengskadene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-07-25 12:43:36",
+ "suggest": [
+  "nakkeslengskade"
+ ]
+}

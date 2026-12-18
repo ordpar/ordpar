@@ -1,0 +1,168 @@
+{
+ "article_id": 47263,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som gjelder $",
+      "items": [
+       {
+        "article_id": 47262,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 54316,
+          "lemma": "radiologi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 104515,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "det å fastsette alderen på gjenstander ut fra måling av hvor langt nedbrytningen av radioaktive stoffer i materialet er kommet",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $",
+            "items": [
+             {
+              "id": "jf",
+              "type_": "entity"
+             },
+             {
+              "article_id": 70166,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 157296,
+                "lemma": "C14-datering",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1143198,
+         "lemma": "radiologisk datering",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 104515,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "radiologisk datering"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "radiologisk",
+   "hgno": 0,
+   "id": 54317,
+   "inflection_class": "a2",
+   "lemma": "radiologisk",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "radiologisk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "radiologiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "radiologiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "radiologisk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-06-09 11:13:36",
+ "suggest": [
+  "radiologisk"
+ ]
+}

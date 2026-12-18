@@ -70,64 +70,89 @@
    "final_lexeme": "skjær",
    "hgno": 0,
    "id": 42234,
-   "inflection_class": "a1",
+   "inflection_class": "n1",
    "initial_lexeme": "lys",
    "lemma": "lysskjær",
    "paradigm_info": [
     {
-     "from": "2014-01-01",
+     "from": "1996-01-01",
      "inflection": [
       {
        "tags": [
-        "Pos",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
+        "Sing",
+        "Ind"
        ],
        "word_form": "lysskjær"
       },
       {
        "tags": [
-        "Pos",
-        "Plur"
+        "Sing",
+        "Def"
        ],
-       "word_form": "lysskjære"
+       "word_form": "lysskjæret"
       },
       {
        "tags": [
-        "Pos",
-        "Def",
-        "Sing"
+        "Plur",
+        "Ind"
        ],
-       "word_form": "lysskjære"
+       "word_form": "lysskjær"
       },
       {
        "tags": [
-        "Pos",
-        "Neuter",
-        "Ind",
-        "Sing"
+        "Plur",
+        "Def"
        ],
-       "word_form": "lysskjært"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
+       "word_form": "lysskjæra"
       }
      ],
-     "inflection_group": "ADJ_regular",
-     "paradigm_id": 441,
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
      "standardisation": "STANDARD",
      "tags": [
-      "ADJ"
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lysskjær"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lysskjæret"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lysskjær"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lysskjærene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 679,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
      ],
      "to": null
     }

@@ -147,10 +147,12 @@ process.stdout.write(JSON.stringify(out));
         self.assertNotIn("drop", self.out["mixed"][0])
 
     def test_history_entries_checked_and_queries_unique(self):
-        # n 0, an empty query, a one-article entry without its word: dropped; "Fly" repeats
-        # " fly " (trimmed, lower-cased) and keeps the first place; queries stored trimmed
+        # an empty query, a one-article entry without its word: dropped; "Fly" repeats
+        # " fly " (trimmed, lower-cased) and keeps the first place; queries stored trimmed; n 0
+        # (a search that found only inflected forms) kept since site decisions 209
         self.assertEqual(self.out["hMixed"], [
             {"q": "fly", "n": 5, "t": 9},
+            {"q": "x", "n": 0, "t": 1},
             {"q": "bok", "n": 1, "t": 6, "word": "bok", "hg": 0, "pos": "", "translated": True,
              "text": "book"}])
 
@@ -181,8 +183,9 @@ P.recordSearch({q: 'fly', n: 5}, 100);
 P.recordSearch({q: 'husene', n: 1, word: 'hus', pos: 'NOUN', translated: true, text: 'house'}, 200);
 P.recordSearch({q: 'Fly', n: 5}, 300);
 out.repeat = P.history().map(e => [e.q, e.n]);
-out.refused = [P.recordSearch({q: '  ', n: 1}), P.recordSearch({q: 'x', n: 0}),
-               P.recordSearch({q: 'x', n: 1})];        // one article but no word
+out.refused = [P.recordSearch({q: '  ', n: 1}), P.recordSearch({q: 'x', n: -1}),
+               P.recordSearch({q: 'x', n: 1})];        // one article but no word; n 0 is a search
+                                                        // that found only inflected forms since 209
 out.after = P.history().length;
 out.fav = [P.isFavourite(3), P.toggleFavourite({id: 3, word: 'c', translated: true}), P.isFavourite(3)];
 P.setFavourite({id: 4, word: 'd', translated: true}, true);
@@ -298,7 +301,7 @@ out.refuse = {
   noVersion: P.readImport(JSON.stringify({format: 'ordpar-personal'})).error,
   newer: P.readImport(JSON.stringify(Object.assign({}, file, {version: 3}))).error,
   entry: P.readImport(JSON.stringify(Object.assign({}, file, {favourites: fileF.concat([{id: 'x'}])}))).error,
-  search: P.readImport(JSON.stringify(Object.assign({}, file, {history: fileH.concat([{q: 'x', n: 0, t: 1}])}))).error,
+  search: P.readImport(JSON.stringify(Object.assign({}, file, {history: fileH.concat([{q: 'x', n: -1, t: 1}])}))).error,
   oldShapeInV2: P.readImport(JSON.stringify(Object.assign({}, file, {history: v1H}))).error,
   newShapeInV1: P.readImport(JSON.stringify(Object.assign({}, file, {version: 1}))).error,
   setting: P.readImport(JSON.stringify(Object.assign({}, file, {settings: {theme: 3}}))).error,
@@ -433,8 +436,15 @@ class DropdownText(unittest.TestCase):
         r = self.row()
         self.assertEqual(self.article.dropdown_text(r, r), "")
 
+    def test_a_stored_gloss_is_not_read(self):
+        # site decisions 200: a set phrase's stored summary gloss is the deck's; the site reads
+        # the row as having none, so it takes its idiom like any set phrase (until 200 its gloss
+        # made it take the snippet, None here)
+        r = self.row(gloss=["all in all"], idioms=(("in all", ()),))
+        self.assertEqual(self.article.dropdown_text(r, r), "in all")
+
     def test_everything_else_takes_the_snippet(self):
-        r = self.row(gloss=["all in all"], idioms=(("all in all", ()),))
+        r = self.row(pos="noun", gloss=["all in all"], idioms=(("all in all", ()),))
         self.assertIsNone(self.article.dropdown_text(r, r))
         r = self.row(pos="noun")
         self.assertIsNone(self.article.dropdown_text(r, r))

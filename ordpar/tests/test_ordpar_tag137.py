@@ -6,9 +6,15 @@ rows of Favourites and History (the same code), a word page's built rows (`siteg
 `_tag`) — tags only an untranslated article, "Norwegian only"; a translated one has no tag. (The
 suggestions and History's links mark a translated word by colour, not a tag: unchanged.)
 
-The source side always runs; the built side reads `ordpar/out/bm-en/fly/` (five entries, two
-translated, three Norwegian-only, as on 2026-10-26) and is skipped without a build. Before this
-build: fails on both (the source's `tag.translated`; the built page's two "translated" tags).
+The source side always runs; the built side reads *reile*'s word page `/bm-en/reile/` (three
+entries, one translated, two Norwegian-only, as on 2026-12-15; *kolle* until then, when a second of
+its four articles was translated and the other two were admitted; *råke* until 2026-12-11, when its
+other three articles were translated, and *fly* until 2026-12-09, when all five of its articles were
+translated) through an index fixture (`fixturepages.render(..., index=True)`, `fixtureindex`):
+*reile* I and III (126161, 126164) withheld, as they had no library row on 2026-12-17, so the page
+keeps its shape when a batch reaches them; while they still have none it is the build's own page.
+Skipped without a build. Before this build: fails on both (the source's `tag.translated`; the
+built page's two "translated" tags); the second not re-checked since the page is a fixture's.
 """
 import json
 import os
@@ -50,15 +56,34 @@ class Source(unittest.TestCase):
                          '<span class="ordpar-tag">Norwegian only</span>')
 
 
-@unittest.skipUnless(os.path.exists(os.path.join(OUT, "bm-en", "fly", "index.html")), "no build")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import fixturepages  # noqa: E402  (the index side of a fixture: reile I and III untranslated)
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(OUT, "bm-en", "reile", "index.html")), "no build")
 class Built(unittest.TestCase):
 
-    def test_d_fly_word_page(self):
-        with open(os.path.join(OUT, "bm-en", "fly", "index.html"), encoding="utf-8") as f:
-            page = f.read()
+    @classmethod
+    def setUpClass(cls):
+        # an index fixture: reile I and III withheld (no library row on 2026-12-17), reile II
+        # (47868, "bolt") the library's
+        cls.fx = fixturepages.render(__file__, untranslated=[126161, 126164], index=True,
+                                     words=["reile"])
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.fx.close()
+
+    def test_d_reile_word_page(self):
+        # reile's two untranslated articles (126161, 126164) had no library row, no card, were not
+        # admitted and were cited by no library row on 2026-12-15; 47868 is translated. No word page
+        # had three untranslated articles beside a translated one that were all off the admitted
+        # list (2026-12-15), so the count is two, as the page has
+        page = builtpage.full(self.fx.read("/bm-en/reile/"))
         tags = re.findall(r'<span class="ordpar-tag[^"]*">([^<]*)</span>', page)
         self.assertNotIn("translated", tags)
-        self.assertEqual(tags.count("Norwegian only"), 3, tags)
+        self.assertEqual(tags.count("Norwegian only"), 2, tags)
 
 
 if __name__ == "__main__":

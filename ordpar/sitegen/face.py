@@ -45,6 +45,8 @@ import re
 from urllib.parse import quote
 
 from . import deck
+from . import sitegloss
+from . import glossmarks
 
 ordbok_gen = deck.ordbok_gen
 markup = deck.markup
@@ -126,6 +128,27 @@ class SiteFace(object):
         # each leading link then carries it (`data-s`), so a hover can read the target's first
         # Norwegian definition from that file. None (the deck): no attribute
         self.snip_key = None
+        # site decisions 196: a peek that is a target's summary gloss carries its markup
+        # (`marked_peek`); the module-level links ask this face for it
+        self._peek_html = {}
+        _FACE[0] = self
+
+    def gloss_peek(self, aid):
+        """`(text, html)`: the summary gloss of library row `aid` as a peek shows it — its
+        text (escaped, a mention's braces dropped, as a peek always had it) and its markup
+        (`glossmarks.peek_html`: the qualifiers and explanation entries in their spans, a mention
+        in italics) — or None where the row has no gloss or nothing to mark."""
+        if aid not in self._peek_html:
+            lib = getattr(self.store, "library", None) or {}
+            row = lib.get(aid)
+            got = None
+            if row is not None and not markup.only_in_set_phrases(row):
+                h = glossmarks.peek_html(row)
+                t = glossmarks.strip_tags(h)
+                if h and h != t:
+                    got = (t, h)
+            self._peek_html[aid] = got
+        return self._peek_html[aid]
 
     # --- the per-page library ------------------------------------------------
 
@@ -234,6 +257,9 @@ class SiteFace(object):
         * a **bare** reference to a translated target with summary glosses: the glosses joined by
           `markup.HEADLINE_SEP`, exactly as a translated page's Norwegian-line peek has them
           (`markup.headline_gloss`) — `("bare", html)`; the mini's header takes it, as there;
+          a target with no senses of its own and at least one set phrase gives the library's
+          label, "only in set phrases", as that peek does (site decisions 193,
+          `markup.only_in_set_phrases`, `markup.SET_PHRASE_LABEL`);
         * a reference to **one sense** of a translated target: that sense's whole English
           definition line as the target's page shows it — the segments in the page's order
           (`ordbok_gen.collapse_order`), each reduced to the words a reader sees (`plain_en`),
@@ -249,14 +275,19 @@ class SiteFace(object):
         if row is None:
             return None
         if m.group(2) is None:
-            gl = (row.get("summary") or {}).get("gloss") or []
+            if markup.only_in_set_phrases(row):         # site decisions 193
+                return ("bare", html.escape(markup.SET_PHRASE_LABEL, quote=False))
+            # site decisions 200: a fixed expression reads as having no gloss (`sitegloss.block`)
+            gl = deck.gloss.headline_rendered(sitegloss.block(row))
             if not gl:
                 return None
-            return ("bare", html.escape(markup.HEADLINE_SEP.join(gl), quote=False))
+            # site decisions 196: the gloss with its markup (`glossmarks.peek_html`: the
+            # qualifiers in normal weight, a mention in italics, its braces dropped as 193 has it)
+            return ("bare", glossmarks.peek_html(row))
         en = (_unit(row, int(m.group(2))) or {}).get("en")
         if not en:
             return None
-        segs = [plain_en(en[i]) for i in ordbok_gen.collapse_order(en)]
+        segs = [plain_en(en[i]) for i in range(len(en))]
         segs = [html.escape(t, quote=False) for t in segs if t]
         return ("sense", ";<br>".join(segs)) if segs else None
 
@@ -353,6 +384,8 @@ class SiteFace(object):
                '<a class="ordbok-xword" href="%s">%s</a>'
                % (html.escape(_ours(url), quote=True), visible)]
         if peek and peek != SENTINEL:
+            peek = peek.replace("{", "").replace("}", "")     # site decisions 193, as `_link`
+            peek = marked_peek(_ours(url), peek)               # site decisions 196
             out.append('<span class="ordbok-xpeek" lang="%s" data-nosnippet>%s</span>'
                        % ("en" if visible.startswith("<em>") else "nb", peek))
         out.append('</span>')
@@ -406,9 +439,34 @@ def _link(url, visible, peek, peek_lang, partner=False, peek_cls="", skey=None):
            % (html.escape(url, quote=True), word_lang,
               ' data-s="%s"' % html.escape(skey, quote=True) if skey else "", visible)]
     if peek and not peek.startswith(SENTINEL):
+        # site decisions 193: a peek never shows a mention's raw braces (a summary gloss's
+        # "{helt}", from `markup.headline_gloss`); the words stay, as in `plain_en`
+        peek = peek.replace("{", "").replace("}", "")
+        # site decisions 196: a peek that is the target's summary gloss gets its markup
+        if not peek_cls:
+            peek = marked_peek(url, peek)
         out.append('<span class="ordbok-xpeek%s" lang="%s" data-nosnippet>%s</span>' % (peek_cls, peek_lang, peek))
     out.append('</span>')
     return "".join(out)
+
+
+#: The face whose library the module-level links read a target's summary gloss from (the one
+#: built last; site decisions 196, `marked_peek`).
+_FACE = [None]
+
+
+def marked_peek(url, peek):
+    """`peek` (escaped, a mention's braces dropped) with the markup of the summary gloss of the
+    article `url` goes to (`/bm-en/<id>/`), where `peek` is exactly that gloss's text — the
+    peek of a bare link, or any title that reads the same (site decisions 196: qualifiers and
+    explanation entries in their spans, a mention in italics; `SiteFace.gloss_peek`). Any other
+    peek is returned as it is, so nothing the peek did not say before can appear in it."""
+    face = _FACE[0]
+    m = _SITE_HREF.match(url or "")
+    if face is None or not m or not peek:
+        return peek
+    got = face.gloss_peek(int(m.group(1)))
+    return got[1] if got is not None and got[0] == peek else peek
 
 
 _ORD_HREF = re.compile(r"^(?:https?://[^/]+)?/nob/bm/(\d+)(?:#def(\d+))?$")

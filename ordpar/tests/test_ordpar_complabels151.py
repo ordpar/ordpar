@@ -68,18 +68,10 @@ MIRROR_DIR = (os.environ.get("ORDPAR_MIRROR_DIR")
               or os.path.dirname(local_paths.get("mirror") or "") or "(no mirror set)")
 
 #: ordbokene's own misspelt intros, as the mirror has them: (article id, the matcher's key) ->
-#: the key our capture carries once normalized. All nine are library rows; the first three Robin
-#: approved (151), the other six were put to him with this build (2026-10-30).
+#: the key our capture carries once normalized. The last four (reim 47869, skriv 53626, pølse
+#: 47029, sko 53208) were fixed by ordbokene itself in the mirror of 2026-12-06 and dropped here,
+#: as `test_every_mirror_intro_has_its_label` asks; a new misspelling goes back in this table.
 MIRROR_TYPOS = {
-    (30122, "som etterldd i ord som"): "som etterledd i ord som",     # klinikk
-    (47869, "som ettreledd i ord som"): "som etterledd i ord som",    # reim
-    (53626, "som etteredd i ord som"): "som etterledd i ord som",     # skriv
-    (25223, "som etterledd ord som"): "som etterledd i ord som",      # høst
-    (47029, "som etterleddd i ord som"): "som etterledd i ord som",   # pølse
-    (53208, "om etterledd i ord som"): "som etterledd i ord som",     # sko
-    (54301, "som etterledd i ord"): "som etterledd i ord som",        # slave
-    (62823, "som etterledd ord som"): "som etterledd i ord som",      # tun
-    (67841, "som etterledd ord som"): "som etterledd i ord som",      # verk
 }
 
 

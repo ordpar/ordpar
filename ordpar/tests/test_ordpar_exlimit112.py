@@ -81,7 +81,7 @@ class TheSettings(unittest.TestCase):
         js = _read(SITE, "settings.js")
         self.assertIn("if (sp.control === 'select') {", js)
         self.assertIn("select.setAttribute('data-key', sp.key);", js)
-        self.assertIn("select.addEventListener('change', function () { shell().setSetting(sp.key, select.value); });", js)
+        self.assertIn("select.addEventListener('change', function () { forgetByPreset(sp.key); shell().setSetting(sp.key, select.value); });", js)   # 227: a choice by hand forgets what a preset set
         # a number is its own label; the line's setting hidden while the limit is All
         self.assertIn("/^\\d+$/.test(v) && t(key) === key ? v : t(key)", js)
         self.assertIn("if (sp.key === 'exmore') { return sh.getSetting('exlimit') !== 'all'; }", js)

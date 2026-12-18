@@ -4,8 +4,9 @@
 part A) — the recording side; the drawing side is `test_ordpar_history88.py`:
 
 * **A search records the articles whose own headword it matched** (`lookup.js` `recordSearch`):
-  the inflected-form rows are not counted, and a search that found only inflected forms records
-  nothing ("a search with only inflected-form results records nothing until one is opened").
+  the inflected-form rows are not counted; a search that found only inflected forms recorded
+  nothing until site decisions 209 (2026-12-07), and since then is recorded as the form typed,
+  `{q, n: 0}` (`test_ordpar_suggestforms209.py` pins the rest).
 * **One translated article is written at once, then filled** (site decisions 129, 2026-10-25):
   the entry without its text the moment the search answers, so a page left before the article
   arrives keeps it, then the same entry (the same query, the same time) with the text; the
@@ -148,14 +149,15 @@ const early = P.history().map(e => [e.q, e.text, e.t]);
 await p; out([early, P.history().map(e => [e.q, e.text, e.t])]);""")
         self.assertEqual(got, [[["danne", "", 7]], [["danne", "to form", 7]]])
 
-    def test_a_search_with_only_inflected_forms_records_nothing(self):
+    def test_a_search_with_only_inflected_forms_records_the_form(self):
+        # site decisions 209 (2026-12-07): recorded as the form typed, `n` 0 (before: nothing)
         got = self.js("""const res = await L.lookup('danna');
-const p = S.recordSearch('danna', res, null);
+const p = S.recordSearch('danna', res, null, 4);
 out([res.count, res.heads.length, typeof p.then, await p, calls]);""")
         self.assertEqual(got[0], 1)               # it found something: danne, as an inflected form
         self.assertEqual(got[1], 0)
         self.assertEqual(got[2], "function")
-        self.assertEqual(got[4], [])
+        self.assertEqual(got[4], [[{"q": "danna", "n": 0}, 4]])
 
     # ------------------------------------------------------------ an opened inflected form
 

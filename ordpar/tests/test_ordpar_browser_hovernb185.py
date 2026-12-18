@@ -31,11 +31,22 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import examplepins  # noqa: E402  (the untranslated examples still untranslated)
 
-#: hus; elastisk with its link to the untranslated tøyelig and to the translated smidig; elastikk,
-#: whose link to elastisk opens it as a small article; the search for elastisk
-ARGS = dict(hus=24627, untr=dict(page=12237, href="/bm-en/63472/", tr="/bm-en/54808/"),
-            mini=dict(page=12236, id=12237), search="elastisk", word="hus")
+#: hus; the Norwegian-only *vrangstrikket* (135603) with its link to the untranslated
+#: *rettstrikket* (135602; no peek) and to the translated *vrangmasker* (69098; the target's glosses
+#: as its peek); *rettstrikket*, whose link to *vrangstrikket* opens it as a small article; the
+#: search for *vrangstrikket*. Both are among the last articles the admission order reaches, and
+#: are checked to be still untranslated before the browser starts (`examplepins`). Until 2026-12-17
+#: *akromegali* (496), its *kjempevekst* (29519) and *hormon* (24203), opened from *akro-* (489):
+#: *akromegali* and *kjempevekst* were translated. Until 2026-12-11 the translated *elastisk* (12237)
+#: with its links to *tøyelig* (63472) and *smidig*, opened from *elastisitet* (12236): *tøyelig* was
+#: translated, and a translated article's links to an untranslated one now all carry the citing
+#: article's own gloss as a peek, so only a Norwegian-only article still has such a link in its body
+#: and in its small article
+ARGS = dict(hus=24627, untr=dict(page=135603, href="/bm-en/135602/", tr="/bm-en/69098/"),
+            mini=dict(page=135602, id=135603), search="vrangstrikket", word="hus")
 SITE = None
 R = {}
 SKIP = harness.skip_reason()
@@ -47,6 +58,7 @@ def setUpModule():
     if SKIP:
         print("test_ordpar_browser_hovernb185: skipped —", SKIP)
         return
+    examplepins.untranslated(__file__, (135603, "vrangstrikket"), (135602, "rettstrikket"))
     SITE = harness.Site()
     R.update(SITE.check("hovernb185.js", ARGS, timeout=240)["R"])
 

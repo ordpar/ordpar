@@ -1,0 +1,161 @@
+{
+ "article_id": 19573,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "varm sprutende $",
+      "items": [
+       {
+        "article_id": 29201,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 34504,
+          "lemma": "kilde",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 34801,
+          "lemma": "kjelde",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "etter $ på kilden $ på Island",
+    "items": [
+     {
+      "id": "navnet",
+      "type_": "language"
+     },
+     {
+      "text": "Geysir",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "$ $ $ ‘sprute’",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "relation"
+     },
+     {
+      "id": "isl.",
+      "type_": "language"
+     },
+     {
+      "text": "geysa",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 21739,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 25470,
+        "lemma": "gøyse",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "gæiˊsir",
+    "items": [],
+    "type_": "pronunciation"
+   },
+   {
+    "content": "jæiˊsir",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "geysir",
+   "hgno": 0,
+   "id": 22853,
+   "inflection_class": "m1",
+   "lemma": "geysir",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "geysir"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "geysiren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "geysirer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "geysirene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-04-19 10:34:00",
+ "suggest": [
+  "geysir"
+ ]
+}

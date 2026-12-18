@@ -1,0 +1,105 @@
+{
+ "article_id": 123055,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ som fremmer interessene til $",
+      "items": [
+       {
+        "article_id": 26954,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 32058,
+          "lemma": "interesseorganisasjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 32791,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 38467,
+          "lemma": "kunstner",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "kunstnere"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "organisasjon",
+   "hgno": 0,
+   "id": 2006814,
+   "inflection_class": "m1",
+   "initial_lexeme": "kunstner",
+   "is_standard": true,
+   "lemma": "kunstnerorganisasjon",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kunstnerorganisasjon"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kunstnerorganisasjonen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kunstnerorganisasjoner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kunstnerorganisasjonene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2025-02-05 10:29:40"
+}

@@ -5,11 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "stort rødbrunt og mørkegrått hjortedyr der hannen har stort, grenet gevir",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$",
       "items": [
        {
@@ -21,6 +23,7 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -30,25 +33,24 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "hjǫrtr",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ med $",
     "items": [
      {
       "id": "besl",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "article_id": 24207,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -62,8 +64,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -71,6 +72,7 @@
    "hgno": 0,
    "id": 28222,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "hjort",
    "paradigm_info": [
     {
@@ -118,8 +120,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-06-10 09:25:31",
- "suggest": [
-  "hjort"
- ]
+ "submitted": "2026-11-11 12:22:53"
 }

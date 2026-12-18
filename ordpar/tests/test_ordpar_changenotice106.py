@@ -49,9 +49,15 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
 
 from ordpar.sitegen import about, chrome, corrections as C, page  # noqa: E402
 import harness  # noqa: E402
+from ordpar.sitegen import classes  # noqa: E402
+
+#: The change notice's start tag as the build writes it, its class short (site decisions 156, part B)
+SHORT_CHANGE = ("<p class=%s>" % classes.name("ordpar-change")).encode("utf-8")
 
 ORDPAR = os.path.join(ROOT, "ordpar")
 SITE = os.path.join(ORDPAR, "site")
@@ -260,7 +266,8 @@ class Words(unittest.TestCase):
 
     def test_the_mapping(self):
         want = {"ref-anchor": "a cross-reference", "ref-retarget": "a cross-reference",
-                "ref-unlink": "a cross-reference",
+                "ref-unlink": "a cross-reference", "ref-drop": "a cross-reference",
+                "ref-link": "added a missing cross-reference",
                 "typo": "a typo", "wording": "a typo", "wrong-form": "a word form",
                 "notation": "a punctuation or formatting error",
                 "alternation-notation": "a punctuation or formatting error",
@@ -269,13 +276,28 @@ class Words(unittest.TestCase):
                 "comp-membership": "a list of compounds", "segment-drop": "a stray fragment of text",
                 "misplaced-element": "a misplaced passage",
                 "duplicate-expression-article": "a duplicated set phrase",
-                "pos-tag": "the word class", "duplicate-def-id": "a duplicated link target",
+                "pos-tag": "the word class", "word-class": "the word class", "duplicate-def-id": "a duplicated link target",
                 "capture-repair": "a damaged passage"}
         for kind, phrase in want.items():
             self.assertEqual(C.phrases([(C.KIND_GROUP[kind], 1)], STRINGS), [phrase], kind)
         self.assertEqual(set(want) | {"lemma-order"}, set(C.KIND_GROUP))   # lemma-order: its own sentence
         # an anchor fix never says the words were changed
         self.assertNotIn("word", STRINGS["change.xref.one"] + STRINGS["change.xref.many"])
+
+    def test_a_reference_faces_order_is_a_cross_reference(self):
+        # a `lemma-order` row on a cross-reference's displayed form (its embedded lemma list, as on
+        # akva- 70194, 2026-12-16) corrects that cross-reference: its notice must not say the
+        # headword's spelling was put first; a row on the header still does
+        face = {"article": 70194, "kind": "lemma-order",
+                "where": "definisjon id 2, the remaining reference's embedded lemma list (its displayed face)"}
+        head = {"article": 18893, "kind": "lemma-order", "where": "top-level lemmas order (the article header)"}
+        self.assertEqual(C.group_of(face), "xref")
+        self.assertEqual(C.group_of(head), "headorder")
+        self.assertEqual(C.group_of({"article": 1, "kind": "typo", "where": "x"}), "typo")
+        live = [r for r in C.live_rows(C.read_log()) if r["kind"] == "lemma-order"]
+        for r in live:
+            self.assertEqual(C.group_of(r) == "headorder",
+                             str(r.get("where") or "").startswith("top-level lemmas"), r["article"])
 
     def test_sentence(self):
         self.assertEqual(C.sentence([("typo", 1)], STRINGS), "We corrected a typo in this article.")
@@ -289,7 +311,29 @@ class Words(unittest.TestCase):
                          "We put the more common spelling of the headword first and corrected "
                          "a cross-reference and typos in this article.")
         # the order is the ruled one, whatever order the groups come in from a row
-        self.assertEqual(C.GROUPS[:3], ["xref", "headorder", "typo"])
+        self.assertEqual(C.GROUPS[:4], ["xref", "xreflink", "headorder", "typo"])
+
+    def test_sentence_with_an_added_link(self):
+        """An added link is not a correction (the review of 2026-11-27): its
+        clause has its own verb, in both languages; every sentence without one is as before."""
+        from ordpar.sitegen.strings import NB
+        self.assertEqual(C.KIND_GROUP["ref-link"], "xreflink")
+        self.assertEqual(C.sentence([("xreflink", 1)], STRINGS),
+                         "We added a missing cross-reference in this article.")
+        self.assertEqual(C.sentence([("xreflink", 2)], STRINGS),
+                         "We added missing cross-references in this article.")
+        self.assertEqual(C.sentence([("xreflink", 1), ("typo", 1)], STRINGS),
+                         "We added a missing cross-reference and corrected a typo in this article.")
+        self.assertEqual(C.sentence([("headorder", 1), ("xreflink", 1), ("xref", 1)], STRINGS),
+                         "We put the more common spelling of the headword first, added a missing "
+                         "cross-reference and corrected a cross-reference in this article.")
+        for groups in ([("xreflink", 1)], [("xreflink", 1), ("typo", 2)]):
+            self.assertNotIn("corrected a missing", C.sentence(groups, STRINGS))
+        self.assertEqual(C.clause_sentence([("xreflink", 1)], NB, kinds=False),
+                         "Vi har lagt til manglende henvisninger i denne artikkelen.")
+        self.assertEqual(C.clause_sentence([("xreflink", 1), ("typo", 1)], NB, kinds=False),
+                         "Vi har lagt til manglende henvisninger og rettet feil i denne artikkelen.")
+        self.assertNotIn("rettet", C.clause_sentence([("xreflink", 3)], NB, kinds=False))
 
     def test_notice_markup(self):
         h = C.notice_html(17238, [("xref", 1), ("typo", 1)], STRINGS)
@@ -361,10 +405,11 @@ class Page(unittest.TestCase):
         mount = mount[:mount.index("\n  }\n")]
         self.assertLess(mount.index("host.appendChild(resultControls(a));"),
                         mount.index("host.insertAdjacentHTML('beforeend', '\\n' + got.notice);"))
-        # the mini is cut from the page's first `<div class="ordbok` to the card's foot
+        # the mini is cut from the page's first `<div class="ordbok` to the card's foot (each class
+        # quoted or not since site decisions 156)
         with open(os.path.join(SITE, "mini.js"), encoding="utf-8") as f:
             mini = f.read()
-        self.assertIn("e = text.indexOf('<footer class=\"ordpar-card-foot\">', s);", mini)
+        self.assertIn("var e = s ? /<footer class=\"?ordpar-card-foot\"?>/.exec(text.slice(s.index)) : null;", mini)
 
     def test_look(self):
         with open(os.path.join(SITE, "shell.css"), encoding="utf-8") as f:
@@ -448,8 +493,8 @@ class Built(unittest.TestCase):
                 continue
             with open(path, "rb") as f:
                 data = f.read()
-            if b"ordpar-change" in data:
-                cls.found[int(name)] = data.decode("utf-8")
+            if b"ordpar-change" in data or SHORT_CHANGE in data:   # the class short since 156 part B
+                cls.found[int(name)] = builtpage.full(data.decode("utf-8"))
         cls.built = {int(n) for n in os.listdir(PAGES) if n.isdigit()}
 
     def test_the_record_is_the_live_log(self):
@@ -506,9 +551,11 @@ CASES = {"computer": dict(w=1280, h=900, mobile=False, dark=False),
          "dark": dict(w=1280, h=900, mobile=False, dark=True)}
 #: the articles the browser reads: one with two kinds (*rot I*: since Bokmålsordboka's data of 14
 #: November 2026 the only article with two, the cross-reference of *forvaltningsorgan* now corrected
-#: upstream); a query finding one article (*forvaltningsorgan*); a list row (*tørre* under "tore");
-#: one without corrections
-ARGS = dict(article=48919, several=48919, plain=7663, single="forvaltningsorgan", single_id=17238,
+#: upstream); a query finding one article (*drikkepenger*, a cross-reference corrected: since
+#: Bokmålsordboka's data of 18 November 2026 *forvaltningsorgan*, used before, has no correction of
+#: ours left, and since its own revision of 13 November, logged resolved upstream on 24 November,
+#: *forvalte* neither); a list row (*tørre* under "tore"); one without corrections
+ARGS = dict(article=48919, several=48919, plain=7663, single="drikkepenger", single_id=10882,
             list="tore", list_id=61543)
 SHOTS = os.environ.get("ORDPAR_CHANGENOTICE_SHOTS")    # a folder: the review's screenshots
 SITE_ = None
@@ -544,7 +591,9 @@ class Browser(unittest.TestCase):
                 self.assertEqual(a["order"], ["ordpar-result-controls", "ordpar-change"])
                 self.assertTrue(a["heart"], "the heart is missing from the controls")
                 self.assertTrue(a["afterControls"])
-                self.assertEqual(a["text"], C.sentence([("typo", 1), ("punct", 1)], STRINGS) + " "
+                # one punctuation fix since Bokmålsordboka's data of 6 December 2026, which fixed the
+                # typo we had corrected; the sentences with two kinds are pinned in the unit tests above
+                self.assertEqual(a["text"], C.sentence([("punct", 1)], STRINGS) + " "
                                  + STRINGS["change.link"] + " ↗")
                 self.assertEqual(a["href"], "https://ordbokene.no/nob/bm/48919")
                 self.assertEqual(a["colour"], a["muted"])

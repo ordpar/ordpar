@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "om prest: holde $",
         "items": [
          {
@@ -27,6 +28,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -39,20 +41,21 @@
        }
       ],
       "id": 7,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i $: få bekreftet sin $ i en kirkelig seremoni eller gjennomgå en lignende ikke-kirkelig seremoni som overgang til voksenlivet",
         "items": [
          {
           "id": "pass",
-          "type_": "grammar"
+          "type_": "entity"
          },
          {
           "article_id": 11612,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -67,6 +70,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -136,11 +140,13 @@
        }
       ],
       "id": 8,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i jus: stadfeste en lov, forskrift $",
         "items": [
          {
@@ -152,10 +158,12 @@
        }
       ],
       "id": 9,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 6,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -165,25 +173,24 @@
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "confirmare",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "konfirmere",
    "hgno": 0,
    "id": 36672,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "konfirmere",
    "paradigm_info": [
     {
@@ -306,8 +313,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-09-17 12:42:15",
- "suggest": [
-  "konfirmere"
- ]
+ "submitted": "2026-11-13 09:29:24"
 }

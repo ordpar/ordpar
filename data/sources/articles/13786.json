@@ -7,16 +7,18 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "lengde eller bredde som armer $ vinger kan strekkes ut",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -59,16 +61,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "rom mellom bryst og kne på person som sitter",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -85,6 +90,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -151,21 +157,23 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "bør som en kan bære i favnen",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 13787,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -181,11 +189,13 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "emne, materiale",
         "items": [],
         "type_": "explanation"
@@ -225,11 +235,13 @@
        }
       ],
       "id": 7,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "noe som kan ta imot eller oppfange noe",
         "items": [],
         "type_": "explanation"
@@ -269,10 +281,12 @@
        }
       ],
       "id": 9,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -282,25 +296,24 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fang",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "fang",
    "hgno": 0,
    "id": 15997,
    "inflection_class": "n1",
+   "is_standard": true,
    "lemma": "fang",
    "paradigm_info": [
     {
@@ -389,8 +402,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-05-14 07:11:33",
- "suggest": [
-  "fang"
- ]
+ "submitted": "2026-11-13 13:57:07"
 }

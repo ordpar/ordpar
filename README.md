@@ -28,6 +28,12 @@ How the pieces fit together, from Bokmålsordboka's data to a page in the browse
 [`docs/overview.md`](docs/overview.md). The project's own words, and the shorthand in the code's
 comments: [`docs/glossary.md`](docs/glossary.md).
 
+Most of the documentation here is written so that an AI assistant working on the code has everything
+it needs: every rule, its reason and its exceptions. A person need not read it through. To find your
+way in, start with this README, then [`docs/overview.md`](docs/overview.md) and the
+[glossary](docs/glossary.md); the decision log and the technical docs under `ordpar/docs/` are for
+looking things up. If you work with an assistant, [`CLAUDE.md`](CLAUDE.md) tells it where to start.
+
 ## What is here, and what is not
 
 **Here:**
@@ -37,7 +43,7 @@ comments: [`docs/glossary.md`](docs/glossary.md).
   the two Cloudflare Workers (`ordpar/receiver/` for reports and the survey, `ordpar/audio-worker/`
   for the recordings), the sources of the text pages, the tests and the technical docs
   (`ordpar/docs/`). Its own README is [`ordpar/README.md`](ordpar/README.md).
-- `ordbok_gen.py` and eight modules under `scripts/`: the article renderer and the parts of the
+- `ordbok_gen.py` and ten modules under `scripts/`: the article renderer and the parts of the
   private pipeline that the site build imports (deriving the Norwegian from Bokmålsordboka's data,
   the text markers, the word classes).
 - `handover/checks/`: the scripts that found the errors in Bokmålsordboka we reported to its
@@ -144,17 +150,18 @@ python handover/checks/agent-review/test_agent_review.py
 - Tests that read the whole of Bokmålsordboka's data find it through the `mirror` key of
   ordpar/local-paths.json, a file you make from `ordpar/local-paths.example.json` with the full
   path to data/bokmalsordboka/bm-articles.jsonl. Without it they are skipped.
-- Four test files test tools that only the private repository has. Here, the tests in them that need
+- Six test files test tools that only the private repository has. Here, the tests in them that need
   such a tool are skipped, each naming the missing module: `test_ordpar_copy166.py`,
-  `test_ordpar_browser_copy166.py` and `test_ordpar_thanks166.py` (the page where we read readers'
-  reports, and its server) and `test_ordpar_complabels151.py` (the translation pipeline's
+  `test_ordpar_browser_copy166.py`, `test_ordpar_thanks166.py`, `test_ordpar_stats229.py` and
+  `test_ordpar_browser_stats229.py` (the page where we read readers' reports and the counting's
+  numbers, and its server) and `test_ordpar_complabels151.py` (the translation pipeline's
   assessment tool).
 
 GitHub runs the same loop on its own machine at every push, before any build, and then builds two
 articles, the search index and the offline copy: `.github/workflows/tests.yml`.
 
 As a guide: in a fresh copy of this repository on Windows, before any build and without the
-browser tests, 100 test files ran 1,660 tests, of which 167 were skipped and none failed.
+browser tests, 133 test files ran 2,065 tests, of which 292 were skipped and none failed.
 
 A skipped test prints its reason. What each file checks: [`ordpar/docs/tests.md`](ordpar/docs/tests.md).
 

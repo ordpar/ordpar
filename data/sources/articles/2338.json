@@ -1,0 +1,219 @@
+{
+ "article_id": 2338,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: det punktet i $ til $ $ en $ som ligger lengst fra jorda",
+      "items": [
+       {
+        "id": "i_astron",
+        "type_": "entity"
+       },
+       {
+        "article_id": 4359,
+        "definition_id": 10,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 81374,
+          "lemma": "bane",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "banen"
+       },
+       {
+        "article_id": 40001,
+        "definition_id": 5,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46686,
+          "lemma": "måne",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "månen"
+       },
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 50221,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 57610,
+          "lemma": "satellitt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 44666,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 51634,
+          "lemma": "perigeum",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘fra’ og $ ‘jord’",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "text": "apo",
+      "type_": "usage"
+     },
+     {
+      "text": "ge",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "apogeˊum",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "apogeum",
+   "hgno": 0,
+   "id": 2870,
+   "inflection_class": "n.",
+   "lemma": "apogeum",
+   "paradigm_info": [
+    {
+     "from": "2015-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "apogeum"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "apogeet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "apogeer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "apogea"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 721,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "2015-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "apogeum"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "apogeet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "apogeer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "apogeene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 722,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-03-14 11:53:02",
+ "suggest": [
+  "apogeum"
+ ]
+}

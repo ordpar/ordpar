@@ -1,0 +1,120 @@
+{
+ "article_id": 10540,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som forsvarer $ sin i $",
+      "items": [
+       {
+        "article_id": 10541,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12333,
+          "lemma": "doktoravhandling",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "doktoravhandlingen"
+       },
+       {
+        "article_id": 10314,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12058,
+          "lemma": "disputas",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘ta doktorgraden’",
+    "items": [
+     {
+      "id": "m.lat.",
+      "type_": "language"
+     },
+     {
+      "text": "doctorare",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "doktorand",
+   "hgno": 0,
+   "id": 12332,
+   "inflection_class": "m1",
+   "lemma": "doktorand",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "doktorand"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "doktoranden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "doktorander"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "doktorandene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-02-22 08:06:52",
+ "suggest": [
+  "doktorand"
+ ]
+}

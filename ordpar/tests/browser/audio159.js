@@ -6,14 +6,16 @@
 //   hus       (24627) the icons on its headword (beside the word), its definition lines, its
 //             examples and, the Inflection toggle opened, its table forms; every icon a real
 //             <button> named "Play" in the accessibility tree; every icon's text in the article's
-//             names file (`/audio/<k>.json`); the colour at rest (day #bab8b8, night #6f6b6c)
+//             names (`ordparAudio.ordered`: `/audio/o/<k>.<hash>.json`, from the files Worker on the
+//             site itself, site decisions 156); the colour at rest (day #bab8b8, night #6f6b6c)
 //   press     the headword's icon pressed: the clip asked of the Worker (its address), loaded
 //             (`readyState`, `duration`) and playing, the icon `ordpar-playing` in the accent colour;
 //             a second press stops it
 //   rest      (computer) the pointer crossing four icons asks for nothing; resting on one asks for
 //             its clip once; the press then plays it with no second request
 //   hover     (computer) the text colour (day darker, night lighter)
-//   speed     `audiospeed` = 90: the clip plays at 0.9 with the pitch kept
+//   speed     `audiospeed` = 90 (Slower, site decisions 204): the clip `ordparAudio.which` names,
+//             at its rate, with the pitch kept
 //   mini      a small article opened on hus (hjem, 23742) carries icons, and one plays inside the
 //             box, which stays open
 //   phrase    (være, 69211) a set phrase's icon inside its term, on the term's line
@@ -77,13 +79,20 @@ const KINDS = `(() => {
   return out;
 })()`;
 
+// the text a headword's icon voices: its key, or for a key in order (site decisions 156, `#<n>`)
+// the spelling before it
+const SPOKEN = `(b => { const k = (b._keys || [])[0] || ''; if (k.charAt(0) !== '#') return k;
+  let l = b.previousElementSibling; while (l && !l.classList.contains('ordbok-lemma')) l = l.previousElementSibling;
+  return l ? l.textContent.trim() : k; })`;
+
 // every icon's text found in the article's names (the build's key and the script's agree)
 const KEYS = `(async () => {
   const id = +document.documentElement.getAttribute('data-article-id');
   if (!window.ordparAudio) return { n: 0, miss: ['no audio.js'], file: null };
-  const e = await ordparAudio.names(id);
+  // by text, or (site decisions 156) at the button's place in the names in order
+  const e = await ordparAudio.names(id), eo = ordparAudio.ordered ? await ordparAudio.ordered(id) : null;
   const bs = [...document.querySelectorAll('.ordpar-article button.ordpar-play')].filter(b => !b.closest('.ordbok-xmini'));
-  const miss = bs.filter(b => !(b._keys || []).every(k => e && e[k])).map(b => (b._keys || []).join('|'));
+  const miss = bs.filter(b => !(b._keys || []).every(k => (e && e[k]) || (eo && eo[k]))).map(b => (b._keys || []).join('|'));
   return { n: bs.length, miss, file: Math.floor((id - 1) / 500) };
 })()`;
 
@@ -205,7 +214,9 @@ run(async () => {
   await until(p, `!!document.querySelector('.ordpar-article .ordbok-ex-list button.ordpar-play')`);
   await press(p, '.ordpar-article .ordbok-ex-list button.ordpar-play', 0);
   await until(p, PLAYING, 8000);
-  cases.speed = { last: await p.eval(LAST), rate: await p.eval(`window.ordparAudio ? ordparAudio.rate() : null`) };
+  cases.speed = { last: await p.eval(LAST), rate: await p.eval(`window.ordparAudio ? ordparAudio.rate() : null`),
+    which: await p.eval(`(async () => { const b = [...document.querySelectorAll('.ordpar-article .ordbok-ex-list button.ordpar-play')].filter(e => e.getClientRects().length)[0];
+      return b && ordparAudio.which ? await ordparAudio.which(b._id, b._keys[0]) : null; })()`) };
   await p.eval(`window.ordparAudio && ordparAudio.stop(), localStorage.removeItem('audiospeed'), true`);
 
   // ---------------------------------------------------------------- a small article
@@ -224,11 +235,17 @@ run(async () => {
         text: (b ? b.textContent : '').slice(0, 80), audio: !!window.ordparAudio } : null; })()`) };
   requests.length = 0;
   if (opened) {
+    // where the playing button is, read while it plays: a short clip (hjem, 0.58 s) can end between two
+    // reads, and `playing()` is null once it has (the check after the push of 2026-12-07 failed so)
+    await p.eval(`(window.__miniInBox = null, true)`);
     await press(p, '.ordbok-xmini button.ordpar-play', 0);
+    await until(p, `(() => { const b = window.ordparAudio && ordparAudio.playing();
+      if (b && window.__miniInBox === null) { window.__miniInBox = !!b.closest('.ordbok-xmini'); }
+      return window.__miniInBox !== null; })()`, 8000);
     mini.played = await until(p, PLAYING, 8000);
     mini.last = await p.eval(LAST);
     mini.still = await p.eval(`!!document.querySelector('.ordbok-xmini')`);
-    mini.inBox = await p.eval(`!!(window.ordparAudio && ordparAudio.playing() && ordparAudio.playing().closest('.ordbok-xmini'))`);
+    mini.inBox = await p.eval(`window.__miniInBox === true`);
     mini.requests = requests.slice();
     await p.eval(`window.ordparAudio && ordparAudio.stop(), true`);
   }
@@ -268,7 +285,7 @@ run(async () => {
     const h = document.querySelector('.ordpar-hw');
     const lems = [...h.querySelectorAll('.ordbok-lemma')].filter(l => /\\w/.test(l.textContent));
     return { words: lems.map(l => l.textContent.trim()),
-      icons: [...h.querySelectorAll('button.ordpar-play')].map(b => b._keys[0]),
+      icons: [...h.querySelectorAll('button.ordpar-play')].map(${SPOKEN}),
       beside: lems.map(l => { const b = l.nextElementSibling; if (!b || !b.matches('button.ordpar-play')) return false;
         const r = b.getBoundingClientRect(), lr = l.getBoundingClientRect(); return r.left >= lr.right - 1 && r.left - lr.right < 30; }),
       inLink: !!h.querySelector('a button.ordpar-play') };
@@ -287,7 +304,7 @@ run(async () => {
     if (!h) return null;
     const ls = words(h), res = h.closest('.ordpar-result') || h.parentNode;
     return { words: ls.map(l => l.textContent.trim()), links: h.querySelectorAll('a').length,
-      icons: [...h.querySelectorAll('button.ordpar-play')].map(b => b._keys[0]),
+      icons: [...h.querySelectorAll('button.ordpar-play')].map(${SPOKEN}),
       beside: ls.map(l => { const b = l.nextElementSibling; if (!b || !b.matches('button.ordpar-play')) return false;
         const r = b.getBoundingClientRect(), lr = l.getBoundingClientRect(); return r.left >= lr.right - 1 && r.left - lr.right < 30; }),
       articlePage: !!(res && [...res.querySelectorAll('a.ordpar-result-page')].some(a => a.getAttribute('href') === '/bm-en/7663/')) }; })()`);

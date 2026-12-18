@@ -1,0 +1,161 @@
+{
+ "article_id": 123856,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er lesbisk, homofil, bifil eller transseksuell",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 122283,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 169299,
+          "lemma": "LHBT",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 169300,
+          "lemma": "lhbt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "person",
+   "hgno": 0,
+   "id": 2008196,
+   "inflection_class": "m1",
+   "initial_lexeme": "LHBT",
+   "junction": "-",
+   "lemma": "LHBT-person",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "LHBT-person"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "LHBT-personen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "LHBT-personer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "LHBT-personene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "person",
+   "hgno": 0,
+   "id": 2008197,
+   "inflection_class": "m1",
+   "initial_lexeme": "lhbt",
+   "junction": "-",
+   "lemma": "lhbt-person",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lhbt-person"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lhbt-personen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lhbt-personer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lhbt-personene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-10 14:41:44",
+ "suggest": [
+  "LHBT-person",
+  "lhbt-person"
+ ]
+}

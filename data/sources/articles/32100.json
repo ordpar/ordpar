@@ -1,0 +1,116 @@
+{
+ "article_id": 32100,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "utdatert betegnelse for person som er blitt $ i krig",
+      "items": [
+       {
+        "article_id": 63883,
+        "definition_id": 2,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 73147,
+          "lemma": "ufør",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 27080,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 32185,
+          "lemma": "invalid",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "invalid",
+   "hgno": 0,
+   "id": 37702,
+   "inflection_class": "m1",
+   "initial_lexeme": "krig",
+   "junction": "s",
+   "lemma": "krigsinvalid",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "krigsinvalid"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "krigsinvaliden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "krigsinvalider"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "krigsinvalidene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-04-23 13:23:25",
+ "suggest": [
+  "krigsinvalid"
+ ]
+}

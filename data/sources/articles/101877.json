@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "prestasjoner, ideer $ som andre står bak",
       "items": [
        {
@@ -15,10 +16,31 @@
       "type_": "explanation"
      },
      {
-      "content": "Se: $",
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "bandet byr på både egne låter og lånte fjær",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "content": "Se: $, $",
       "items": [
        {
         "article_id": 15128,
+        "lemmas": [
+         {
+          "lemma": "fjær"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 136668,
         "lemmas": [
          {
           "lemma": "fjær"
@@ -31,16 +53,17 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "lånte fjær",
    "hgno": 0,
    "id": 1141903,
+   "is_standard": true,
    "lemma": "lånte fjær",
    "mo_link": 0,
    "paradigm_info": [
@@ -61,12 +84,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2021-09-17 16:14:25",
- "suggest": [
-  "lånte fjær"
- ]
+ "submitted": "2026-04-09 10:40:16"
 }

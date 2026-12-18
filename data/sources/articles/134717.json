@@ -1,0 +1,129 @@
+{
+ "article_id": 134717,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ som knytter seg til en arbeidstakers private forpliktelser, for eksempel legebesøk eller dødsfall i nær familie",
+      "items": [
+       {
+        "article_id": 21111,
+        "definition_id": 11,
+        "definition_order": 7,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 24660,
+          "lemma": "grunn",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 67431,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 77829,
+          "lemma": "velferdspermisjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "søke om permisjon av velferdsgrunner",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "grunn",
+   "hgno": 0,
+   "id": 3022772,
+   "inflection_class": "m1",
+   "initial_lexeme": "velferd",
+   "is_standard": true,
+   "junction": "s",
+   "lemma": "velferdsgrunn",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "velferdsgrunn"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "velferdsgrunnen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "velferdsgrunner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "velferdsgrunnene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-09-12 09:28:19"
+}

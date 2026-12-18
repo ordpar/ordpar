@@ -20,7 +20,7 @@ prototypes and `build.json`) that points inside the site — a path from `/`, a 
 * a fragment `#q=…` is a search (decisions 104), not an anchor: the page must exist (the search
   page `/bm-en/`, or since 117 a word page `/bm-en/<word>/#q=<word>`, a similar headword's link);
 * a `#anchor` must be an `id` (or `<a name>`) on its target page — the same page for a bare one;
-  14 known exceptions, ordbokene's own dangling definition ids, are listed in `KNOWN_DANGLING`.
+  3 known exceptions, ordbokene's own dangling definition ids, are listed in `KNOWN_DANGLING`.
   The settings page is drawn by its script, so its sections' ids are not in its HTML: an anchor
   on `/settings/` must be one `settings.js` draws (`SCRIPT_ANCHORS`: its `SECTIONS` and the presets'
   box, read from the script; site decisions 136, the Help page's link to `/settings/#article`).
@@ -31,6 +31,7 @@ About 25–40 s over the 94,000-odd pages (threaded reads; most of it is the dis
 import ast
 import os
 import re
+import sys
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote, urlsplit
@@ -48,17 +49,20 @@ NOT_HTTP = ("mailto:", "tel:", "data:", "javascript:", "blob:")
 # dangling definition ids. The deck's deriver drops such an anchor and keeps the bare link
 # (`review/dangling-def-assessed.jsonl`, "the standard dangling-def handling"); the site's
 # mirror path keeps it, so the link opens the right page at its top. A new one fails the test,
-# and so does one that no longer occurs (remove it here).
-KNOWN_DANGLING = {
-    ("bm-en/107519/index.html", "/bm-en/879/#def3"), ("bm-en/118360/index.html", "/bm-en/27521/#def4"),
-    ("bm-en/124735/index.html", "/bm-en/41276/#def2"),
-    ("bm-en/27277/index.html", "/bm-en/27240/#def4"), ("bm-en/28737/index.html", "/bm-en/28738/#def4"),
-    ("bm-en/42507/index.html", "/bm-en/42532/#def4"), ("bm-en/43849/index.html", "/bm-en/43877/#def4"),
-    ("bm-en/46064/index.html", "/bm-en/46063/#def4"), ("bm-en/46451/index.html", "/bm-en/46456/#def4"),
-    ("bm-en/47303/index.html", "/bm-en/14216/#def9"), ("bm-en/47305/index.html", "/bm-en/14216/#def9"),
-    ("bm-en/62225/index.html", "/bm-en/62046/#def4"), ("bm-en/62452/index.html", "/bm-en/62451/#def3"),
-    ("bm-en/65809/index.html", "/bm-en/65804/#def4"),
-}
+# and so does one that no longer occurs (remove it here). Removed 2026-11-29: *projeksjon* (46451)
+# -> *projisering* and *utspilt* (65809) -> *utspent*, which since their captures were committed
+# (2026-11-28) link the bare article, without the missing anchor. Removed 2026-12-09, with the
+# library of that day: *jamvektsord* (118360) -> 27521 and *kardemomme* (28737) -> *kardemommeplante*,
+# both now translated, and *raglan* (47303) and *raglanfelling* (47305) -> *felling* and *triatlon*
+# (62225) -> 62046, still untranslated; all five now link the bare article. Removed 2026-12-11, with
+# the library of that day: *preskripsjon* (46064, now translated) -> *preskribere* (still
+# untranslated), *trontaledebatt* (62452) -> *trontale*, both now translated, and *allmannvei*
+# (107519, still untranslated) -> *allfarvei*, now translated, all link the bare article; *isning*
+# (27277, now translated) no longer links *ising* I at all. Removed 2026-12-15, with the library of
+# that day, the last three: *nurk* I (124735) -> *nurk* II, *oppkvikket* (42507) -> *opplivet* and
+# *p.* (43849) -> *pagina*, all three now translated and linking the bare article. The set is empty;
+# a new dangling anchor fails the test.
+KNOWN_DANGLING = set()
 ID_SLUG = re.compile(r"^(bm-en/\d+)/.+$")
 
 
@@ -110,10 +114,14 @@ def pages():
     return out
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 def read(rel):
     """(links, ids) of one page: every href/src value outside inline scripts, and its anchors."""
     with open(os.path.join(OUT, rel), encoding="utf-8") as f:
-        text = f.read()
+        text = builtpage.full(f.read())
     body = SCRIPT.sub("", text)
     return rel, set(ATTR.findall(body)), set(IDS.findall(text))
 

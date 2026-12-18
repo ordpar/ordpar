@@ -5,11 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ brått",
       "items": [
        {
         "article_id": 56694,
-        "definition_id": null,
+        "definition_id": 2,
+        "definition_order": 1,
         "lemmas": [
          {
           "hgno": 2,
@@ -25,10 +27,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -37,124 +39,10 @@
    "id": 72208,
    "inflection_class": "v1",
    "initial_lexeme": "tverr",
+   "is_standard": true,
    "lemma": "tverrstanse",
+   "mo_link": 0,
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Inf"
-       ],
-       "word_form": "tverrstanse"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [
-        "Pres"
-       ],
-       "word_form": "tverrstanser"
-      },
-      {
-       "tags": [
-        "Inf",
-        "Pass"
-       ],
-       "word_form": "tverrstanses"
-      },
-      {
-       "tags": [
-        "Pres",
-        "Pass"
-       ],
-       "word_form": "tverrstanses"
-      },
-      {
-       "tags": [
-        "Past"
-       ],
-       "word_form": "tverrstansa"
-      },
-      {
-       "tags": [
-        "<PerfPart>"
-       ],
-       "word_form": "tverrstansa"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Neuter",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "tverrstansa"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "tverrstansa"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Def",
-        "Sing"
-       ],
-       "word_form": "tverrstansa"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Plur"
-       ],
-       "word_form": "tverrstansa"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PresPart>"
-       ],
-       "word_form": "tverrstansende"
-      },
-      {
-       "tags": [
-        "Imp"
-       ],
-       "word_form": "tverrstans"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      }
-     ],
-     "inflection_group": "VERB_regular",
-     "paradigm_id": 1,
-     "standardisation": "STANDARD",
-     "tags": [
-      "VERB"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -386,13 +274,126 @@
       "VERB"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Inf"
+       ],
+       "word_form": "tverrstanse"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [
+        "Pres"
+       ],
+       "word_form": "tverrstanser"
+      },
+      {
+       "tags": [
+        "Inf",
+        "Pass"
+       ],
+       "word_form": "tverrstanses"
+      },
+      {
+       "tags": [
+        "Pres",
+        "Pass"
+       ],
+       "word_form": "tverrstanses"
+      },
+      {
+       "tags": [
+        "Past"
+       ],
+       "word_form": "tverrstansa"
+      },
+      {
+       "tags": [
+        "<PerfPart>"
+       ],
+       "word_form": "tverrstansa"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "tverrstansa"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "tverrstansa"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "tverrstansa"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Plur"
+       ],
+       "word_form": "tverrstansa"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PresPart>"
+       ],
+       "word_form": "tverrstansende"
+      },
+      {
+       "tags": [
+        "Imp"
+       ],
+       "word_form": "tverrstans"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "VERB_regular",
+     "paradigm_id": 1,
+     "standardisation": "STANDARD",
+     "tags": [
+      "VERB"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26",
- "suggest": [
-  "tverrstanse"
- ]
+ "submitted": "2024-06-12 12:04:16"
 }

@@ -1,0 +1,185 @@
+{
+ "article_id": 14775,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som kan bli 25 $ lang, og som har lyse barder i forreste halvdel av høyre overkjeve",
+      "items": [
+       {
+        "article_id": 4499,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 5308,
+          "lemma": "bardehval",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 5309,
+          "lemma": "bardekval",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "m",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "text": "Balaenoptera physalus",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 14764,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 3,
+        "id": 17076,
+        "lemma": "finne",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "hval",
+   "hgno": 0,
+   "id": 17095,
+   "inflection_class": "m1",
+   "initial_lexeme": "finn",
+   "lemma": "finnhval",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "finnhval"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "finnhvalen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "finnhvaler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "finnhvalene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "kval",
+   "hgno": 0,
+   "id": 17098,
+   "inflection_class": "m1",
+   "initial_lexeme": "finn",
+   "lemma": "finnkval",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "finnkval"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "finnkvalen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "finnkvaler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "finnkvalene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-08-06 14:11:02",
+ "suggest": [
+  "finnhval",
+  "finnkval"
+ ]
+}

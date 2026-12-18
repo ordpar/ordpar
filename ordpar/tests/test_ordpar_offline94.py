@@ -10,13 +10,29 @@ spec `ordpar/docs/offline-app.md` § 6):
 * **The triggers**: the page's load, `visibilitychange` to visible and `pageshow` from the
   back-forward cache, each after the delay, one pending at a time, none while hidden; offline or
   without a copy, nothing is fetched.
-* **An update's switch** writes the note's mark; the note shows once, with Reload and a close x,
-  its words from `strings/en.json`; since site decisions 175 (2026-11-07) a link "What's new" to
-  `/changes/` after the sentence, before the buttons; stacked above the install offer's bands (`install.js` `room`)
-  and hidden while the suggestions are open (`shell.css`).
+* **An update's switch** and, since site decisions 194 (2026-11-21), no note after it: the bar
+  "Ordpar has been updated" (94, with its "What's new" of 175) is gone — after a switch no
+  `.ordpar-update-note` and no status bar on the page, no `note` mark in the record, no
+  `showNote`, its four strings gone from `strings/en.json` and the shipped string table, its styles
+  gone from `shell.css`; a record an older build wrote with `note` does no harm. The install
+  offer's bands (`install.js` `room`) are its own two only, its bar given its own room alone; they
+  still give way to the suggestions (`shell.css`).
 * **The article pages** (`page.PAGE_JS`): `offline.js` loaded only where the manifest in use is in
   Cache Storage (`caches.has` first), its `?v=` the shipped file's; nothing where offline.js is
   already loaded, nothing without a copy.
+* **Where the packs come from** (site decisions 156, the files Worker; `TheFilesWorker156`): a
+  download on `https://ordpar.no` fetches every pack from
+  `https://ordpar-files.ordpar.workers.dev/offline/<name>` and stores it under `/offline/<name>`,
+  the key the service worker reads; anywhere else (`127.0.0.1`, `www.`) from `/offline/<name>`; the
+  manifest and `version.json` always from the page's own host; `packsFrom` by origin. Fails before
+  the move (every pack from `/offline/`).
+* **The copies from before the move** (site decisions 156, 2026-12-07;
+  `TheRouteForCopiesFromBefore156`): `sw.js` loaded as the browser runs it, its fetch handler given
+  requests: on `https://ordpar.no` a GET of `/offline/<name>.bin` is answered by one fetch of the
+  same path from the files Worker (CORS, no credentials, `no-store`), which an `offline.js` from
+  before the move needs to update; `version.json`, `manifest.json`, any other path under
+  `/offline/`, `/sw.js`, a HEAD, the Worker's own address and every other origin are left to the
+  network, untouched; `packFrom` by origin and path. Fails on d1c014a49 (no route).
 
 The JavaScript runs under `bun` (or node) with stand-ins for the storage, the DOM, Cache Storage
 and fetch; skipped when neither is on PATH. No built site is read.
@@ -35,6 +51,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 ORDPAR = os.path.join(ROOT, "ordpar")
 SITE = os.path.join(ORDPAR, "site")
+OUT = os.environ.get("ORDPAR_TEST_OUT") or os.path.join(ORDPAR, "out")
 
 from ordpar.sitegen import page  # noqa: E402
 
@@ -61,7 +78,7 @@ def _run(js):
     return json.loads(out.strip().splitlines()[-1])
 
 
-#: Stand-ins enough for offline.js to load, check, update and show its note. `world` steers them:
+#: Stand-ins enough for offline.js to load, check and update. `world` steers them:
 #: `copy` (the manifest in use, or null), `version` (what version.json says, or 'fail'),
 #: `manifest` (what manifest.json says), `online`.
 HARNESS = r"""
@@ -259,54 +276,50 @@ res.rec = rec();
         self.assertEqual(r["fetched"], 0)
         self.assertIsNone(r["rec"])
 
-    def test_an_update_switches_and_the_note_shows_once(self):
+    def test_an_update_switches_and_no_note_shows(self):
+        # site decisions 194 turned this round: until then the switch showed the note
         r = self.run_js(r"""
 world.version = 'B';
 world.manifest = { build: 'B', bundles: [], packs: [], total: 20 };
 res.result = await O.checkUpdate(true);
 res.copy = world.copy.build;
 res.rec = rec();
-const note = find(body, 'ordpar-update-note');
-res.shown = !!note;
-res.role = note && note.attrs.role;
-const words = [], walk = n => { if (n.textContent) words.push(n.textContent); n.children.forEach(walk); };
-if (note) walk(note);
-res.words = words;
-const x = note && find(note, 'ordpar-update-close');
-res.xLabel = x && x.attrs['aria-label'];
-// site decisions 175: "What's new", a link to /changes/ after the sentence, before the buttons
-const link = note && find(note, 'ordpar-update-link');
-res.link = link && { tag: link.tag, href: link.attrs.href, text: link.textContent, target: link.attrs.target || null };
-res.padding = document.documentElement.style.paddingBottom;
-// the next page: no second note for the same switch
-O.showNote();
-res.count = body.children.filter(c => c.className === 'ordpar-update-note').length;
-x.h.click();
-res.afterClose = !!find(body, 'ordpar-update-note');
-res.paddingAfter = document.documentElement.style.paddingBottom;
-// a switch whose page went before the note: the next page that loads offline.js shows it
-localStorage.setItem('offline-update', JSON.stringify(Object.assign(rec(), { note: 'C' })));
-O.showNote();
-res.nextPage = !!find(body, 'ordpar-update-note');
-res.cleared = !('note' in rec());
+runTimers(); await flush();
+res.note = !!find(body, 'ordpar-update-note');
+const roles = [], walk = n => { if (n.attrs && n.attrs.role) roles.push(n.attrs.role); n.children.forEach(walk); };
+walk(body);
+res.roles = roles;
+res.bodyChildren = body.children.length;
+res.padding = document.documentElement.style.paddingBottom || '';
+res.showNote = typeof O.showNote;
 """)
         self.assertEqual(r["result"], "updated")
         self.assertEqual(r["copy"], "B")
         self.assertEqual(r["rec"]["result"], "updated")
-        self.assertNotIn("note", r["rec"])      # cleared by the showing
-        self.assertTrue(r["shown"])
-        self.assertEqual(r["role"], "status")
-        self.assertEqual(r["words"], ["Ordpar has been updated — reload to see it",
-                                      "What's new", "Reload", "×"])
-        # site decisions 175 (Robin, 2026-11-07): the link to the site's change list, same tab
-        self.assertEqual(r["link"], {"tag": "a", "href": "/changes/", "text": "What's new", "target": None})
-        self.assertEqual(r["xLabel"], "Close")
-        self.assertEqual(r["padding"], "40px")
-        self.assertEqual(r["count"], 1)
-        self.assertFalse(r["afterClose"])
-        self.assertEqual(r["paddingAfter"], "")
-        self.assertTrue(r["nextPage"])
-        self.assertTrue(r["cleared"])
+        self.assertIn("checked", r["rec"])
+        self.assertNotIn("note", r["rec"])      # no mark for a note
+        self.assertFalse(r["note"])
+        self.assertEqual(r["roles"], [])        # no status bar of any kind
+        self.assertEqual(r["bodyChildren"], 0)
+        self.assertEqual(r["padding"], "")
+        self.assertEqual(r["showNote"], "undefined")
+
+    def test_an_older_records_note_does_no_harm(self):
+        # site decisions 194: a record an older build wrote may still carry `note`
+        r = self.run_js(r"""
+localStorage.setItem('offline-update', JSON.stringify({ at: 'x', result: 'updated', bytes: 5,
+                                                         packs: 2, note: 'A' }));
+fire(winH, 'load');
+runTimers(); await flush();
+res.note = !!find(body, 'ordpar-update-note');
+res.bodyChildren = body.children.length;
+res.rec = rec();
+""")
+        self.assertFalse(r["note"])
+        self.assertEqual(r["bodyChildren"], 0)
+        self.assertEqual(r["rec"]["result"], "updated")   # the Offline section's line still reads it
+        self.assertEqual(r["rec"]["packs"], 2)
+        self.assertIn("checked", r["rec"])               # the check ran as before
 
     def test_a_check_already_current_keeps_the_record(self):
         r = self.run_js(r"""
@@ -318,6 +331,179 @@ res.rec = rec();
         self.assertEqual(r["rec"]["packs"], 2)          # kept (was dropped before decisions 94)
         self.assertEqual(r["rec"]["result"], "updated")
         self.assertIn("checked", r["rec"])
+
+
+class TheFilesWorker156(unittest.TestCase):
+    """Site decisions 156: the packs from the files Worker on the site itself, stored under their
+    own path; the manifest from the site."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not _runner():
+            raise unittest.SkipTest("neither bun nor node on PATH")
+        strings = json.loads(_read(SITE, "strings", "en.json"))
+        cls.head = HARNESS % {"src": json.dumps(_read(SITE, "offline.js")),
+                              "strings": json.dumps(strings, ensure_ascii=False)}
+
+    def download(self, origin):
+        # a page at `origin`, no copy yet; the manifest names one bundle and one pack, whose bytes
+        # the stand-in fetch serves at any address ending in their names
+        body = r"""
+world.copy = null;
+const bytes = { 'bm-en-1.aaaa.bin': 'one', 'shell.bbbb.bin': 'two' };
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))]
+  .map(b => b.toString(16).padStart(2, '0')).join('');
+world.manifest = { build: 'B', total: 6, bundles: [{ name: 'bm-en-1.aaaa.bin', size: 3, sha256: await sha('one') }],
+                   packs: [{ name: 'shell.bbbb.bin', size: 3, sha256: await sha('two') }] };
+const plain = globalThis.fetch;
+globalThis.fetch = async (u, o) => {
+  const n = Object.keys(bytes).find(k => u.endsWith('/' + k));
+  if (n) { world.fetched.push(u); return new Response(bytes[n]); }
+  return plain(u, o);
+};
+await O.download();
+res.error = O.lastError();
+res.fetched = world.fetched;
+res.stored = [...store.keys()].sort();
+res.current = world.copy && world.copy.build;
+res.from = ['https://ordpar.no', 'http://127.0.0.1:8098', 'https://www.ordpar.no', undefined].map(o => O.packsFrom(o));
+res.FILES = O.FILES;
+"""
+        head = "globalThis.location = { origin: %s };\n" % json.dumps(origin) + self.head
+        return _run(head + "(async () => {\n" + body
+                    + "\nconsole.log(JSON.stringify(res));})().catch(e => { console.error(e); process.exit(1); });")
+
+    def test_on_the_site_the_packs_come_from_the_files_worker(self):
+        r = self.download("https://ordpar.no")
+        files = "https://ordpar-files.ordpar.workers.dev"
+        self.assertIsNone(r["error"])
+        self.assertEqual(r["FILES"], files)
+        self.assertEqual(r["fetched"], ["/offline/manifest.json", files + "/offline/bm-en-1.aaaa.bin",
+                                        files + "/offline/shell.bbbb.bin"])
+        # stored under the site's own paths: what sw.js reads, as for a copy kept before the move
+        self.assertEqual(r["stored"], ["/offline/bm-en-1.aaaa.bin", "/offline/shell.bbbb.bin"])
+        self.assertEqual(r["current"], "B")
+        self.assertEqual(r["from"], [files + "/offline/", "/offline/", "/offline/", "/offline/"])
+
+    def test_anywhere_else_from_its_own_host(self):
+        for origin in ("http://127.0.0.1:8098", "https://www.ordpar.no"):
+            with self.subTest(origin):
+                r = self.download(origin)
+                self.assertIsNone(r["error"])
+                self.assertEqual(r["fetched"], ["/offline/manifest.json", "/offline/bm-en-1.aaaa.bin",
+                                                "/offline/shell.bbbb.bin"])
+                self.assertEqual(r["stored"], ["/offline/bm-en-1.aaaa.bin", "/offline/shell.bbbb.bin"])
+
+    def test_the_service_worker_reads_the_packs_by_their_own_path(self):
+        # it reads a pack where offline.js stores it, `/offline/<name>`, wherever it was fetched from
+        sw = _read(ORDPAR, "root", "sw.js")
+        for line in ("if (url.origin !== self.location.origin) { return; }",
+                     "var PACKS = '/offline/';", "c.match(PACKS + name)"):
+            self.assertTrue(line in sw, line)
+
+
+#: sw.js loaded as the browser runs it (`self` a ServiceWorkerGlobalScope), its fetch handler
+#: given requests; `fetch` a stand-in that records each call. Prints, per case, whether the worker
+#: answered (`respondWith`), every fetch it made and what it answered with.
+SW_HARNESS = r"""
+const SRC = %(src)s;
+const ORIGIN = %(origin)s;
+const CASES = %(cases)s;
+const handlers = {};
+globalThis.ServiceWorkerGlobalScope = function () {};
+const me = Object.create(ServiceWorkerGlobalScope.prototype);
+me.location = { origin: ORIGIN };
+me.addEventListener = (t, f) => { handlers[t] = f; };
+me.skipWaiting = () => {};
+me.clients = { claim: () => Promise.resolve() };
+globalThis.self = me;
+const calls = [];
+globalThis.fetch = (u, o) => {
+  calls.push([typeof u === 'string' ? u : u.url, o || null]);
+  return Promise.resolve({ ok: true, tag: 'fetched ' + (typeof u === 'string' ? u : u.url) });
+};
+globalThis.caches = { has: () => Promise.resolve(false) };
+(0, eval)(SRC);
+(async () => {
+  const res = [];
+  for (const [url, method, mode] of CASES) {
+    calls.length = 0;
+    let responded = null;
+    handlers.fetch({ request: { method, url, mode }, respondWith: p => { responded = p; } });
+    const got = responded ? await responded : null;
+    await new Promise(r => setTimeout(r, 0));
+    res.push({ url, responded: !!responded, calls: calls.slice(), got: got && got.tag });
+  }
+  console.log(JSON.stringify(res));
+})().catch(e => { console.error(e); process.exit(1); });
+"""
+
+
+class TheRouteForCopiesFromBefore156(unittest.TestCase):
+    """Site decisions 156, the installed copies across the move: on `https://ordpar.no` the service
+    worker answers a GET of `/offline/<name>.bin` (what an `offline.js` from before the move asks
+    the site for) by fetching the same path from the files Worker; every other path, and every
+    other origin, as before. Fails on d1c014a49 (no route: the copy's update 404s on every pack)."""
+
+    FILES = "https://ordpar-files.ordpar.workers.dev"
+
+    @classmethod
+    def setUpClass(cls):
+        if not _runner():
+            raise unittest.SkipTest("neither bun nor node on PATH")
+        cls.src = _read(ORDPAR, "root", "sw.js")
+
+    def run_cases(self, origin, cases):
+        return _run(SW_HARNESS % {"src": json.dumps(self.src), "origin": json.dumps(origin),
+                                  "cases": json.dumps(cases)})
+
+    def test_a_pack_on_the_site_comes_from_the_files_worker(self):
+        cases = [["https://ordpar.no/offline/bm-en-1.4adb498aa266ab90.bin", "GET", "cors"],
+                 ["https://ordpar.no/offline/shell.9e84b48c586d5f33.bin?t=1", "GET", "cors"]]
+        res = self.run_cases("https://ordpar.no", cases)
+        for r, path in zip(res, ("/offline/bm-en-1.4adb498aa266ab90.bin", "/offline/shell.9e84b48c586d5f33.bin")):
+            self.assertTrue(r["responded"], r)
+            # one fetch, as offline.js fetches a pack: CORS, no credentials, not into the HTTP cache
+            self.assertEqual(r["calls"], [[self.FILES + path,
+                                           {"mode": "cors", "credentials": "omit", "cache": "no-store"}]], r)
+            self.assertEqual(r["got"], "fetched " + self.FILES + path)
+
+    def test_the_rest_of_offline_and_the_worker_itself_go_to_the_network(self):
+        cases = [["https://ordpar.no/offline/version.json", "GET", "cors"],
+                 ["https://ordpar.no/offline/manifest.json", "GET", "cors"],
+                 ["https://ordpar.no/offline/__current.json", "GET", "cors"],
+                 ["https://ordpar.no/offline/a/b.bin", "GET", "cors"],
+                 ["https://ordpar.no/offline/x.bin.json", "GET", "cors"],
+                 ["https://ordpar.no/sw.js", "GET", "same-origin"],
+                 ["https://ordpar.no/offline/bm-en-1.aaaa.bin", "HEAD", "cors"],
+                 # the new offline.js fetches the Worker itself: another origin, left alone
+                 [self.FILES + "/offline/bm-en-1.aaaa.bin", "GET", "cors"]]
+        for r in self.run_cases("https://ordpar.no", cases):
+            self.assertFalse(r["responded"], r)
+            self.assertEqual(r["calls"], [], r)
+
+    def test_anywhere_else_nothing_changes(self):
+        for origin in ("http://127.0.0.1:8098", "https://www.ordpar.no", "https://ordpar.github.io"):
+            with self.subTest(origin):
+                for r in self.run_cases(origin, [[origin + "/offline/bm-en-1.aaaa.bin", "GET", "cors"],
+                                                 [origin + "/offline/version.json", "GET", "cors"]]):
+                    self.assertFalse(r["responded"], r)
+                    self.assertEqual(r["calls"], [], r)
+
+    def test_pack_from_pure(self):
+        js = (r"""const S = require(%s);
+const u = s => new URL(s);
+console.log(JSON.stringify([
+  S.packFrom('https://ordpar.no', u('https://ordpar.no/offline/bm-en-1.4adb498aa266ab90.bin')),
+  S.packFrom('https://ordpar.no', u('https://ordpar.no/offline/manifest.json')),
+  S.packFrom('https://ordpar.no', u('https://ordpar.no/offline/a/b.bin')),
+  S.packFrom('https://ordpar.no', u('https://ordpar.no/bm-en/1/')),
+  S.packFrom('http://127.0.0.1:8098', u('http://127.0.0.1:8098/offline/x.bin')),
+  S.packFrom('https://ordpar.no', u('https://ordpar-files.ordpar.workers.dev/offline/x.bin')),
+  S.SITE, S.FILES]));""" % json.dumps(os.path.join(ORDPAR, "root", "sw.js")))
+        got = _run(js)
+        self.assertEqual(got, [self.FILES + "/offline/bm-en-1.4adb498aa266ab90.bin", None, None, None,
+                               None, None, "https://ordpar.no", self.FILES])
 
 
 class TheArticlePage(unittest.TestCase):
@@ -393,29 +579,39 @@ class TheWiring(unittest.TestCase):
         self.assertRegex(src, r"addEventListener\('pageshow', function \(e\) \{ if \(e\.persisted\)")
         self.assertIn("var EVERY = 15 * 60 * 1000;", src)
 
-    def test_the_words(self):
-        s = json.loads(_read(SITE, "strings", "en.json"))
-        self.assertEqual(s["offline.noteUpdated"], "Ordpar has been updated — reload to see it")
-        self.assertEqual(s["offline.noteReload"], "Reload")
-        self.assertEqual(s["offline.noteClose"], "Close")
-        self.assertEqual(s["offline.noteWhatsNew"], "What's new")       # site decisions 175
-        # in the combined scripts' string table too
-        self.assertIn('"offline.noteReload":"Reload"', page.shipped(page.JS_ALL_HREF))
+    def test_the_note_is_gone_from_the_code(self):
+        # site decisions 194 turned this round: until then it pinned the note's code
+        src = _read(SITE, "offline.js")
+        for gone in ("showNote", "hideNote", "noteBox", "ordpar-update", "note: man.build",
+                     "offline.note"):
+            self.assertFalse(gone in src, gone)
 
-    def test_the_bands_stack_and_the_suggestions_win(self):
+    def test_the_words_are_gone(self):
+        # site decisions 194 turned this round: until then it pinned the note's four strings
+        s = json.loads(_read(SITE, "strings", "en.json"))
+        shipped = page.shipped(page.JS_ALL_HREF)
+        for key in ("offline.noteUpdated", "offline.noteWhatsNew", "offline.noteReload",
+                    "offline.noteClose"):
+            self.assertNotIn(key, s)
+            self.assertFalse('"%s"' % key in shipped, key)
+        self.assertFalse("Ordpar has been updated" in shipped)
+
+    def test_the_styles_are_gone_and_the_offer_still_gives_way(self):
+        # site decisions 194 turned this round: until then the note was one of three bands
         inst = _read(SITE, "install.js")
-        self.assertIn("var BANDS = ['.ordpar-install-bar', '.ordpar-install-note', "
-                      "'.ordpar-update-note'];", inst)
+        self.assertIn("var BANDS = ['.ordpar-install-bar', '.ordpar-install-note'];", inst)
+        self.assertFalse("ordpar-update" in inst)
         self.assertIn("    room: room,\n", inst)
         css = _read(SITE, "shell.css")
-        self.assertIn(".ordpar-install-bar, .ordpar-install-note, .ordpar-update-note {\n"
-                      "  position: fixed;", css)
-        # decisions 92 (G): the install offer's bar and note hidden with the note
-        self.assertIn("html:has(.ordpar-popup:not([hidden])) .ordpar-update-note,\n"
-                      "html:has(.ordpar-popup:not([hidden])) .ordpar-install-bar,\n"
+        self.assertFalse("ordpar-update" in css)
+        self.assertIn(".ordpar-install-bar, .ordpar-install-note {\n  position: fixed;", css)
+        # decisions 92 (G): the install offer's bar and note hidden while the suggestions are open
+        self.assertIn("html:has(.ordpar-popup:not([hidden])) .ordpar-install-bar,\n"
                       "html:has(.ordpar-popup:not([hidden])) .ordpar-install-note { visibility: hidden; }", css)
+        self.assertFalse("ordpar-update" in page.shipped(page.SHELL_CSS_HREF))
 
-    def test_room_stacks_under_bun(self):
+    def test_room_gives_the_offer_its_own_room_under_bun(self):
+        # site decisions 194 turned this round: until then an update note stacked above the bar
         if not _runner():
             self.skipTest("neither bun nor node on PATH")
         js = r"""
@@ -429,17 +625,42 @@ globalThis.sessionStorage = globalThis.localStorage;
 globalThis.navigator = {};
 %s
 const I = globalThis.ordparInstall, out = {};
-els['.ordpar-install-bar'] = n(70); els['.ordpar-update-note'] = n(50);
+els['.ordpar-install-bar'] = n(70);
+els['.ordpar-update-note'] = n(50);          // a stray element of the old class: not a band
 I.room();
-out.bar = els['.ordpar-install-bar'].style.bottom; out.note = els['.ordpar-update-note'].style.bottom;
-out.pad = document.documentElement.style.paddingBottom;
-delete els['.ordpar-install-bar']; I.room();
-out.note2 = els['.ordpar-update-note'].style.bottom; out.pad2 = document.documentElement.style.paddingBottom;
+out.bar = els['.ordpar-install-bar'].style.bottom; out.pad = document.documentElement.style.paddingBottom;
+out.stray = els['.ordpar-update-note'].style.bottom || '';
+delete els['.ordpar-install-bar']; els['.ordpar-install-note'] = n(30); I.room();
+out.note = els['.ordpar-install-note'].style.bottom; out.pad2 = document.documentElement.style.paddingBottom;
+delete els['.ordpar-install-note']; I.room();
+out.pad3 = document.documentElement.style.paddingBottom;
 console.log(JSON.stringify(out));
 """ % _read(SITE, "install.js")
         r = _run(js)
-        self.assertEqual(r, {"bar": "", "note": "70px", "pad": "120px", "note2": "", "pad2": "50px"})
+        self.assertEqual(r, {"bar": "", "pad": "70px", "stray": "", "note": "", "pad2": "30px",
+                             "pad3": ""})
 
+
+@unittest.skipUnless(os.path.exists(os.path.join(OUT, "build.json")), "no built site in %s" % OUT)
+class TheBuiltSite(unittest.TestCase):
+    """Site decisions 194: the note's code, words and styles in no built file (`ordpar/out/`, or
+    `ORDPAR_TEST_OUT`)."""
+
+    def test_nothing_of_the_note_is_built(self):
+        files = [os.path.join("site", f) for f in sorted(os.listdir(os.path.join(OUT, "site")))
+                 if f.endswith((".js", ".css", ".html", ".json"))]
+        files += [os.path.join("site", "strings", "en.json"), "index.html", "404.html", "sw.js",
+                  os.path.join("about", "index.html")]
+        self.assertIn(os.path.join("site", "offline.js"), files)
+        for rel in files:
+            path = os.path.join(OUT, rel)
+            if not os.path.exists(path):
+                continue
+            t = _read(path)
+            for gone in ("ordpar-update-note", "ordpar-update-close", "offline.noteUpdated",
+                         "offline.noteWhatsNew", "offline.noteReload", "offline.noteClose",
+                         "Ordpar has been updated", "showNote"):
+                self.assertFalse(gone in t, "%s: %s" % (rel, gone))
 
 if __name__ == "__main__":
     unittest.main()

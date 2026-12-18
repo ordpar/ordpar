@@ -1,0 +1,105 @@
+{
+ "article_id": 99115,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som bygger på $",
+      "items": [
+       {
+        "article_id": 60367,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 69034,
+          "lemma": "terapi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 40333,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 47205,
+          "lemma": "naturmedisin",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "terapi",
+   "hgno": 0,
+   "id": 158031,
+   "inflection_class": "m1",
+   "initial_lexeme": "natur",
+   "lemma": "naturterapi",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "naturterapi"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "naturterapien"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "naturterapier"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "naturterapiene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-06-02 06:11:23",
+ "suggest": [
+  "naturterapi"
+ ]
+}

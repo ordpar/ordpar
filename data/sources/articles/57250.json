@@ -1,0 +1,123 @@
+{
+ "article_id": 57250,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som har fått eller mottar $",
+      "items": [
+       {
+        "article_id": 57249,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 65585,
+          "lemma": "stipend",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "elements": [
+       {
+        "article_id": 56802,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 65317,
+          "lemma": "statsstipendiat",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 64584,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 73954,
+          "lemma": "universitetsstipendiat",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "intro": {
+       "content": "som etterledd i ord som",
+       "items": []
+      },
+      "type_": "compound_list"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "stipendiat",
+   "hgno": 0,
+   "id": 65586,
+   "inflection_class": "m1",
+   "is_standard": true,
+   "lemma": "stipendiat",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "stipendiat"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "stipendiaten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "stipendiater"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "stipendiatene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-01-12 10:50:58"
+}

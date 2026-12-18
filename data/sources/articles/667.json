@@ -1,0 +1,149 @@
+{
+ "article_id": 667,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "i kjemi: suffiks brukt til å lage $ som i regelen forteller at en gruppe $ inngår i $",
+      "items": [
+       {
+        "id": "subst",
+        "type_": "entity"
+       },
+       {
+        "article_id": 718,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1544,
+          "lemma": "aldehyd",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 15965,
+        "definition_id": 6,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 18523,
+          "lemma": "forbindelse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "forbindelsen"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "i ord som $",
+      "items": [
+       {
+        "article_id": 30218,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 35628,
+          "lemma": "kloral",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av førsteleddet i $",
+    "items": [
+     {
+      "article_id": 808,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 1639,
+        "lemma": "alkohol",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "-al",
+   "hgno": 2,
+   "id": 2009935,
+   "inflection_class": "m1",
+   "lemma": "-al",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "-al"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "-alen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "-aler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "-alene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-09-17 13:31:57",
+ "suggest": [
+  "-al"
+ ]
+}

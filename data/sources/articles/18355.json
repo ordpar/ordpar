@@ -5,11 +5,69 @@
    {
     "elements": [
      {
-      "content": "fellesbetegnelse for tre raser ridehest av orientalsk opphav",
-      "items": [],
+      "attest": [],
+      "content": "fellesbetegnelse for tre hesteraser som nedstammer fra $, og som er hovedsakelig avlet fram til ridning",
+      "items": [
+       {
+        "article_id": 2454,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2985,
+          "lemma": "araberhest",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      },
      {
+      "attest": [],
+      "content": "til forskjell fra $, $ og $",
+      "items": [
+       {
+        "article_id": 22025,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 25725,
+          "lemma": "halvblodshest",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 28243,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33455,
+          "lemma": "kaldblodshest",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 66702,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76680,
+          "lemma": "varmblodshest",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -27,10 +85,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -39,7 +97,9 @@
    "id": 21470,
    "inflection_class": "m1",
    "initial_lexeme": "fullblods",
+   "is_standard": true,
    "lemma": "fullblodshest",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -86,8 +146,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2020-10-22 15:52:55",
- "suggest": [
-  "fullblodshest"
- ]
+ "submitted": "2026-08-25 05:55:30"
 }

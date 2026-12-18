@@ -1,0 +1,116 @@
+{
+ "article_id": 51135,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "fødsel der $ kommer først",
+      "items": [
+       {
+        "article_id": 51134,
+        "definition_id": 6,
+        "definition_order": 4,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 58827,
+          "lemma": "sete",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "setet"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 109106,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 162102,
+          "lemma": "bakhodefødsel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "fødsel",
+   "hgno": 0,
+   "id": 58828,
+   "inflection_class": "m.",
+   "initial_lexeme": "sete",
+   "lemma": "setefødsel",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "setefødsel"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "setefødselen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "setefødsler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "setefødslene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 584,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-05-09 14:03:30",
+ "suggest": [
+  "setefødsel"
+ ]
+}

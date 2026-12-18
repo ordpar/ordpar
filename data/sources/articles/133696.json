@@ -1,0 +1,269 @@
+{
+ "article_id": 133696,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "som gjelder nervesystemet",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 133697,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "datateknikk brukt i $ og $, basert på etterligning av koblinger mellom nervecellene i hjernen",
+            "items": [
+             {
+              "article_id": 123721,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 2007941,
+                "lemma": "maskinlæring",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             },
+             {
+              "article_id": 103138,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1144840,
+                "lemma": "kunstig intelligens",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2981645,
+         "lemma": "nevralt nettverk",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 133697,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "nevralt nettverk"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 40738,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 47710,
+        "lemma": "nevr-",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 47669,
+        "lemma": "neur-",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 47718,
+        "lemma": "nevro-",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 47677,
+        "lemma": "neuro-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "nevral",
+   "hgno": 0,
+   "id": 2100166,
+   "inflection_class": "a1",
+   "lemma": "nevral",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "nevral"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "nevrale"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "nevrale"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "nevralt"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 441,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "neural",
+   "hgno": 0,
+   "id": 2115528,
+   "inflection_class": "a1",
+   "lemma": "neural",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "neural"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "neurale"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "neurale"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "neuralt"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 441,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-06-19 08:45:13",
+ "suggest": [
+  "nevral",
+  "neural"
+ ]
+}

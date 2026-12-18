@@ -5,64 +5,105 @@
    {
     "elements": [
      {
-      "content": "sideordnende $ som uttrykker en nektelse som sammenfatter to ($ flere) ledd",
-      "items": [
-       {
-        "id": "konj",
-        "type_": "grammar"
+      "article": {
+       "article_id": 112666,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "brukt til å uttrykke at ingen av de nevnte alternativene gjelder eller er mulige",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "de fikk verken mat eller vann",
+             "items": []
+            },
+            "type_": "example"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "hun ville verken bekrefte eller avkrefte ryktene",
+             "items": []
+            },
+            "type_": "example"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "jeg kan ikke komme, verken i dag eller i morgen",
+             "items": []
+            },
+            "type_": "example"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "katten var ikke å finne, verken oppe, nede, ute eller inne",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
        },
-       {
-        "id": "el",
-        "type_": "relation"
-       }
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1141268,
+         "lemma": "verken … eller …",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 112666,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "verken … eller …"
       ],
-      "type_": "explanation"
-     },
-     {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "jeg kan ikke komme verken i dag eller i morgen",
-       "items": []
-      },
-      "type_": "example"
-     },
-     {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "være verken for eller imot",
-       "items": []
-      },
-      "type_": "example"
-     },
-     {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "hun kan verken lese eller skrive",
-       "items": []
-      },
-      "type_": "example"
+      "type_": "sub_article"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "fra $ $, $ $($)",
+    "content": "av $ $, $ $($)",
     "items": [
      {
       "id": "da.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "hverken",
@@ -70,7 +111,7 @@
      },
      {
       "id": "gda",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "hwærki",
@@ -81,18 +122,18 @@
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ $ $($)$ ‘ikke noe av to’",
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "hvár",
@@ -107,18 +148,18 @@
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "verken",
    "hgno": 2,
    "id": 78335,
+   "is_standard": true,
    "lemma": "verken",
+   "mo_link": 2,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -141,11 +182,12 @@
    "split_inf": false
   },
   {
-   "added_norm": false,
    "final_lexeme": "hverken",
    "hgno": 0,
    "id": 82640,
+   "is_standard": true,
    "lemma": "hverken",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2005-07-01",
@@ -168,9 +210,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2017-08-08 14:06:34",
- "suggest": [
-  "verken",
-  "hverken"
- ]
+ "submitted": "2026-06-29 13:22:40"
 }

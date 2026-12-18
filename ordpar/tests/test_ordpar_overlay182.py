@@ -23,8 +23,8 @@ mirror article in memory before anything derives it (`sitegen/overlay.py`; the r
   byte-identical to a build without it; `build.json`'s `mirror_corrections`; the About page's
   count. No file: the build is as before.
 * **The real build** (`build_site.py --ids` over the real mirror, skipped without it): one real fix
-  from the handover workbook (Skrivefeil row 29, *badehette* 4022, "vanttett" -> "vanntett")
-  shows on its page with the notice; a page the file does not touch is byte-identical.
+  from the handover workbook (*ferdselsvei* 14383, "ferdelsveien" -> "ferdselsveien"; before it
+  *badehette* 4022 and *naturbarn* 40306, whose fixes ordbokene's own data has since overtaken) shows on its page with the notice; a page the file does not touch is byte-identical.
 
 Stdlib unittest.
 """
@@ -42,6 +42,8 @@ ORDPAR = os.path.join(ROOT, "ordpar")
 sys.path.insert(0, ROOT)
 
 from ordpar.sitegen import overlay as O, mirror as M, library as L, corrections as C  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
 
 from ordpar import local_paths  # noqa: E402  -- this machine's mirror
 
@@ -357,7 +359,8 @@ class Build(unittest.TestCase):
         return out
 
     def page(self, name, aid):
-        return _read(os.path.join(self.out(name), "bm-en", str(aid), "index.html")).decode("utf-8")
+        # written in full again, the classes in their long names (site decisions 156)
+        return builtpage.full(_read(os.path.join(self.out(name), "bm-en", str(aid), "index.html")).decode("utf-8"))
 
     def build_json(self, name):
         with open(os.path.join(self.out(name), "build.json"), encoding="utf-8") as f:
@@ -411,15 +414,10 @@ class Build(unittest.TestCase):
         self.assertEqual(a["xref"]["corrections"] - b["xref"]["corrections"], 1)
 
 
-REAL_FIX = {"article": 4022, "lemma": "badehette", "kind": "typo", "sheet": "Skrivefeil",
-            "where": "betydning 1 (definisjon id 2), forklaring 1",
-            "path": ["body", "definitions", 0, "elements", 0, "content"],
-            "before": "vanttett hodeplagg som holder håret tørt under bading",
-            "after": "vanntett hodeplagg som holder håret tørt under bading",
-            "before_text": "vanttett hodeplagg som holder håret tørt under bading",
-            "after_text": "vanntett hodeplagg som holder håret tørt under bading",
-            "defect": "theirs", "verified_live": "2026-11-10", "date": "2026-11-10",
-            "handover": "2026-11-09 Skrivefeil row 29"}
+#: Since Bokmålsordboka's data of 18 November 2026 the first real fix used here (*badehette* 4022) no
+#: longer applies: ordbokene's own fix of it reads "vannttett". The second, *naturbarn* 40306, ordbokene
+#: fixed itself in its data of 6 December 2026. *ferdselsvei* 14383, a fix that still applies.
+REAL_FIX = {"article": 14383, "lemma": "ferdselsvei, ferdselsveg", "kind": "typo", "sheet": "Skrivefeil", "where": "betydning 1 (definisjon id 2), eksempel 2", "path": ["body", "definitions", 0, "elements", 2, "quote", "content"], "before": "gå langs ferdelsveien mellom bygdene", "after": "gå langs ferdselsveien mellom bygdene", "before_text": "gå langs ferdelsveien mellom bygdene", "after_text": "gå langs ferdselsveien mellom bygdene", "defect": "theirs", "verified_live": "2026-11-10", "date": "2026-11-10", "handover": "2026-11-09 Skrivefeil row 77"}
 
 
 @unittest.skipUnless(os.path.exists(REAL_MIRROR), "no mirror at %s" % REAL_MIRROR)
@@ -437,7 +435,7 @@ class RealBuild(unittest.TestCase):
             out = os.path.join(cls.tmp, "out-" + name)
             cls.runs[name] = (_build(["--mirror", REAL_MIRROR, "--out", out,
                                       "--snippets", os.path.join(cls.tmp, "snip-%s.json" % name),
-                                      "--mirror-corrections", path, "--ids", "4022", "2802"]),
+                                      "--mirror-corrections", path, "--ids", "14383", "2802"]),
                               out)
 
     @classmethod
@@ -447,14 +445,14 @@ class RealBuild(unittest.TestCase):
     def page(self, name, aid):
         proc, out = self.runs[name]
         self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf-8", "replace")[-3000:])
-        return _read(os.path.join(out, "bm-en", str(aid), "index.html")).decode("utf-8")
+        return builtpage.full(_read(os.path.join(out, "bm-en", str(aid), "index.html")).decode("utf-8"))
 
     def test_the_fix_shows_with_its_notice(self):
-        p = self.page("with", 4022)
-        self.assertIn("vanntett hodeplagg", p)
-        self.assertNotIn("vanttett", p)
+        p = self.page("with", 14383)
+        self.assertIn("gå langs ferdselsveien mellom bygdene", p)
+        self.assertNotIn("ferdelsveien", p)
         self.assertIn('class="ordpar-change"', p)
-        self.assertIn('href="https://ordbokene.no/nob/bm/4022"', p)
+        self.assertIn('href="https://ordbokene.no/nob/bm/14383"', p)
 
     def test_other_page_identical(self):
         self.assertEqual(self.page("with", 2802), self.page("without", 2802))

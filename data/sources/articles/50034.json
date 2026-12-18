@@ -5,27 +5,32 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "og dessuten",
       "items": [],
       "type_": "explanation"
      },
      {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "kjøpe inn korn og kraftfôr $ sukker",
-       "items": [
-        {
-         "text": "samt",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 115046,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 156762,
+          "lemma": "pluss",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -40,40 +45,62 @@
        ]
       },
       "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "kjøpe inn brød, melk samt litt sjokolade",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "de har fikset innkjørselen, samt at de har plantet hekk",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "$ $ $ ‘sammen med’",
+    "content": "av $ $ ‘sammen med’",
     "items": [
      {
       "id": "ty.",
-      "type_": "language"
-     },
-     {
-      "id": "prep",
-      "type_": "grammar"
+      "type_": "entity"
      },
      {
       "text": "samt",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "samt",
    "hgno": 1,
    "id": 57415,
+   "is_standard": true,
    "lemma": "samt",
+   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -95,8 +122,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:56:18",
- "suggest": [
-  "samt"
- ]
+ "submitted": "2026-09-07 12:36:09"
 }

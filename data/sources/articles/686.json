@@ -1,7 +1,63 @@
 {
  "article_id": 686,
  "body": {
-  "definitions": [],
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "klokke som gir $",
+      "items": [
+       {
+        "article_id": 681,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1473,
+          "lemma": "alarm",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 66778,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 76769,
+          "lemma": "varselklokke",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 76777,
+          "lemma": "varselsklokke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
   "pronunciation": []
  },
  "lemmas": [
@@ -11,6 +67,7 @@
    "id": 1478,
    "inflection_class": "m1, f1",
    "initial_lexeme": "alarm",
+   "is_standard": true,
    "lemma": "alarmklokke",
    "paradigm_info": [
     {
@@ -99,8 +156,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:40:52",
- "suggest": [
-  "alarmklokke"
- ]
+ "submitted": "2021-09-17 13:31:57"
 }

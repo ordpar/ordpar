@@ -5,17 +5,31 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "noe en kan rose seg av",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "en liten triumf",
       "items": [],
       "type_": "explanation"
      },
      {
-      "content": "Se: $, $",
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "salgstallene er en fjær i hatten for selskapet",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "content": "Se: $, $, $",
       "items": [
        {
         "article_id": 15128,
@@ -34,20 +48,28 @@
          }
         ],
         "type_": "article_ref"
+       },
+       {
+        "article_id": 136668,
+        "lemmas": [
+         {
+          "lemma": "fjær"
+         }
+        ],
+        "type_": "article_ref"
        }
       ],
       "type_": "explanation"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "en fjær i hatten",
    "hgno": 0,
    "id": 1143703,
@@ -72,9 +94,8 @@
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
- "submitted": "2021-09-17 16:14:25"
+ "submitted": "2026-04-09 10:41:36"
 }

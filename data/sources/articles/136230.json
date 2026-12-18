@@ -1,0 +1,231 @@
+{
+ "article_id": 136230,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "førsteledd i ord som omhandler $ og $",
+      "items": [
+       {
+        "article_id": 60106,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68768,
+          "lemma": "teknologi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 70311,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 84502,
+          "lemma": "IT",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 2,
+          "id": 166931,
+          "lemma": "it",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "i ord som $, $ og $",
+      "items": [
+       {
+        "article_id": 136234,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3045753,
+          "lemma": "tekgigant",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 3045754,
+          "lemma": "tekkgigant",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 136628,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3076786,
+          "lemma": "tekselskap",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 3076787,
+          "lemma": "tekkselskap",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 136629,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3045839,
+          "lemma": "tekgründer",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 3045835,
+          "lemma": "tekkgründer",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 3045837,
+          "lemma": "tekgrynder",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 3045836,
+          "lemma": "tekkgrynder",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ $, forkorting av $",
+    "items": [
+     {
+      "id": "eng",
+      "type_": "entity"
+     },
+     {
+      "text": "tech",
+      "type_": "usage"
+     },
+     {
+      "text": "technology",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "av $ $",
+    "items": [
+     {
+      "id": "sm_o_s",
+      "type_": "entity"
+     },
+     {
+      "article_id": 60106,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 68768,
+        "lemma": "teknologi",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "tek-",
+   "hgno": 0,
+   "id": 3045749,
+   "inflection_class": "i sms.",
+   "is_standard": true,
+   "lemma": "tek-",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "tek-"
+      }
+     ],
+     "inflection_group": "COMPPFX",
+     "paradigm_id": 42,
+     "standardisation": "STANDARD",
+     "tags": [
+      "COMPPFX"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "tekk-",
+   "hgno": 0,
+   "id": 3045750,
+   "inflection_class": "i sms.",
+   "is_standard": true,
+   "lemma": "tekk-",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "tekk-"
+      }
+     ],
+     "inflection_group": "COMPPFX",
+     "paradigm_id": 42,
+     "standardisation": "STANDARD",
+     "tags": [
+      "COMPPFX"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2025-12-05 13:12:40"
+}

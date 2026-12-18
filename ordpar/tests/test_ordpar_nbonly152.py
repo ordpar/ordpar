@@ -3,7 +3,7 @@ the static half (the browser half: `test_ordpar_browser_nbonly152.py`).
 
 * **The settings' table** (`shell.js` `SETTINGS`): `labels` (en | no, Style) and the layer's five —
   `nbonly` (off | on), `nbequiv` (hidden | shown), `nbrows` (nbdef | none), `nbhover` (none | nbdef),
-  `nbicon` (on | off) — each with its default listed first (107), the five marked `layer: true`
+  `nbicon` (off | on; site decisions 217 amended 152: off by default) — each with its default listed first (107), the five marked `layer: true`
   under their own subsection at the head of Article; all six in the Definer address's table
   (`head.settings_table`, 146) and in an export (`personal.js` `SETTING_KEYS`); no preset sets or
   matches on the layer's (`settings.js` `articleSettings`), and Settings shows the sub-settings only
@@ -12,11 +12,18 @@ the static half (the browser half: `test_ordpar_browser_nbonly152.py`).
   (Definitions, Examples, formula lines, etymology Norwegian; the small articles as the article; no
   subsenses in English; the hover by the English equivalents), never writing the stored values;
   `ordpar-nbo`, `-noeq`, `-rows0`, `-hovnb`, `ordpar-nbicon-off`, `ordpar-labels-no`; none of the
-  sub-settings act while it is off; the address starts a visit with it (146). `shell.js` draws the
+  sub-settings act while it is off; `ordpar-nbicon-off` unless `nbicon` is stored as on (217: the
+  button off by default); the address starts a visit with it (146). `shell.js` draws the
   same classes on a change; its search direction is Norwegian with the equivalents hidden, the stored
   direction untouched; `visitSetting` writes the visit, never `localStorage`.
+* **The header's button on a phone** (site decisions 217 amended 152's phone copy): the sheet has no
+  copy on the switch's row any more, and with the English equivalents hidden the switch's row goes on
+  every width, its room before the chrome with it; the button's hint says a phone has no room for it.
 * **The words**: every new setting's name, choices and hint; the icon's two titles; a Norwegian word
-  class for every `pos.<code>`; the labels' Norwegian (`article.NB_LABELS`, `strings.NB`).
+  class for every `pos.<code>`; the labels' Norwegian (`article.NB_LABELS`, `strings.NB`); `/more/`'s
+  sentence on the headword's button in the pop-up (site decisions 191 changed it: the CSS line with
+  its `.ordpar-nbhw` rule and "paste the line again to get the button" gave way to the compact mode,
+  `popup=on` in the address, which shows the button; `test_ordpar_browser_popup191.py`).
 * **The `snip/` format**: `"_n"` — a translated article's first Norwegian definition, cut as the
   snippet, "" where it has none, `{}` in a file with none translated; the build's fifth element
   (`build_site.write_snippets`, `build_index.read_snippets`); `lookup.js` `nbDef` and `rowView`.
@@ -59,7 +66,7 @@ SHELL_JS = _read(SITE, "shell.js")
 STRINGS = json.loads(_read(SITE, "strings", "en.json"))
 LAYER = ["nbonly", "nbequiv", "nbrows", "nbhover", "nbicon"]
 RULED = {"labels": ["en", "no"], "nbonly": ["off", "on"], "nbequiv": ["hidden", "shown"],
-         "nbrows": ["nbdef", "none"], "nbhover": ["none", "nbdef"], "nbicon": ["on", "off"]}
+         "nbrows": ["nbdef", "none"], "nbhover": ["none", "nbdef"], "nbicon": ["off", "on"]}   # 217: off first
 
 
 def _rows():
@@ -107,12 +114,14 @@ class TheSettings(unittest.TestCase):
 
     def test_d_the_popup_address_carries_them(self):
         got = _js("""
-page('', '/settings/', { nbonly: 'on', nbhover: 'nbdef', labels: 'no', nbicon: 'off' });
+page('', '/settings/', { nbonly: 'on', nbhover: 'nbdef', labels: 'no', nbicon: 'on' });
 const sh = shell();
 out.addr = sh.popupAddress();
 console.log(JSON.stringify(out));""")
-        # the table's order: `labels` after the layer's keys since it moved under Article (2026-11-03)
-        self.assertEqual(got["addr"], "https://ordpar.no/bm-en/#nbonly=on&nbhover=nbdef&nbicon=off&labels=no&q={{str}}")
+        # the table's order: `labels` after the layer's keys since it moved under Article (2026-11-03);
+        # the compact mode's flag first since site decisions 191 (2026-11-18); `nbicon` = on, not
+        # off, since its default became off (site decisions 217)
+        self.assertEqual(got["addr"], "https://ordpar.no/bm-en/#popup=on&nbonly=on&nbhover=nbdef&nbicon=on&labels=no&q={{str}}")
 
 
 class TheHeadScript(unittest.TestCase):
@@ -126,6 +135,7 @@ class TheHeadScript(unittest.TestCase):
         "rows": {"nbonly": "on", "nbrows": "none"},
         "off": {"nbonly": "off", "nbhover": "nbdef", "nbrows": "none", "nbequiv": "shown"},
         "labels": {"labels": "no", "nbicon": "off"},
+        "icon": {"nbicon": "on"},                                  # site decisions 217
     }
 
     @classmethod
@@ -155,7 +165,11 @@ console.log(JSON.stringify(out));""" % json.dumps(cls.CASES))
         return set(self.r[name]["head"])
 
     def test_a_nothing_by_default(self):
-        self.assertFalse({c for c in self.cls("none") if "nbo" in c or "labels" in c or "nbicon" in c})
+        # nothing of the layer; the header's button off by default (site decisions 217)
+        self.assertEqual({c for c in self.cls("none") if "nbo" in c or "labels" in c or "nbicon" in c},
+                         {"ordpar-nbicon-off"})
+        # stored as on, the button's class goes (217: the reader turns it on in Settings)
+        self.assertFalse({c for c in self.cls("icon") if "nbicon" in c}, self.cls("icon"))
 
     def test_b_the_layer_answers_seven_settings(self):
         c = self.cls("layer")
@@ -164,7 +178,9 @@ console.log(JSON.stringify(out));""" % json.dumps(cls.CASES))
         self.assertFalse({"ordpar-defs-en", "ordpar-mini-en", "ordpar-subsen-en", "ordpar-ety-both"} & c, c)
         # the style stays the reader's: the layout and the eye's setting kept
         self.assertTrue({"ordpar-layout-ordbokene", "ordpar-exeye-on"} <= c, c)
-        self.assertEqual(self.r["layer"]["writes"], [])            # the stored values never written
+        # the stored values never written (the one-time move's mark of site decisions 224/226,
+        # `shell.js` `moveOldDefaults`, is the shell's first load, not the layer's)
+        self.assertEqual([w for w in self.r["layer"]["writes"] if w[0] != "ordpar-moved-226"], [])
 
     def test_c_the_equivalents_and_the_hover(self):
         self.assertIn("ordpar-peek-off", self.cls("shown"))         # shown: the reader's own hover
@@ -274,6 +290,8 @@ class TheWords(unittest.TestCase):
             if k.startswith(("settings.nb", "settings.labels", "settings.sub.nbonly", "nbo.")):
                 self.assertNotIn("identical", v.lower(), k)
         self.assertNotIn("only this page switches it", STRINGS["settings.nbicon.hint"])
+        self.assertIn("A phone has no room for it in the header.", STRINGS["settings.nbicon.hint"])   # 217
+        self.assertNotIn("on a phone, beside", STRINGS["settings.nbicon.hint"])
 
     def test_b_a_norwegian_word_class_for_every_code(self):
         codes = [k[4:] for k in STRINGS if k.startswith("pos.") and not k.startswith("pos.nb.")]
@@ -511,12 +529,25 @@ class TheSheetAndPages(unittest.TestCase):
         shell_css = _read(SITE, "shell.css")
         self.assertIn("html.ordpar-nbo-noeq .ordpar-switch { display: none !important; }", shell_css)
         self.assertIn("html.ordpar-nbicon-off .ordpar-nbo-icon { display: none !important; }", shell_css)
+        # site decisions 217 amended 152's phone copy: no button on the switch's row (nor made by
+        # shell.js), the computer's hidden on a phone, and with the equivalents hidden the row and
+        # its room go on every width (no width query around them)
+        self.assertNotIn("ordpar-nbo-row", shell_css)
+        self.assertNotIn("nbIcon('row')", SHELL_JS)
+        self.assertRegex(shell_css, r"@media \(max-width: 32rem\) \{\s*\.ordpar-nbo-nav \{ display: none; \}")
+        self.assertRegex(shell_css, r"\nhtml\.ordpar-nbo-noeq \.ordpar-direction \{ display: none !important; \}")
+        self.assertRegex(shell_css, r"\nhtml\.ordpar-nbo-noeq\.ordpar-js:not\(\.ordpar-chrome\) "
+                                    r"\.ordpar-header-inner::before \{ content: none; \}")
 
     def test_b_more_and_help(self):
         more = _read(ORDPAR, "more.md")
-        self.assertIn("`.ordpar-header, .ordpar-footer, .ordpar-devnote { display: none !important; } "
-                      ".ordpar-nbhw { display: inline-flex !important; }`", more)
-        self.assertIn("paste the line again to get the button", more)
+        # site decisions 191: the address's compact mode shows the button, no CSS line on the page
+        self.assertIn("`https://ordpar.no/bm-en/#popup=on&q={{str}}`", more)
+        # site decisions 217: the button is off by default (`nbicon`), so the More page no longer names it
+        self.assertIn("The pop-up shows the article without the site's header and footer. If you set", more)
+        self.assertNotIn("a button beside the headword", more)
+        body = more[more.index("-->") + 3:]
+        self.assertNotIn(".ordpar-nbhw", body)
         help_md = _read(ORDPAR, "help.md")
         self.assertIn("**Norwegian only.**", help_md)
         self.assertIn("**Labels in Norwegian.**", help_md)

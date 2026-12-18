@@ -52,6 +52,11 @@
 15. **A reader's own files** (finding 19): in the public repository the tests that read the
    export's files read only what git tracks, so a notes file or a renamed build folder of the
    reader's own makes nothing fail.
+16. **Another log's numbers, and site addresses** (2026-12-18; `GuardTest`): a "decisions N" named
+   for another log (`brief-revisions decisions 7`, `… of the … session`) or bare in
+   `export_public.OTHER_LOG_FILES` is not checked against the public log; a link by site address
+   (`/help/`) in a page source (`ordpar/<page>.md`, not its README) is not read as a repository
+   path. Failed before: 7, 8, 11, 28 and 50 warned in scripts/, four links in news.md.
 
 Pure Python, synthetic files in a temporary folder; nothing outside the repository is read.
 """
@@ -193,6 +198,38 @@ class GuardTest(unittest.TestCase):
         self.assertIn("decisions " "999", found[2][2])     # split, here and above: the guard reads this file too
         no_log = self.run_guard({"ordpar/a.py": "# decisions 3\n"}, release=True)
         self.assertEqual([r[2] for r in no_log.refusals], ["decision log"])
+
+    def test_another_logs_numbering_is_not_the_site_logs(self):
+        """A "decisions N" named for another log (`brief-revisions decisions 7`, `decisions 11 of the
+        summary-gloss re-authoring session`), and a bare one in a pipeline module whose bare numbers
+        are the library's logs (`OTHER_LOG_FILES`), is not a citation of the public log; the site's
+        own, bare or `site decisions N`, still are. Failed before (2026-12-18): 7, 8, 11, 28 and 50
+        warned in scripts/."""
+        d = "decisions "      # split: the guard reads this file too
+        files = {"ordpar/a.py": "# brief-revisions %s7; source-gaps %s8, %s11 of the summary-gloss session\n"
+                                "# lexicographical-principles %s50; site-review %s12\n" % (d, d, d, d, d),
+                 "ordpar/b.py": "# site %s998 and %s997 of this site\n" % (d, d),
+                 "scripts/gloss.py": "THE HEADLINE MARKER (%s50); THE JOIN (%s42, 55)\n" % (d, d),
+                 "docs/decisions.md": "# Decisions\n\n## 12. Twelve\n"}
+        g = self.run_guard(files, release=True)
+        self.assertEqual(sorted((r[0], r[1], r[2]) for r in g.refusals),
+                         [("ordpar/b.py", 1, "decision"), ("ordpar/b.py", 1, "decision")])
+        self.assertEqual(sorted(c[2] for c in g.cites), [12, 997, 998])
+
+    def test_site_addresses_in_the_page_sources(self):
+        """A page source (`ordpar/<page>.md`, drawn into the site by the build: the front page's
+        announcement, About, Help) writes a link to another page by its site address, `/help/`;
+        the guard does not read that as a repository path. Elsewhere a link to `/x/` that the
+        repository lacks still refuses. Failed before (2026-12-18): four warnings in news.md."""
+        files = {"ordpar/news.md": "<!-- the form: [link words](/address/). -->\nkey: 1\nheading: H\n\n"
+                                   "[Read more](/dictionary-changes/), [CEFR level](/help/#cefr-levels), "
+                                   "[Settings](/settings/#article)\n",
+                 "ordpar/README.md": "[gone](/nowhere/)\n",
+                 "ordpar/docs/x.md": "[also gone](/nowhere/)\n",
+                 "docs/decisions.md": "# Decisions\n"}
+        g = self.run_guard(files, release=True)
+        self.assertEqual(sorted((r[0], r[2], r[3]) for r in g.refusals),
+                         [("ordpar/README.md", "link", "/nowhere/"), ("ordpar/docs/x.md", "link", "/nowhere/")])
 
 
 class LocalPaths(unittest.TestCase):
@@ -717,6 +754,19 @@ class Projections(unittest.TestCase):
         self.assertEqual(row["summary"], {"gloss": ["a"], "gloss_senses": [[1]]})
         self.assertEqual(X.strip_summary({"id": 2}), 0)
         self.assertEqual(X.strip_summary({"id": 3, "summary": None}), 0)
+
+    def test_strip_summary_keeps_the_headline_marker(self):
+        """`gloss_headline` goes out with the gloss: without it every entry reads as headline
+        (`gloss.headline_count`), so a site built from the public folder would show the
+        inventory as headline."""
+        row = {"id": 1, "summary": {"gloss": [{"syn": ["a"]}, {"syn": ["b"]}], "gloss_senses": [[1], [2]],
+                                    "gloss_headline": 1, "note": None, "trap": None}}
+        self.assertEqual(X.strip_summary(row), 2)
+        self.assertEqual(row["summary"]["gloss_headline"], 1)
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import gloss
+        self.assertEqual(gloss.headline_rendered(row["summary"]), gloss.headline_rendered(
+            {"gloss": [{"syn": ["a"]}]}))
 
     def test_the_exported_library_carries_no_learner_note(self):
         """In the public repository (and in a staged export) no row's summary holds a key beyond

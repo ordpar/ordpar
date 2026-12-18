@@ -1,8 +1,62 @@
 {
  "article_id": 739,
  "body": {
-  "definitions": [],
-  "pronunciation": []
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ med hensyn til $",
+      "items": [
+       {
+        "article_id": 62285,
+        "definition_id": 4,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 71220,
+          "lemma": "trinn",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 720,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 1546,
+          "lemma": "alder",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "tilpasse undervisningen til ulike alderstrinn",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
  },
  "lemmas": [
   {
@@ -11,50 +65,10 @@
    "id": 1567,
    "inflection_class": "n1",
    "initial_lexeme": "alder",
+   "is_standard": true,
    "junction": "s",
    "lemma": "alderstrinn",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "alderstrinn"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "alderstrinnet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "alderstrinn"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "alderstrinna"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -95,13 +109,51 @@
       "Neuter"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "alderstrinn"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "alderstrinnet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "alderstrinn"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "alderstrinna"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:40:53",
- "suggest": [
-  "alderstrinn"
- ]
+ "submitted": "2026-11-13 12:05:18"
 }

@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "kortord for $",
       "items": [
        {
         "article_id": 33470,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -25,21 +25,22 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "lab",
    "hgno": 0,
    "id": 39248,
-   "inflection_class": "m1",
+   "inflection_class": "m.",
+   "is_standard": true,
    "lemma": "lab",
    "paradigm_info": [
     {
-     "from": "1996-01-01",
+     "from": "2026-10-09",
      "inflection": [
       {
        "tags": [
@@ -53,25 +54,25 @@
         "Sing",
         "Def"
        ],
-       "word_form": "laben"
+       "word_form": "labben"
       },
       {
        "tags": [
         "Plur",
         "Ind"
        ],
-       "word_form": "laber"
+       "word_form": "labber"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "labene"
+       "word_form": "labbene"
       }
      ],
      "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
+     "paradigm_id": 589,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -85,12 +86,13 @@
   {
    "final_lexeme": "labb",
    "hgno": 1,
-   "id": 39252,
+   "id": 3098155,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "labb",
    "paradigm_info": [
     {
-     "from": "1996-01-01",
+     "from": "1999-02-03",
      "inflection": [
       {
        "tags": [
@@ -134,9 +136,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-16 07:27:36",
- "suggest": [
-  "lab",
-  "labb"
- ]
+ "submitted": "2026-11-04 11:54:02"
 }

@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "det å $",
         "items": [
          {
@@ -27,6 +28,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -43,6 +45,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -57,39 +60,6 @@
          ]
         },
         "type_": "example"
-       },
-       {
-        "elements": [
-         {
-          "article_id": 17316,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 20085,
-            "lemma": "fossefall",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         },
-         {
-          "article_id": 55292,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 63669,
-            "lemma": "snøfall",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
-        "intro": {
-         "content": "som etterledd i ord som",
-         "items": []
-        },
-        "type_": "compound_list"
        },
        {
         "article": {
@@ -153,21 +123,58 @@
            {
             "elements": [
              {
-              "content": "måtte falle",
-              "items": [],
+              "attest": [],
+              "content": "snart skulle forsvinne, bli avskaffet, opphøre $",
+              "items": [
+               {
+                "id": "e_l",
+                "type_": "entity"
+               }
+              ],
               "type_": "explanation"
              },
              {
-              "content": "måtte opphøre",
-              "items": [],
-              "type_": "explanation"
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "regimet stod for fall",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "rekordene står for fall",
+               "items": []
+              },
+              "type_": "example"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "forslaget står for fall",
+               "items": []
+              },
+              "type_": "example"
              }
             ],
             "id": 2,
+            "sub_definition": false,
             "type_": "definition"
            }
-          ],
-          "pronunciation": []
+          ]
          },
          "lemmas": [
           {
@@ -187,29 +194,67 @@
          "stå for fall"
         ],
         "type_": "sub_article"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 17316,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 20085,
+            "lemma": "fossefall",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 55292,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 63669,
+            "lemma": "snøfall",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "som etterledd i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "det å bli styrtet eller avsatt",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "det å bli erobret",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "det å dø eller bli drept",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -226,6 +271,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -237,6 +283,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -254,25 +301,27 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "det å synde",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 59041,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -287,6 +336,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -304,11 +354,13 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "slaktet eller felt dyr",
         "items": [],
         "type_": "explanation"
@@ -336,21 +388,23 @@
        }
       ],
       "id": 7,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "forskjell i høyde nedover",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 23040,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -369,7 +423,6 @@
          },
          {
           "article_id": 23041,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -390,6 +443,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -406,6 +460,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -422,6 +477,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -434,16 +490,17 @@
        }
       ],
       "id": 8,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 47716,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -458,6 +515,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -471,24 +529,24 @@
        {
         "elements": [
          {
-          "article_id": 62597,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 71633,
-            "lemma": "trykkfall",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         },
-         {
           "article_id": 46248,
           "lemmas": [
            {
             "hgno": 0,
             "id": 53262,
             "lemma": "prisfall",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 62597,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 71633,
+            "lemma": "trykkfall",
             "type_": "lemma"
            }
           ],
@@ -503,16 +561,18 @@
        }
       ],
       "id": 10,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "tau $ talje til å heise og fire seil, bom $ med",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "id": "o_l",
@@ -523,16 +583,17 @@
        }
       ],
       "id": 12,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 64440,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -559,11 +620,13 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "grunne som det bryter hardt på",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -581,11 +644,13 @@
        }
       ],
       "id": 13,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -606,6 +671,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -622,6 +688,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -638,6 +705,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -661,11 +729,38 @@
            {
             "elements": [
              {
+              "attest": [],
               "content": "i alle tilfeller",
               "items": [],
               "type_": "explanation"
              },
              {
+              "attest": [],
+              "content": "$",
+              "items": [
+               {
+                "article_id": 25550,
+                "lemmas": [
+                 {
+                  "hgno": 0,
+                  "id": 30442,
+                  "lemma": "i alle fall",
+                  "type_": "lemma"
+                 },
+                 {
+                  "hgno": 0,
+                  "id": 30514,
+                  "lemma": "iallfall",
+                  "type_": "lemma"
+                 }
+                ],
+                "type_": "article_ref"
+               }
+              ],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
               "explanation": {
                "content": "",
                "items": []
@@ -678,10 +773,10 @@
              }
             ],
             "id": 2,
+            "sub_definition": false,
             "type_": "definition"
            }
-          ],
-          "pronunciation": []
+          ]
          },
          "lemmas": [
           {
@@ -704,10 +799,12 @@
        }
       ],
       "id": 14,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -717,21 +814,20 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fall",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "jamfør $",
     "items": [
      {
       "article_id": 13673,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 2,
@@ -745,16 +841,15 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "fall",
    "hgno": 2,
    "id": 15861,
    "inflection_class": "n1",
+   "is_standard": true,
    "lemma": "fall",
    "paradigm_info": [
     {
@@ -843,8 +938,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-11 16:25:54",
- "suggest": [
-  "fall"
- ]
+ "submitted": "2026-11-13 14:14:03"
 }

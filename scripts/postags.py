@@ -134,6 +134,68 @@ def article_upos(article):
     return upos(article_tags(article))
 
 
+# The tagger's own conventions at the determiner boundary (2026-09-26): SpaCy's
+# ``nb_core_news`` follows UD Norwegian-Bokmaal, which does not tag ordbokene's
+# determinative subclasses DET. Measured over ~120 pinned-corpus occurrences per form:
+# the Def quantifiers go to ADJ (*litt* 128/128, *færre* 128/128, *flere* 121/121,
+# *få* 22 ADJ beside 98 VERB/AUX for the verb), *diverse* 111/118 ADJ, the cardinals
+# to NUM (*to* 126/126, *fire* 117/117, *ett* 123/123), and the possessives to PRON
+# (*sin* 124/124, *hennes* 124/124, *min* 124/125). Each pair is safe to accept because
+# no other ordbokene article shares such a form in that class. The mirror has no NUM
+# class at all, no PRON article carries a possessive's form, and the only ADJ articles
+# carrying a quantifier's form are *mange*'s comparatives *fler(e)*/*flest*, which are
+# the same word. The DET/PRON swap for a determinative used independently
+# (*dette* 97/125 PRON, *alt* 101/122) is NOT here: *de*, *den*, *det*, *en* and *intet*
+# are real PRON/DET homographs, so it is guarded form by form (``_GUARDED_SWAPS`` below).
+# Report: docs/sessions/2026-09-26-evidence-det-filter/evidence/reports/.
+_TAGGER_COMPAT = (("Quant", frozenset({"ADJ", "NUM"})),
+                  ("Poss", frozenset({"PRON"})))
+
+
+def article_tagger_upos(article):
+    """Extra SpaCy UPOS the evidence filter's TAGGER layer accepts for ``article``,
+    beyond ``article_upos``. Only for a determinative, keyed off ordbokene's own subclass
+    tag. Empty for every other article. The paradigm-uniqueness layer never sees these."""
+    tags = article_tags(article)
+    if "DET" not in tags:
+        return set()
+    out = set()
+    for sub, extra in _TAGGER_COMPAT:
+        if sub in tags:
+            out |= extra
+    return out
+
+
+# The GUARDED swaps (Robin's ruling, 2026-09-26, decisions entry 3 of
+# docs/sessions/2026-09-26-evidence-det-filter/decisions.md). These are the tagger conventions
+# that are only safe form by form:
+# - a determinative used on its own, which SpaCy tags PRON (*dette* 97/125, *alt* 101/122,
+#   *ingenting* 118/123), and the reverse for ordbokene's PRON *disse* (180/239 as DET);
+# - an adjective in adverbial use, which SpaCy tags ADV (*tidvis* 229/240).
+# - a determinative in adverbial use, which SpaCy tags ADV (*sånn* 120/125, *slik* 99/121,
+#   *selv* 83/122); the articles list the use themselves ("brukt som adverb"). This
+#   was added by Robin's ruling on decisions entry 4, 2026-09-26. *alt*'s ADV hits stay
+#   rejected, because they belong to the adverb *alt* 'already' (1372). *slik at* and
+#   *selv om* are blocked as multiword rivals (``evidence._phrase_rivals``).
+# *de*, *den*, *det*, *en* and *intet* have separate PRON and DET articles, so such a hit is
+# accepted only when no OTHER article carrying the form belongs to the tagged class.
+# ``evidence.form_upos_index`` over the mirror decides that. Without a mirror there is no
+# widening.
+_GUARDED_SWAPS = {"DET": frozenset({"PRON", "ADV"}), "PRON": frozenset({"DET"}),
+                  "ADJ": frozenset({"ADV"})}
+
+
+def article_guarded_upos(article):
+    """SpaCy UPOS the evidence filter's tagger layer accepts for ``article`` only after the
+    per-form homograph check (``_GUARDED_SWAPS``). Tags the article already claims, or
+    accepts unconditionally (``article_tagger_upos``), are left out."""
+    own = article_upos(article)
+    out = set()
+    for cls in own:
+        out |= _GUARDED_SWAPS.get(cls, frozenset())
+    return out - own - article_tagger_upos(article)
+
+
 def article_hgno(article):
     """The article's homograph number (0 = none). Roman numeral rendering is elsewhere."""
     lemmas = article.get("lemmas", [])

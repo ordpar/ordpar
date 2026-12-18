@@ -18,11 +18,11 @@ the page is a small renderer over the same lines. The subset:
   `mailto:` address is a link like any other). `*italic*` since site decisions 131 (2026-10-26:
   the deck's name under "Thanks", the "*Waiting for:*" lines of `/coming/`);
 * `{name}` — a number the build fills (`numbers`): `articles` (the shown article total, rounded to
-  the nearest hundred), `translated`, `complete`, `no_summary`, `words_share` (the share of the
+  the nearest hundred), `translated`, `headword`, `expression` (the translated split into
+  headword and fixed-expression articles, site decisions 202), `complete`, `no_summary`,
+  `words_share` (the share of the
   text by running words, a whole percent), `added_sentences`, `added_articles`;
-* `[if name]…[/if]` — kept only while the number `name` is not zero (the "…: N complete, … their
-  summary still to come" clause, which goes by itself once every translated article has its
-  summary; decisions 63: it goes the day the library is up to date);
+* `[if name]…[/if]` — kept only while the number `name` is not zero;
   two are switches, not counts: `privacy` (`chrome.PRIVACY`, decisions 104) and `reports` (the
   reports' switch, `chrome.REPORT_RECEIVER`, site decisions 166: the paragraph thanking the
   readers who report mistakes, true only while they can);
@@ -91,8 +91,8 @@ _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ITALIC = re.compile(r"(?<![*\w])\*(?![\s*])(.+?)(?<![\s*])\*(?![*\w])")
 
 #: Example numbers for the tests and a quick preview — never what the build ships.
-SAMPLE = {"articles": {"all": 94197, "translated": 21873, "complete": 10132,
-                       "no_summary": 11741},
+SAMPLE = {"articles": {"all": 94197, "translated": 21873, "headword": 17012,
+                       "expression": 4861, "complete": 10132, "no_summary": 11741},
           "words": {"all": 1365856, "translated": 495400, "share": 495400 / 1365856},
           "added": {"sentences": 450, "articles": 271},
           "corrections": {"about": {"xref": {"corrections": 82, "articles": 80},
@@ -119,7 +119,8 @@ def numbers(stats, reports=None):
     art, words, added = stats["articles"], stats["words"], stats["added"]
     whole = int(art["all"] + 50) // 100 * 100
     pct = int(100 * words["share"] + 0.5)
-    raw = {"articles": whole, "translated": art["translated"], "complete": art["complete"],
+    raw = {"articles": whole, "translated": art["translated"], "headword": art["headword"],
+           "expression": art["expression"], "complete": art["complete"],
            "no_summary": art["no_summary"], "added_sentences": added["sentences"],
            "added_articles": added["articles"]}
     out = {k: (v, "{:,}".format(v)) for k, v in raw.items()}
@@ -244,10 +245,36 @@ def privacy_conditions(counting=None, reports=None, survey=None):
     return out
 
 
-def privacy_text(source=None, counting=None, reports=None, survey=None):
+#: The token in `privacy.md` for the day the counting began (`chrome.COUNTING_SINCE`)
+SINCE_TOKEN = "{counting_since}"
+#: What stands in its place while that day is empty: a placeholder, so `privacy_page` refuses it
+SINCE_MISSING = "[[DATE: the day the counting began, sitegen/chrome.py COUNTING_SINCE]]"
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September",
+           "October", "November", "December")
+
+
+def since_words(day):
+    """"2026-12-05" -> "5 December 2026"; ValueError on anything that is not such a day."""
+    import datetime
+    d = None
+    if isinstance(day, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+        try:
+            d = datetime.date.fromisoformat(day)
+        except ValueError:
+            d = None
+    if d is None:
+        raise ValueError("chrome.COUNTING_SINCE: %r is not a day in the form YYYY-MM-DD" % (day,))
+    return "%d %s %d" % (d.day, _MONTHS[d.month - 1], d.year)
+
+
+def privacy_text(source=None, counting=None, reports=None, survey=None, since=None):
     """`privacy.md` with its leading comment dropped and every `[if …]…[/if]` kept or dropped
     (`privacy_conditions`), innermost first; blank lines left by a dropped block closed up.
-    KeyError on an unknown name, ValueError on an `[if` or `[/if]` left over (unbalanced)."""
+    Then `{counting_since}`, which stands only inside `[if counting]`, becomes the day the counting
+    began (`since`, else `chrome.COUNTING_SINCE`) in words, or `SINCE_MISSING` while that is empty,
+    so that `privacy_page` refuses the page (site decisions 104: the dated notice of the change).
+    KeyError on an unknown name; ValueError on an `[if` or `[/if]` left over (unbalanced), or on a
+    day not in the form YYYY-MM-DD."""
     text = _COMMENT.sub("", read_source(PRIVACY_SOURCE) if source is None else source, count=1)
     cond = privacy_conditions(counting, reports, survey)
 
@@ -262,23 +289,29 @@ def privacy_text(source=None, counting=None, reports=None, survey=None):
             break
     if "[if " in text or "[/if]" in text:
         raise ValueError("privacy.md: an [if] without its [/if], or the reverse")
+    if SINCE_TOKEN in text:
+        from . import chrome
+        day = chrome.COUNTING_SINCE if since is None else since
+        text = text.replace(SINCE_TOKEN, since_words(day) if day else SINCE_MISSING)
     return re.sub(r"\n{3,}", "\n\n", text).strip("\n") + "\n"
 
 
-def privacy_page(source=None, draft=False, contents=None, counting=None, reports=None, survey=None):
+def privacy_page(source=None, draft=False, contents=None, counting=None, reports=None, survey=None,
+                 since=None):
     """The privacy page's parts, (title, body HTML), from `privacy.md` (its leading comment
     dropped; no numbers, no `[readme]`), its `[if counting]`, `[if reports]` and `[if receiver]`
     (and their `no_`) resolved by `privacy_text` — by default from the switches, the counting's
     (`chrome.counting()`) and the reports' (`chrome.REPORT_RECEIVER`), so the page states only
     what is true of the build (site decisions 166). Raises ValueError while a `[[…]]` placeholder
-    is left, unless `draft` (a preview for Robin).
+    is left, unless `draft` (a preview for Robin). With the counting on, that includes the day the
+    counting began while `chrome.COUNTING_SINCE` (or `since`) is empty (site decisions 104).
 
     The page opens with an index of its sections (decisions 104: an index at
     the top, each heading a link to its section): every `## ` heading
     gets an id from its words (`slug`), and a list of links to them goes under the title and the
     page's lead, before the first section, labelled `contents` (the interface's
     `privacy.contents`, "On this page", when not given). Only this page: the About page, which is also the README, has none."""
-    text = privacy_text(source, counting, reports, survey)
+    text = privacy_text(source, counting, reports, survey, since)
     left = _PLACEHOLDER.findall(text)
     if left and not draft:
         raise ValueError("privacy.md: %d placeholder(s) still to fill, the first %r"
@@ -292,9 +325,10 @@ def privacy_page(source=None, draft=False, contents=None, counting=None, reports
 def help_page(source=None):
     """The Help page's parts, (title, body HTML), from `help.md` (its leading comment dropped): the
     About page's subset, every `## ` heading with its id (`slug`: "Pronunciation" ->
-    `#pronunciation`, decisions 123 as amended, Robin 2026-10-24), and no index."""
+    `#pronunciation`, decisions 123 as amended, Robin 2026-10-24), and no index. Since site
+    decisions 198 each section is folded, closed, under its heading (`render`'s `fold`)."""
     text = _COMMENT.sub("", read_source(HELP_SOURCE) if source is None else source, count=1)
-    return render(text.strip("\n") + "\n", what="help.md", ids=True)
+    return render(text.strip("\n") + "\n", what="help.md", ids=True, fold=True)
 
 
 def coming_page(source=None):
@@ -345,8 +379,9 @@ def deck_changes_page(source=None):
 #: The address for a pop-up dictionary with every setting at its default (site decisions 146):
 #: the line of code that is it gets `data-ordpar-popup`, and `shell.js` `wireCodeLines` fills it
 #: with the address carrying the reader's saved settings (`popupAddress`, which gives exactly this
-#: one with the defaults). Without script the page shows it as written.
-POPUP_ADDRESS = "https://ordpar.no/bm-en/#q={{str}}"
+#: one with the defaults). Without script the page shows it as written. Since site decisions 191
+#: (2026-11-18) it carries the compact mode's flag, `popup=on`, first (`sitegen/head.py` POPUP_KEY).
+POPUP_ADDRESS = "https://ordpar.no/bm-en/#popup=on&q={{str}}"
 
 
 def _steps(block):
@@ -387,13 +422,21 @@ def slug(words, taken=()):
     return out
 
 
-def render(text, what="about.md", index=None, ids=False):
+#: The class of a folded section's `<details>` (site decisions 198): `page.PAGE_CSS` draws it,
+#: `shell.js` `openHelpFold` opens the one an address names
+FOLD_CLASS = "ordpar-help-fold"
+
+
+def render(text, what="about.md", index=None, ids=False, fold=False):
     """Filled text -> (title, body HTML). With `index` (the privacy page's, decisions 104): each
     `## ` heading gets an id (`slug`), and a `<nav>` labelled `index` listing a link to each, in
     order, goes before the first of them (after the page's lead). With `ids` (the Help page's,
     decisions 123) the ids without the index. A heading's `{#id}` after its words is its id; a
     block opening "1. " is numbered steps (`_steps`) (site
-    decisions 142)."""
+    decisions 142). With `fold` (the Help page's alone, site decisions 198; needs `ids`) each
+    section, its `<h2>` and every block up to the next, is a closed
+    `<details class="ordpar-help-fold">` whose `<summary>` is the `<h2>` (`_fold`); the lead
+    before the first section stays outside."""
     title, body, heads = None, [], []
     for block in text.split("\n\n"):
         block = block.strip("\n")
@@ -424,6 +467,10 @@ def render(text, what="about.md", index=None, ids=False):
             body.append("<p>%s</p>" % _inline(" ".join(block.split("\n"))))
     if title is None:
         raise ValueError("%s: no '# ' title" % what)
+    if fold:
+        if not ids:
+            raise ValueError("%s: folds need the headings' ids" % what)
+        body = _fold(body)
     if index is not None and heads:
         # before the first section, after the page's opening lines (its lead, which says what the
         # page covers)
@@ -434,6 +481,24 @@ def render(text, what="about.md", index=None, ids=False):
                         '<li><a href="#%s">%s</a></li>' % (hid, _inline(_plain_words(words)))
                         for hid, words in heads)))
     return title, "\n".join(body)
+
+
+def _fold(body):
+    """The body's blocks with each section folded (site decisions 198): from an `<h2 ` to the
+    block before the next (or the end), one closed `<details>` whose `<summary>` holds the
+    `<h2>`; the blocks before the first `<h2 ` as they were."""
+    out, section = [], None
+    for b in body + [None]:
+        if b is None or b.startswith("<h2 "):
+            if section is not None:
+                out.append('<details class="%s"><summary>%s</summary>\n%s\n</details>'
+                           % (FOLD_CLASS, section[0], "\n".join(section[1:])))
+            section = [b]
+        elif section is None:
+            out.append(b)
+        else:
+            section.append(b)
+    return out
 
 
 def _is_list(block):

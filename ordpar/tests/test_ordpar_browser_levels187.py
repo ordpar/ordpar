@@ -2,9 +2,11 @@
 computer (clicked) and a phone (tapped), over pages this test renders with the levels.
 
 * **Settings**: "CEFR level after the headword" right after "What the eye at the headword hides",
-  under Article's Language, Off then On, Off checked with nothing stored; its "?" box links to Help's
-  `#cefr-levels`; On stores `levels` = on; the preset Default leaves it off, For learners turns it on.
-* **Off** (the default): no box drawn on *hus*, and the heading's accessible name without a level.
+  under Article's Language, On then Off, On checked with nothing stored (the default since site
+  decisions 226, 2026-12-17); its "?" box links to Help's `#cefr-levels`; Off stores `levels` = off,
+  On again on; the presets Default and For learners turn it on, Plain off (227).
+* **Off** (stored, with the one-time move's mark; the default until 226): no box drawn on *hus*, and
+  the heading's accessible name without a level.
 * **On**: the head script's class on <html> before the first box is parsed (nothing moves on load);
   on *hus* the box the last thing in the `h1`, after the sound icon where the page has one, on the
   headword's line, its letters the level of `ordpar/levels.tsv`, the tooltip the level's, the
@@ -14,7 +16,8 @@ computer (clicked) and a phone (tapped), over pages this test renders with the l
   after its icon, on the term's line; off again in place, none drawn. *bein, ben* (5026): after the
   second spelling; *omkjøring* (42134, Norwegian only) and *uteområde* (128786, no definition):
   theirs.
-* **The address**: `#levels=on` shows the box, nothing stored, the pair taken off the address.
+* **The address**: with off stored, `#levels=on` shows the box, the stored off kept, the pair taken
+  off the address.
 * **Every article shown whole**: the word page *vindu* (68472), each full result of *fisk* (list view off;
   fisk I A1, fisk II C), an article opened in a list row (none on the rows).
 * **A small article** (*hjem* I on *hus*): no box.
@@ -23,14 +26,13 @@ The overlay (`ORDPAR_TEST_OVERLAY`, laid over `ordpar/out/` by the harness): the
 through `build_site.Builder` with `ordpar/levels.tsv` (and the clip names in
 `.cache/ordpar-audio-names.tsv` where that file is here, so the sound icons show), the working tree's
 `/site/` files written as the build writes them (`build_site.write_assets`, `write_strings`) and the
-shell pages (`build_index.copy_shell`). `ORDPAR_TEST_SHOTS=<folder>` saves the head and the set
+shell pages (`build_index.copy_shell`), by `fixturepages.render`. *omkjøring*, translated since
+2026-12-17, is rendered Norwegian only (its library row withheld: `test_ordpar_levels187.UNTRANSLATED`). `ORDPAR_TEST_SHOTS=<folder>` saves the head and the set
 phrases of *hus* (light and night) and the head of *bein, ben*. Skipped without Edge, bun, a build or
 the mirror.
 """
 import os
-import shutil
 import sys
-import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,36 +40,21 @@ sys.path.insert(0, os.path.join(HERE, "browser"))
 sys.path.insert(0, HERE)
 import harness  # noqa: E402
 import test_ordpar_levels187 as L  # noqa: E402
+import fixturepages  # noqa: E402
 
 IDS = (24627, 5026, 42134, 128786, 14903, 14904, 23742, 68472)
-NAMES = os.path.join(L.REPO, ".cache", "ordpar-audio-names.tsv")
 SITE = None
 RESULTS = {}
 OWN = None
-SKIP = harness.skip_reason() or (None if L.mirror_path() else "no mirror (ordpar/local-paths.json `mirror`)")
+SKIP = harness.skip_reason() or fixturepages.available()
 
 
 def make_overlay():
-    from ordpar import build_site, build_index
-    from ordpar.sitegen import audio, page
-    d = tempfile.mkdtemp(prefix="ordpar-levels187-")
-    b = L.builder(True)
-    if os.path.exists(NAMES):
-        b.audio = audio.Names.read(NAMES)
-    for aid in IDS:
-        html = page.finish(b.page(aid)["html"])
-        path = os.path.join(d, "bm-en", str(aid), "index.html")
-        os.makedirs(os.path.dirname(path))
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(html)
-    shutil.copytree(os.path.join(L.ORDPAR, "site"), os.path.join(d, "site"))
-    build_site.write_assets(d)
-    build_site.write_strings(os.path.join(d, "site", "strings", "en.json"))
-    build_index.copy_shell(d, stats=build_index.site_stats(harness.OUT))
-    front = os.path.join(d, "index.html")      # the build's own front page stays
-    if os.path.exists(front):
-        os.remove(front)
-    return d, {str(aid): b.levels[aid] for aid in IDS}
+    # the pages written as the build writes them (packed, the classes short: site decisions 156),
+    # with the working tree's /site/ files and the shell pages
+    fx = fixturepages.render(__file__, IDS, L.UNTRANSLATED, site=True)
+    lv = fixturepages.levels_table()
+    return fx, {str(aid): lv[aid] for aid in IDS}
 
 
 def setUpModule():
@@ -77,8 +64,8 @@ def setUpModule():
         return
     OWN, levels = make_overlay()
     if harness.OVERLAY:
-        print("test_ordpar_browser_levels187: its own overlay %s, not %s" % (OWN, harness.OVERLAY))
-    harness.OVERLAY = OWN
+        print("test_ordpar_browser_levels187: its own overlay %s, not %s" % (OWN.path, harness.OVERLAY))
+    harness.OVERLAY = OWN.path
     SITE = harness.Site()
     shots = os.environ.get("ORDPAR_TEST_SHOTS")
     for mobile in (False, True):
@@ -92,7 +79,7 @@ def tearDownModule():
     if SITE:
         SITE.close()
     if OWN:
-        shutil.rmtree(OWN, ignore_errors=True)
+        OWN.close()
 
 
 @unittest.skipIf(SKIP, SKIP or "")
@@ -107,13 +94,13 @@ class Levels(unittest.TestCase):
             with self.subTest(n):
                 s = c["settings"]
                 self.assertEqual((s["before"], s["title"], s["sub"], s["choices"], s["checked"]),
-                                 ("exeyewhat", "CEFR level after the headword", "Language", ["Off", "On"], ["off"]), s)
+                                 ("exeyewhat", "CEFR level after the headword", "Language", ["On", "Off"], ["on"]), s)
                 self.assertTrue(s["shown"] and s["hint"], s)
                 self.assertEqual((c["hintBox"]["href"], c["hintBox"]["link"]),
                                  ("/help/#cefr-levels", "More about the levels in Help"), c["hintBox"])
                 self.assertIn("C covers both C1 and C2", c["hintBox"]["text"])
-                self.assertEqual(c["storedOn"], "on")
-                self.assertEqual((c["presetDefault"], c["presetLearners"]), ("off", "on"))
+                self.assertEqual((c["storedOff"], c["storedOn"]), ("off", "on"))
+                self.assertEqual((c["presetPlain"], c["presetDefault"], c["presetLearners"]), ("off", "on", "on"))
 
     def test_b_off_nothing_drawn_nothing_read(self):
         for n, c, _lv in self.each():
@@ -176,7 +163,7 @@ class Levels(unittest.TestCase):
             with self.subTest(n):
                 self.assertEqual(c["address"]["head"]["level"], lv["24627"])
                 self.assertTrue(c["address"]["head"]["shown"])
-                self.assertIsNone(c["addressStored"])
+                self.assertEqual(c["addressStored"], "off")          # the saved value untouched
                 self.assertEqual(c["addressHash"], "")
 
     def test_h_every_article_shown_whole(self):

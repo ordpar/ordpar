@@ -5,16 +5,42 @@
    {
     "elements": [
      {
-      "content": "auksjon som holdes av namsmyndigheten etter krav fra kreditoren(e), oftest for å skaffe dekning for gjeld",
-      "items": [],
+      "attest": [],
+      "content": "$ av fast eiendom og løsøre etter krav fra kreditorer for å drive inn gjeld",
+      "items": [
+       {
+        "article_id": 3205,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3780,
+          "lemma": "auksjon",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "leiligheten ble solgt på tvangsauksjon",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -23,8 +49,10 @@
    "id": 72153,
    "inflection_class": "m1",
    "initial_lexeme": "tvang",
+   "is_standard": true,
    "junction": "s",
    "lemma": "tvangsauksjon",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -71,8 +99,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:25",
- "suggest": [
-  "tvangsauksjon"
- ]
+ "submitted": "2024-06-07 11:48:49"
 }

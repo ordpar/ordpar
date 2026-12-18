@@ -3,7 +3,6 @@
 """How much of Bokmålsordboka we have authored — the line-count coverage figure.
 
     python scripts/coverage.py                # the report
-    python scripts/coverage.py --obligation   # + guardrail 2's own bar for minis
     python scripts/coverage.py --include-expr # count fixed-expression articles too
     python scripts/coverage.py --validate     # check the counter against our own rows
     python scripts/coverage.py --json         # machine-readable
@@ -21,12 +20,12 @@ line in the source stands behind them, so they cannot be coverage OF the source.
 reported separately.
 
 **Completeness** (report § 2) — how many articles are *finished*: every sense and every
-example authored. Split by how the article is reached: **seed** (composed onto a live card)
-versus **mini-only** (in the library only because a live card's derived Norwegian cites it —
-the R half of the closure). This bar is stricter than what guardrail 2 obliges for a mini: a
-``#defN`` citation obliges only the anchored sense, and a bare href only every sense plus the
-first example per unit, so an unfinished mini is normally not debt. ``--obligation`` reports
-the guardrail's own bar beside it.
+example authored. Split by how the article is reached: **seed** (a taken article, or one of its
+expressions) versus **mini-only** (in the library only because a taken article's derived
+Norwegian cites it — the R half of the closure; "a live card" until article-first piece 3). Guardrail 34 makes this bar a hard error over every row since
+article-first piece 2. ``--obligation``, which reported guardrail 2's lighter bar for a mini (a
+``#defN`` citation the anchored sense, a bare href every sense plus the first example), went with
+that bar in piece 3 (2026-12-01): guardrail 2 now asks for no mini's slots.
 
 **Fixed expressions are excluded by default** (Robin, 2026-09-04): an expression article is
 not a lemma article, and counting the ~8.9k of them alongside ~82k lemma articles distorts
@@ -52,7 +51,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIRROR = os.path.join(ROOT, ".mirror", "bm-articles.jsonl")
 ARTICLES = os.path.join(ROOT, "articles.jsonl")
-CARDS = os.path.join(ROOT, "cards.jsonl")
+ADMITTED = os.path.join(ROOT, "admitted.jsonl")
 PUBLISHED = "8"          # ordbokene's own `status` for a published article
 
 for _s in (sys.stdout, sys.stderr):
@@ -237,25 +236,19 @@ def read_library(include_expr):
 # --- completeness by how the article is reached -----------------------------
 
 def partition(rows, keep):
-    """(live cards, seed, mini, inlined) over the kept ids.
+    """(taken articles, seed, mini, inlined) over the kept ids.
 
-    **seed** = rendered in full on a live card: composed onto one, or inlined into one as a
-    sub-article. Inlining is almost always a fixed expression (dropped by default), but not
-    always — ordbokene attach two multiword *lemma* articles that way (`spansk pepper`,
-    `i morgen`), and those are card content like any other. **mini** = everything else the
-    library holds: rows present only because a live card's derived Norwegian cites them."""
-    composed, live = set(), 0
-    with io.open(CARDS, encoding="utf-8") as f:
-        for line in f:
-            c = json.loads(line)
-            if c.get("live"):
-                live += 1
-                composed.update(c["articles"])
-    inlined = set()
-    for a in composed:
-        if a in rows:
-            inlined.update(rows[a].get("exprs") or [])
-    inlined -= composed
+    **seed** = a taken article (`admitted.jsonl`), or one inlined into one as a sub-article.
+    Inlining is almost always a fixed expression (dropped by default), but not always —
+    ordbokene attach two multiword *lemma* articles that way (`spansk pepper`, `i morgen`),
+    and those are the article's content like any other. **mini** = everything else the
+    library holds: rows present only because a taken article's derived Norwegian cites them.
+    The first figure is the number of taken articles since article-first piece 3 (B1,
+    2026-12-01); until then it was the number of live cards, read from ``cards.jsonl``."""
+    import membership  # lazy, like `markup` below: the module's top stays stdlib only
+    composed = set(membership.taken_articles(path=ADMITTED))
+    live = len(composed)
+    inlined = membership.expression_closure(composed, rows) - composed
     seed_k = {i for i in composed | inlined if i in keep}
     mini_k = {i for i in keep if i not in seed_k}
     return live, seed_k, mini_k, len(inlined & set(keep))
@@ -283,12 +276,33 @@ def summary_due(r):
     Complete at the seed bar (`complete_strict`) AND a lemma article — **a fixed expression
     is excluded** (Robin, 2026-09-10, the summary-block review's Fable sitting): a summary
     gloss does not fit a phrase built from several glosses, and the expression's authored
-    set-phrase box already serves as its headline wherever it is cited (the citing agent is
-    told to weigh it as the link's gloss, `authoring-agent.md`); and an expression features
-    almost only as an embedded article on its headword's card. The few expressions that ARE
-    the seed of a live card keep guardrail 19's obligation unchanged — that is the deck's bar,
-    not this one. Measured at the ruling: 5,890 of A35's 14,534 rows were expressions."""
-    return r.get("pos_en") != "fixed expression" and complete_strict(r)
+    set-phrase box already serves as its headline wherever it is cited; and an expression
+    features almost only as an embedded article on its headword's card. Measured at the
+    ruling: 5,890 of A35's 14,534 rows were expressions. **No expression is owed one through
+    guardrail 19 either** since 2026-11-30 (brief-revisions decisions 28: an expression's
+    summary gloss is deck work); until then the few expressions that were the seed of a live
+    card kept guardrail 19's obligation, the deck's bar.
+
+    History: from 2026-11-15 to 2026-11-18 a fixed expression was owed a summary gloss like any
+    article (decisions 91, Robin 2026-11-13), its set phrase a marked entry of that gloss, the
+    expressions that then lacked one listed as the campaign's on a backlog registry
+    (`review/expression-gloss-backlog.jsonl`) and the rest owed by their batch. Reversed by
+    decisions 123 (Robin, 2026-11-17: an expression article gets no summary gloss and no gloss
+    round; the stint author writes the phrase again, in the box) and 127 (2026-11-18: a live
+    card's own expression gets its deck gloss in its batch's summary phase, through guardrail
+    19; withdrawn by brief-revisions decisions 28, 2026-11-30). The exclusion stands again
+    since 2026-11-18 and the registry is retired; the glosses expression articles hold (289 on
+    2026-11-18, 400 on 2026-11-30) stay in the data, as the deck's.
+
+    **A headword with no senses of its own, only fixed expressions, is excluded too**
+    (decisions 82, Robin 2026-11-12; 89, 2026-11-13): it carries no summary gloss — the
+    renderer draws "only in set phrases" in its place — so no block is owed. One predicate,
+    `markup.only_in_set_phrases`; imported lazily (markup imports the card renderer, and
+    nothing it imports reads this module). Measured 2026-11-13: 15 such rows had no block."""
+    if r.get("pos_en") == "fixed expression":
+        return False
+    import markup  # lazy: see above
+    return not markup.only_in_set_phrases(r) and complete_strict(r)
 
 
 def complete_strict(r):
@@ -305,17 +319,6 @@ def complete_strict(r):
     return True
 
 
-def meets_mini_obligation(r):
-    """Guardrail 2's bar for a bare href: every sense's ``en``, first example per unit."""
-    for u in _iter_units(r):
-        if (u.get("no") or []) and u.get("en") is None:
-            return False
-        ex = u.get("ex") or []
-        if ex and ex[0][1] is None:
-            return False
-    return True
-
-
 # --- report -----------------------------------------------------------------
 
 def main():
@@ -324,8 +327,6 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     ap.add_argument("--include-expr", action="store_true",
                     help="count fixed-expression articles too (default: lemma articles only)")
-    ap.add_argument("--obligation", action="store_true",
-                    help="also report guardrail 2's own bar for minis, not just completeness")
     ap.add_argument("--validate", action="store_true",
                     help="check the structural counter against the library's own rows")
     ap.add_argument("--json", action="store_true", help="machine-readable")
@@ -346,12 +347,11 @@ def main():
     if a.json:
         print(json.dumps(
             {"scope": scope, "mirror": m, "library_units": tot, "authored_units": auth,
-             "extra": extra, "live_cards": live,
+             "extra": extra, "taken_articles": live,
              "articles": {"dictionary": m["articles"], "library": len(keep),
                           "seed": len(seed), "mini": len(mini),
                           "seed_complete": sc, "mini_complete": mc,
                           "seed_complete_strict": done(seed, complete_strict),
-                          "mini_meets_obligation": done(mini, meets_mini_obligation),
                           "inlined_expressions_excluded": n_inlined}},
             ensure_ascii=False, indent=1))
         return
@@ -360,7 +360,7 @@ def main():
     print("  dictionary: %d published articles (%d drafts skipped, %d fixed expressions %s)"
           % (m["articles"], m["drafts"], m["expr_articles"],
              "included" if a.include_expr else "excluded"))
-    print("  library:    %d rows over %d live cards" % (len(keep), live))
+    print("  library:    %d rows over %d taken articles" % (len(keep), live))
     print()
     print("1. LINES")
     print("   %-22s %11s %11s %11s %8s" % ("", "dictionary", "in library", "authored", "of dict"))
@@ -375,21 +375,15 @@ def main():
     print()
     print("2. ARTICLES fully authored (every sense and every example)")
     print("   %-22s %11s %11s %8s" % ("", "in library", "complete", "pct"))
-    for name, ids, n in (("seed (on a live card)", seed, sc), ("mini-only (cited)", mini, mc)):
+    for name, ids, n in (("seed (taken)", seed, sc), ("mini-only (cited)", mini, mc)):
         print("   %-22s %11d %11d %7.1f%%" % (name, len(ids), n, 100.0 * n / max(len(ids), 1)))
     both = len(seed) + len(mini)
     print("   %-22s %11d %11d %7.1f%%" % ("TOTAL", both, sc + mc, 100.0 * (sc + mc) / max(both, 1)))
     print("   of the dictionary's %d articles: %.1f%%"
           % (m["articles"], 100.0 * (sc + mc) / max(m["articles"], 1)))
-    print("   seed includes %d row(s) inlined into a card as a sub-article%s"
+    print("   seed includes %d row(s) inlined into a taken article as a sub-article%s"
           % (n_inlined, "" if a.include_expr else
              "; the ~5.9k inlined fixed expressions are excluded - not lemma articles"))
-    if a.obligation:
-        ok = done(mini, meets_mini_obligation)
-        print("   guardrail 2's bar for a bare href (all senses + first example): "
-              "%d/%d minis (%.1f%%)" % (ok, len(mini), 100.0 * ok / max(len(mini), 1)))
-        print("   seed articles complete incl. etymology and comp: %d/%d"
-              % (done(seed, complete_strict), len(seed)))
 
     if a.validate:
         print()

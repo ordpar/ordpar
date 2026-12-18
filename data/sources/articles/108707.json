@@ -1,0 +1,110 @@
+{
+ "article_id": 108707,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "kjemisk symbol for $",
+      "items": [
+       {
+        "article_id": 28719,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33957,
+          "lemma": "karbondioksid",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 107165,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "annotated_lemma": {
+           "content": "CO$",
+           "items": [
+            {
+             "text": "2",
+             "type_": "subscript"
+            }
+           ],
+           "type_": "lemma"
+          },
+          "hgno": 1,
+          "id": 160939,
+          "lemma": "CO2",
+          "markdown_lemma": "CO_2_",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "annotated_lemma": {
+    "content": "CO$",
+    "items": [
+     {
+      "text": "2",
+      "type_": "subscript"
+     }
+    ],
+    "type_": "lemma"
+   },
+   "final_lexeme": "CO_2_",
+   "hgno": 2,
+   "id": 161808,
+   "lemma": "CO2",
+   "markdown_lemma": "CO_2_",
+   "paradigm_info": [
+    {
+     "from": "2018-11-08",
+     "inflection": [
+      {
+       "markdown_word_form": "CO_2_",
+       "tags": [],
+       "word_form": "CO2"
+      }
+     ],
+     "inflection_group": "SYM",
+     "paradigm_id": 43,
+     "standardisation": "STANDARD",
+     "tags": [
+      "SYM"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-04-05 13:43:36",
+ "suggest": [
+  "CO2"
+ ]
+}

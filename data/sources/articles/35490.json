@@ -1,0 +1,126 @@
+{
+ "article_id": 35490,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: drikk som kan forlenge livet",
+      "items": [
+       {
+        "id": "i_myt",
+        "type_": "domain"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 58010,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 66424,
+          "lemma": "styrkedrikk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 12410,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 14492,
+          "lemma": "eliksir",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "eliksir",
+   "hgno": 0,
+   "id": 41264,
+   "inflection_class": "m1",
+   "initial_lexeme": "liv",
+   "junction": "s",
+   "lemma": "livseliksir",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "livseliksir"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "livseliksiren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "livseliksirer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "livseliksirene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-14 06:57:58",
+ "suggest": [
+  "livseliksir"
+ ]
+}

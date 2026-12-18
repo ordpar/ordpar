@@ -1,0 +1,99 @@
+{
+ "article_id": 6492,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "penger som en har skaffet seg for drap $ annen ugjerning",
+      "items": [
+       {
+        "id": "el",
+        "type_": "relation"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 27927,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 111526,
+          "lemma": "judaspenger",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 3,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "penger",
+   "hgno": 0,
+   "id": 7655,
+   "inflection_class": "m.",
+   "initial_lexeme": "blod",
+   "lemma": "blodpenger",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "blodpenger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "blodpengene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 655,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-01-25 13:53:39",
+ "suggest": [
+  "blodpenger"
+ ]
+}

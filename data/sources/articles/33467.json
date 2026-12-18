@@ -1,0 +1,119 @@
+{
+ "article_id": 33467,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som tar prøver, gjør forsøk $ i et $",
+      "items": [
+       {
+        "id": "o_l",
+        "type_": "entity"
+       },
+       {
+        "article_id": 33470,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 39274,
+          "lemma": "laboratorium",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 60098,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 68760,
+          "lemma": "tekniker",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "tekniker",
+   "hgno": 0,
+   "id": 39270,
+   "inflection_class": "m2",
+   "initial_lexeme": "laboratorie",
+   "lemma": "laboratorietekniker",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "laboratorietekniker"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "laboratorieteknikeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "laboratorieteknikere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "laboratorieteknikerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-12-14 15:02:56",
+ "suggest": [
+  "laboratorietekniker"
+ ]
+}

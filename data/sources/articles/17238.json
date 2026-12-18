@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ som har som hovedoppgave å forberede eller gjennomføre $ gjort av myndighetene",
       "items": [
        {
@@ -23,7 +24,6 @@
        },
        {
         "article_id": 67094,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -38,6 +38,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -49,6 +50,7 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -61,10 +63,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -73,6 +75,7 @@
    "id": 20002,
    "inflection_class": "n3",
    "initial_lexeme": "forvaltning",
+   "is_standard": true,
    "junction": "s",
    "lemma": "forvaltningsorgan",
    "paradigm_info": [
@@ -110,47 +113,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "forvaltningsorgan"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "forvaltningsorganet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "forvaltningsorganer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "forvaltningsorgana"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -228,6 +190,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "forvaltningsorgana"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "forvaltningsorgan"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "forvaltningsorganet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "forvaltningsorganer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "forvaltningsorganene"
       }
      ],
@@ -244,8 +247,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-05-06 15:57:11",
- "suggest": [
-  "forvaltningsorgan"
- ]
+ "submitted": "2026-11-17 09:12:41"
 }

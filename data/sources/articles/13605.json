@@ -1,0 +1,116 @@
+{
+ "article_id": 13605,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ på $",
+      "items": [
+       {
+        "article_id": 20580,
+        "definition_id": 16,
+        "definition_order": 7,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 24034,
+          "lemma": "grad",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 13606,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 15799,
+          "lemma": "fahrenheitskala",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "fahrenheitskalaen"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "symbol $",
+      "items": [
+       {
+        "text": "°F",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "grad",
+   "hgno": 0,
+   "id": 15798,
+   "inflection_class": "m1",
+   "initial_lexeme": "fahrenheit",
+   "lemma": "fahrenheitgrad",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "fahrenheitgrad"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "fahrenheitgraden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "fahrenheitgrader"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "fahrenheitgradene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-02-11 16:25:54",
+ "suggest": [
+  "fahrenheitgrad"
+ ]
+}

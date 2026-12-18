@@ -18,13 +18,37 @@ target's library row at build time (`face.SiteFace.target_english`):
 3. nothing where the target is untranslated, a bare link's target has no summary glosses, or the
    targeted sense has no English; and nothing outside a Norwegian-only unit (a translated page).
 
-Two parts: the face over stub rows (always runs), and the built pages — *stø* II (58037): *lene* II
-bare, *stø* IV 1 one sense, *skorde* I 1 Norwegian only; *krukke* (32341), its compounds Norwegian
-only; *stø* IV (58039), translated, its sense link keeping its own citing gloss — from `ordpar/out/`
-(or `ORDPAR_TEST_OUT`), or fetched from `ORDPAR_TEST_BASE` (the live site before the build, snapshot
-be80aae5188: fails on *stø* II; *krukke* fails there too, its compounds not yet links, 118); and the
-offline copy's pack holding *stø* II, its peeks the page's (`build_offline.read_pack`; a build
-folder only). A page missing from the build skips its test. The browser's side
+Two parts: the face over stub rows (always runs), and the built pages — *skipsur* (52907):
+*ur* II bare, two glosses; *viljeutsagn* (135214): *viljen* 2 one sense; *gørrvom* (136322):
+*gørrsekk* 1 Norwegian only; *telg* (60230), its compound *broddtelg* Norwegian only; *stø* IV
+(58039), translated, its sense link keeping its own citing gloss — from `ordpar/out/` (or
+`ORDPAR_TEST_OUT`), or fetched from `ORDPAR_TEST_BASE` (the live site before the build, snapshot
+be80aae5188: failed on *stø* II, and on *krukke*, its compounds not yet links, 118); and the offline
+copy's pack holding *viljeutsagn*, its peeks the page's (`build_offline.read_pack`; a build folder
+only). Until 2026-11-27 the bare link
+was *stø* II's *lene* II and the compounds *krukke*'s: *lene* II's glosses became one ("to lean"),
+so the join no longer showed, and *krukke* and one of its compounds were translated. Until
+2026-11-29 the untranslated sense target was *stø* II's *skorde* I 1 (53420), translated since, so
+that its link carries the sense's English line as item 2 says. Until 2026-12-09 the one-sense link
+was *stø* II's *stø* IV 1 and the untranslated sense target *kappleik*'s *bygdedans* 1 (8286): *stø*
+II, *kappleik* and *bygdedans* were translated, so that *stø* II's links no longer draw item 2 at all.
+Until 2026-12-11 the untranslated sense target was *rosse*'s *flage* 1 (48912, 15176), translated since.
+Until 2026-12-15 the bare link was *dreneringsrør*'s *rør* I (10816, 49382), the one-sense link
+*ekvipering*'s *forretning* 4 (12222, 16720) and the untranslated sense target *koloritt*'s
+*klangfarge* 1 (30884, 29898): *dreneringsrør*, *ekvipering* and *klangfarge* were translated, so the
+first two are no longer Norwegian-only pages (*ekvipering*'s link carries its own gloss, "shop") and
+*koloritt*'s link carries the sense's English line.
+Until 2026-12-17 the one-sense link was *råme*'s *rå* IV 2 (49539, 49459), the untranslated sense
+target *sverdside*'s *spinneside* 1 (58678, 56107) and the compounds *gambit*'s (18958): *råme*,
+*sverdside*, *spinneside*, *gambit* and its compounds were translated, so that those pages are no
+longer Norwegian only. Since
+then the examples are articles that the admission order reaches among the last, each checked to be
+still untranslated before the tests run (`examplepins`), except *telg* and *broddtelg*, which are a
+fixture (`fixturepages`): only five Norwegian-only pages of the build of 2026-12-17 had a compound
+list, so *telg*'s page is rendered here through the build's own renderer with both withheld from the
+library (each then drawn exactly as an article no batch has reached), unless `ORDPAR_TEST_BASE`
+names another copy. *skipsur* is on the same fixture since 2026-12-18 (withheld; the admission order
+would reach it within about 4,200 admissions), its link to *ur* II the library's. A page missing from the build skips its test. The browser's side
 (the hover, the mini's header, the weight): `test_ordpar_browser_nbpeek119.py`.
 """
 import os
@@ -126,19 +150,35 @@ class Face(unittest.TestCase):
         self.assertEqual(self.face.nb_only, 0)
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import examplepins  # noqa: E402  (the untranslated examples still untranslated)
+import fixturepages  # noqa: E402  (the Norwegian-only page with a compound list, rendered for the test)
+
+# the fixture (the docstring): *telg*'s page, *telg* and *broddtelg* withheld from the library; since
+# 2026-12-18 *skipsur*'s page too, *skipsur* withheld (no library row on 2026-12-17)
+FIXTURE_PAGES, UNTRANSLATED = (60230, 52907), (60230, 132637, 52907)
+FIXTURE = []
+
+
 def page(aid):
-    """The built article page's HTML, or None when this copy has no such page."""
+    """The article page's HTML: a fixture's (unless `ORDPAR_TEST_BASE` names another copy), else the
+    built page, or None when this copy has no such page."""
+    if aid in FIXTURE_PAGES and not BASE:
+        if not FIXTURE:
+            FIXTURE.append(fixturepages.render(__file__, FIXTURE_PAGES, UNTRANSLATED))
+        return FIXTURE[0].html(aid)
     if BASE:
         try:
             with urllib.request.urlopen("%s/bm-en/%d/" % (BASE, aid), timeout=30) as r:
-                return r.read().decode("utf-8")
+                return builtpage.full(r.read().decode("utf-8"))
         except Exception:
             return None
     path = os.path.join(OUT, "bm-en", str(aid), "index.html")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as fh:
-        return fh.read()
+        return builtpage.full(fh.read())
 
 
 def xref(html, href):
@@ -151,30 +191,51 @@ def xref(html, href):
 
 class BuiltPages(unittest.TestCase):
 
+    @classmethod
+    def setUpClass(cls):
+        # the Norwegian-only pages and targets must still be untranslated (`examplepins`; the
+        # build only, not a copy `ORDPAR_TEST_BASE` names)
+        # (*telg*, *broddtelg* and *skipsur* are a fixture, which no batch can overtake: the docstring)
+        examplepins.untranslated(__file__, (135214, "viljeutsagn"),
+                                 (136322, "gørrvom"), (136320, "gørrsekk"), out=OUT)
+
+    @classmethod
+    def tearDownClass(cls):
+        while FIXTURE:
+            FIXTURE.pop().close()
+
     def get(self, aid):
         html = page(aid)
         if html is None:
             self.skipTest("no page %d in %s" % (aid, BASE or OUT))
         return html
 
-    def test_a_sto_ii_lene_bare(self):
-        x = xref(self.get(58037), "/bm-en/34820/")
-        self.assertTrue(x and x.replace(" data-nosnippet", "").endswith('</a><span class="ordbok-xpeek" lang="en">to lean · to rest, '
-                                         'to prop (something) against</span></span>'), x)
+    def test_a_skipsur_ur_bare(self):
+        # *ur* II's two glosses joined (until 2026-11-27 *stø* II's *lene* II, until 2026-12-15
+        # *dreneringsrør*'s *rør* I; see the docstring)
+        x = xref(self.get(52907), "/bm-en/64749/")
+        self.assertTrue(x and x.replace(" data-nosnippet", "").endswith(
+            '</a><span class="ordbok-xpeek" lang="en">clock · watch</span></span>'), x)
 
-    def test_b_sto_ii_sto_iv_one_sense(self):
-        x = xref(self.get(58037), "/bm-en/58039/#def2")
-        self.assertTrue(x and x.replace(" data-nosnippet", "").endswith('</a><span class="ordbok-xpeek ordpar-nbdef" lang="en">to hold '
-                                         'up, upright or in place;<br>to support, to help</span></span>'), x)
+    def test_b_viljeutsagn_viljen_one_sense(self):
+        # *viljeutsagn*'s *viljen* 2 (until 2026-12-09 *stø* II's *stø* IV 1, until 2026-12-15
+        # *ekvipering*'s *forretning* 4, until 2026-12-17 *råme*'s *rå* IV 2; see the docstring)
+        x = xref(self.get(135214), "/bm-en/68299/#def4")
+        self.assertTrue(x and x.replace(" data-nosnippet", "").endswith('</a><span class="ordbok-xpeek ordpar-nbdef" lang="en">'
+                                         'what one or someone else wants;<br>wish</span></span>'), x)
 
-    def test_c_sto_ii_skorde_norwegian_only(self):
-        x = xref(self.get(58037), "/bm-en/53420/#def2")
-        self.assertTrue(x, "no skorde link")
+    def test_c_gorrvom_gorrsekk_norwegian_only(self):
+        # a sense link to an untranslated target (until 2026-11-29 *stø* II's *skorde* I 1, until
+        # 2026-12-09 *kappleik*'s *bygdedans* 1, until 2026-12-11 *rosse*'s *flage* 1, until 2026-12-15
+        # *koloritt*'s *klangfarge* 1, until 2026-12-17 *sverdside*'s *spinneside* 1; see the docstring)
+        x = xref(self.get(136322), "/bm-en/136320/#def2")
+        self.assertTrue(x, "no gørrsekk link")
         self.assertNotIn("xpeek", x)
 
-    def test_d_krukke_compounds_untranslated_targets(self):
-        html = self.get(32341)
-        for href in ("/bm-en/109847/", "/bm-en/117653/"):
+    def test_d_telg_compound_untranslated_target(self):
+        # *telg*'s *broddtelg* since 2026-12-17 (*gambit*'s two compounds until then), a fixture
+        html = self.get(60230)
+        for href in ("/bm-en/132637/",):
             x = xref(html, href)
             self.assertTrue(x, href)
             self.assertNotIn("xpeek", x, href)
@@ -188,8 +249,9 @@ class BuiltPages(unittest.TestCase):
         self.assertNotIn("ordpar-nbdef", self.get(24627))
 
     def test_f_the_offline_copy_follows(self):
-        # the offline copy packs the built pages (`build_offline.py`, decisions 61): *stø* II's there
-        # with its peeks
+        # the offline copy packs the built pages (`build_offline.py`, decisions 61): *viljeutsagn*'s
+        # there with its peeks (*stø* II's until 2026-12-09, *ekvipering*'s until 2026-12-15, *råme*'s
+        # until 2026-12-17)
         if BASE:
             self.skipTest("the offline packs are read from a build folder")
         import glob
@@ -198,15 +260,18 @@ class BuiltPages(unittest.TestCase):
         for path in glob.glob(os.path.join(OUT, "offline", "bm-en-*.bin")):
             with open(path, "rb") as fh:
                 items = build_offline.read_pack(fh.read())
-            if 58037 in items:                      # the pack's keys are the article ids
-                found = items[58037].decode("utf-8")
+            if 135214 in items:                     # the pack's keys are the article ids
+                found = builtpage.full(items[135214].decode("utf-8"))
                 break
         if found is None:
-            self.skipTest("no offline pack holds 58037 in %s" % OUT)
-        self.assertEqual(xref(found, "/bm-en/58039/#def2"), xref(self.get(58037), "/bm-en/58039/#def2"))
+            self.skipTest("no offline pack holds 135214 in %s" % OUT)
+        self.assertEqual(xref(found, "/bm-en/68299/#def4"), xref(self.get(135214), "/bm-en/68299/#def4"))
         self.assertIn("ordpar-nbdef", found)
-        # the attribute since site decisions 154 (either build)
-        self.assertRegex(found, r'<span class="ordbok-xpeek" lang="en"(?: data-nosnippet)?>to lean · to rest')
+        # the attribute since site decisions 154 (either build); *viljeserklæring*'s gloss since
+        # 2026-12-17, its qualifier's markup after it (*stø* II's *lene* II, "to lean", until
+        # 2026-12-09, then *ekvipering*'s *utstyr*, "equipment", then *råme*'s *fuktighet*, "moisture ·
+        # humidity", until 2026-12-17)
+        self.assertRegex(found, r'<span class="ordbok-xpeek" lang="en"(?: data-nosnippet)?>declaration of intent <span class="ordpar-gb">')
 
 
 if __name__ == "__main__":

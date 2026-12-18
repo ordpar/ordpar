@@ -39,6 +39,11 @@
  * Since 2026-10-28 (decisions 146): under it, "Copy the address for a pop-up dictionary" (`popup`).
  * This page always draws, changes and copies the SAVED settings: the head script applies no
  * visit here (settings in the address, `sitegen/head.py`).
+ *
+ * Since 2026-11-29 (decisions 199): Article's groups fold under their headings, each a closed
+ * `<details>` when the page opens (`fold`); the sections do not fold. An address naming anything
+ * inside a group opens it (the shell's `openFold`, Help's opener); a redraw keeps the groups the
+ * reader opened; a preset leaves them as they are; nothing about them is stored.
  */
 (function (global) {
   'use strict';
@@ -76,33 +81,48 @@
   // named here even where it is the default today, so a later change of a default does not
   // silently change a preset; Default names none (it is the defaults, whatever they become).
   // Kept as strict JSON between the brackets: `tests/test_ordpar_presets136.py` reads it.
-  // Decisions 139's setting `nestminis` is named in Concise and For learners: since decisions 147
-  // at its new default, a second box then that box,
-  // so a preset changes only what it is about; the limit's setting went with the limit.
-  // Site decisions 174 (a new preset with the old defaults): "English emphasized", second, names `emph` en and `formulas` en, the
+  // Decisions 139's setting `nestminis` is named in Concise and For learners: in the same box
+  // (`inplace`), every preset's since site decisions 224 (2026-12-17), which made it the default;
+  // a second box then that box from decisions 147 until then.
+  // Site decisions 174 (a new preset with the old defaults): "English emphasized" names `emph` en and `formulas` en, the
   // defaults until 174 (now no and both); Concise names the same two, so the change of default
   // leaves it as it was; For learners already named no and both.
-  // Site decisions 187: For learners turns the CEFR level box on (`levels`); the others leave it at
-  // its default, off. Site decisions 188: For learners orders the set phrases by level
-  // (`phraseorder`); the others give the default, alphabetical.
+  // Site decisions 187, 188, 208: For learners names the CEFR level box on (`levels`) and the set
+  // phrases and a search's results by level (`phraseorder`); since site decisions 226 both are the
+  // defaults, which Default, English emphasized and Concise follow. Site decisions 204: For learners
+  // reads the spoken words at the slower speed (`audiospeed` 90, shown as "Slower"); the others
+  // leave it at its default, Normal.
+  // Site decisions 227 (2026-12-17): "Plain", second (Default with three things off): an ordinary
+  // dictionary — `levels` off, `phraseorder` alpha (ordbokene.no's order) and `audio` off. `audio`
+  // is a layer setting (201: no preset overrides the reader's own choice of sound): a preset sets a
+  // layer setting only where it names one, as Plain names `audio` off; the next preset turns back
+  // what a preset changed there, unless the reader changed it by hand in between (BY_PRESET)
+  // (`presetValues`).
   var PRESETS = [
     { "id": "default", "values": {} },
+    { "id": "plain", "values": { "levels": "off", "phraseorder": "alpha", "audio": "off" } },
     { "id": "english", "values": { "emph": "en", "formulas": "en" } },
-    { "id": "concise", "values": { "defs": "en", "exlimit": "2", "exmore": "on", "minicontent": "slim", "minispacing": "article", "nestminis": "second", "emph": "en", "formulas": "en" } },
-    { "id": "learners", "values": { "exeye": "on", "emph": "no", "examples": "both", "subsenses": "defs", "formulas": "both", "nestminis": "second", "levels": "on", "phraseorder": "level" } }
+    { "id": "concise", "values": { "defs": "en", "exlimit": "2", "exmore": "on", "minicontent": "slim", "minispacing": "article", "nestminis": "inplace", "emph": "en", "formulas": "en" } },
+    { "id": "learners", "values": { "exeye": "on", "emph": "no", "examples": "both", "subsenses": "defs", "formulas": "both", "nestminis": "inplace", "levels": "on", "phraseorder": "level", "audiospeed": "90" } }
   ];
 
   function articleSettings() {
     // site decisions 152: Norwegian only and its settings are a LAYER over the reader's settings,
-    // never a preset's (`layer: true` in the table): no preset sets them, none matches on them
+    // never a preset's (`layer: true` in the table): no preset sets them, none matches on them —
+    // but for a layer setting a preset names (227: Plain's `audio`, `presetValues`)
     return shell().SETTINGS.filter(function (sp) { return sp.section === 'article' && !sp.layer; });
   }
 
-  /** A preset's full set: {key: value} for every Article setting. */
+  /** A preset's full set: {key: value} for every Article setting, and for a layer setting the
+   *  preset names (site decisions 227: Plain's `audio` off); a layer setting it does not name is
+   *  left out, so the preset neither sets it nor matches on it. */
   function presetValues(pr) {
-    var out = {};
+    var out = {}, has = Object.prototype.hasOwnProperty;
     articleSettings().forEach(function (sp) {
-      out[sp.key] = Object.prototype.hasOwnProperty.call(pr.values, sp.key) ? pr.values[sp.key] : sp.def;
+      out[sp.key] = has.call(pr.values, sp.key) ? pr.values[sp.key] : sp.def;
+    });
+    shell().SETTINGS.forEach(function (sp) {
+      if (sp.layer && has.call(pr.values, sp.key)) { out[sp.key] = pr.values[sp.key]; }
     });
     return out;
   }
@@ -126,10 +146,49 @@
     });
   }
 
+  /* Site decisions 227 (2026-12-18): a layer setting a preset turned off is turned back on by the
+   * next preset that does not name it, unless the reader changed it by hand in between. BY_PRESET
+   * stores, for each such key, the value it had before the preset changed it; a preset applied
+   * restores it when the setting still holds what the preset set; a reader's own choice of that
+   * setting (its radio or list here), or Reset settings, forgets it. So Plain's sound off comes back
+   * on with Default, while a sound the reader turned off stays off. */
+  var BY_PRESET = 'ordpar-by-preset';
+  function byPreset() {
+    try { var v = JSON.parse(global.localStorage.getItem(BY_PRESET) || '{}'); return v && typeof v === 'object' ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function saveByPreset(v) {
+    try {
+      if (Object.keys(v).length) { global.localStorage.setItem(BY_PRESET, JSON.stringify(v)); }
+      else { global.localStorage.removeItem(BY_PRESET); }
+    } catch (e) { /* storage blocked: the preset still applies, only nothing is remembered */ }
+  }
+  /** The reader chose `key` by hand: whatever a preset set there is theirs now. */
+  function forgetByPreset(key) {
+    var v = byPreset();
+    if (Object.prototype.hasOwnProperty.call(v, key)) { delete v[key]; saveByPreset(v); }
+  }
+
   /** Set every Article setting to the preset's value, as a radio does (`setSetting`: stored, the
-   *  classes on <html>, the page's redraw), then say so in the status line. */
+   *  classes on <html>, the page's redraw), then say so in the status line. A layer setting an
+   *  earlier preset changed, and this one does not name, goes back to its value from before
+   *  (decisions 227, BY_PRESET). */
   function applyPreset(pr) {
-    var sh = shell(), want = presetValues(pr), waits = [];
+    var sh = shell(), want = presetValues(pr), waits = [], has = Object.prototype.hasOwnProperty;
+    var by = byPreset(), layers = {};
+    shell().SETTINGS.forEach(function (sp) { if (sp.layer) { layers[sp.key] = true; } });
+    Object.keys(by).forEach(function (k) {
+      if (has.call(want, k)) { return; }
+      if (sh.getSetting(k) === by[k].set) { want[k] = by[k].was; }
+      delete by[k];
+    });
+    Object.keys(want).forEach(function (k) {
+      if (!layers[k] || !has.call(pr.values, k)) { return; }
+      var now = sh.getSetting(k);
+      // already so (the reader's own choice, or this preset's before): nothing new to give back
+      if (now !== want[k]) { by[k] = { was: now, set: want[k] }; }
+    });
+    saveByPreset(by);
     for (var k in want) { waits.push(sh.setSetting(k, want[k])); }
     return Promise.all(waits).then(function () {
       sync();
@@ -137,7 +196,8 @@
     });
   }
 
-  /** The presets' box: a heading, the line under it, a button per preset (four since 174). */
+  /** The presets' box: a heading, the line under it, a button per preset (four since 174, five
+   *  since 227). */
   function presets() {
     var sec = el('section', 'ordpar-settings-section ordpar-presets');
     sec.id = 'presets';
@@ -208,7 +268,8 @@
     if (sp.key === 'exmore') { return sh.getSetting('exlimit') !== 'all'; }
     // decisions 186: what the eye hides, only while the eye is on
     if (sp.key === 'exeyewhat') { return sh.getSetting('exeye') === 'on'; }
-    // site decisions 188: the set phrases' order, only while the level boxes are on
+    // site decisions 188: the set phrases' order (and the search results', 208), only while the
+    // level boxes are on
     if (sp.key === 'phraseorder') { return sh.getSetting('levels') === 'on'; }
     // site decisions 152: "English equivalents" acts only while Norwegian only is on, and what the
     // rows and the hovers show with them hidden only while they are hidden (hidden, not greyed)
@@ -413,7 +474,7 @@
         opt.selected = current === ch.value;
         select.appendChild(opt);
       });
-      select.addEventListener('change', function () { shell().setSetting(sp.key, select.value); });
+      select.addEventListener('change', function () { forgetByPreset(sp.key); shell().setSetting(sp.key, select.value); });
       box.appendChild(select);
       group.appendChild(box);
       return group;
@@ -429,7 +490,7 @@
       input.checked = current === ch.value;
       input.setAttribute('data-key', sp.key);
       input.addEventListener('change', function () {
-        if (input.checked) { shell().setSetting(sp.key, ch.value); }
+        if (input.checked) { forgetByPreset(sp.key); shell().setSetting(sp.key, ch.value); }
       });
       var label = el('label');
       label.htmlFor = id;
@@ -606,6 +667,7 @@
     var reset = el('button', 'ordpar-button ordpar-settings-reset', t('settings.reset'));
     reset.type = 'button';
     reset.addEventListener('click', function () {
+      saveByPreset({});
       Promise.resolve(shell().resetSettings()).then(function () { sync(); say(t('settings.resetDone')); });
     });
     var wipe = el('button', 'ordpar-button ordpar-settings-delete', t('settings.delete'));
@@ -699,9 +761,34 @@
     return p;
   }
 
+  /** One of Article's groups folded under its heading (site decisions 199): in `div`, a
+   *  `<details class="ordpar-settings-fold ordpar-settings-subfold" data-fold="article-<sub>">`
+   *  whose `<summary>` is the group's `h3` (its id unchanged); the group's intro and fields go in
+   *  the fold, which is returned. Closed when the page opens; a fold the reader opened stays open
+   *  across a redraw within the visit (`wasOpen`, read from the page before it is cleared).
+   *  Nothing is stored. */
+  function fold(div, h3, name, wasOpen) {
+    var det = el('details', 'ordpar-settings-fold ordpar-settings-subfold');
+    det.setAttribute('data-fold', name);
+    det.open = !!wasOpen[name];
+    det.appendChild(el('summary')).appendChild(h3);
+    div.appendChild(det);
+    return det;
+  }
+
+  /** The folds open on the page as drawn: {name: true}, for the redraw to keep them so. */
+  function openFolds(main) {
+    var out = {};
+    Array.prototype.forEach.call(main.querySelectorAll('details[data-fold]'), function (d) {
+      if (d.open) { out[d.getAttribute('data-fold')] = true; }
+    });
+    return out;
+  }
+
   function render(main) {
     var sh = shell();
     openHint = null;
+    var wasOpen = openFolds(main);   // decisions 199: a redraw keeps the reader's open groups
     main.textContent = '';
     var wrap = el('div', 'ordpar-settings-page');
     wrap.appendChild(backLink());
@@ -743,12 +830,14 @@
           sub = sp.sub || null;
           box = sec;
           if (sub) {
-            box = el('div', 'ordpar-settings-sub');
+            var div = el('div', 'ordpar-settings-sub');
             var h3 = el('h3', null, t('settings.sub.' + sub));
             h3.id = id + '-' + sub + '-title';
-            box.appendChild(h3);
+            // decisions 199: Article's groups fold under their headings (`fold`); the rest do not
+            if (id === 'article') { box = fold(div, h3, id + '-' + sub, wasOpen); }
+            else { div.appendChild(h3); box = div; }
             intro(box, h3, sub);
-            sec.appendChild(box);
+            sec.appendChild(div);
           }
         }
         box.appendChild(field(sp, sub ? id + '-' + sub + '-title' : null));
@@ -780,11 +869,19 @@
       render(main);
     };
     draw();
-    // a jump link's target, when the page was opened at one (/settings/#data)
-    if (global.location.hash) {
-      var target = doc.getElementById(global.location.hash.slice(1));
-      if (target) { target.scrollIntoView(); }
-    }
+    // the address's target (/settings/#data, /settings/#article-mini-title), once the page and its
+    // folds are drawn: the shell's opener (Help's, decisions 198) opens the group around it and
+    // scrolls to it (decisions 199) — on load, on `hashchange`, and on a click on a link to the
+    // address the bar already shows (which moves the page without a `hashchange`)
+    var go = function (hash) { if (shell().openFold) { shell().openFold(hash); } };
+    go(global.location.hash);
+    global.addEventListener('hashchange', function () { go(global.location.hash); });
+    doc.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || !a.hash || a.hash !== global.location.hash) { return; }
+      if (a.host !== global.location.host || a.pathname !== global.location.pathname) { return; }
+      go(a.hash);
+    });
     shell().onChange(function (key) {
       if (key === 'lang') { draw(); } else { sync(); }
     });
@@ -811,7 +908,7 @@
   }
 
   // the pure parts, for the tests (decisions 99)
-  global.ordparSettings = { noteOf: noteOf, hintOf: hintOf, field: field, intro: intro, drawn: drawn, shown: shown,
+  global.ordparSettings = { noteOf: noteOf, hintOf: hintOf, field: field, intro: intro, fold: fold, drawn: drawn, shown: shown,
     PRESETS: PRESETS, presetValues: presetValues, matching: matching };
 
   function whenReady() { ((shell() && shell().ready) || Promise.resolve()).then(start); }

@@ -23,6 +23,8 @@ The keys:
     deploy_clone           the clone deploy.py publishes from (deploy.py --clone)
     clip_store_forwarding  the audio clip store's forwarding.json (audio-worker/sync_forwarding.py)
     public_export          the folder export_public.py writes the public repository into (--target)
+    files_assets           the folder the files Worker serves, which deploy.py prepare fills
+                           (--assets; unset: `ordpar-files` beside the deploy clone)
 """
 import json
 import os
@@ -30,7 +32,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "local-paths.json")
 EXAMPLE = os.path.join(HERE, "local-paths.example.json")
-KEYS = ("mirror", "freq", "deploy_clone", "clip_store_forwarding", "public_export")
+KEYS = ("mirror", "freq", "deploy_clone", "clip_store_forwarding", "public_export", "files_assets")
 
 _cache = {}
 

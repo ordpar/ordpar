@@ -62,6 +62,25 @@ devices through an account. Three possible ways, none ruled:
 Other sites may be looked at and asked for advice, but their code is never read to be copied:
 ours is written only from what a site shows ([12](decisions.md#d12)).
 
+## Readers' ideas of December 2026 (for later)
+
+Readers suggested these when Ordpar was introduced on Reddit's r/Norway (17 December 2026), and
+Robin chose these four to keep. When one is built, the Thanks page names the reader who suggested
+it only if they ask to be named ([166](decisions.md#d166)).
+
+- **Export your favourites to Anki.** Also among the ideas in the readers' survey. How the cards
+  would reach Anki is the open question of [16](decisions.md#d16), whose recommendation is to hand
+  them to Anki rather than review them on the site.
+- **Filter and sort the favourites**: by CEFR level, as suggested, and by other filters and
+  orderings too, such as alphabetical.
+- **A daily quiz from your favourites**, a short word quiz for learners.
+- **Every word on a page clickable**, as on thefreedictionary.com, where any word in an entry opens
+  its own entry. Today only the links Bokmålsordboka makes open a small article, and Definer does
+  the rest from outside the site (§ Beyond the site); this would be an optional feature of the
+  site itself.
+
+**Not taken:** a cloud of random words at the reader's CEFR level on the front page.
+
 ## Pictures on noun articles, from Wikimedia (for later)
 
 Robin, 7 November 2026: pictures are a different kind of content from the article text, set
@@ -285,6 +304,13 @@ Ordpar has a page explaining this setup ([142](decisions.md#d142)). **No extensi
 now**: only if readers find the setup a barrier or ask for one. What an extension of our own would
 add is no setup and a listing in the browsers' stores, against building it twice, store reviews
 and upkeep.
+
+**Since 18 November 2026, our own extension is worth doing** ([191](decisions.md#d191)): the
+setup above, with its CSS, asks too much of a reader. A compact mode on the site came first and
+is built: the address `https://ordpar.no/bm-en/#popup=on&q={{str}}` hides the header and footer,
+so Definer needs no CSS. The extension itself comes later, at a lower priority: it looks a word up
+on a double-click; it has no document reader of its own, and Definer stays on the More page for
+reading PDFs; an inflected form shows the site's search as it is.
 
 Two limits found in the try: the pop-up uses the default settings, not the reader's, and it does
 not work offline even when Ordpar is installed. Both seem to have one cause (unchecked for

@@ -16,12 +16,13 @@
   numeral and its reading), on the first headword line only; `fragment` puts each embedded set
   phrase's box last in its term, each looked up by its own id, an untranslated one's too; with no
   levels (the deck's call) the markup carries no box and is the same as without the parameter.
-* **The setting** `levels` = off | on, default off, in the Article section's Language subsection
+* **The setting** `levels` = on | off, default on since site decisions 226 (2026-12-17; off
+  until then, `off` listed first), in the Article section's Language subsection
   right after the eye's two settings; its words; stored, exported, read from the address and reset
   like the rest (`CLASS_KEYS`, `personal.js`, `head.settings_table`); the head script's and the
   shell's class `ordpar-levels-on`; its "?" with a link to Help's section `#cefr-levels`.
-* **The presets**: For learners names `levels` on; no other preset names it, so each gives the
-  default, off; For learners' "?" line names the box.
+* **The presets**: For learners names `levels` on, Plain off (site decisions 227); no other preset
+  names it, so each gives the default, on since 226; For learners' "?" line names the box.
 * **The sheet**: the box hidden unless `html.ordpar-levels-on`; the Quiet box's values (0.75 rem,
   weight 600, padding .2em .38em, a 1 px outline in `currentColor`, radius 3 px, .55em before it,
   the muted grey); lower on a set phrase's line.
@@ -34,7 +35,9 @@
   (24627) with its level after the headword and every set phrase's own on its line; *bein, ben*
   (5026) the box after the second spelling; *uteområde* (128786, no definition) and *omkjøring*
   (42134, Norwegian only) with theirs; each as `ordpar/levels.tsv` says; the build's counts; the
-  same pages built without levels carry no box.
+  same pages built without levels carry no box. *omkjøring* is made Norwegian only for the test
+  (`fixturepages`: its library row withheld, so it is drawn exactly as an article no batch has
+  reached), since it was translated in the library of 2026-12-17 and the case had no example.
 
 `ORDPAR_TEST_ROOT` names another copy of the repository (`git archive HEAD ordpar` unpacked over a
 checkout) to show it failing on the version before the change. Stdlib unittest.
@@ -50,6 +53,7 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.environ.get("ORDPAR_TEST_ROOT") or REPO
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # fixturepages
 
 from ordpar.sitegen import article, face as face_mod, head, page  # noqa: E402
 from ordpar.sitegen.strings import EN  # noqa: E402
@@ -276,7 +280,8 @@ class TheSetting(unittest.TestCase):
     js = _read(SITE, "shell.js")
 
     def test_a_after_the_eye_off_first(self):
-        self.assertIn("{ key: 'levels', values: ['off', 'on'], def: 'off', section: 'article', sub: 'language' }",
+        # site decisions 226: on by default, listed first (107)
+        self.assertIn("{ key: 'levels', values: ['on', 'off'], def: 'on', section: 'article', sub: 'language' }",
                       self.js)
         order = re.findall(r"\{ key: '(\w+)'", self.js)
         self.assertEqual(order[order.index("exeyewhat") + 1], "levels")
@@ -295,8 +300,9 @@ class TheSetting(unittest.TestCase):
         self.assertIn("cl.toggle('ordpar-levels-on', getSetting('levels') === 'on');", self.js)
         self.assertIn("'levels'", re.search(r"var SETTING_KEYS = \[([^\]]*)\]",
                                             _read(SITE, "personal.js")).group(1))
-        self.assertIn(("levels", ["off", "on"]), head.settings_table())
-        self.assertIn("s.getItem('levels')==='on'&&c.add('ordpar-levels-on');", head.THEME_JS)
+        self.assertIn(("levels", ["on", "off"]), head.settings_table())
+        # site decisions 226: the default's class, unless off is stored
+        self.assertIn("s.getItem('levels')!=='off'&&c.add('ordpar-levels-on');", head.THEME_JS)
 
     def test_d_its_hint_links_to_help(self):
         js = _read(SITE, "settings.js")
@@ -314,8 +320,9 @@ class ThePresets(unittest.TestCase):
     def test_a_for_learners_turns_it_on(self):
         p = {x["id"]: x["values"] for x in _presets()}
         self.assertEqual(p["learners"].get("levels"), "on")
+        self.assertEqual(p["plain"].get("levels"), "off")     # site decisions 227
         for pid in ("default", "english", "concise"):
-            self.assertNotIn("levels", p[pid], pid)     # each gives the default, off
+            self.assertNotIn("levels", p[pid], pid)     # each gives the default, on since 226
 
     def test_b_its_line_names_the_box(self):
         self.assertIn("CEFR level", _strings()["settings.presets.learners.note"])
@@ -354,7 +361,7 @@ class TheSoundIcons(unittest.TestCase):
         js = _read(SITE, "audio.js")
         self.assertIn("var HIDE = '.ordbok-xpeek, .sr-only, .ordpar-visually-hidden, .ordpar-play, .ordpar-level';", js)
         i = js.index("cls.contains('ordbok-expr-term')")
-        self.assertIn("el.insertBefore(button([textOf([el])], id), box);", js[i:i + 600])
+        self.assertIn("el.insertBefore(button([key(textOf([el]), 0)], id, pos, total), box);", js[i:i + 600])
 
 
 class SmallArticles(unittest.TestCase):
@@ -390,29 +397,23 @@ def mirror_path():
     return p if p and os.path.exists(p) else None
 
 
-_BUILT = {}
+#: Made Norwegian only for the rendered pages (`fixturepages`): *omkjøring*, translated since
+#: 2026-12-17
+UNTRANSLATED = (42134,)
 
 
-def builder(with_levels=True):
+def builder(with_levels=True, untranslated=UNTRANSLATED):
     """A `build_site.Builder` over the real mirror and library, as `main` makes it (the example
-    gate applied), with the committed levels or none; cached per kind."""
-    if with_levels in _BUILT:
-        return _BUILT[with_levels]
-    from ordpar import build_site
-    from ordpar.sitegen import mirror as mirror_mod, library, gate, deck
-    if "store" not in _BUILT:
-        rows = deck.store.read_jsonl(deck.fetch.LIBRARY_PATH)
-        rows, _held, _by = gate.apply(rows, deck.fetch.LIBRARY_PATH)
-        m = mirror_mod.Mirror(mirror_path())
-        m.index()
-        page.set_shapes(dict(m.shapes))
-        _BUILT["store"] = (library.Store(m, rows), m)
-    store, m = _BUILT["store"]
-    b = build_site.Builder(store, m, "levels187 test")
-    if with_levels:
-        b.levels = levels.read()
-    _BUILT[with_levels] = b
-    return b
+    gate applied), the rows of `untranslated` withheld (`fixturepages.builder`), with the committed
+    levels or none and no clip names; cached per kind. Render with `render`."""
+    import fixturepages
+    return fixturepages.builder(untranslated, levels=with_levels, audio=False)
+
+
+def render(b, aid):
+    """`b`'s page of `aid`, its markup, with `b`'s own face installed (`fixturepages.page`)."""
+    import fixturepages
+    return fixturepages.page(b, aid)["html"]
 
 
 @unittest.skipUnless(mirror_path(), "no mirror (ordpar/local-paths.json `mirror`)")
@@ -424,10 +425,11 @@ class RenderedPages(unittest.TestCase):
             raise AssertionError("no ordpar/sitegen/levels.py")
         cls.lv = levels.read()
         b = builder(True)
-        cls.pages = {aid: b.page(aid)["html"] for aid in (24627, 5026, 128786, 42134)}
+        b.level_counts = {k: 0 for k in b.level_counts}      # the builder is shared: these four alone
+        cls.pages = {aid: render(b, aid) for aid in (24627, 5026, 128786, 42134)}
         cls.counts = dict(b.level_counts)
         bare = builder(False)
-        cls.bare = {aid: bare.page(aid)["html"] for aid in (24627, 5026)}
+        cls.bare = {aid: render(bare, aid) for aid in (24627, 5026)}
 
     def h1(self, aid):
         return re.search(r'<h1 class="ordpar-hw"[^>]*>(.*?)</h1>', self.pages[aid], re.S).group(1)
@@ -461,6 +463,7 @@ class RenderedPages(unittest.TestCase):
             self.assertTrue(self.h1(aid).endswith(box(self.lv[aid])), aid)
         self.assertIn("ordbok-nodef", self.pages[128786])               # no definition
         self.assertIn('lang="nb"', self.pages[42134][:200000])
+        self.assertIn('data-translated="0"', self.pages[42134][:3000])     # Norwegian only
 
     def test_d_the_counts(self):
         self.assertEqual((self.counts["articles"], self.counts["articles_without"]), (4, 0))
@@ -470,13 +473,14 @@ class RenderedPages(unittest.TestCase):
         # an article and a set phrase missing from the levels (newer data, say) are counted as
         # without a box, in the build's line and in `build.json` `levels`
         from ordpar import build_site
-        store, m = _BUILT["store"]
-        b = build_site.Builder(store, m, "levels187 missing")
+        import fixturepages
+        b = build_site.Builder(builder(True).store, fixturepages.base()[1], "levels187 missing")
+        b.close()          # its face installed only while `fixturepages.page` renders
         b.levels = dict(self.lv)
         root, lib = b.store.page_library(24627)
         phrase = next(e for e in root["exprs"] if e in lib)
         del b.levels[24627], b.levels[phrase]
-        b.page(24627)
+        fixturepages.page(b, 24627)
         self.assertEqual((b.level_counts["articles"], b.level_counts["articles_without"]), (0, 1))
         self.assertEqual(b.level_counts["phrases_without"], 1)
         line = build_site.levels_line(b)

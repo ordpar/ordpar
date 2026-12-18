@@ -1,0 +1,194 @@
+{
+ "article_id": 45147,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "skilt i flere plan",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 104400,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "vei- $ jernbanekryss der trafikken krysser hverandre i to ellere flere plan",
+            "items": [
+             {
+              "id": "el",
+              "type_": "entity"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $, $",
+            "items": [
+             {
+              "id": "jf",
+              "type_": "entity"
+             },
+             {
+              "article_id": 61498,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 70340,
+                "lemma": "toplanskryss",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             },
+             {
+              "article_id": 15349,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 17815,
+                "lemma": "flerplanskryss",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1143176,
+         "lemma": "planskilt kryss",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 104400,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "planskilt kryss"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 45118,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 52094,
+        "lemma": "plan",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "skilt",
+   "hgno": 0,
+   "id": 52123,
+   "inflection_class": "a2",
+   "initial_lexeme": "plan",
+   "lemma": "planskilt",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "planskilt"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "planskilte"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "planskilte"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "planskilt"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-10-18 11:39:08",
+ "suggest": [
+  "planskilt"
+ ]
+}

@@ -152,6 +152,7 @@
    "hgno": 0,
    "id": 14689,
    "initial_lexeme": "ende",
+   "is_standard": true,
    "lemma": "endefram",
    "paradigm_info": [
     {
@@ -210,6 +211,63 @@
       "ADJ"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "endefram"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "endeframme"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "endeframme"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "endefram"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 486,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
@@ -219,6 +277,7 @@
    "hgno": 0,
    "id": 14690,
    "initial_lexeme": "ende",
+   "is_standard": true,
    "lemma": "endefrem",
    "paradigm_info": [
     {
@@ -339,9 +398,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2020-06-11 13:35:50",
- "suggest": [
-  "endefram",
-  "endefrem"
- ]
+ "submitted": "2020-06-11 13:35:50"
 }

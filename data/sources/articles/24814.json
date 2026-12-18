@@ -1,0 +1,256 @@
+{
+ "article_id": 24814,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "eldre betegnelse for institusjon der eldre og syke får omsorg",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ $, $, $",
+        "items": [
+         {
+          "id": "jf",
+          "type_": "entity"
+         },
+         {
+          "article_id": 124019,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2008451,
+            "lemma": "omsorgssenter",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 45233,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 52214,
+            "lemma": "pleiehjem",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 52213,
+            "lemma": "pleieheim",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 124020,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 133370,
+            "lemma": "rekreasjonssenter",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "brukt i uttrykk med nekting for å beskrive situasjoner som ikke byr på hvile",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "å spille tennis på toppnivå er ikke noe hvilehjem",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "hjem",
+   "hgno": 0,
+   "id": 29277,
+   "inflection_class": "n.",
+   "initial_lexeme": "hvile",
+   "lemma": "hvilehjem",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "hvilehjem"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "hvilehjemmet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "hvilehjem"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "hvilehjemma"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 699,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "hvilehjem"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "hvilehjemmet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "hvilehjem"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "hvilehjemmene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 700,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "heim",
+   "hgno": 0,
+   "id": 29275,
+   "inflection_class": "m1",
+   "initial_lexeme": "hvile",
+   "lemma": "hvileheim",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "hvileheim"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "hvileheimen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "hvileheimer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "hvileheimene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-06-26 08:21:10",
+ "suggest": [
+  "hvilehjem",
+  "hvileheim"
+ ]
+}

@@ -6,15 +6,15 @@
     "elements": [
      {
       "attest": [],
-      "content": "som ikke er $",
+      "content": "som strider mot god $",
       "items": [
        {
-        "article_id": 13227,
+        "article_id": 13224,
         "lemmas": [
          {
           "hgno": 0,
-          "id": 15364,
-          "lemma": "etisk",
+          "id": 15361,
+          "lemma": "etikk",
           "type_": "lemma"
          }
         ],
@@ -25,8 +25,21 @@
      },
      {
       "attest": [],
-      "content": "umoralsk",
-      "items": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 64222,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 73558,
+          "lemma": "umoralsk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      },
      {
@@ -40,22 +53,54 @@
        "items": []
       },
       "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "uetisk medisinsk forskning på mennesker",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 1,
     "sub_definition": false,
     "type_": "definition"
    }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 13227,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 15364,
+        "lemma": "etisk",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
   ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "etisk",
    "hgno": 0,
    "id": 149712,
    "inflection_class": "a2",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "uetisk",
    "paradigm_info": [
     {
@@ -119,8 +164,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-06-12 07:09:30",
- "suggest": [
-  "uetisk"
- ]
+ "submitted": "2026-11-03 11:07:49"
 }

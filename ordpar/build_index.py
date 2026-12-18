@@ -67,6 +67,13 @@ inflected form's articles are stored most common first by E2 (site decisions 143
 ``form_order``); ``--form-overrides`` is the exceptions file, ``ordpar/form-order-overrides.tsv``
 by default (``read_form_overrides``), applied after E2 with or without ``--freq``.
 
+``--levels`` names the CEFR levels file, ``ordpar/levels.tsv`` by default, the one
+``build_site.py`` reads (``sitegen.levels.read``): each English file carries its articles' level
+steps, and the English search's results are ordered by the entry number and the level, weighed
+equally (site decisions 207; ``EnglishIndex.order``). Each Norwegian shard carries them too, as
+``l`` (``nb_level_digits``), which a Norwegian search orders its results by when the reader asks
+for it (site decisions 208; ``shown_order``). ``--levels ""`` builds without them.
+
 Read-only outside ``--out``. No network, no install; stdlib only.
 """
 
@@ -90,6 +97,7 @@ from collections import defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import gloss as gloss_mod  # noqa: E402  -- the summary gloss's one reader
 import coverage  # noqa: E402  -- complete_strict: the translated gate (decisions 27)
 from ordpar.sitegen import mirror as mirror_mod  # noqa: E402  -- decisions 46: Listing
 from ordpar.sitegen import lemma_order  # noqa: E402  -- decisions 93 (2): our lemma order
@@ -97,9 +105,15 @@ from ordpar.sitegen import head as head_mod  # noqa: E402  -- decisions 61: noin
 from ordpar.sitegen import chrome as chrome_mod  # noqa: E402  -- decisions 63: the header, the footer
 from ordpar.sitegen import about as about_mod  # noqa: E402  -- decisions 128: the home page's count
 from ordpar.sitegen import describe as describe_mod  # noqa: E402  -- decisions 128
+from ordpar.sitegen import sitegloss  # noqa: E402  -- site decisions 200: the gloss gate
 from ordpar.sitegen import colours as colours_mod  # noqa: E402  -- decisions 63: the colour schemes
 from ordpar.sitegen import wordpages as wordpages_mod  # noqa: E402  -- decisions 117: word pages
+from ordpar.sitegen import sitemap as sitemap_mod  # noqa: E402  -- decisions 156: the sitemap index
 from ordpar.sitegen import slim as slim_mod  # noqa: E402  -- decisions 61: no comments published
+from ordpar.sitegen import classes as classes_mod  # noqa: E402  -- decisions 156 (part B): short class names
+from ordpar.sitegen import news as news_mod  # noqa: E402  -- site decisions 194, 206: the announcement
+from ordpar.sitegen import glossmarks  # noqa: E402  -- site decisions 196: the gloss's marks
+from ordpar.sitegen import levels as levels_mod  # noqa: E402  -- site decisions 207: the levels
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -600,11 +614,12 @@ def read_snippets(path: str) -> dict:
     the autocomplete's text is not the snippet's first unit (a translated set phrase with no
     summary gloss: its set-phrase box, or "" for nothing; site decisions 60 as
     amended); empty when the file is absent (the list view then shows its rows without a
-    snippet)."""
+    snippet). Its fourth to sixth elements, where present: the summary gloss flag (site decisions
+    116), the first Norwegian definition (152) and the summary gloss's marks (196)."""
     if not path or not os.path.exists(path):
         return {}
     with open(path, encoding="utf-8") as fh:
-        return {int(k): tuple(v[:5]) for k, v in json.load(fh).items()}
+        return {int(k): tuple(v[:6]) for k, v in json.load(fh).items()}
 
 
 def snippet_key(form: str) -> str:
@@ -657,7 +672,14 @@ def snippet_files(heads: dict, snippets: dict, translated, limit=SNIPPET_MAX, wo
     file — the ids of the articles the form heads in the results' order (``result_order``,
     translated first), a lone id as an integer, several as ``[[id, hg], …]``, ``hg`` the number
     of the spelling (``form_hg``) — so a similar headword's row after a miss finds its articles'
-    snippets in this one file, with no shard (shell.js ``similarArticles``)."""
+    snippets in this one file, with no shard (shell.js ``similarArticles``).
+
+    A summary gloss's snippet with a sixth element (site decisions 196: its marks,
+    `article.snippet_marks` — the qualifiers, explanation entries and mentions as character
+    ranges in the plain snippet, ``"p9-41 m14-17"``) lands in the file's ``"_q"`` map,
+    ``{"<id>": marks}``, clipped to the characters the cut keeps (`glossmarks.clip`), so the
+    rows draw them as the article head does (lookup.js ``appendGlossText``); the snippet's text
+    is unchanged, and a file with no ``"_q"`` draws every gloss in one weight."""
     tr = set(translated)
     out, seen = defaultdict(dict), set()
     missing = mismatched = 0
@@ -693,6 +715,10 @@ def snippet_files(heads: dict, snippets: dict, translated, limit=SNIPPET_MAX, wo
                     g = out[k].setdefault("_g", [])
                     if i not in g:
                         g.append(i)
+                    # site decisions 196: the summary gloss's marks, clipped to the cut
+                    q = glossmarks.clip(got[5], text, out[k][str(i)]) if len(got) > 5 else ""
+                    if q:
+                        out[k].setdefault("_q", {})[str(i)] = q
             if words is not None and any(str(i) in out[k] for i in ids):
                 arts = sorted(
                     ({"id": i, "hg": form_hg(words.get(i) or ["", 0, ""], form),
@@ -773,6 +799,8 @@ ABBR_CEILING = 2
 SYMBOL_CLASSES = frozenset({"SYM", "ABBR"})
 #: The overrides registry (decisions 55: "word, band, why"; ours, CC BY; Robin rules on each
 #: entry): a committed file a person reads, so not code (``read_overrides``).
+#: The CEFR levels the English search orders by (site decisions 207): the file build_site.py reads
+LEVELS_PATH = levels_mod.PATH
 OVERRIDES_PATH = os.path.join(ROOT, "ordpar", "freq-overrides.tsv")
 #: ``article_freq``'s fixes to the ``own`` rule (decisions 55, 2026-10-20), all on in a build:
 #: ``accent`` (a plain spelling beside its accented headword, ``accent_twins``), ``agent`` (the
@@ -1404,10 +1432,26 @@ def translated_ids(library: str) -> list[int]:
     return out, rows
 
 
+def set_phrases(row: dict) -> list:
+    """A fixed expression's English set phrases, the boxes its page shows ("Eng. phrase", the
+    row's ``idiom`` on a sense or a subsense, read through ``gloss.unit_phrase``): in sense
+    order, each sense's own before its subsenses', a repeated string once (site decisions 200,
+    the English search's units for a row that shows no summary gloss)."""
+    out = []
+    for sense in row.get("senses") or []:
+        for u in [sense] + list(sense.get("subs") or []):
+            p = gloss_mod.unit_phrase(row, u)
+            if p and p not in out:
+                out.append(p)
+    return out
+
+
 def library_pass(library: str):
     """``translated_ids`` plus what decisions 46 needs of each row, and whether it carries a
     summary gloss (the Random word's pool, decisions 67): ``{id: {lemmas, pos_en, gloss}}``, and
-    for a row with one its glosses (``en``: the English search's index, site decisions 148)."""
+    for a row with one its glosses (``en``: the English search's index, site decisions 148); for
+    a fixed expression, which shows no gloss, its set phrases instead (``phrases``, ``set_phrases``:
+    the English search's index for it, site decisions 200), where it has any."""
     out, lite = [], {}
     with open(library, encoding="utf-8") as fh:
         for line in fh:
@@ -1415,13 +1459,19 @@ def library_pass(library: str):
             if not line:
                 continue
             row = json.loads(line)
-            summary = row.get("summary")
+            # site decisions 200: a fixed expression reads as having no gloss (`sitegloss.block`)
+            summary = sitegloss.block(row)
             gloss = (summary.get("gloss") or []) if isinstance(summary, dict) else []
             lite[row["id"]] = {"lemmas": row.get("lemmas") or [], "pos_en": row.get("pos_en"),
                                "gloss": bool(gloss)}
             if gloss:
                 # site decisions 148: the summary gloss itself, the English search's index
-                lite[row["id"]]["en"] = [g for g in gloss if isinstance(g, str)]
+                lite[row["id"]]["en"] = gloss_mod.headline_rendered(summary)
+            elif sitegloss.hides_gloss(row):
+                # site decisions 200: a fixed expression is found by its set phrases instead
+                phrases = set_phrases(row)
+                if phrases:
+                    lite[row["id"]]["phrases"] = phrases
             if coverage.complete_strict(row):
                 out.append(row["id"])
     out.sort()
@@ -1460,6 +1510,58 @@ def first_shown(res: dict):
     done = [a for a in arts if a.get("translated")]
     first = (done or arts or [None])[0]
     return None if first is None else first["id"]
+
+
+def nb_level_digits(words: dict, levels: dict) -> str:
+    """A shard's ``l`` (site decisions 208, the notation of the English files' ``l``): one digit
+    per article of its ``words``, in the order of their ids as numbers, ascending — the article's
+    CEFR level step (``EN_LEVEL_STEP``: A1 0, A2 1, B1 2, B2 3, C 4), ``5`` (``EN_NO_LEVEL``) for
+    an article with no level. ``levels``: ``{article id: shown}``, ``sitegen.levels.read``'s.
+    "" where no article of the shard has a level, and the shard then carries no ``l``.
+    lookup.js ``nbSteps`` and ``nb_steps`` read it back."""
+    digits = "".join(str(EN_LEVEL_STEP.get(levels.get(i), EN_NO_LEVEL))
+                     for i in sorted(int(k) for k in words))
+    return digits if digits.strip(str(EN_NO_LEVEL)) else ""
+
+
+def nb_steps(shard: dict):
+    """``{id: step}`` from a shard's ``l`` (``nb_level_digits``), kept on the shard in memory
+    under ``"_steps"``; None for a shard without ``l`` (one built before the levels, or with
+    ``--levels ""``), whose articles then carry no step."""
+    if "_steps" not in shard:
+        digits = shard.get("l")
+        shard["_steps"] = None if not digits else {
+            i: int(digits[n]) if n < len(digits) else EN_NO_LEVEL
+            for n, i in enumerate(sorted(int(k) for k in shard.get("words") or {}))}
+    return shard["_steps"]
+
+
+def level_sorted(arts: list) -> list:
+    """``arts`` by their CEFR level step (each article's ``step``, ``Index.lookup``'s; none counts
+    as ``EN_NO_LEVEL``), A1 first, the list's own order kept within a step (site decisions 208).
+    lookup.js ``levelSorted``."""
+    return sorted(arts, key=lambda a: a.get("step", EN_NO_LEVEL))       # sorted() is stable
+
+
+def shown_order(res: dict, by_level: bool = False) -> dict:
+    """The articles a Norwegian search draws, in the order it draws them (lookup.js ``drawnOrder``,
+    which ``render`` draws from): ``done`` and ``todo``, the results — every headword group's
+    articles in turn, the translated ones before the untranslated (``first_shown``'s order) —
+    and ``forms``, the "is an inflected form of" groups, ``[{form, articles}]``, each in its
+    stored order. ``by_level`` (site decisions 208: the level boxes on and the set phrases'
+    and results' order at "By CEFR level"): ``done``, ``todo`` and each form group's articles
+    are each ``level_sorted``, so the translated still come before the untranslated and a tie
+    keeps the order above. ``first_shown``, Random word's pool and the word pages' titles keep
+    the order without levels."""
+    arts = [a for g in res.get("heads", []) for a in g["articles"]]
+    done = [a for a in arts if a.get("translated")]
+    todo = [a for a in arts if not a.get("translated")]
+    forms = [{"form": g["form"], "articles": list(g["articles"])} for g in res.get("forms", [])]
+    if by_level:
+        done, todo = level_sorted(done), level_sorted(todo)
+        for g in forms:
+            g["articles"] = level_sorted(g["articles"])
+    return {"done": done, "todo": todo, "forms": forms}
 
 
 def random_headwords(idx: "Index", heads: dict, pool) -> list[str]:
@@ -1503,9 +1605,10 @@ def shown_articles(res: dict) -> list:
 
 
 def result_count(res: dict) -> int:
-    """The number the results' heading shows (lookup.js ``lookup`` ``count``): every group's
-    articles, headword and inflected-form groups alike."""
-    return sum(len(g["articles"]) for k in ("heads", "forms") for g in res.get(k, []))
+    """The number the results' heading shows (lookup.js ``lookup`` ``count``): the articles of
+    every group, headword and inflected-form groups alike, each counted once (site decisions 219:
+    *a-en*'s one article was counted twice)."""
+    return len({a["id"] for k in ("heads", "forms") for g in res.get(k, []) for a in g["articles"]})
 
 
 def form_rows(res: dict) -> list:
@@ -1515,7 +1618,7 @@ def form_rows(res: dict) -> list:
 
 
 def page_plan(idx, words, form_tags, labels, freq_path, stats) -> dict:
-    """Site decisions 117: which searches get a page, and what each page's canonical is — the
+    """Site decisions 117: which searches get a page, and which articles each page holds — the
     ONE rule the build writes pages from and the browser reads (``write_index`` writes it into
     the index; ``test_ordpar_wordpages117`` holds the two together). ``idx`` the read-side twin
     of lookup.js over the shards about to be written (``MemIndex``).
@@ -1531,15 +1634,14 @@ def page_plan(idx, words, form_tags, labels, freq_path, stats) -> dict:
       *tå*, *bøker* against *bok*), is seen at least ``wordpages.MIN_FORM_COUNT`` times in NB's
       2026 books (``read_freq``, the list the search ranks by; without ``freq_path`` there are
       no form pages) and is not only a passive.
-    * **The canonical**: a word page with several entries, and a form page, is its own; a word
-      page with ONE article is the canonical page of that article (the article page's canonical
-      points to it). Where one article is the only result of several word pages (a variant
-      spelling, *bru* / *bro*), all of them and the article point to ONE: the page of the
-      article's first spelling (the one its title leads with), else of its first spelling that
-      has a page (the session's call, flagged to Robin).
+    * **The canonical** (decisions 190, which amended 117's): the plan says only which articles
+      a page holds; ``write_word_pages`` decides each page's canonical from that — a word page
+      with ONE article points to that article's page, every other page and every article page
+      is its own. ``variants`` lists the articles that are the one result of several word pages
+      (a variant spelling, *bru* / *bro*), for the build's report.
 
-    -> ``{"words": {fq: {...}}, "forms": {fq: {...}}, "canonical": {fq: fq},
-    "article_canonical": {id: fq}, "counts": {...}}``; each page's ``form`` is the spelling it
+    -> ``{"words": {fq: {...}}, "forms": {fq: {...}}, "variants": [(id, [fq, …])],
+    "counts": {...}}``; each page's ``form`` is the spelling it
     shows as its headline (the word's own capitals: the stored form whose group holds the first
     article), ``arts`` its headword articles in the order shown, ``rows`` its inflected-form
     sections (each article with its form ``label``)."""
@@ -1600,7 +1702,11 @@ def page_plan(idx, words, form_tags, labels, freq_path, stats) -> dict:
         taken[fq.upper()] = fq
         holds = [g["form"] for g in res["heads"] if any(a["id"] == arts[0]["id"] for a in g["articles"])]
         forms = sorted(heads_by_q[fq])
-        word_pages[fq] = {"form": next((f for f in forms if f in holds), forms[0]),
+        headline = next((f for f in forms if f in holds), forms[0])
+        # site decisions 219: the inflected-form sections ordered as if the headline were typed
+        # (lookup.js `wordPage` does the same for a page opened without a search of its own)
+        res = idx.lookup(fq, typed=headline)
+        word_pages[fq] = {"form": headline,
                           "arts": arts, "count": result_count(res),
                           "rows": label_rows(res)}
     counts["word_pages"] = len(word_pages)
@@ -1614,7 +1720,9 @@ def page_plan(idx, words, form_tags, labels, freq_path, stats) -> dict:
         if fq in heads_by_q:
             continue
         counts["forms_not_headword_searches"] += 1
-        res = idx.lookup(fq)
+        # the index's order (no spelling typed, site decisions 219): the headline is the first
+        # section's form, as before 219, and the sections then follow it as typed
+        res = idx.lookup(fq, typed="")
         if res["heads"]:
             counts["forms_with_accent_headword"] += 1
             continue
@@ -1648,33 +1756,18 @@ def page_plan(idx, words, form_tags, labels, freq_path, stats) -> dict:
                           "rows": rows, "freq": n}
     counts["form_pages"] = len(form_pages)
 
-    # the canonical (decisions 117)
-    canonical = {fq: fq for fq in word_pages}
-    canonical.update({fq: fq for fq in form_pages})
+    # the articles several one-article word pages share (a variant spelling, *bru* / *bro*);
+    # since decisions 190 all of them point to the article's page (`write_word_pages`)
     by_article = defaultdict(list)
     for fq, w in word_pages.items():
         if len(w["arts"]) == 1:
             by_article[w["arts"][0]["id"]].append(fq)
-    article_canonical = {}
-    variants = []
-    for aid, fqs in sorted(by_article.items()):
-        if len(fqs) == 1:
-            article_canonical[aid] = fqs[0]
-            continue
-        shown = (words.get(aid) or [""])[0].replace(" …", "").split(SEP)
-        order = [fold(x) for x in shown if x] + sorted(fold(x) for x in spellings[aid])
-        lead = next((f for f in order if f in fqs), sorted(fqs)[0])
-        for fq in fqs:
-            canonical[fq] = lead
-        article_canonical[aid] = lead
-        variants.append((aid, lead, sorted(fqs)))
+    variants = [(aid, sorted(fqs)) for aid, fqs in sorted(by_article.items()) if len(fqs) > 1]
     counts["variant_spelling_articles"] = len(variants)
-    counts["variant_spelling_pages_pointing_away"] = sum(len(v[2]) - 1 for v in variants)
-    counts["articles_canonical_to_word_page"] = len(article_canonical)
+    counts["variant_spelling_pages"] = sum(len(v[1]) for v in variants)
     counts["unrepresentable"] = sum(unrep.values())
     stats["pages_117_unrepresentable"] = dict(unrep)
-    return {"words": word_pages, "forms": form_pages, "canonical": canonical,
-            "article_canonical": article_canonical, "counts": dict(counts),
+    return {"words": word_pages, "forms": form_pages, "counts": dict(counts),
             "unrepresentable": {k: {"count": v, "examples": unrep_examples[k]} for k, v in unrep.items()},
             "variants": variants}
 
@@ -1835,7 +1928,7 @@ def similar_file(forms: list, bands: dict, pages=None, rows=None) -> dict:
 def write_index(out: str, heads, forms, words, translated, stats, freq=None, freq_note=None,
                 snippets=None, snippet_max=SNIPPET_MAX, rules=None, library=None,
                 form_tags=None, freq_path=None, order_freq=None, order_overrides=None,
-                order_overrides_path=None, dict_articles=None):
+                order_overrides_path=None, dict_articles=None, levels=None):
     """Write ``out/index/`` (the format of record: ``lookup-index.md`` § 3) and return its
     manifest. Site decisions 143: each inflected form's articles are stored in ``form_order``'s
     order, by ``order_freq`` (``form_share``, E2) and then ``order_overrides``
@@ -1847,7 +1940,9 @@ def write_index(out: str, heads, forms, words, translated, stats, freq=None, fre
     written with them — ``p`` in each shard (one digit per headword, aligned with the headwords
     sorted, as ``n``: 1 where its search has a page), ``pf`` (the inflected forms with a form
     page) and ``p`` in ``headwords/`` and ``tails/`` (aligned with ``w``: the similar
-    headwords' links); with ``form_tags`` (``build_tables``) each shard's ``t``, one form-label
+    headwords' links); ``levels`` (site decisions 207, ``sitegen.levels.read``) the CEFR levels
+    the English files carry for their order, and each shard's ``l`` (site decisions 208,
+    ``nb_level_digits``); with ``form_tags`` (``build_tables``) each shard's ``t``, one form-label
     code per (form, article) aligned with ``forms``, and ``labels.json``, the codes' words. The
     plan rides back in the manifest under ``"_plan"`` (not written)."""
     index_dir = os.path.join(out, "index")
@@ -1905,6 +2000,7 @@ def write_index(out: str, heads, forms, words, translated, stats, freq=None, fre
         labels.assign(form_tags.get((f, i), frozenset()) for key in shard_keys
                       for f, ids in tables[key]["forms"].items() for i in ids)
     plan = page_plan(MemIndex(tables, translated), words, form_tags, labels, freq_path, stats)
+    nb_levelled = 0
     for key in shard_keys:
         shard = tables[key]
         p = "".join("1" if fold(f) in plan["words"] else "0" for f in sorted(shard["heads"]))
@@ -1916,6 +2012,14 @@ def write_index(out: str, heads, forms, words, translated, stats, freq=None, fre
         if labels is not None and shard["forms"]:
             shard["t"] = "".join(labels.code(form_tags.get((f, i), frozenset()))
                                  for f in sorted(shard["forms"]) for i in shard["forms"][f])
+        if levels is not None:
+            # site decisions 208: each article's CEFR level step, for the order by level
+            lv = nb_level_digits(shard["words"], levels)
+            if lv:
+                shard["l"] = lv
+                nb_levelled += sum(1 for c in lv if c != str(EN_NO_LEVEL))
+    if levels is not None:
+        stats["shard_articles_levelled_208"] = nb_levelled
     for key in shard_keys:
         shard = tables[key]
         blob = dump(shard)
@@ -2001,7 +2105,7 @@ def write_index(out: str, heads, forms, words, translated, stats, freq=None, fre
 
     # site decisions 148: the English search's shards, `en/<letter>.json`
     english = write_english(index_dir, library or {}, words, bands, translated,
-                            dict_articles or len(words))
+                            dict_articles or len(words), levels)
 
     tr_blob = dump(translated)
     tr_raw = write_bytes(os.path.join(index_dir, "translated.json"), tr_blob)
@@ -2311,36 +2415,81 @@ def en_rank(w: list, aid: int):
     return (len(first), first.lower(), first) + homograph_order({"hg": h or 0, "pos": pos, "id": aid})
 
 
-def english_index(library: dict, words: dict, bands: dict, translated) -> dict:
+def en_piece_mentions(piece: str, shown: str) -> list:
+    """``[(start, end)]``: each ``{…}`` mention of a gloss piece as a range in ``shown``, the
+    piece as the index holds it (``sitegen.article._plain``: braces dropped, trimmed); ``[]``
+    where the piece has none, or where its text with the braces dropped is not ``shown`` (a link
+    marker, which a gloss never holds), so no mark can fall on the wrong characters (site
+    decisions 196)."""
+    if "{" not in piece:
+        return []
+    got = glossmarks._plain_piece(piece)
+    if got is None:
+        return []
+    text, spans = got
+    lead = len(text) - len(text.lstrip())
+    if text.strip() != shown:
+        return []
+    return [(s - lead, e - lead) for s, e in spans
+            if e > s and s >= lead and e - lead <= len(shown)]
+
+
+#: The English search's level steps (site decisions 207): an article's CEFR level as a number,
+#: A1 0, A2 1, B1 2, B2 3, C 4; an article with no level counts as ``EN_NO_LEVEL``
+EN_LEVEL_STEP = {"A1": 0, "A2": 1, "B1": 2, "B2": 3, "C": 4}
+EN_NO_LEVEL = 5
+
+
+def english_index(library: dict, words: dict, bands: dict, translated, levels=None) -> dict:
     """The English index in memory, from the library's summary glosses (``library_pass``'s
-    ``en``): only the rows translated on the site (``translated``) and searchable (``words``).
+    ``en``) and, for a fixed expression, its set phrases (``phrases``, site decisions 200: each
+    phrase one unit and one equivalent, not cut at its commas): only the rows translated on the
+    site (``translated``) and searchable (``words``).
     -> ``{"a": {id: [display, hg, pos, band, rank, units]}, "k": {key: [[id, unit, place,
     start, end], …]}, "d": {key: display}, "sp": {american: british}, "stats": {…}}`` — ``units``
     the gloss's units as the site draws them (``sitegen.article._plain``), ``start`` / ``end`` the
     equivalent's span in its unit's text (what the list view marks bold); ``band`` the highest
     band of the spellings the article shows (``bands``: decisions 55's, one per headword string);
-    ``rank`` the place in ``en_rank``'s order over every indexed article."""
+    ``rank`` the place in ``en_rank``'s order over every indexed article. An article whose units
+    name a Norwegian word (a ``{…}`` mention) has a seventh element, ``{"<unit number>": marks}``
+    for those units only (site decisions 196): each mention's word as a range in its unit's text,
+    in the ``snip/`` files' notation (``glossmarks.encode``, ``"m30-33"``), what the English
+    search's rows draw in italics (lookup.js ``englishGloss``); an article with none has six.
+    ``levels`` (site decisions 207): ``{article id: shown}`` as ``sitegen.levels.read`` gives it;
+    with it the index carries ``"l"``, ``{id: step}`` (``EN_LEVEL_STEP``) for each indexed
+    article that has a level, which the files carry as ``l`` (``en_level_digits``); without it
+    (None) no ``"l"``, and the files none."""
     from ordpar.sitegen.article import _plain    # a pure string function: markers to visible words
     tr = set(translated)
     arts, keys, display = {}, {}, {}
     st = {"glossed": 0, "glossed_not_on_site": 0, "units": 0, "equivalents": 0,
-          "explanations_not_indexed": 0, "mention_only": 0}
+          "explanations_not_indexed": 0, "mention_only": 0, "units_with_mentions": 0,
+          "phrased": 0, "phrased_not_on_site": 0, "phrase_units": 0}
     for aid in sorted(library):
         g = library[aid].get("en") or []
+        # site decisions 200: a fixed expression shows no summary gloss; its set phrases are its
+        # units instead, each one equivalent, never cut at a comma or a semicolon
+        whole = not g and bool(library[aid].get("phrases"))
+        if whole:
+            g = library[aid]["phrases"]
         if not g:
             continue
-        st["glossed"] += 1
+        st["phrased" if whole else "glossed"] += 1
         w = words.get(aid)
         if aid not in tr or not w:
-            st["glossed_not_on_site"] += 1
+            st["phrased_not_on_site" if whole else "glossed_not_on_site"] += 1
             continue
-        units = []
+        units, umarks = [], {}
         for ui, unit in enumerate(g, 1):
             st["units"] += 1
-            text = ""
-            for pi, (piece, sep) in enumerate(en_split_unit(unit), 1):
+            st["phrase_units"] += whole
+            text, ms = "", []
+            for pi, (piece, sep) in enumerate([(unit, "")] if whole else en_split_unit(unit), 1):
                 shown = _plain(piece)
                 start = len(text)
+                # site decisions 196: each Norwegian word the piece mentions, as a range in the
+                # unit's text, so the English search's rows draw it in italics
+                ms.extend((start + s, start + e) for s, e in en_piece_mentions(piece, shown))
                 text += shown
                 end = len(text)
                 text += sep
@@ -2362,9 +2511,17 @@ def english_index(library: dict, words: dict, bands: dict, translated) -> dict:
                     display.setdefault(k, {}).setdefault(shown_key, 0)
                     display[k][shown_key] += 1
             units.append(text.strip())
+            lead = len(text) - len(text.lstrip())
+            got = [("m", s - lead, e - lead) for s, e in ms if s >= lead and e - lead <= len(units[-1])]
+            if got:
+                umarks[str(ui)] = glossmarks.encode(got)
+                st["units_with_mentions"] += 1
         forms = str(w[0]).replace(" …", "").split(SEP)
         n = max([bands.get(f, 0) for f in forms] or [0])
         arts[aid] = [w[0], w[1] if len(w) > 1 else 0, w[2] if len(w) > 2 else "", n, 0, units]
+        if umarks:
+            # site decisions 196: the units' mention marks, a seventh element only where any
+            arts[aid].append(umarks)
     for r, aid in enumerate(sorted(arts, key=lambda i: en_rank(words[i], i))):
         arts[aid][4] = r
     # a key's display: its own (lower case) unless every occurrence is written otherwise (AIDS)
@@ -2376,7 +2533,34 @@ def english_index(library: dict, words: dict, bands: dict, translated) -> dict:
     st.update({"articles": len(arts), "keys": len(keys),
                "one_word_keys": sum(1 for k in keys if " " not in k and "-" not in k),
                "spelling_map": len(sp), "irregular_forms": len(EN_FORM_BASE)})
-    return {"a": arts, "k": keys, "d": disp, "sp": sp, "stats": st}
+    out = {"a": arts, "k": keys, "d": disp, "sp": sp, "stats": st}
+    if levels is not None:
+        # site decisions 207: each indexed article's CEFR level as a step, for the results' order
+        out["l"] = {aid: EN_LEVEL_STEP[levels[aid]] for aid in arts
+                    if levels.get(aid) in EN_LEVEL_STEP}
+        st["levelled"] = len(out["l"])
+    return out
+
+
+def en_level_digits(idx: dict, ids) -> str:
+    """A file's ``l`` (site decisions 207): one digit per article of its ``a``, in the order of
+    their ids as numbers, ascending — the article's level step (``EN_LEVEL_STEP``), ``5`` for an
+    article with no level. lookup.js ``enSteps`` and ``en_steps`` read it back."""
+    lv = idx.get("l") or {}
+    return "".join(str(lv.get(i, EN_NO_LEVEL)) for i in sorted(ids))
+
+
+def en_steps(shard: dict) -> dict:
+    """``{id: step}`` from a file's ``l`` (``en_level_digits``), kept on the shard in memory under
+    ``"_steps"``; a file built without levels (no ``l``) gives every article ``EN_NO_LEVEL``, so
+    the order is the entry number, then the band."""
+    got = shard.get("_steps")
+    if got is None:
+        digits = shard.get("l") or ""
+        ids = sorted(int(i) for i in shard.get("a") or {})
+        got = {i: int(digits[n]) if n < len(digits) else EN_NO_LEVEL for n, i in enumerate(ids)}
+        shard["_steps"] = got
+    return got
 
 
 def en_tokens(key: str) -> list:
@@ -2393,8 +2577,9 @@ def english_files(idx: dict, dict_articles: int) -> dict:
     spelling pair whose other half starts with another letter (*went* / *go*), each with its
     entries; each article any of them names once (``a``); the display of its keys (``d``); the
     spelling map's entries of its letter (``sp``); the irregular forms of its letter, or of a
-    base of its letter (``ir``); and the miss line's numbers (``c`` the articles indexed, ``p``
-    their share of the dictionary's ``dict_articles``, a whole percent)."""
+    base of its letter (``ir``); the miss line's numbers (``c`` the articles indexed, ``p``
+    their share of the dictionary's ``dict_articles``, a whole percent); and, where the index has
+    levels, ``l``, each article's level step (``en_level_digits``, site decisions 207)."""
     keys = idx["k"]
     by = defaultdict(set)
     for k in keys:
@@ -2431,6 +2616,8 @@ def english_files(idx: dict, dict_articles: int) -> dict:
                   "ir": {f: b for f, b in EN_FORM_BASE.items()
                          if en_letter(f) == L or en_letter(b) == L},
                   "c": covered, "p": pct}
+        if "l" in idx:
+            out[L]["l"] = en_level_digits(idx, ids)       # site decisions 207: the level steps
     return out
 
 
@@ -2459,10 +2646,11 @@ def english_tails(idx: dict) -> dict:
     reach other first letters as the Norwegian ones do), what the similar words read, after
     the results are painted, to reach a wrong or a missing first letter. Each file carries what a
     similar row needs and nothing more, so no letter file is fetched for a row: ``e`` {key:
-    [[id, unit, place], …]} (the order (c) of the row's headwords, the ids for 149's rule),
+    [[id, unit, place], …]} (the order of the row's headwords, the ids for 149's rule),
     ``a`` {id: [first spelling, its numeral, pos, band, rank]} (the row draws the first spelling
     alone, decisions 148), ``d`` the keys'
-    display. No spans, no gloss units: a row draws neither."""
+    display, and where the index has levels ``l``, as in the letter files (site decisions 207).
+    No spans, no gloss units: a row draws neither."""
     keys = idx["k"]
     by = defaultdict(list)
     for k in keys:
@@ -2482,6 +2670,8 @@ def english_tails(idx: dict) -> dict:
                   "e": {k: [e[:3] for e in keys[k]] for k in ks},
                   "a": arts,
                   "d": {k: idx["d"][k] for k in ks if k in idx["d"]}}
+        if "l" in idx:
+            out[t]["l"] = en_level_digits(idx, ids)       # site decisions 207: the level steps
     return out
 
 
@@ -2513,11 +2703,11 @@ def english_random(idx: dict) -> dict:
 
 
 def write_english(index_dir: str, library: dict, words: dict, bands: dict, translated,
-                  dict_articles: int) -> dict:
+                  dict_articles: int, levels=None) -> dict:
     """Write ``out/index/en/<letter>.json`` (``english_files``) and return the manifest's
     ``english`` note: the index's counts, each file's size raw and gzipped, the totals and the
-    largest."""
-    idx = english_index(library or {}, words, bands, translated)
+    largest. ``levels``: ``english_index``'s (site decisions 207)."""
+    idx = english_index(library or {}, words, bands, translated, levels)
     files = english_files(idx, dict_articles)
     notes = []
     for L, shard in files.items():
@@ -2551,7 +2741,7 @@ def write_english(index_dir: str, library: dict, words: dict, bands: dict, trans
 
 class EnglishIndex:
     """The read side of ``out/index/en/``, the Python twin of lookup.js's English search, for
-    the tests and the build's report: ``matches`` (the results in order (c)), ``suggest``,
+    the tests and the build's report: ``matches`` (the results in their order, ``order``), ``suggest``,
     ``similar``. Reads the shard of the query's letter only, as the page does."""
 
     def __init__(self, index_dir: str):
@@ -2589,16 +2779,19 @@ class EnglishIndex:
 
     @staticmethod
     def order(shard: dict):
-        """Order (c) (decisions 148, the compromise of the three orders): units 1 and 2 as one
-        tier, then unit 3 on; inside a tier the band, highest first; then the unit, the place in
-        the unit, the article's rank. lookup.js ``enOrder``."""
+        """The results' order (site decisions 207): a score, lowest first — the entry number less
+        one plus the article's level step (``en_steps``: A1 0, A2 1, B1 2, B2 3, C 4, no level
+        5), the two weighed equally; then the band, highest first; then the entry, the place in
+        the entry, the article's rank. lookup.js ``enOrder``."""
+        steps = en_steps(shard)
+
         def key(m):
             a = shard["a"][str(m["id"])]
-            return (0 if m["unit"] <= 2 else 1, -a[3], m["unit"], m["pos"], a[4])
+            return (m["unit"] - 1 + steps.get(m["id"], EN_NO_LEVEL), -a[3], m["unit"], m["pos"], a[4])
         return key
 
     def matches(self, q: str) -> list:
-        """The articles an English search finds, exact equivalents only, in order (c):
+        """The articles an English search finds, exact equivalents only, in ``order``'s order:
         [{id, unit, pos, spans}] — ``spans`` every matched equivalent's [unit, start, end]."""
         p = en_norm(q)
         shard = self.shard(en_letter(p)) if p else None
@@ -2710,7 +2903,8 @@ class EnglishIndex:
         if second:
             pools.append({"e": {k: es for k, es in second["e"].items()
                                 if en_one_word(k) and bare(k)[:1] == b[1:2]},
-                          "a": second["a"], "d": second.get("d") or {}})
+                          "a": second["a"], "d": second.get("d") or {},
+                          "_steps": en_steps(second)})
         for pool in pools:
             if not pool:
                 continue
@@ -2735,7 +2929,7 @@ class EnglishIndex:
 # --------------------------------------------------------------------------- #
 
 #: Where the article build leaves the article pages its sitemap lists (`build_site.py`
-#: `write_sitemap`), so that this build, which rewrites `sitemap.xml` with the word pages, reads
+#: `write_sitemap`), so that this build, which rewrites the sitemap with the form pages, reads
 #: the same list on every run (outside `out/`, as the snippets)
 SITEMAP_ARTICLES_PATH = os.path.join(ROOT, "ordpar", ".build", "sitemap-articles.json")
 
@@ -2743,11 +2937,20 @@ SITEMAP_ARTICLES_PATH = os.path.join(ROOT, "ordpar", ".build", "sitemap-articles
 def write_word_pages(out: str, plan: dict, snippets: dict, snippet_max=SNIPPET_MAX,
                      headwords_of=None) -> dict:
     """Write every page of ``plan`` (``page_plan``) to ``out/bm-en/<fold>/index.html``, remove
-    the word pages an earlier build left that the plan no longer has, send each article page's
-    canonical (and link-preview address) to its word page where the plan says so and its "N
-    more entries for …" link to the word's page where there is one (``wordpages.patch_article``),
-    and rewrite ``out/sitemap.xml``: home, About, Help, Coming, every canonical word page, every form
-    page, every translated article page still its own canonical (decisions 117, 128).
+    the word pages an earlier build left that the plan no longer has, set each article page's
+    canonical (and link-preview address) to itself and its "N more entries for …" link to the
+    word's page where there is one (``wordpages.patch_article``), and rewrite the sitemap,
+    ``out/sitemap.xml`` and the files it lists (decisions 117, 128, 190, 156).
+    The canonical (decisions 190, which amended 117's): a word page whose word has ONE article
+    — each spelling's page, *bru* and *bro* alike — points to that article's page
+    ``/bm-en/<id>/`` (to itself only where that page was not built, counted); a word page with
+    several articles, a form page and every article page are their own. A form page carries
+    ``noindex`` (decisions 214, ``wordpages.render``). The sitemap: the site pages
+    (``wordpages.indexed_other``) and every translated article page (the article build's list,
+    ``SITEMAP_ARTICLES_PATH``); no word page and, since decisions 214, no form page. Since
+    decisions 156 a sitemap index (``sitegen/sitemap.write``, the one writer): the site pages in
+    ``sitemap-pages.xml``, the articles in ``sitemap-articles-<n>.xml`` by id band; a file over
+    the protocol's limits stops the build.
     Build the articles first: a one-article word page takes the article page's own title and
     description from the built page. ``headwords_of`` (``{id: [headwords]}``, every article
     the mirror carries, in search or not) widens the article pages looked at to every page
@@ -2766,7 +2969,10 @@ def write_word_pages(out: str, plan: dict, snippets: dict, snippet_max=SNIPPET_M
         # row's hidden Norwegian line (`wordpages._snip_span`)
         nb = (snippet_text(got[4], snippet_max) if len(got) > 4 and got[4] and a.get("translated")
               else "")
-        return text, bool(text and len(got) > 3 and got[3] and a.get("translated")), nb
+        gl = bool(text and len(got) > 3 and got[3] and a.get("translated"))
+        # site decisions 196: the summary gloss's marks, clipped to the cut as in `snip/`
+        marks = glossmarks.clip(got[5], got[0], text) if gl and len(got) > 5 else ""
+        return text, gl, nb, marks
 
     def gloss_text(a):
         """shell.js `glossText`: the set-phrase box, else the snippet's first unit."""
@@ -2785,9 +2991,11 @@ def write_word_pages(out: str, plan: dict, snippets: dict, snippet_max=SNIPPET_M
     for kind in ("words", "forms"):
         for fq, pg in sorted(plan[kind].items()):
             word = pg["form"]
+            meta_missing = False
             if kind == "words" and len(pg["arts"]) == 1:
                 meta = W.article_meta(out, pg["arts"][0]["id"])
                 if meta is None:
+                    meta_missing = True
                     counts["one_article_without_page"] += 1
                     meta = (W.several_title(word, s), W.several_description(pg["arts"], gloss_text, s, word))
                 title, desc = meta
@@ -2799,12 +3007,21 @@ def write_word_pages(out: str, plan: dict, snippets: dict, snippet_max=SNIPPET_M
                 desc = W.form_description(word, [a for _f, arts in pg["rows"] for a in arts],
                                           gloss_text, s, word=True)   # 154: the form first
             descriptions[fq] = (title, desc)
+            # decisions 190: a one-article word page points to its article's page, if built
+            if kind == "words" and len(pg["arts"]) == 1 and not meta_missing:
+                canonical = "/%s/%d/" % (W.PAIR, pg["arts"][0]["id"])
+                counts["canonical_to_article"] += 1
+            else:
+                canonical = W.word_path(fq)
             html = W.render(fq=fq, word=word, title=title, description=desc,
-                            canonical=W.word_path(plan["canonical"][fq]), s=s, assets=assets,
+                            canonical=canonical, s=s, assets=assets,
                             snip=snip, page={"count": pg["count"], "arts": pg["arts"],
                                              "forms": pg["rows"]})
-            written_bytes += write_bytes(os.path.join(bm, fq, "index.html"), html.encode("utf-8"))
+            written_bytes += write_bytes(os.path.join(bm, fq, "index.html"),
+                                         written_page(out, html).encode("utf-8"))
             counts[kind] += 1
+            if W.is_form_page({"arts": pg["arts"]}):
+                counts["noindex"] += 1          # decisions 214: the form pages
     planned = set(plan["words"]) | set(plan["forms"])
     removed = 0
     for e in os.scandir(bm):
@@ -2819,9 +3036,13 @@ def write_word_pages(out: str, plan: dict, snippets: dict, snippet_max=SNIPPET_M
                 removed += 1
     t_pages = time.time() - t0
 
-    # the article pages: their canonical, and their "N more entries" link
+    # the sitemap's articles: every translated article page, as the article build listed them
+    arts = W.sitemap_articles(out, SITEMAP_ARTICLES_PATH)
+
+    # the article pages: their canonical (themselves, decisions 190 — also a page an earlier
+    # build sent to its word page), and their "N more entries" link
     has_page = plan["words"].__contains__
-    candidates = set(plan["article_canonical"])
+    candidates = set(arts)
     for pg in plan["words"].values():
         candidates.update(a["id"] for a in pg["arts"])
     for aid, hws in (headwords_of or {}).items():
@@ -2835,50 +3056,65 @@ def write_word_pages(out: str, plan: dict, snippets: dict, snippet_max=SNIPPET_M
             continue
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
-        canon = (W.word_path(plan["article_canonical"][aid]) if aid in plan["article_canonical"]
-                 else "/%s/%d/" % (W.PAIR, aid))
-        new = W.patch_article(text, aid, canon, has_page)
+        new = W.patch_article(text, aid, "/%s/%d/" % (W.PAIR, aid), has_page)
         if new is not None:
             with open(path, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(new)
             patched += 1
 
-    # the sitemap
-    arts = None
-    if os.path.exists(SITEMAP_ARTICLES_PATH):
-        with open(SITEMAP_ARTICLES_PATH, encoding="utf-8") as fh:
-            arts = json.load(fh)
-    if arts is None:
-        arts = W.sitemap_articles(os.path.join(out, "sitemap.xml"))
-    moved = set(plan["article_canonical"])
-    paths = list(W.indexed_other(out))       # /thanks/ only where the article build wrote it (166)
-    paths += [W.word_path(fq) for fq in sorted(plan["words"]) if plan["canonical"][fq] == fq]
-    paths += [W.word_path(fq) for fq in sorted(plan["forms"])]
-    kept = [a for a in arts if a not in moved]
-    paths += ["/%s/%d/" % (W.PAIR, a) for a in sorted(kept)]
-    sm = W.write_sitemap(os.path.join(out, "sitemap.xml"), paths)
-    if sm["urls"] > SITEMAP_MAX:
-        sys.exit("sitemap.xml holds %d addresses, over the %d one file may hold: split it into a "
-                 "sitemap index" % (sm["urls"], SITEMAP_MAX))
+    # the sitemap (decisions 190, 214): the site pages and every translated article page; no
+    # word page, no form page (they carry `noindex`)
+    others = list(W.indexed_other(out))       # /thanks/ only where the article build wrote it (166)
+    art_ids = sorted(set(arts))
+    sm = W.write_sitemap(out, others, art_ids)
+    if sm["problems"]:                        # decisions 156: the protocol's limits, per file
+        sys.exit("sitemap: " + "; ".join(sm["problems"]))
     return {"word_pages_written": counts["words"], "form_pages_written": counts["forms"],
             "pages_bytes": written_bytes, "stale_pages_removed": removed,
             "one_article_without_page": counts["one_article_without_page"],
             "articles_patched": patched, "articles_missing": missing,
+            "word_pages_canonical_to_article": counts["canonical_to_article"],
+            "word_pages_own_canonical": counts["words"] - counts["canonical_to_article"],
             "sitemap_urls": sm["urls"], "sitemap_bytes": sm["bytes"],
-            "sitemap_word_pages": sum(1 for fq in plan["words"] if plan["canonical"][fq] == fq),
-            "sitemap_form_pages": len(plan["forms"]), "sitemap_articles": len(kept),
-            "sitemap_articles_dropped": len(arts) - len(kept),
+            "sitemap_files": sm["files"],
+            "sitemap_other_pages": len(others), "sitemap_word_pages": 0,
+            "sitemap_form_pages": 0, "form_pages_noindex": counts["noindex"],
+            "sitemap_articles": len(art_ids),
+            "sitemap_articles_dropped": 0,
             "seconds_pages": round(t_pages, 1), "seconds_total": round(time.time() - t0, 1),
             "_descriptions": descriptions}
 
 
-#: One sitemap file holds at most 50,000 addresses (the sitemaps protocol)
-SITEMAP_MAX = 50000
+#: One sitemap file holds at most 50,000 addresses (the sitemaps protocol; `sitegen/sitemap.py`)
+SITEMAP_MAX = sitemap_mod.MAX_URLS
 
 
 # --------------------------------------------------------------------------- #
 # the shell: the two pages (the scripts themselves are copied by the ARTICLE build)
 # --------------------------------------------------------------------------- #
+
+_SHORT_ASSETS = {}
+
+
+def written_page(out: str, html: str) -> str:
+    """A page as this build writes it, as the article build does (`build_site.write_page`): packed
+    (`slim.pack`, site decisions 156), then its classes in their short names and its links to the
+    scripts and sheets in short names (`classes.page`, part B), whose `?v=` hashes are of the files
+    the article build wrote to ``out/site/c/`` (so build the articles first; without that folder, as
+    in a test's scratch folder, they are made here from ``page.shipped``, with a warning, as
+    ``asset_hash`` links a missing file)."""
+    short = _SHORT_ASSETS.get(out)
+    if short is None:
+        if os.path.isdir(os.path.join(out, "site", classes_mod.SHORT_DIR)):
+            short = classes_mod.ShortAssets.from_dir(out)
+        else:
+            from ordpar.sitegen import page as page_mod
+            print("  WARNING: no %s/site/%s/ — the short scripts and sheets made from the sources; "
+                  "run build_site.py first" % (out, classes_mod.SHORT_DIR))
+            short = classes_mod.ShortAssets(long_text=page_mod.shipped)
+        _SHORT_ASSETS[out] = short
+    return classes_mod.page(slim_mod.pack(html), short)
+
 
 def asset_hash(out: str, name: str) -> str:
     """The content hash of ``/site/<name>`` as the site serves it: the copy the article build
@@ -3011,7 +3247,7 @@ def copy_shell(out: str, stats=None) -> dict:
 
     def render(src: str, dest: str) -> None:
         # decisions 61's leftover (built with 117): the published shell pages carry no comments
-        blob = slim_mod.strip_html(shell_html(src, dest)).encode("utf-8")
+        blob = written_page(out, slim_mod.strip_html(shell_html(src, dest))).encode("utf-8")
         written[dest] = write_bytes(os.path.join(out, dest), blob)
 
     render("search.html", os.path.join("bm-en", "index.html"))
@@ -3038,7 +3274,9 @@ def copy_shell(out: str, stats=None) -> dict:
             m in open(front, encoding="utf-8").read() for m in mine):
         written["index.html"] = -os.path.getsize(front)  # negative: left as the other build wrote it
     else:
-        html = slim_mod.strip_html(shell_html("search.html", "index.html"))
+        # site decisions 194, 206: the announcement (`ordpar/news.md`) in its box, on the front
+        # page alone; with none, the marker's line goes with the comments
+        html = written_page(out, slim_mod.strip_html(news_mod.front_page(shell_html("search.html", "index.html"))))
         written["index.html"] = write_bytes(front, html.encode("utf-8"))
     return written
 
@@ -3116,10 +3354,18 @@ class Index:
                 self._translated = set(json.load(fh))
         return self._translated
 
-    def lookup(self, q: str) -> dict:
+    def lookup(self, q: str, typed=None) -> dict:
+        """lookup.js ``lookup``: ``{query, heads, forms}``, each group ``{form, articles}``, a
+        headword group in ``result_order``, a form group in its stored order. Where the shard
+        carries levels (``l``, site decisions 208) each article has its ``step`` (``nb_steps``),
+        which ``shown_order`` orders by when asked; the order here never changes. ``typed``: the
+        spelling the inflected-form sections are ordered by (``one_listing``, site decisions 219),
+        ``q`` as given by default, as lookup.js; ``""`` for none (the index's order)."""
+        typed = q.strip() if typed is None else typed.strip()
         q = fold(q.strip())
         bq = bare(q)
         s = self.shard(shard_key(q))
+        steps = nb_steps(s)
 
         def group(folded_map, source, matched):
             out = []
@@ -3135,6 +3381,9 @@ class Index:
                          "pos": s["words"].get(str(i), ["", 0, ""])[2],
                          "translated": i in self.translated}
                         for i in source[form]]
+                if steps is not None:                   # site decisions 208: each one's level step
+                    for a in arts:
+                        a["step"] = steps.get(a["id"], EN_NO_LEVEL)
                 if matched:                             # what lookup.js renders
                     arts.sort(key=result_order)
                 # an inflected form's articles keep their stored order: the build's
@@ -3142,9 +3391,9 @@ class Index:
                 out.append({"form": form, "articles": arts})
             return out
 
-        return dedupe_accent_groups(q, {"query": q,
-                                        "heads": group(s["fh"], s["heads"], True),
-                                        "forms": group(s["ff"], s["forms"], False)})
+        return one_listing(typed, dedupe_accent_groups(q, {"query": q,
+                                                           "heads": group(s["fh"], s["heads"], True),
+                                                           "forms": group(s["ff"], s["forms"], False)}))
 
     def suggest(self, prefix: str, limit: int = 20):
         """lookup.js ``suggest``: leading spaces dropped and runs of spaces collapsed, a
@@ -3177,9 +3426,80 @@ class Index:
             hits = merged
         rows = merge_articles([{"word": w, "ids": list(sh["heads"][w]),
                                 "translated": any(i in self.translated for i in sh["heads"][w])}
-                               for w, sh in hits])
-        return [{"word": r["word"], "translated": r["translated"], "forms": r.get("forms", [r["word"]])}
-                for r in rows[:limit]]
+                               for w, sh in hits])[:limit]
+        return [r if r.get("form") else
+                {"word": r["word"], "translated": r["translated"], "forms": r.get("forms", [r["word"]])}
+                for r in self.form_rows(rows, own, typed, trailing, limit)]
+
+    def form_rows(self, rows: list, shard: dict, typed: str, trailing: bool, limit: int) -> list:
+        """lookup.js ``addFormRows`` (site decisions 209, Robin 2026-12-07): the inflected forms
+        among the suggestions. ``rows`` the headword rows as ranked, merged and cut to ``limit``
+        (each with its ``ids``); the forms are the same shard's. Rule 1: where the text is spelled
+        as a form (bare-equal, accents one way) and no headword is, the form's row first
+        (``form`` "top"), the last row going; the forms continuing the text in the rows left free
+        (``form`` "bottom"); one row per article (a one-article form row whose article already
+        has a one-article row is left out, rule 1's too); never a form spelled as a headword; the
+        set phrases (and what follows them) after the forms when no space is typed, giving way
+        where not all fit. A form row: ``{word, translated, forms: [word], form, ids, heads:
+        [{w, translated}]}``."""
+        p = fold(typed)
+        bp = bare(p)
+        heads = {fold(w) for w in shard["heads"]}
+        exact_head = any(bare(w) == bp and accent_match(p, fold(w)) for w in shard["heads"])
+        exact, cont = [], []
+        for w, ids in shard["forms"].items():
+            f, b = fold(w), bare(w)
+            if not b.startswith(bp) or not accent_match(p, f) or f in heads:
+                continue
+            hw, by = [], {}
+            for i in ids:
+                lemma = re.sub(r" …$", "", (shard["words"].get(str(i)) or [""])[0].split(SEP)[0])
+                if not lemma:
+                    continue
+                if lemma not in by:
+                    by[lemma] = {"w": lemma, "translated": False}
+                    hw.append(by[lemma])
+                if i in self.translated:
+                    by[lemma]["translated"] = True
+            tr = any(i in self.translated for i in ids)
+            later = len(b) > len(p) and f[:len(p)] != p
+            phrase = not (trailing and f.startswith(p + " "))
+            key = (later, phrase, 0 if tr else 1, len(w), case_distance(typed, w), f, w)
+            (exact if b == bp else cont).append((key, {"word": w, "translated": tr, "forms": [w],
+                                                       "ids": list(ids), "heads": hw}))
+        if not exact and not cont:
+            return rows
+        exact = [h for _, h in sorted(exact, key=lambda x: x[0])]
+        cont = [h for _, h in sorted(cont, key=lambda x: x[0])]
+        have = {r["ids"][0] for r in rows if len(r["ids"]) == 1}
+
+        def take(h):
+            if len(h["ids"]) != 1:
+                return True
+            if h["ids"][0] in have:
+                return False
+            have.add(h["ids"][0])
+            return True
+
+        top = [dict(h, form="top") for h in exact if take(h)] if not exact_head else []
+        shown = {h["word"] for h in top}
+        bottom = []
+        for h in [h for h in exact if h["word"] not in shown] + cont:
+            if len(bottom) >= limit:
+                break
+            if take(h):
+                bottom.append(dict(h, form="bottom"))
+        base, after = rows, []
+        if bottom and not trailing and " " not in typed:
+            for k, r in enumerate(base):
+                if re.search(r"\s", r["word"]):
+                    base, after = base[:k], base[k:]
+                    break
+        room = limit - len(top)
+        base = base[:max(0, room)]
+        bottom = bottom[:max(0, room - len(base))]
+        after = after[:max(0, room - len(base) - len(bottom))]
+        return top + base + bottom + after
 
     def buckets(self, letter: str):
         """one letter file's headwords bucketed by first folded character — what lookup.js
@@ -3347,6 +3667,27 @@ def dedupe_accent_groups(q: str, res: dict) -> dict:
     return res
 
 
+def one_listing(typed: str, res: dict) -> dict:
+    """Site decisions 219: the inflected-form sections each list an article once, the one spelled
+    as typed first (lookup.js ``lookup``). Several sections are a capital and a small spelling of
+    one search (*Essen*, *essen*): the section whose form is ``typed`` exactly (NFC) comes first,
+    the others keep their order; each section keeps only the articles not listed above it (a
+    headword's, or an earlier section's), and is dropped when none are left. Where no section is
+    spelled as typed (*ESSEN*), the order stays the index's. *a-en* lists *A / a* once."""
+    t = nfc(typed)
+    forms = sorted(res["forms"], key=lambda g: 0 if nfc(g["form"]) == t else 1)
+    seen = {a["id"] for g in res["heads"] for a in g["articles"]}
+    kept = []
+    for g in forms:
+        arts = [a for a in g["articles"] if a["id"] not in seen]
+        if not arts:
+            continue
+        seen.update(a["id"] for a in arts)
+        kept.append(g if len(arts) == len(g["articles"]) else dict(g, articles=arts))
+    res["forms"] = kept
+    return res
+
+
 def char_counts(s: str) -> dict:
     out = {}
     for ch in s:
@@ -3459,6 +3800,11 @@ def main() -> int:
     ap.add_argument("--snippet-max", type=int, default=SNIPPET_MAX,
                     help=f"cut each snippet to this many characters (default {SNIPPET_MAX}; "
                          f"0 = uncut)")
+    ap.add_argument("--levels", metavar="PATH", default=LEVELS_PATH,
+                    help="the CEFR levels (default: ordpar/levels.tsv, the file build_site.py "
+                         "reads); the English search orders its results by them (site decisions "
+                         "207), and the Norwegian search by them when a reader asks (208); \"\" "
+                         "for none: every article then counts as having no level")
     ap.add_argument("--time-similar", type=int, default=0,
                     help="time the similar-headwords pass over N random headwords")
     args = ap.parse_args()
@@ -3550,12 +3896,23 @@ def main() -> int:
         # counts (`site_stats` "articles" "all"), read before the index is written
         early = site_stats(out)
         dict_all = ((early or {}).get("articles") or {}).get("all")
+        # site decisions 207: the CEFR levels, which the English files carry for their order
+        levels = None
+        if args.levels:
+            try:
+                levels = levels_mod.read(args.levels)
+            except (OSError, levels_mod.Refused) as e:
+                ap.error("--levels: %s" % e)
+            print(f"  levels: {human(len(levels))} articles read from {args.levels}")
+        else:
+            print("  note: --levels \"\": the English files and the shards carry no levels "
+                  "(site decisions 207, 208)")
         manifest = write_index(out, heads, forms, words, translated, stats, freq,
                                manifest_note, snippets, args.snippet_max, rules, library,
                                form_tags=form_tags, freq_path=args.freq,
                                order_freq=order_freq, order_overrides=form_overrides,
                                order_overrides_path=args.form_overrides,
-                               dict_articles=dict_all)
+                               dict_articles=dict_all, levels=levels)
         en = manifest["english"]
         print(f"  English search (decisions 148): {human(en['articles'])} articles, "
               f"{human(en['equivalents'])} equivalents, {human(en['keys'])} keys; "
@@ -3580,7 +3937,7 @@ def main() -> int:
         wp.pop("_descriptions", None)
         manifest["pages"].update(wp)
         manifest["pages"]["unrepresentable_examples"] = plan["unrepresentable"]
-        manifest["pages"]["variant_examples"] = [[a, l, f] for a, l, f in plan["variants"][:30]]
+        manifest["pages"]["variant_examples"] = [[a, f] for a, f in plan["variants"][:30]]
         write_bytes(os.path.join(out, "index", "index.json"), dump(manifest))
         c = plan["counts"]
         print(f"  word pages (decisions 117): {human(c.get('word_pages', 0))} "
@@ -3593,14 +3950,17 @@ def main() -> int:
               f"word {human(c.get('forms_irregular', 0))}, seen >= "
               f"{wordpages_mod.MIN_FORM_COUNT} times {human(c.get('forms_irregular_common', 0))}, "
               f"passive only {c.get('forms_passive_only', 0)})")
-        print(f"  canonical: {human(c.get('articles_canonical_to_word_page', 0))} article pages "
-              f"point to their word page; {c.get('variant_spelling_articles', 0)} articles reached "
-              f"by several one-article word pages ({c.get('variant_spelling_pages_pointing_away', 0)} "
-              f"pages point to another); {wp['articles_patched']} article pages patched")
-        print(f"  sitemap.xml {human(wp['sitemap_urls'])} addresses ({human(wp['sitemap_bytes'])} B): "
-              f"{wp['sitemap_word_pages']} word pages, {wp['sitemap_form_pages']} form pages, "
-              f"{wp['sitemap_articles']} articles ({wp['sitemap_articles_dropped']} dropped for "
-              f"their word page); {human(wp['pages_bytes'])} B of pages, "
+        print(f"  canonical (decisions 190): {human(wp['word_pages_canonical_to_article'])} word "
+              f"pages point to their one article's page, {human(wp['word_pages_own_canonical'])} are "
+              f"their own ({wp['one_article_without_page']} one-article pages without a built "
+              f"article); {c.get('variant_spelling_articles', 0)} articles reached by several "
+              f"one-article word pages ({c.get('variant_spelling_pages', 0)} pages); "
+              f"{wp['articles_patched']} article pages patched")
+        print(f"  sitemap.xml, an index over {wp['sitemap_files']} files: "
+              f"{human(wp['sitemap_urls'])} addresses ({human(wp['sitemap_bytes'])} B): "
+              f"{wp['sitemap_other_pages']} site pages, {wp['sitemap_articles']} articles, no word "
+              f"pages, no form pages ({wp['form_pages_noindex']} form pages noindex, decisions 214); "
+              f"{human(wp['pages_bytes'])} B of pages, "
               f"{wp['stale_pages_removed']} stale removed — {time.time() - t_wp:.1f}s")
         if manifest.get("labels"):
             lb = manifest["labels"]

@@ -6,7 +6,13 @@
     "elements": [
      {
       "attest": [],
-      "content": "$",
+      "content": "som blir utført med nøye overveielse eller med rolige bevegelser",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
       "items": [
        {
         "article_id": 16804,
@@ -17,6 +23,18 @@
           "hgno": 0,
           "id": 19479,
           "lemma": "forsiktig",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 23264,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 27443,
+          "lemma": "hensynsfull",
           "type_": "lemma"
          }
         ],
@@ -181,11 +199,12 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "varsom",
    "hgno": 0,
    "id": 76797,
+   "is_standard": true,
    "lemma": "varsom",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -256,8 +275,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-09-05 06:38:53",
- "suggest": [
-  "varsom"
- ]
+ "submitted": "2026-08-25 11:18:40"
 }

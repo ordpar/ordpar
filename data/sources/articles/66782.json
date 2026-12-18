@@ -39,6 +39,27 @@
        },
        {
         "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 134497,
+          "definition_id": 3,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 152751,
+            "lemma": "varsellampe",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -63,13 +84,14 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "signal",
    "hgno": 0,
    "id": 76775,
    "inflection_class": "n3",
    "initial_lexeme": "varsel",
+   "is_standard": true,
    "lemma": "varselsignal",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -239,14 +261,15 @@
    "split_inf": false
   },
   {
-   "added_norm": false,
    "final_lexeme": "signal",
    "hgno": 0,
    "id": 76783,
    "inflection_class": "n3",
    "initial_lexeme": "varsel",
+   "is_standard": true,
    "junction": "s",
    "lemma": "varselssignal",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -416,9 +439,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-09-05 05:34:43",
- "suggest": [
-  "varselsignal",
-  "varselssignal"
- ]
+ "submitted": "2026-08-25 10:43:59"
 }

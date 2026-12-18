@@ -7,16 +7,45 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "det å føre $ reise med fly",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 15574,
+          "definition_id": 3,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 18081,
+            "lemma": "flyging",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 18086,
+            "lemma": "flying",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -34,16 +63,17 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 113383,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -58,6 +88,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -75,14 +106,15 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -90,7 +122,9 @@
    "hgno": 0,
    "id": 157554,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "flygning",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2005-01-01",
@@ -182,7 +216,9 @@
    "hgno": 0,
    "id": 82432,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "flyvning",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -270,9 +306,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-09-01 10:53:20",
- "suggest": [
-  "flygning",
-  "flyvning"
- ]
+ "submitted": "2026-09-16 08:34:41"
 }

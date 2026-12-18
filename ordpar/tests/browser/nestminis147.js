@@ -6,11 +6,11 @@
 // args.groups names, with real mouse clicks (`Input.dispatchMouseEvent`) and real keys. The articles
 // (args.ids): bat (båt) -> skip (skip (II)) -> two (slagskip) -> three (krigsskip) -> four (orlogsskip).
 //
-//   def       nothing saved (the default): the first box, a second box, two steps in the second, the
+//   def       `second` saved (the default until site decisions 224): the first box, a second box, two steps in the second, the
 //             back line (its box, its words, the focus), Escape stepping back then closing the second,
 //             then the first; a click inside the first closes the second; a click outside closes all;
 //             aria-expanded at each point
-//   keyboard  the default from the keyboard: Enter on a link in the first box opens the second, the
+//   keyboard  `second` from the keyboard: Enter on a link in the first box opens the second, the
 //             focus on its headword; Enter on a link in the second steps, the focus on the back line
 //   stacked   `stacked`, no limit: four boxes (three after the first); Escape closes one at a time
 //   rule3     for each mode in args.modes (and args.scrollSettings, e.g. miniscroll off): the page
@@ -76,8 +76,10 @@ async function settle(n) {
   }
   await sleep(300);
 }
+// the one-time move's mark (site decisions 224, `shell.js` `moveOldDefaults`) stored, so a `second`
+// saved here is not moved to `inplace`
 async function go(id, settings = {}) {
-  await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}');
+  await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}'); localStorage.setItem('ordpar-moved-226', '1');
     ${Object.entries(settings).map(([k, v]) => `localStorage.setItem('${k}', '${v}');`).join(' ')} true`);
   await p.goto(base + '/bm-en/' + id + '/', 700);
   await E(HELP);
@@ -118,7 +120,7 @@ async function clickHere(expr, soft = false) {
 const GROUPS = {
   async def() {
     const g = {};
-    await go(I.bat);
+    await go(I.bat, { nestminis: 'second' });   // the default until site decisions 224
     g.mode = await E(`window.ordparMinis.nestMode()`);
     await clickHere(`H.page(${I.skip})`); await settle(1);
     g.first = { boxes: await E(`H.boxes()`), expanded: await E(`H.page(${I.skip}).getAttribute('aria-expanded')`) };
@@ -167,7 +169,7 @@ const GROUPS = {
 
   async keyboard() {
     const g = {};
-    await go(I.bat);
+    await go(I.bat, { nestminis: 'second' });   // the default until site decisions 224
     await clickHere(`H.page(${I.skip})`); await settle(1);
     await E(`H.page(${I.skip}).focus({ preventScroll: true }); true`);
     g.tabs1 = 0;
@@ -314,6 +316,13 @@ const GROUPS = {
         sub: n && n.closest('.ordpar-settings-sub') ? n.closest('.ordpar-settings-sub').querySelector('h3').textContent : null,
         title: n ? n.querySelector('.ordpar-field-title').textContent : null,
         choices: n ? [...n.querySelectorAll('input[type=radio]')].map(r => [r.value, r.checked, r.labels[0].textContent]) : null }; })()`);
+    // site decisions 199: Small articles is folded and closed when the page opens; opened first by a
+    // real click on its heading, as a reader would (nothing on a build without the folds)
+    const sum = await E(`(() => { const d = document.querySelector('fieldset[data-setting="nestminis"]');
+      const s = d && d.closest('details.ordpar-settings-subfold:not([open])'); if (!s) return null;
+      const h = s.querySelector(':scope > summary'); h.scrollIntoView({ block: 'center' }); const r = h.getBoundingClientRect();
+      return { x: r.left + Math.min(r.width / 2, 40), y: r.top + r.height / 2 }; })()`);
+    if (sum) { await mouse(sum.x, sum.y); await sleep(250); }
     // the hint, opened by a real click on its "?"
     const pt = await E(`(() => { const f = document.querySelector('fieldset[data-setting="nestminis"]');
       f.scrollIntoView({ block: 'center' }); const b = f.querySelector('legend .ordpar-hint-button');

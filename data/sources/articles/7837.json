@@ -7,20 +7,21 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "smal hårrand over øyet",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 42947,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -41,6 +42,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -57,6 +59,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -73,6 +76,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -90,11 +94,13 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
@@ -129,15 +135,15 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 53224,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -159,10 +165,12 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -172,7 +180,7 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "brýnn",
@@ -188,13 +196,12 @@
      },
      {
       "id": "f",
-      "type_": "grammar"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -202,6 +209,7 @@
    "hgno": 0,
    "id": 9318,
    "inflection_class": "n1",
+   "is_standard": true,
    "lemma": "bryn",
    "paradigm_info": [
     {
@@ -290,8 +298,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-02-19 10:12:56",
- "suggest": [
-  "bryn"
- ]
+ "submitted": "2026-11-12 14:39:58"
 }

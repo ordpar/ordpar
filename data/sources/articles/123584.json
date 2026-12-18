@@ -1,0 +1,149 @@
+{
+ "article_id": 123584,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som gjelder det $ språket brukt i Hellas i dag",
+      "items": [
+       {
+        "article_id": 20898,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 24410,
+          "lemma": "gresk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "greske"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $ og klassisk gresk",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 18985,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 22216,
+          "lemma": "gammelgresk",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 22172,
+          "lemma": "gammalgresk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "har du lest noe av den nygreske litteraturen?",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "gresk",
+   "hgno": 2,
+   "id": 126548,
+   "inflection_class": "a2",
+   "initial_lexeme": "ny",
+   "lemma": "nygresk",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "nygresk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "nygreske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "nygreske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "nygresk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-01-06 10:06:34",
+ "suggest": [
+  "nygresk"
+ ]
+}

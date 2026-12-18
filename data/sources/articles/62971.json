@@ -5,27 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "mengde på 1000",
       "items": [],
       "type_": "explanation"
      },
      {
-      "explanation": {
-       "content": "fullt og helt, fullblods",
-       "items": []
-      },
-      "quote": {
-       "content": "være patriot til $",
-       "items": [
-        {
-         "text": "tusen",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
-     },
-     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -42,33 +28,42 @@
       "type_": "example"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
       },
       "quote": {
-       "content": "mange $(er)",
-       "items": [
-        {
-         "text": "tusen",
-         "type_": "usage"
-        }
-       ]
+       "content": "mange tusener av publikummere hadde møtt opp",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "merke av for hvert tusen",
+       "items": []
       },
       "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "$ $ $, $ $ ‘stor-hundre, kraft-hundre’",
+    "content": "$ $ $, $ ‘stor-hundre, mange-hundre’",
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "þúsund",
@@ -76,21 +71,16 @@
      },
      {
       "id": "f",
-      "type_": "grammar"
+      "type_": "entity"
      },
      {
       "id": "trol",
       "type_": "entity"
-     },
-     {
-      "id": "egl",
-      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -98,7 +88,9 @@
    "hgno": 1,
    "id": 72047,
    "inflection_class": "n3",
+   "is_standard": true,
    "lemma": "tusen",
+   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -134,47 +126,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "tusen"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "tusenet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "tusener"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "tusena"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -252,6 +203,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "tusena"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "tusen"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "tusenet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "tusener"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "tusenene"
       }
      ],
@@ -268,8 +260,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:23",
- "suggest": [
-  "tusen"
- ]
+ "submitted": "2026-09-01 07:38:24"
 }

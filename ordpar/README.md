@@ -6,16 +6,18 @@ CC BY 4.0. Every article of Bokmålsordboka that ordbokene.no serves has a page;
 Norwegian, and the rest are shown whole in Norwegian, marked *Norwegian only*.
 
 This folder, `ordpar/`, is the site: the code that builds it from the dictionary's data, the
-scripts and style sheets that run in the browser, the two small Cloudflare Workers it talks to, its
-tests and its technical docs. The site is static: plain files on GitHub Pages, with search, the
-offline copy and every setting running in the reader's browser.
+scripts and style sheets that run in the browser, the three small Cloudflare Workers it talks to, its
+tests and its technical docs. The site is static: plain files on GitHub Pages, with the offline copy's
+packs and the lists of recordings served from a Cloudflare Worker, and search, the offline copy and every setting
+running in the reader's browser.
 
 **State.** The site is live and still being built (before version 1.0.0, every page's footer says
-so). Translated article pages, the home page, About and Help are open to search engines; the rest
-carry `noindex`. The site installs as an app and can keep the whole dictionary on the device for
+so). Translated article pages, the home page and the text pages (About, Help, Coming to Ordpar, More
+ways to use Ordpar, the change lists and Thanks) are open to search engines; the rest carry `noindex`. The site installs as an app and can keep the whole dictionary on the device for
 use offline. Bokmålsordboka's pronunciations are shown, and recordings of headwords, definitions,
 examples and inflected forms play from the audio Worker. Readers can suggest a correction on any
-article and answer a survey; both go to Ordpar's own receiver. Usage counting is built but off.
+article and answer a survey; both go to Ordpar's own receiver, which also counts the site's daily readers, without
+cookies and without storing any page address or search.
 
 ## Building the site
 
@@ -61,9 +63,10 @@ They are indexed in [`docs/tests.md`](docs/tests.md), which also says how to run
 | `build_offline.py`, `root/` | the offline copy's bundles and manifest; the service worker, the app manifest and `robots.txt` served at the site's root |
 | `build_icons.py` | draws the app's icons (run once; the PNGs are committed) |
 | `site/` | what runs in the browser: search (`lookup.js`, `shell.js`), the inflection tables (`inflection.js`), small articles (`mini.js`), loading ahead, audio, settings, the offline copy, the install offer, reports, the survey, the counting; the strings in `site/strings/en.json` |
-| `deploy.py` | publishes `out/` to GitHub Pages as one snapshot, guarded by the tests, with a rollback |
-| `receiver/` | the Cloudflare Worker for reports, the survey and the (off) counting |
+| `deploy.py` | publishes `out/` to GitHub Pages as one snapshot, its offline packs and lists of recordings to the files Worker, guarded by the tests, with a rollback |
+| `receiver/` | the Cloudflare Worker for reports, the survey and the counting of daily readers |
 | `audio-worker/` | the Cloudflare Worker that serves the recordings |
+| `files-worker/` | the Cloudflare Worker that serves the offline copy's packs and the lists of recordings |
 | `tests/`, `test/` | the site's tests; `test/` holds the inflection-table test page and its data |
 | `export_public.py`, `data_parts.py`, `corrected_copy.py` | how this public repository is made from the private one, the articles file in parts and back, and the corrected copy of Bokmålsordboka's data |
 | `site_stats.py` | how much of Bokmålsordboka is translated: articles, and the share of the dictionary's text by lines and running words; the About page's statistics |
@@ -86,7 +89,7 @@ translation pipeline under `scripts/` (`sitegen/deck.py` imports them), at the r
 | [`docs/lookup-index.md`](docs/lookup-index.md) | `build_index.py`, `site/lookup.js`, `site/shell.js`: the split index, the search algorithms, the search page, the 404 shell, the settings |
 | [`docs/inflection-table.md`](docs/inflection-table.md) | `site/inflection.js`: the inflection tables, their wide and narrow layouts |
 | [`docs/offline-app.md`](docs/offline-app.md) | the offline copy: bundles, manifest, service worker, download, updates, the icon, the install offer |
-| [`docs/receiver.md`](docs/receiver.md) | the receiver: what the counting would collect, reports, the survey, retention |
+| [`docs/receiver.md`](docs/receiver.md) | the receiver: what the counting collects, reports, the survey, retention |
 | [`docs/tests.md`](docs/tests.md) | every test file, what it checks, how to run them |
 | [`../docs/where-in-the-code.md`](../docs/where-in-the-code.md) | where each divergence from ordbokene.no lives in the code: it answers "where does feature X live" |
 | [`../docs/glossary.md`](../docs/glossary.md) | the project's own words, and the shorthand in the code's comments |

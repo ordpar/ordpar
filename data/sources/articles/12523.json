@@ -1,0 +1,181 @@
+{
+ "article_id": 12523,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "person som er pensjonert fra høyere (akademisk eller geistlig) stilling",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 106829,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160453,
+          "lemma": "emerita",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 101574,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "pensjonert professor",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1143610,
+         "lemma": "professor emeritus",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 101574,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "professor emeritus"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘uttjent’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "text": "emeritus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "$ med $",
+    "items": [
+     {
+      "id": "smh",
+      "type_": "entity"
+     },
+     {
+      "article_id": 37996,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 44604,
+        "lemma": "meritt",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "emeˊritus",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "emeritus",
+   "hgno": 0,
+   "id": 14609,
+   "inflection_class": "m1",
+   "is_standard": true,
+   "lemma": "emeritus",
+   "paradigm_info": [
+    {
+     "from": "2017-11-30",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "emeritus"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "emeritusen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "emerituser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "emeritusene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-12-04 14:09:10"
+}

@@ -3,7 +3,7 @@
 //
 // For one viewport (args.phone: 390×844, a phone; else 1280×900) and one theme (args.dark), in a
 // fresh context:
-// * the misses `args.misses` (husx, flyy, spisee and the inflected-form case) opened as searches
+// * the misses `args.misses` (moderatx, reilee, kitlee and the inflected-form case) opened as searches
 //   (`/bm-en/#q=`), and for each the "Similar headwords" section read once every row is filled:
 //   the list's class, and per row its word, `href`, the word's `lang` and the row's, the word's
 //   colour against the accent and the text colour, the word class, the side's text pieces (each
@@ -12,9 +12,10 @@
 //   right edge); the page's width against the viewport (no sideways scroll);
 // * the hit `args.hit` (katt) opened as its word page: the list's class and its links, each the
 //   word alone, `lang="nb"`, with the pill's background;
-// * the miss-choice listener: `window.ordparEvents` stubbed before a search typed into the box, a
-//   click on the second row and a middle click (`auxclick`) on the first, the navigation held off;
-// * the suggestions for `args.suggest` (husk): the exact row's side pieces;
+// * no search reported (site decisions 104, 2026-11-30: daily readers only): `window.ordparEvents`
+//   stubbed with a recorder of any call before a search typed into the box, a click on the second
+//   row and a middle click (`auxclick`) on the first, the navigation held off — nothing is called;
+// * the suggestions for `args.suggest` (moderato): the exact row's side pieces;
 // * History after searching it: its row's side pieces.
 // With args.shots = {dir, tag} a PNG of each similar section, the suggestions and the History row.
 //
@@ -136,11 +137,11 @@ run(async () => {
   out.places.wordPage = await p.eval(`(() => { const ul = document.querySelector('[data-ordpar-results] .ordpar-similar-list');
     return { path: location.pathname, cls: ul ? ul.className : '', rows: ul ? ul.querySelectorAll('a.ordpar-option').length : 0 }; })()`);
 
-  // the miss-choice listener: the events stubbed, a search typed, a click and a middle click
+  // no search reported: the events stubbed with a recorder of any call, a search typed, a click and a
+  // middle click (site decisions 104, 2026-11-30)
   await p.goto(base + '/bm-en/', 500);
   await p.eval(`(() => { window.__calls = [];
-    window.ordparEvents = { hit(q) { __calls.push(['hit', q]); }, missStart(q) { __calls.push(['missStart', q]); },
-      missChoose(q, w, n) { __calls.push(['missChoose', q, w, n]); } };
+    window.ordparEvents = new Proxy({}, { get: (t, k) => (...a) => { __calls.push([String(k)].concat(a)); } });
     document.addEventListener('click', e => { if (e.target.closest('.ordpar-similar-list a')) e.preventDefault(); });
     const i = document.getElementById('ordpar-q'); i.value = ${JSON.stringify(args.misses[0])};
     i.form.requestSubmit(); return true; })()`);
@@ -152,7 +153,7 @@ run(async () => {
     links[0].dispatchEvent(new MouseEvent('auxclick', { bubbles: true, cancelable: true, button: 1 }));
     return { words, calls: __calls, path: location.pathname, hash: location.hash }; })()`);
 
-  // the suggestions for husk
+  // the suggestions for args.suggest
   await p.goto(base + '/bm-en/', 500);
   await p.eval(`(() => { const i = document.getElementById('ordpar-q'); i.focus(); i.value = ${JSON.stringify(args.suggest)};
     i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);

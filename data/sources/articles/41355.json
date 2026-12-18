@@ -1,0 +1,133 @@
+{
+ "article_id": 41355,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "utdatert medisinsk betegnelse for kvinne som har (unormalt) sterk kjønnsdrift",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 123742,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 108261,
+          "lemma": "hyperseksualitet",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 3,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "jamfør $ og $",
+    "items": [
+     {
+      "article_id": 41354,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 48344,
+        "lemma": "nymfe",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 107410,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 160856,
+        "lemma": "-man",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "nymfoman",
+   "hgno": 1,
+   "id": 48346,
+   "inflection_class": "m1",
+   "lemma": "nymfoman",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nymfoman"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nymfomanen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nymfomaner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nymfomanene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-02-16 15:45:53",
+ "suggest": [
+  "nymfoman"
+ ]
+}

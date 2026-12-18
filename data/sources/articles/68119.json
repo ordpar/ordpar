@@ -117,6 +117,18 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "en vev som henger på museet",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
         "elements": [
          {
           "article_id": 5908,
@@ -262,6 +274,29 @@
        },
        {
         "attest": [],
+        "content": "$ $",
+        "items": [
+         {
+          "id": "jf",
+          "type_": "entity"
+         },
+         {
+          "article_id": 135615,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 2223001,
+            "lemma": "verdensvev",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -376,11 +411,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "vev",
    "hgno": 1,
    "id": 78647,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "vev",
    "paradigm_info": [
     {
@@ -428,8 +463,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-12-04 13:12:13",
- "suggest": [
-  "vev"
- ]
+ "submitted": "2026-10-13 13:43:39"
 }

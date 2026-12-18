@@ -1,0 +1,250 @@
+{
+ "article_id": 39638,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "fellesbetegnelse for musklene i en kropp eller kroppsdel",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 108657,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 124741,
+          "lemma": "muskelmasse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 106006,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "muskulatur med tydelige fibrer",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "til forskjell fra $",
+            "items": [
+             {
+              "article_id": 102346,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1147471,
+                "lemma": "glatt muskulatur",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1143695,
+         "lemma": "tverrstripete muskulatur",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 106006,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "tverrstripete muskulatur"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 102346,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "muskulatur i innvollene som blir regulert av det autonome nervesystemet",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "til forskjell fra $",
+            "items": [
+             {
+              "article_id": 106006,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1143695,
+                "lemma": "tverrstripete muskulatur",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1147471,
+         "lemma": "glatt muskulatur",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 102346,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "glatt muskulatur"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ av $ $",
+    "items": [
+     {
+      "id": "nyd",
+      "type_": "entity"
+     },
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "musculus",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "jamfør $",
+    "items": [
+     {
+      "article_id": 39626,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 46431,
+        "lemma": "muskel",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "muskulatur",
+   "hgno": 0,
+   "id": 46443,
+   "inflection_class": "m1",
+   "lemma": "muskulatur",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "muskulatur"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "muskulaturen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "muskulaturer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "muskulaturene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-05-02 05:32:47",
+ "suggest": [
+  "muskulatur"
+ ]
+}

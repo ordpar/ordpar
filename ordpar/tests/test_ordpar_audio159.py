@@ -18,16 +18,19 @@ Pins:
   removes a file no article fills; the offline copy never packs `out/audio/`;
 * **the public code**: nothing under `ordpar/` imports `scripts/audio/` or names the clip store;
   `build_site.py` takes `--audio-names` and records `audio` in `build.json`;
-* **the speed setting**: two choices, "As recorded" first and the default (107), then "90%", its own
-  subsection "Audio" last under Article, its words, in the export (60) and the address table (146);
-  `audio.js` plays at 0.9 with the pitch kept;
+* **the speed setting**: two choices, `recorded` first and the default (107), then `90`, its own
+  subsection "Audio" last under Article, its words ("Normal" and "Slower" since site decisions 204;
+  `test_ordpar_audio204.py` pins the rest), in the export (60) and the address table (146);
+  `audio.js` sets the rate with the pitch kept (every rate 1 since site decisions 213);
 * **the sheet**: 1.00 rem, day #bab8b8, night #6f6b6c through `:where(html.nightMode)` (so hover's
   text colour and playing's accent outweigh it), not selectable, the 24 px tap area;
 * **the script's wiring**: `audio.js` in both bundles before the page script and `mini.js`; the page
   script's `ordparDefs` scans; `mini.js` `fill` mounts the icons before `fit`; a set phrase's icon
   appended inside its term; the labels "Play" / "Spill av" by the label classes, the English one
-  `lang="en"`, inside a `data-nosnippet` hidden span (154); the Worker's address; loading on rest
-  after `REST_MS` (150, mini.js's) for a mouse only;
+  `lang="en"`, inside a `data-nosnippet` hidden span (154); the Worker's address; the names in
+  order read through the build's map from the files Worker on the site itself (site decisions 156,
+  `namesUrl`; `test_ordpar_files156.py` pins the rest), never `fetch(FILES` for a clip; loading on
+  rest after `REST_MS` (150, mini.js's) for a mouse only;
 * **the readers of the markup**: on the built *hus* (24627, when `ordpar/out/` and the names file are
   there) the description and the snippets are what the page had before the marks, and the marks
   add no text.
@@ -64,6 +67,10 @@ from ordpar.sitegen import audio  # noqa: E402
 SITE = os.path.join(ORDPAR, "site")
 NAMES_FILE = os.environ.get("ORDPAR_TEST_AUDIO_NAMES") or os.path.join(ROOT, ".cache", "ordpar-audio-names.tsv")
 OUT = os.environ.get("ORDPAR_TEST_OUT") or os.path.join(ORDPAR, "out")
+
+
+sys.path.insert(0, HERE)
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
 
 
 def read(*p):
@@ -299,7 +306,7 @@ class PublicCode(unittest.TestCase):
         src = read(ORDPAR, "build_site.py")
         self.assertIn('"--audio-names"', src)
         self.assertIn('"audio": audio_report(b, names, audio_files)', src)
-        self.assertIn("audio_mod.mark(", src)
+        self.assertIn("audio_mod.mark_ordered(", src)      # site decisions 156 (P6, P7)
 
 
 class Speed(unittest.TestCase):
@@ -312,20 +319,24 @@ class Speed(unittest.TestCase):
         self.assertIn("{ key: 'audiospeed', values: ['recorded', '90'], def: 'recorded', "
                       "section: 'article', sub: 'audio' }", self.shell)
         order = re.findall(r"\{ key: '(\w+)'", self.shell)
-        # last under Article, before Search
+        # last under Article, before Search; since site decisions 201 after the on/off setting,
+        # which follows the small articles' last
         self.assertEqual(order[order.index("audiospeed") + 1], "listview")
-        self.assertEqual(order[order.index("audiospeed") - 1], "minihw")
+        self.assertEqual(order[order.index("audiospeed") - 1], "audio")
+        self.assertEqual(order[order.index("audio") - 1], "minihw")
 
     def test_the_words(self):
         s = self.strings
         self.assertEqual(s["settings.sub.audio"], "Audio")
         self.assertEqual(s["settings.audiospeed"], "Speed of the spoken words")
-        self.assertEqual(s["settings.audiospeed.recorded"], "As recorded")
-        self.assertEqual(s["settings.audiospeed.90"], "90%")
+        # site decisions 204: the words moved to Normal and Slower (`test_ordpar_audio204.py`)
+        self.assertEqual(s["settings.audiospeed.recorded"], "Normal")
+        self.assertEqual(s["settings.audiospeed.90"], "Slower")
         self.assertEqual(s["settings.audiospeed.hint"],
-                         "How fast the voice reads when you press a sound icon. \"As recorded\" is the "
-                         "recordings' own speed, which is already 10% slower than the voice's usual "
-                         "pace. \"90%\" plays the same recordings more slowly, and the voice keeps its pitch.")
+                         # site decisions 213: the hint names the lines recorded at one pace only
+                         "How fast the voice reads when you press a sound icon. \"Normal\" plays the "
+                         "recordings made at 90% of the voice's usual pace, for clarity; \"Slower\" plays "
+                         "those made at 80%. A line recorded at only one pace plays at that pace under both.")
 
     def test_it_travels(self):
         self.assertIn("'audiospeed'", read(SITE, "personal.js"))           # the export (60)
@@ -335,7 +346,8 @@ class Speed(unittest.TestCase):
 
     def test_the_rate(self):
         js = read(SITE, "audio.js")
-        self.assertIn("var SPEEDS = { recorded: 1, '90': 0.9 };", js)
+        # site decisions 204: a clip and a rate by the speed (`test_ordpar_audio204.py`); 213: every rate 1
+        self.assertIn("var PLAY = { recorded: [[0, 1], [1, 1]], '90': [[1, 1], [0, 1]] };", js)
         self.assertIn("setting('audiospeed', 'recorded')", js)
         for s in ("a.playbackRate = r;", "a.defaultPlaybackRate = r;", "a.preservesPitch = true;",
                   "a.webkitPreservesPitch = true;"):
@@ -393,7 +405,7 @@ class Script(unittest.TestCase):
         # level box where it has one (site decisions 187; `insertBefore(…, null)` appends)
         i = js.index("cls.contains('ordbok-expr-term')")
         self.assertIn("n.classList.contains('ordpar-level')", js[i:i + 600])
-        self.assertIn("el.insertBefore(button([textOf([el])], id), box);", js[i:i + 600])
+        self.assertIn("el.insertBefore(button([key(textOf([el]), 0)], id, pos, total), box);", js[i:i + 600])
 
     def test_loading_and_playing(self):
         js = self.js
@@ -404,12 +416,19 @@ class Script(unittest.TestCase):
         self.assertIn("var GAP = 300;", js)
         self.assertIn("var NAMES = '/audio/';", js)
         self.assertNotIn("fetch(WORKER", js)                  # the clips by <audio>, never fetch
+        # site decisions 156: the names in order through the build's map, from the files Worker on
+        # the site itself; a clip is never fetched from it
+        self.assertIn("var NAMES_HASH = [];", js)
+        self.assertIn("var FILES = 'https://ordpar-files.ordpar.workers.dev';", js)
+        self.assertIn("var url = namesUrl(k, global.location && global.location.origin);", js)
+        self.assertNotIn("fetch(FILES", js)
         self.assertIn("ruled(t) { return norm(t).replace(/^ei\\/en /, 'ei ').replace(/!$/, ''); }", js)
 
 
 def strip_marks(page):
-    """A built page without its sound marks (`data-a`, `data-a="101"`, the tables' `data-a-cells`)."""
-    return re.sub(r' data-a(?:="[01]+")?(?=>)', "", re.sub(r' data-a-cells="[^"]*"', "", page))
+    """A built page without its sound marks (`data-a`, `data-a="101"`, since site decisions 156 the
+    site's `data-n`, the tables' `data-a-cells`)."""
+    return re.sub(r' data-(?:a|n)(?:="[01]+")?(?=>)', "", re.sub(r' data-a-cells="[^"]*"', "", page))
 
 
 _ISL = re.compile(r'<script type="application/json" id="ordpar-paradigm"([^>]*)>(.*?)</script>', re.S)
@@ -484,7 +503,8 @@ class TableMarks(Fixture, unittest.TestCase):
         }
         for aid, (code, forms, keys) in sorted(want.items()):
             with self.subTest(aid=aid):
-                built = read(OUT, "bm-en", str(aid), "index.html")
+                # written packed, marked by structure (site decisions 156): read in full
+                built = builtpage.full(read(OUT, "bm-en", str(aid), "index.html"))
                 bare = strip_marks(built)
                 got, entry, counts = audio.mark(bare, aid, names)
                 gforms, gcode = table_mark(got)
@@ -494,10 +514,8 @@ class TableMarks(Fixture, unittest.TestCase):
                 self.assertEqual(keys, {k for k in entry if k in drawable})
                 # every other byte as built: the attribute is all that is added
                 self.assertEqual(strip_marks(got), bare)
-                self.assertEqual(re.sub(r' data-a-cells="[^"]*"', "", got),
-                                 re.sub(r' data-a-cells="[^"]*"', "", built))
-                self.assertEqual(len(got.encode("utf-8")) - len(re.sub(r' data-a-cells="[^"]*"', "", built).encode("utf-8")),
-                                 len(' data-a-cells="%s"' % code) if code else 0)
+                # the built page's tables' mark is the one `mark` writes
+                self.assertEqual(table_mark(built)[1], code)
 
     def test_the_script_reads_it(self):
         js = read(SITE, "audio.js")
@@ -523,7 +541,7 @@ class BuiltPage(unittest.TestCase):
         p = os.path.join(OUT, "bm-en", "24627", "index.html")
         if not (os.path.exists(p) and os.path.exists(NAMES_FILE)):
             self.skipTest("no built page or no names file (%s)" % NAMES_FILE)
-        page = read(p)
+        page = builtpage.full(read(p))
         names = audio.Names.read(NAMES_FILE)
         bare = strip_marks(page)
         got, entry, counts = audio.mark(bare, 24627, names)

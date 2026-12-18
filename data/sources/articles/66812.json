@@ -8,13 +8,8 @@
       "elements": [
        {
         "attest": [],
-        "content": "gjøre ren med vann $ annen væske (og såpe)",
-        "items": [
-         {
-          "id": "el",
-          "type_": "entity"
-         }
-        ],
+        "content": "gjøre ren med vann og oftest såpe",
+        "items": [],
         "type_": "explanation"
        },
        {
@@ -99,16 +94,17 @@
            {
             "elements": [
              {
-              "content": "noe til kar",
+              "attest": [],
+              "content": "av god sort eller kvalitet",
               "items": [],
               "type_": "explanation"
              }
             ],
             "id": 2,
+            "sub_definition": false,
             "type_": "definition"
            }
-          ],
-          "pronunciation": []
+          ]
          },
          "lemmas": [
           {
@@ -138,7 +134,7 @@
             "elements": [
              {
               "attest": [],
-              "content": "vaske tallerkner, bestikk og annet",
+              "content": "vaske tallerkener, bestikk og annet",
               "items": [],
               "type_": "explanation"
              },
@@ -282,8 +278,49 @@
       "elements": [
        {
         "attest": [],
-        "content": "skylle, strømme, fosse (over)",
-        "items": [],
+        "content": "om vann: $, $, $ (over)",
+        "items": [
+         {
+          "article_id": 54012,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 62274,
+            "lemma": "skylle",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 57795,
+          "definition_id": 3,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 1,
+            "id": 66199,
+            "lemma": "strømme",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 17313,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 20082,
+            "lemma": "fosse",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
         "type_": "explanation"
        },
        {
@@ -322,7 +359,7 @@
          "items": []
         },
         "quote": {
-         "content": "mye rart var $ i land",
+         "content": "drivgods var $ i land",
          "items": [
           {
            "text": "vasket",
@@ -843,5 +880,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-11-29 11:12:49"
+ "submitted": "2026-08-25 11:34:53"
 }

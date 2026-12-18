@@ -5,43 +5,43 @@
    {
     "elements": [
      {
-      "content": "bit mat",
+      "attest": [],
+      "content": "lite stykke mat",
       "items": [],
       "type_": "explanation"
      },
      {
-      "content": "$",
-      "items": [
-       {
-        "article_id": 37337,
-        "definition_id": null,
-        "lemmas": [
-         {
-          "hgno": 0,
-          "id": 43761,
-          "lemma": "matbete",
-          "type_": "lemma"
-         }
-        ],
-        "type_": "article_ref"
-       }
-      ],
+      "attest": [],
+      "content": "noe lite å spise",
+      "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
       },
       "quote": {
-       "content": "det fins ikke $ i huset",
+       "content": "det fins ikke en $ i huset",
        "items": [
         {
-         "items": [],
-         "text": "matbiten",
+         "text": "matbit",
          "type_": "usage"
         }
        ]
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "få seg en matbit",
+       "items": []
       },
       "type_": "example"
      }
@@ -59,7 +59,9 @@
    "id": 43763,
    "inflection_class": "m1",
    "initial_lexeme": "mat",
+   "is_standard": true,
    "lemma": "matbit",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -104,10 +106,61 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "bete",
+   "hgno": 0,
+   "id": 43761,
+   "inflection_class": "m1",
+   "initial_lexeme": "mat",
+   "is_standard": true,
+   "lemma": "matbete",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "matbete"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "matbeten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "matbeter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "matbetene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2022-02-13 18:03:59",
- "suggest": [
-  "matbit"
- ]
+ "submitted": "2026-09-21 11:12:43"
 }

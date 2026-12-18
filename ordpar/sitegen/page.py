@@ -220,30 +220,31 @@ html.ordpar-formulas-no .ordpar-pg-nb{display:inline}
 .ordpar-see{display:block}
 /* the etymology line (decisions 84, Robin 2026-10-21), modelled on the formula lines: the
    etymology section is the one inline section holding a line pair (`.ordbok-inline>.ordpar-pair`;
-   in a mini, the senseless page's pair the mini script copies to the body's top level,
-   `.ordpar-mbody>.mini-pair`). The setting `ety` says which line shows, in every `defs` and
+   in a mini, the senseless page's etymology section the mini script copies whole, its heading
+   with it (site decisions 211), `.ordpar-mbody>.ordbok-inline>.mini-pair`). The setting `ety`
+   says which line shows, in every `defs` and
    `mini` setting — `en` (the default) the English alone, in the main style and with no reveal;
    `no` (`ordpar-ety-no`) the Norwegian alone; `both` (`ordpar-ety-both`) both lines, in every
    `defs` setting (below) */
 html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordbok-inline>.ordpar-pair>span[lang=nb],
-html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.mini-pair>span[lang=nb]{display:none}
+html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=nb]{display:none}
 html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordbok-inline>.ordpar-pair>span[lang=en],
-html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.mini-pair>span[lang=en]{display:block;
+html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en]{display:block;
   color:inherit;font-size:1em;margin-top:0}
 html.ordpar-ety-no .ordbok-inline>.ordpar-pair>span[lang=en],
-html.ordpar-ety-no .ordpar-mbody>.mini-pair>span[lang=en]{display:none}
+html.ordpar-ety-no .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en]{display:none}
 html.ordpar-ety-no .ordbok-inline>.ordpar-pair>span[lang=nb],
-html.ordpar-ety-no .ordpar-mbody>.mini-pair>span[lang=nb]{display:block}
+html.ordpar-ety-no .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=nb]{display:block}
 html.ordpar-defs-no:not(.ordpar-ety-both) .ordbok-inline>.ordpar-pair>.ordpar-encue{display:none}
 /* the English line alone leads, so its partner words are links again (the link lives on the line
    that leads, as under `defs = en` / `mini = en`): underlined, clickable, their peek on hover; never
    in a mini opened from the line (decisions 91, above) */
 html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordbok-inline>.ordpar-pair>span[lang=en] .ordpar-xen>.ordbok-xword:where(:not(.ordbok-xmini *)),
-html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.mini-pair>span[lang=en] .ordbok-xword{text-decoration-line:underline;
+html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en] .ordbok-xword{text-decoration-line:underline;
   pointer-events:auto;cursor:pointer}
 @media (hover:hover){
   html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordbok-inline>.ordpar-pair>span[lang=en] .ordpar-xen:hover>.ordbok-xpeek:where(:not(.ordbok-xmini *)),
-  html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.mini-pair>span[lang=en] .ordbok-xref:hover>.ordbok-xpeek{display:block}
+  html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en] .ordbok-xref:hover>.ordbok-xpeek{display:block}
 }
 /* "both" is both lines in every `defs` setting (decisions 80's finding 2, Robin 2026-10-22;
    amends 84 and 81): under `defs = en` the etymology line with `ety = both`, and a formula line
@@ -257,37 +258,37 @@ html:not(.ordpar-ety-no):not(.ordpar-ety-both) .ordpar-mbody>.mini-pair>span[lan
    there under `emph = no` or `defs = no` */
 html.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=nb],
 html.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=nb],
-html.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=nb],
+html.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=nb],
 html.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=nb]{display:block}
 html.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=en],
 html.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=en],
-html.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en],
+html.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en],
 html.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en]{margin-top:.1em}
 html.ordpar-emph-no.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=en],
 html.ordpar-emph-no.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=en],
-html.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en],
+html.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en],
 html.ordpar-emph-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en],
-html.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en],
+html.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en],
 html.ordpar-defs-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en]{color:#757070;
   font-size:.95em}
 html.nightMode.ordpar-emph-no.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=en],
 html.nightMode.ordpar-emph-no.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=en],
-html.nightMode.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en],
+html.nightMode.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en],
 html.nightMode.ordpar-emph-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en],
-html.nightMode.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en],
+html.nightMode.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en],
 html.nightMode.ordpar-defs-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en]{color:#b9b6b6}
 html.ordpar-emph-no.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=en] .ordpar-xen>.ordbok-xword:where(:not(.ordbok-xmini *)),
 html.ordpar-emph-no.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=en] .ordpar-xen>.ordbok-xword:where(:not(.ordbok-xmini *)),
-html.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en] .ordbok-xword,
+html.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en] .ordbok-xword,
 html.ordpar-emph-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en] .ordbok-xword,
-html.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en] .ordbok-xword,
+html.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en] .ordbok-xword,
 html.ordpar-defs-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en] .ordbok-xword{color:inherit;
   border-bottom:0;text-decoration-line:none;pointer-events:none;cursor:auto}
 html.ordpar-emph-no.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=en] .ordpar-xen>.ordbok-xpeek:where(:not(.ordbok-xmini *)),
 html.ordpar-emph-no.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=en] .ordpar-xen>.ordbok-xpeek:where(:not(.ordbok-xmini *)),
-html.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en] .ordbok-xpeek,
+html.ordpar-emph-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en] .ordbok-xpeek,
 html.ordpar-emph-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en] .ordbok-xpeek,
-html.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=en] .ordbok-xpeek,
+html.ordpar-defs-no.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en] .ordbok-xpeek,
 html.ordpar-defs-no.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=en] .ordbok-xpeek{display:none}
 /* the "Show English" cue: the deck's reveal cue, as a button the page script inserts (the
    article's line pairs under `defs = no`; every example under `examples = no`, below). Its text in
@@ -418,9 +419,12 @@ html.ordpar-labels-no .ordpar-l-en,html.ordpar-labels-no .ordpar-w-en,html.ordpa
 html.ordpar-labels-no .ordpar-l-nb,html.ordpar-labels-no .ordpar-w-nb,html.ordpar-nbo .ordpar-l-nb,html.ordpar-nbo .ordpar-w-nb{display:inline}
 /* the headword's Norwegian-only icon (site decisions 152, Robin's pick (a)): for a page whose header
    is hidden (the Definer pop-up), made by the page script beside every article head shown whole
-   (never a small article) and hidden here; only the extra rule in `/more/`'s CSS line for Definer
-   shows it (`.ordpar-nbhw{display:inline-flex !important}`). Drawn as the eye; filled while on */
+   (never a small article) and hidden here; shown by the compact mode (site decisions 191: `popup=on`
+   in the address, `ordpar-compact` on <html>, `sitegen/head.py`), and still by the extra rule in the
+   CSS line Definer's setup used before it (`.ordpar-nbhw{display:inline-flex !important}`). Drawn as
+   the eye; filled while on */
 .ordpar-nbhw{display:none;float:right;margin:.35rem 0 .2rem .6rem}
+html.ordpar-compact .ordpar-nbhw{display:inline-flex}
 .ordpar-nbhw>button{display:inline-flex;align-items:center;vertical-align:middle;position:relative;
   font:inherit;font-size:1rem;line-height:1.3;color:var(--ordpar-muted,#757070);cursor:pointer;
   -webkit-user-select:none;user-select:none;padding:.36em;margin:0;border:1px solid #c4bcbd;
@@ -797,6 +801,16 @@ PAGE_CSS = r'''
   background:var(--ordpar-pill);border:1px solid var(--ordpar-border);border-radius:var(--ordpar-radius);
   -webkit-user-select:all;user-select:all}
 .ordpar-about h2[id]{scroll-margin-top:1rem}
+/* the Help page's sections, each folded under its heading and closed on load (site decisions
+   198, from the help-fold lab): the browser's own triangle in the accent colour, the heading
+   inline beside it, a rule under each fold; `shell.js` `openHelpFold` opens the fold an address
+   names. Nothing here hides a closed fold's body, so Find on the page still opens it */
+.ordpar-help-fold{border-bottom:1px solid var(--ordpar-border)}
+.ordpar-help-fold>summary{cursor:pointer;padding:.45em 0}
+.ordpar-help-fold>summary h2{margin:0}
+.ordpar-help-fold[open]{padding-bottom:.6em}
+.ordpar-help-fold>summary h2{display:inline}
+.ordpar-help-fold>summary::marker{color:var(--ordpar-accent)}
 /* the credit under a reader's idea on /thanks/ (site decisions 183; Robin's pick in the credit
    lab, 2026-11-11): a line of its own, italic, the body colour; the en dash drawn here, so the
    stored words stay "Suggested by …" */
@@ -829,6 +843,12 @@ SURVEY_SLOT = "var SURVEY_RECEIVER = '';"
 #: ... and the line of `shell.js` the build writes the survey's address into, for the footer's
 #: "Tell us what you think →" (`survey_link_js`; empty while the survey is off: no link)
 SURVEY_LINK_SLOT = "var SURVEY_HREF = '';"
+
+#: The names files' map (site decisions 156): the line of `audio.js` the build writes the hash of
+#: each names file in order into (`names_hash_js`, `set_names_hash`; `audio.names_map`), and the map
+#: this build writes there
+NAMES_HASH_SLOT = "var NAMES_HASH = [];"
+NAMES_HASH = []
 
 #: The mini script (decisions 80): `ordpar/site/mini.js`, verbatim — a cross-reference's mini cut
 #: from the target's own page. Part of `/site/ordpar.js` after `article.js`, whose `place` it
@@ -863,7 +883,38 @@ def source(url):
         text = survey_js(text)
     if url == "/site/shell.js":            # SHELL_JS_HREF, set further down
         text = survey_link_js(text)
+    if url == "/site/audio.js":            # AUDIO_JS_HREF, set further down
+        text = names_hash_js(text)
     return text
+
+
+def names_hash_js(text):
+    """`audio.js` with the names files' map written in (site decisions 156): its committed line
+    `var NAMES_HASH = [];` (NAMES_HASH_SLOT, exactly once) becomes this build's map (`NAMES_HASH`,
+    item k the hash in the name of `audio/o/<k>.<hash>.json`, '' for a block with none), or stays
+    empty when the build has no names. So a page's script names exactly the names files of its own
+    build, and the two can be served from different hosts."""
+    if text.count(NAMES_HASH_SLOT) != 1:
+        raise ValueError("audio.js: %r must occur exactly once — the build writes the names files' "
+                         "map there (page.set_names_hash)" % NAMES_HASH_SLOT)
+    if not NAMES_HASH:
+        return text
+    return text.replace(NAMES_HASH_SLOT, "var NAMES_HASH = %s;"
+                        % json.dumps(list(NAMES_HASH), separators=(",", ":")))
+
+
+def set_names_hash(hashes):
+    """The names files' map for this build (`audio.names_map`; site decisions 156), every cached
+    script dropped, since `audio.js` is part of both bundles and of their `?v=`. -> True when the
+    map changed."""
+    global NAMES_HASH
+    hashes = [h or "" for h in (hashes or [])]
+    if hashes == NAMES_HASH:
+        return False
+    NAMES_HASH = hashes
+    for f in (source, shipped, asset):
+        f.cache_clear()
+    return True
 
 
 def report_js(text):
@@ -1597,7 +1648,7 @@ def changes_page(stamp, strings):
     """`/changes/` (site decisions 175, made public): "Changes to the
     Ordpar site", one dated entry per deploy, from `ordpar/changes.md` (`about.changes_page`), in
     the About page's frame with the about pages' tabs (Changes pressed); indexed, as Coming;
-    reached by the Changes tab and the update note's "What's new" (`offline.js`)."""
+    reached by the Changes tab."""
     title, body = about_mod.changes_page()
     return _prose_page(stamp, strings, title, body, chrome.CHANGES_HREF, indexed=True)
 
@@ -1753,7 +1804,7 @@ def personal_attrs(personal, head_lemma, description=None):
 
 def render(*, aid, lemmas, article, translated, other_entries, strings, stamp,
            description, mk, extra_head="", inline_css=False, personal=None, change=None,
-           pos_class=None, numerals=False):
+           pos_class=None, numerals=False, gloss=None, gloss_marks=()):
     """One whole page. `lemmas` is the list of `{form, homograph}` dicts (the title and the
     headword link for the "other entries" line); `article` the rendered fragment; `personal`
     what the favourites rows need (`personal_attrs`).
@@ -1771,15 +1822,19 @@ def render(*, aid, lemmas, article, translated, other_entries, strings, stamp,
     `personal.js` the heart; `stamp` and `extra_head` are still taken, and `stamp` is unused.
     `finish` runs last.
 
-    Site decisions 127 and 128 (2026-10-25): the `<title>` is "word (class) — <the pair's
+    Site decisions 127, 128 and 214: the `<title>` is "word (class): gloss — <the pair's
     dictionary name>" (`describe.page_title`: `pos_class` the page's word class, None for none;
-    `numerals` keeps the homograph numerals where another page shares a spelling and the class);
+    `numerals` keeps the homograph numerals where another page shares a spelling and the class;
+    `gloss` the first summary gloss item of a translated page, None for a page without one, and
+    never used on an untranslated page, whose title keeps the shape without it; `gloss_marks`
+    its qualifier marks, `describe.title_gloss`);
     `description` is the meta description the caller made (`describe.description`); a
     translated page is indexed, an untranslated one `noindex`; the link-preview tags on both.
     `data-snip` is written wherever the snippet differs from that description
     (`personal_attrs`), so the History rows and favourites show what they showed before."""
     head_lemma = (lemmas or [{}])[0].get("form", "")
-    page_title = describe.page_title(lemmas, pos_class, numerals, strings, aid)
+    page_title = describe.page_title(lemmas, pos_class, numerals, strings, aid,
+                                     gloss=gloss if translated else None, gloss_marks=gloss_marks)
     other = ""
     if other_entries:
         key = "other_entries_one" if other_entries == 1 else "other_entries_many"

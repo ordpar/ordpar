@@ -21,6 +21,18 @@ const PORT = +process.env.ORDPAR_CDP_PORT;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 export { sleep };
 
+/** Site decisions 156 (part B): where the site writes its classes short, the harness runs a check
+ *  with its class names made short, its reads of `.className` made reads of `.ordparLongClassName`
+ *  and its `[...el.classList]` `[...el.ordparLongClassList]`; this script defines the two on a page:
+ *  the class names in the long form (`ORDPAR_CLASS_LONG`, short -> long, from `harness.py`). `open`
+ *  adds it to every document of its page; a check that drives another tab runs it there itself.
+ *  '' when the site's names are long. */
+export const LONG_NAMES = process.env.ORDPAR_CLASS_LONG ? `(() => { const L = ${process.env.ORDPAR_CLASS_LONG};
+      Object.defineProperty(Element.prototype, 'ordparLongClassName', { configurable: true, get() {
+        const c = this.getAttribute('class'); return c == null ? '' : c.split(/(\\s+)/).map(t => L[t] || t).join(''); } });
+      Object.defineProperty(Element.prototype, 'ordparLongClassList', { configurable: true, get() {
+        return [...this.classList].map(t => L[t] || t); } }); })()` : '';
+
 let opened = null;
 
 /** Connect to the browser, make a fresh context and a page in it. `w`×`h` the viewport;
@@ -45,6 +57,8 @@ export async function open({ w = 1280, h = 800, mobile = false } = {}) {
   const { sessionId: sid } = await raw('Target.attachToTarget', { targetId, flatten: true });
   const send = (m, p) => raw(m, p, sid);
   await send('Page.enable'); await send('Runtime.enable'); await send('DOM.enable');
+  // site decisions 156 (part B): the long class names on every page (`LONG_NAMES`)
+  if (LONG_NAMES) await send('Page.addScriptToEvaluateOnNewDocument', { source: LONG_NAMES });
   const waitEvent = (name, ms = 20000) => new Promise(r => {
     const f = m => { if (m.sessionId === sid && m.method === name) { listeners.splice(listeners.indexOf(f), 1); r(m.params); } };
     listeners.push(f); setTimeout(() => { const i = listeners.indexOf(f); if (i >= 0) { listeners.splice(i, 1); r(null); } }, ms);

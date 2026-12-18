@@ -6,8 +6,21 @@
     "elements": [
      {
       "attest": [],
-      "content": "kamera til å ta opp videofilm",
-      "items": [],
+      "content": "kamera til å ta opp $",
+      "items": [
+       {
+        "article_id": 68175,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 78701,
+          "lemma": "videofilm",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
      }
     ],
@@ -19,12 +32,12 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "kamera",
    "hgno": 0,
    "id": 153946,
    "inflection_class": "n.",
    "initial_lexeme": "video",
+   "is_standard": true,
    "lemma": "videokamera",
    "paradigm_info": [
     {
@@ -113,8 +126,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-10-01 08:45:45",
- "suggest": [
-  "videokamera"
- ]
+ "submitted": "2026-10-29 08:15:02"
 }

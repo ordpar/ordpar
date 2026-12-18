@@ -4,7 +4,8 @@ homograph list, and no reference numbers in one-line Norwegian definitions.
 The parts that need no browser (the browser side: `test_ordpar_browser_similar144.py`):
 
 * **The source**: `lookup.js` `render` draws the rows only when the search finds nothing
-  (`!res.count`), a hit keeping the bare list; the miss-choice listener is kept on every link;
+  (`!res.count`), a hit keeping the bare list; no link reports the word chosen (site decisions
+  104, 2026-11-30: no search is sent);
   the rows are drawn by the shell's row code (`searchRowMain`, `searchRowSide`, `fillSearchRow`),
   their articles from `similarArticles`. The three surfaces' side rule is one function: the
   suggestions (`glossList` -> `listedGlosses`), History and Recent (`fillSearchRow`) and the
@@ -15,7 +16,7 @@ The parts that need no browser (the browser side: `test_ordpar_browser_similar14
   article is translated, never a Norwegian line beside them; with none translated, each
   homograph's Norwegian definition; nothing to list, nothing.
 * **The rows over the built index** (`ordpar/out/index`, under bun, the real `lookup.js` and
-  `shell.js` in a stand-in page): *husx*, *flyy*, *spisee* and *kjøppte* draw rows with the
+  `shell.js` in a stand-in page): *husx*, *moderatx*, *reilee*, *spisee* and *kjøppte* draw rows with the
   expected words, word classes, colours and sides; *katt* (a hit) the bare list; and each miss
   loads no shard but its own — the rows cost the `snip/` files, not the shards (step 4).
 * **The snippets** (`sitegen/article.py` `snippet`, `drop_ref_numbers`): a cross-reference's
@@ -23,9 +24,17 @@ The parts that need no browser (the browser side: `test_ordpar_browser_similar14
   markers are reduced, a parenthesis of the definition's own words kept; and over the built
   `snip/` files no Norwegian snippet ends a word with such a number (`ref_numbers`). On the index
   as deployed before 144 that check fails (thousands of snippets; the report has the count).
-* **The headword lists** (`headwords/`, `tails/`): `a`, `x`, `k`/`kc` right for *hus*, *husk*,
-  *fly*, and for every form against the shards' `heads` and `translated.json`; `snip/`'s `"_h"`
-  for *husk* lists its two articles with their numbers.
+* **The headword lists** (`headwords/`, `tails/`): `a`, `x`, `k`/`kc` right for *hus*, *moderato*
+  (*gast* until 2026-12-17, *husk* until 2026-12-11), *fly*, and for every form against the shards' `heads` and
+  `translated.json`; `snip/`'s `"_h"` for *moderato* lists its two articles with their numbers.
+
+The examples' untranslated articles, *moderato* I and II (122827, 122828) and *reile* I and III
+(126161, 126164), are withheld on an index fixture (`fixturepages.render(..., index=True)`,
+`fixtureindex`), as they had no library row on 2026-12-17: the rows over the built index and the
+checks of *moderato*'s lists read the fixture's index files where it has them, the build's
+elsewhere, so the shapes hold when a batch reaches them (while none of the four has a row the
+files are the build's own). The whole-index checks (every form against the shards, the
+reference numbers) read the build.
 
 Skips the parts that need a build without one (`ordpar/out/index/index.json`), and the bun parts
 without bun.
@@ -47,6 +56,25 @@ INDEX = os.path.join(ORDPAR, "out", "index")
 sys.path.insert(0, ROOT)
 sys.path.insert(0, ORDPAR)
 sys.path.insert(0, os.path.join(ORDPAR, "tests"))
+import fixturepages  # noqa: E402  (the index side of a fixture: the examples untranslated)
+
+#: the articles the built-index checks rely on being untranslated: *moderato* I and II, *reile* I
+#: and III (since 2026-12-17), withheld on the index fixture (`fixture`)
+EXAMPLES = ((122827, "moderato I"), (122828, "moderato II"), (126161, "reile I"), (126164, "reile III"))
+_FX = []
+
+
+def fixture():
+    """The index fixture with `EXAMPLES` withheld, laid once for the file."""
+    if not _FX:
+        _FX.append(fixturepages.render(__file__, untranslated=[i for i, _w in EXAMPLES], index=True,
+                                       words=["moderato", "reile"]))
+    return _FX[0]
+
+
+def tearDownModule():
+    for fx in _FX:
+        fx.close()
 
 from ordpar import build_index as B  # noqa: E402
 
@@ -93,14 +121,16 @@ def ref_numbers(index_dir):
 
 class TheSource(unittest.TestCase):
 
-    def test_rows_only_on_a_miss_the_listener_kept(self):
+    def test_rows_only_on_a_miss_no_listener(self):
         look = _read(SITE, "lookup.js")
         self.assertIn("var rows = !res.count && canDrawRows();", look)
         self.assertIn("var a = rows ? similarRow(s) : el('a', null, s.word);", look)
         self.assertIn("if (!rows) { a.lang = 'nb'; }", look)
-        # the listener, on rows and pills alike, unchanged (decisions 62 (1))
-        self.assertIn("E.missChoose(g.query, s.word, i + 1)", look)
-        self.assertIn("a.addEventListener('auxclick', function (ev) { if (ev.button === 1) { choose(); } });", look)
+        # site decisions 104 (2026-11-30: daily readers only): no search is sent, so no row or pill
+        # reports the word chosen after a miss (the listener of decisions 62 (1) is gone)
+        self.assertNotIn("missChoose", look)
+        self.assertNotIn("ordparEvents", look)
+        self.assertNotIn("var choose = function", look)
         row = look.split("function similarRow(s) {")[1].split("\n  }\n")[0]
         self.assertIn("S.searchRowMain(e)", row)
         self.assertIn("S.fillSearchRow(a.appendChild(S.searchRowSide(e)), e, null, S.similarArticles);", row)
@@ -170,9 +200,13 @@ class TheSnippets(unittest.TestCase):
 @unittest.skipUnless(BUILT, "no build (ordpar/out/index)")
 class TheHeadwordLists(unittest.TestCase):
 
-    @staticmethod
-    def entry(sub, key, form):
-        d = _json(os.path.join(INDEX, sub, key + ".json"))
+    @classmethod
+    def setUpClass(cls):
+        # the untranslated examples on the index fixture
+        cls.fx = fixture()
+
+    def entry(self, sub, key, form):
+        d = _json(self.fx.site_path("index/%s/%s.json" % (sub, key)))
         i = d["w"].index(form)
         k = d["k"][i]
         return {"a": int(d["a"][i], 16), "x": d["x"][i] == "1",
@@ -180,7 +214,10 @@ class TheHeadwordLists(unittest.TestCase):
 
     def test_known_words(self):
         self.assertEqual(self.entry("headwords", "h", "hus"), {"a": 1, "x": True, "pos": "NOUN"})
-        self.assertEqual(self.entry("headwords", "h", "husk"), {"a": 2, "x": False, "pos": ""})
+        # moderato (122827, 122828: two articles, a noun and an adverb, neither translated, among the
+        # last the admission order reaches) since the library of 2026-12-17, which translated gast
+        # (from 2026-12-15; brisk from 2026-12-11, husk until then)
+        self.assertEqual(self.entry("headwords", "m", "moderato"), {"a": 2, "x": False, "pos": ""})
         fly = self.entry("headwords", "f", "fly")
         self.assertEqual((fly["x"], fly["pos"]), (True, ""))
         self.assertGreaterEqual(fly["a"], 4)
@@ -211,18 +248,20 @@ class TheHeadwordLists(unittest.TestCase):
         self.assertGreater(n, 100000)
         self.assertEqual(bad[:10], [])
 
-    def test_snip_rows_for_husk(self):
-        snips = json.loads(_read(INDEX, "snip", B.snippet_key("husk") + ".json"))
-        h = snips["_h"]["husk"]
+    def test_snip_rows_for_moderato(self):
+        # moderato and moderat (one article) since 2026-12-17; gast and gas from 2026-12-15, brisk and
+        # bris from 2026-12-11, husk and hus until then
+        snips = json.loads(self.fx.read("index/snip/" + B.snippet_key("moderato") + ".json"))
+        h = snips["_h"]["moderato"]
         self.assertEqual([hg for _i, hg in h], [1, 2])
         for i, _hg in h:
             self.assertIn(str(i), snips)
-        self.assertIsInstance(snips["_h"]["hus"], int)
+        self.assertIsInstance(snips["_h"]["moderat"], int)
 
 
 #: shell.js + lookup.js in the stand-in page of test_ordpar_events104, over the built index
 ROWS = r"""
-const INDEX = %(index)s;
+const INDEX = %(index)s, FIXINDEX = %(fixindex)s;
 Object.defineProperty(N.prototype, 'ownerDocument', { get() { return document; } });
 globalThis.ORDPAR_STRINGS = { en: JSON.parse(fs.readFileSync(%(strings)s, 'utf8')) };
 function load(file) { (0, eval)(fs.readFileSync(file, 'utf8')); }
@@ -232,7 +271,9 @@ globalThis.ordparPersonal = { history: () => [], RECENT: 8, recordSearch() {}, s
   favMark: () => document.createElement('span') };
 const LOADED = [];
 load(%(lookup)s);
-ordparLookup.setLoader(name => { LOADED.push(name); const p = path.join(INDEX, name);
+// the index fixture's files where it has them (the examples untranslated), else the build's
+ordparLookup.setLoader(name => { LOADED.push(name); let p = path.join(FIXINDEX, name);
+  if (!fs.existsSync(p)) { p = path.join(INDEX, name); }
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null; });
 load(%(shell)s);
 const main = document.createElement('main'); document.body.appendChild(main);
@@ -280,12 +321,15 @@ class TheRowsOverTheBuiltIndex(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        fx = fixture()                     # the untranslated examples on the index fixture
         from test_ordpar_events104 import FAKE_DOM
         script = (FAKE_DOM + ROWS) % {
-            "receiver": json.dumps("https://receiver.test/e"), "index": json.dumps(INDEX), "strings": json.dumps(os.path.join(SITE, "strings", "en.json")),
+            "receiver": json.dumps("https://receiver.test/e"), "index": json.dumps(INDEX),
+            "fixindex": json.dumps(os.path.join(fx.path, "index")),
+            "strings": json.dumps(os.path.join(SITE, "strings", "en.json")),
             "lookup": json.dumps(os.path.join(SITE, "lookup.js")),
             "shell": json.dumps(os.path.join(SITE, "shell.js")),
-            "queries": json.dumps(["husx", "flyy", "spisee", "kjøppte", "katt"], ensure_ascii=False)}
+            "queries": json.dumps(["husx", "moderatx", "reilee", "spisee", "kjøppte", "katt"], ensure_ascii=False)}
         tmp = tempfile.mkdtemp()
         try:
             path = os.path.join(tmp, "t.js")
@@ -312,7 +356,7 @@ class TheRowsOverTheBuiltIndex(unittest.TestCase):
         self.assertEqual(r["nothing"], [])
 
     def test_rows_on_a_miss(self):
-        for q in ("husx", "flyy", "spisee", "kjøppte"):
+        for q in ("husx", "moderatx", "reilee", "spisee", "kjøppte"):
             s = self.out["searches"][q]
             self.assertIn("ordpar-similar-rows", s["cls"].split(), q)
             for r in s["rows"]:
@@ -326,19 +370,35 @@ class TheRowsOverTheBuiltIndex(unittest.TestCase):
         self.assertEqual(list(rows)[:4], ["hus", "husk", "huse", "husj"])
         self.assertEqual(rows["hus"]["pos"], "noun")
         self.assertIn("is-translated", rows["hus"]["cls"].split())
-        self.assertTrue(rows["husk"]["nbList"])
-        self.assertTrue(rows["husk"]["side"].startswith("I"), rows["husk"])
-        self.assertIn("II", rows["husk"]["side"])
-        self.assertNotIn("articles", rows["husk"]["side"])
-        self.assertNotIn("is-translated", rows["husk"]["cls"].split())
         self.assertEqual(rows["huse"]["pos"], "verb")
 
-    def test_flyy(self):
-        fly = self.rows("flyy")["fly"]
-        self.assertEqual(fly["pos"], "")
-        self.assertIn("is-translated", fly["cls"].split())
-        self.assertFalse(fly["nbList"])
-        self.assertIn("more", fly["side"])
+    def test_moderatx(self):
+        # a headword of two articles, none translated: each homograph's Norwegian line. *husk* on
+        # *husx* until the library of 2026-12-11, which translated it, *brisx* until 2026-12-15,
+        # when *brisk* was translated, *gasx* until 2026-12-17, when *gast* was; *moderato* (122827,
+        # 122828) is among the last articles the admission order reaches, and *moderat* beside it
+        # is a translated adjective
+        rows = self.rows("moderatx")
+        self.assertIn("is-translated", rows["moderat"]["cls"].split())
+        self.assertTrue(rows["moderato"]["nbList"])
+        self.assertTrue(rows["moderato"]["side"].startswith("I"), rows["moderato"])
+        self.assertIn("II", rows["moderato"]["side"])
+        self.assertNotIn("articles", rows["moderato"]["side"])
+        self.assertNotIn("is-translated", rows["moderato"]["cls"].split())
+
+    def test_reilee(self):
+        # a headword of several articles, some translated and some not: the translated listed, the
+        # rest in "+ N more". "flyy" (fly) until the library of 2026-12-09, when all five fly
+        # articles were translated, then "rankee" (ranke) until the library of 2026-12-11, which
+        # translated the other five, then "kollee" (kolle) until the library of 2026-12-17, which
+        # translated all four; reile heads three, only II (47868, "bolt") translated, I and III
+        # (126161, 126164) not (the only headword of three or more articles with an untranslated one
+        # in that build)
+        reile = self.rows("reilee")["reile"]
+        self.assertEqual(reile["pos"], "")
+        self.assertIn("is-translated", reile["cls"].split())
+        self.assertFalse(reile["nbList"])
+        self.assertIn("more", reile["side"])
 
     def test_the_inflected_form(self):
         row = self.rows("kjøppte")["kjøpte"]
@@ -356,7 +416,7 @@ class TheRowsOverTheBuiltIndex(unittest.TestCase):
             self.assertNotIn("ordpar-option", r["cls"].split())
 
     def test_a_miss_loads_no_shard_but_its_own(self):
-        for q in ("husx", "flyy", "spisee", "kjøppte"):
+        for q in ("husx", "moderatx", "reilee", "spisee", "kjøppte"):
             s = self.out["searches"][q]
             shards = {f for f in s["loaded"] if "/" not in f
                       and f not in ("translated.json", "labels.json", "random.json", "index.json")}

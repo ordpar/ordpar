@@ -7,16 +7,17 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "sammenhengende fastland",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 67732,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -31,6 +32,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -48,16 +50,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "i bestemt form entall: det europeiske fastlandet",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -70,20 +75,22 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "fra $ , av ($)  $ ‘sammenhengende (land)'",
+    "content": "fra $ , av ($) $ ‘sammenhengende (land)'",
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "terra",
@@ -94,10 +101,9 @@
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -105,6 +111,7 @@
    "hgno": 0,
    "id": 36920,
    "inflection_class": "n3",
+   "is_standard": true,
    "lemma": "kontinent",
    "paradigm_info": [
     {
@@ -141,47 +148,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "kontinent"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "kontinentet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "kontinenter"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "kontinenta"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -259,6 +225,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "kontinenta"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kontinent"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kontinentet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kontinenter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "kontinentene"
       }
      ],
@@ -275,8 +282,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-16 07:27:55",
- "suggest": [
-  "kontinent"
- ]
+ "submitted": "2026-11-17 12:59:23"
 }

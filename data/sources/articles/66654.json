@@ -5,6 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
+      "content": "større butikk med mange avdelinger",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "content": "$",
       "items": [
        {
@@ -26,10 +33,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -38,7 +45,9 @@
    "id": 76628,
    "inflection_class": "n3",
    "initial_lexeme": "vare",
+   "is_standard": true,
    "lemma": "varemagasin",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -74,47 +83,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "varemagasin"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "varemagasinet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "varemagasiner"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "varemagasina"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -192,6 +160,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "varemagasina"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "varemagasin"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "varemagasinet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "varemagasiner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "varemagasinene"
       }
      ],
@@ -208,8 +217,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:32",
- "suggest": [
-  "varemagasin"
- ]
+ "submitted": "2026-08-24 12:40:16"
 }

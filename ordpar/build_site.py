@@ -40,7 +40,8 @@ The size savings of 2026-10-20 (the size report's stages 1 and 2, `sitegen/slim.
 pages' indentation and redundant `lang` attributes go at write time (`page.finish`), the
 paradigm island is compact (its shape table, from the mirror, goes into `inflection.js`), and
 every script and stylesheet under `out/site/` ships without comments (`write_assets`), with
-`/site/theme.js`, `/site/ordpar.css` and `/site/ordpar.js` the article page's three links.
+`/site/theme.js`, `/site/ordpar.css` and `/site/ordpar.js` the article page's three links (their
+copies in short class names, under `/site/c/`, since site decisions 156 part B).
 
 Usage:
     python ordpar/build_site.py --mirror "…/bm-articles.jsonl" --ids 7663 62174   # bru, trøtte
@@ -50,9 +51,18 @@ Usage:
 
 The audio (site decisions 159): `--audio-names` names the list of the recordings' clip names. It is
 not in the public repository: Ordpar's own is written before each build by a script outside
-`ordpar/`, in its private repository. With it, the build marks each voiced text with a clip
-(`data-a`) and writes the names apart, one file per 500 ids (`out/audio/<k>.json`,
-`sitegen/audio.py`). This code never reads the audio's own records.
+`ordpar/`, in its private repository. With it, the page script finds the voiced texts by structure
+and the build marks only the exceptions (site decisions 156: `data-n` on a text with no clip,
+`data-a="101"` on a line some of whose segments have none), and writes the names apart, one file per
+500 ids: in the marks' order (`out/audio/o/<k>.json`) and, while `audio.TEXT_KEYED`, by text
+(`out/audio/<k>.json`) (`sitegen/audio.py` `mark_ordered`). This code never reads the audio's own
+records. Every page is written packed (`write_page`, `sitegen/slim.py` `pack`, site decisions 156).
+
+The class names (site decisions 156, part B): every page is written with its classes in their short
+names (`sitegen/classes.py`, by the committed map `sitegen/classmap.json`), linking the scripts and
+sheets in short names, which `write_assets` writes to `out/site/c/`; `out/site/` keeps them in the
+long names, for a page an earlier build wrote, and `out/site/classmap.json` is the map the scripts
+read when a fetched page is in the other set. A class in no map fails the build.
 
 Our corrections to articles with no library row (site decisions 182): the build reads
 `review/mirror-corrections.jsonl` in the data folder (`ORDBOK_DATA_DIR`, else the repository root;
@@ -84,15 +94,18 @@ from ordpar.sitegen import pronunciation
 from ordpar.sitegen import colours as colours_mod
 from ordpar.sitegen import chrome as chrome_mod
 from ordpar.sitegen import slim as slim_mod
+from ordpar.sitegen import classes as classes_mod
 from ordpar.sitegen import lemma_order
 from ordpar.sitegen import corrections
 from ordpar.sitegen import gate as gate_mod
 from ordpar.sitegen import overlay as overlay_mod
 from ordpar.sitegen import describe
+from ordpar.sitegen import glossmarks as glossmarks_mod
 from ordpar.sitegen import head as head_mod
 from ordpar.sitegen import audio as audio_mod
 from ordpar.sitegen import levels as levels_mod
 from ordpar.sitegen import thanks as thanks_mod
+from ordpar.sitegen import sitemap as sitemap_mod
 from ordpar.sitegen.strings import EN
 from ordpar import build_index as index_mod
 from ordpar import site_stats
@@ -150,6 +163,58 @@ def write(path, text):
     return len(text.encode("utf-8"))
 
 
+#: The scripts and sheets in short names, made from `page.shipped` (`classes.ShortAssets`): what
+#: every page links and `write_assets` writes to `out/site/c/`
+SHORT_ASSETS = classes_mod.ShortAssets(long_text=page_mod.shipped)
+
+
+def carrier_tokens():
+    """{link: ?v=} for every script that carries the names files' map (site decisions 156): the
+    links the pages hold, `/site/c/<file>?v=<hash>`, of `audio.js` and the combined scripts it is
+    part of, as `SHORT_ASSETS` makes them from the map set now."""
+    out = {}
+    for url in (page_mod.AUDIO_JS_HREF,) + tuple(u for u in page_mod.COMBINED if u.endswith(".js")):
+        link = "/site/%s/%s?v=" % (classes_mod.SHORT_DIR, url[len("/site/"):])
+        out[link] = SHORT_ASSETS.hash(url)
+    return out
+
+
+def refresh_tokens(paths, old, new):
+    """Rewrite in each page of `paths` every link of `old` (`carrier_tokens` before the map
+    changed) to its `?v=` in `new` (site decisions 156: the names files' map is known only after
+    the pages; it is part of `/site/ordpar.js`, which every article page links). A page without
+    such a link, or gone, is left alone. -> how many pages were rewritten."""
+    pairs = [((link + old[link]).encode("ascii"), (link + new[link]).encode("ascii"))
+             for link in old if new.get(link) and old[link] != new[link]]
+    if not pairs:
+        return 0
+    n = 0
+    for path in paths:
+        try:
+            with open(path, "rb") as f:
+                blob = f.read()
+        except OSError:
+            continue
+        fixed = blob
+        for a, b in pairs:
+            fixed = fixed.replace(a, b)
+        if fixed != blob:
+            with open(path, "wb") as f:
+                f.write(fixed)
+            n += 1
+    return n
+
+
+def write_page(path, html_text):
+    """An HTML page as the site publishes it: `slim.pack` (site decisions 156: the quotes, the
+    head's line breaks, the optional end tags, the default attributes and the nested
+    `data-nosnippet`, none of which changes what a reader, a search engine or a link preview
+    gets), after every pass that reads the markup, then its classes in their short names and its
+    scripts' and sheets' links to their short copies (`classes.page`, part B; a class in no map
+    raises `classes.ClassMapError`). -> the bytes written."""
+    return write(path, classes_mod.page(slim_mod.pack(html_text), SHORT_ASSETS, where=path))
+
+
 def walk_concept_ids(node, out):
     """Every concept id in a raw article (`{"id": "norr.", "type_": "entity"}` and kin —
     `derive.item_marker` resolves these against `concepts_map()`, falling back to the id
@@ -191,11 +256,17 @@ class Builder(object):
         self.has_page = lambda _aid: True
         self._classes = {}
         self.shared_class_titles = []      # (id, title): the pages that keep their numerals
+        # decisions 214: translated pages titled with their first summary gloss, those with
+        # none, and the glosses that lost a closing qualifier in the title
+        self.titles_glossed = self.titles_without_gloss = self.titles_qualifier_dropped = 0
+        self.titles_snippet = 0            # no summary gloss: the snippet's English instead
+        self.titles_bracket_kept = 0       # a closing bracket that is no marked qualifier, kept
         self.descriptions_cut = 0          # descriptions that left a definition out or cut one
         # site decisions 159: the clip names (`audio_mod.Names`, `--audio-names`; None: no audio),
         # each built page's names-file entry, and what the marks did on it
         self.audio = None
         self.audio_entries = {}
+        self.audio_ordered = {}
         self.audio_counts = {}
         # site decisions 187: the CEFR levels (`levels_mod.read`, `--levels`; None: no boxes), and
         # how many of the articles and embedded set phrases built got a box
@@ -270,14 +341,21 @@ class Builder(object):
             self.embedded_on_translated |= embedded
             self.untranslated_on_translated[aid] = sorted(untranslated)
         # site decisions 60: what a history / favourites row needs, on the page itself
-        snip_text, _snip_lang = article.snippet(row_no, row_en)
+        snip_text, snip_lang = article.snippet(row_no, row_en)
         drop = article.dropdown_text(row_no, row_en)
         personal = personal_fields(aid, data, root, snip_text, drop)
+        # site decisions 220: a solo sense's subsenses numbered where ordbokene numbers them, read
+        # from the tree each row was derived from (the page's own, each embedded set phrase's)
+        sub_marks = {aid: self.store.sub_marks(aid, root)}
+        for e in root.get("exprs") or []:
+            if e in lib:
+                sub_marks[e] = self.store.sub_marks(e, lib[e], parent_id=aid)
         frag = article.fragment(row_no, row_en, lib, self.mk, self.strings, data=data,
                                 paradigm=not omit_paradigm, untranslated_exprs=untranslated,
                                 see_lines=True,   # decisions 153: a set phrase's own page
                                 site=True,        # site decisions 152: the labels' two copies
-                                levels=self.levels)   # site decisions 187: the level boxes
+                                levels=self.levels,   # site decisions 187: the level boxes
+                                sub_marks=sub_marks)
         # decisions 93 (2): the page's <title>, `data-lemma` and the "N more entries for …" link
         # follow the headword line (the mirror's spellings and numbers, in our order), not the
         # library row, so the title and the line never disagree
@@ -298,6 +376,15 @@ class Builder(object):
         # (since 154 a page with no glosses has no "Definition:" either, so the glosses decide)
         if defs and (" …" in description or glosses and describe.DEF_LEAD not in description):
             self.descriptions_cut += 1
+        # decisions 214: the title's English, the first summary gloss item, else (no summary
+        # gloss) the list view's snippet, uncut — the page's first English definition line; none
+        # for a headword found only in set phrases, whose "only in set phrases" is a label, not an
+        # equivalent, nor for an empty or Norwegian snippet
+        gloss, gloss_from = title_english(side, row_en, glosses, snip_text, snip_lang)
+        # ... and its qualifier marks (a summary gloss's; a snippet carries none), so the title
+        # drops a closing qualifier by its mark, never a bracket that is part of the English
+        gloss_marks = ([m for m in glossmarks_mod.decode(article.snippet_marks(row_no, row_en))
+                        if m[2] <= len(gloss)] if gloss_from == "summary" else [])
         html_text = page_mod.render(
             aid=aid, lemmas=head, article=frag,
             translated=(side == "en"),
@@ -305,9 +392,23 @@ class Builder(object):
             strings=self.strings,
             stamp=self.stamp, description=description,
             mk=self.mk, inline_css=inline_css, personal=personal,
-            change=self.changes.get(aid), pos_class=cls, numerals=numerals)
+            change=self.changes.get(aid), pos_class=cls, numerals=numerals, gloss=gloss,
+            gloss_marks=gloss_marks)
+        if gloss is not None:
+            if gloss_from == "summary":
+                self.titles_glossed += 1
+            else:
+                self.titles_snippet += 1
+            if describe.title_gloss(gloss, gloss_marks) != gloss.strip():
+                self.titles_qualifier_dropped += 1
+            elif gloss.strip().endswith(")"):
+                self.titles_bracket_kept += 1
+        elif side == "en":
+            self.titles_without_gloss += 1
         if numerals:
-            self.shared_class_titles.append((aid, describe.page_title(head, cls, True, self.strings)))
+            self.shared_class_titles.append((aid, describe.page_title(
+                head, cls, True, self.strings, gloss=gloss if side == "en" else None,
+                gloss_marks=gloss_marks)))
         if self.levels is not None:
             # site decisions 187: what got a box — the article, and each set phrase it embeds
             # (those the fragment draws: a row in `lib`)
@@ -319,22 +420,29 @@ class Builder(object):
         if self.audio is not None:
             # site decisions 159: a `data-a` mark on each voiced element with a clip, and the
             # article's entry for its names file (`sitegen/audio.py`); after the description and
-            # the snippets, which read the rows, so neither can see a mark
+            # the snippets, which read the rows, so neither can see a mark. Site decisions 204: a
+            # text with either recording (the 90% or the 80% clip) is marked, its entry naming both
+            # Site decisions 156 (P6, P7): marked by structure, only the exceptions in the page
+            # (`audio.mark_ordered`), the names in the marks' order beside the text-keyed ones
             before = len(html_text.encode("utf-8"))
-            html_text, entry, counts = audio_mod.mark(
+            html_text, entry, ordered, counts = audio_mod.mark_ordered(
                 html_text, aid, self.audio, expr_terms(root, lib))
             counts["bytes"] = len(html_text.encode("utf-8")) - before
             self.audio_entries[aid] = entry
+            self.audio_ordered[aid] = ordered
             self.audio_counts[aid] = counts
         return {"html": html_text, "translated": side == "en", "lib": len(lib),
                 "minis": self.face.minis, "mini_bytes": self.face.mini_bytes,
                 "lemmas": head,
                 # site decisions 59: the list view's snippet, for the index build
-                "snippet": (snip_text, _snip_lang), "drop": drop,
+                "snippet": (snip_text, snip_lang), "drop": drop,
                 # site decisions 116: the snippet is the summary gloss (semibold in the rows)
                 "gloss": article.snippet_is_gloss(row_no, row_en),
                 # site decisions 152: a translated article's first Norwegian definition
-                "nbsnip": article.snippet_nb(row_no) if side == "en" else ""}
+                "nbsnip": article.snippet_nb(row_no) if side == "en" else "",
+                # site decisions 196: the summary gloss's qualifiers, explanation entries and
+                # mentions as ranges in the snippet (`article.snippet_marks`), for the rows
+                "marks": article.snippet_marks(row_no, row_en)}
 
 
 #: Entries `ordpar/root/` once held, removed from `out/` by every build (the copy of
@@ -342,9 +450,10 @@ class Builder(object):
 #: shipped with 130's deploy, removed with the word pages' build)
 RETIRED_ROOT = ("test-æøå",)
 
-#: One sitemap file holds at most 50,000 addresses (the sitemaps protocol); past that the build
-#: fails and asks for a sitemap index
-SITEMAP_MAX = 50000
+#: One sitemap file holds at most 50,000 addresses (the sitemaps protocol); `sitemap.xml` is a
+#: sitemap index over several files (`sitegen/sitemap.py`), and a file over the limits fails the
+#: build
+SITEMAP_MAX = sitemap_mod.MAX_URLS
 #: The pages besides the articles that search engines may list (decisions 128); `/thanks/` (166)
 #: only while reports are on: `indexed_other()`
 INDEXED_OTHER = ("/", "/about/", "/help/", "/coming/", "/more/",   # /coming/ 131, /more/ 142
@@ -398,7 +507,7 @@ def write_survey(out, stamp):
     -> "written", "removed" or "absent"."""
     path = os.path.join(out, "survey", "index.html")
     if chrome_mod.survey_receiver():
-        write(path, page_mod.survey_page(stamp, EN))
+        write_page(path, page_mod.survey_page(stamp, EN))
         return "written"
     if os.path.exists(path):
         os.remove(path)
@@ -444,7 +553,7 @@ def write_thanks(out, stamp, mirror, fixes=None, ideas=None):
     "absent"."""
     path = os.path.join(out, "thanks", "index.html")
     if chrome_mod.REPORT_RECEIVER:
-        write(path, page_mod.thanks_page(stamp, EN, thanks_mod.read_fixes() if fixes is None else fixes,
+        write_page(path, page_mod.thanks_page(stamp, EN, thanks_mod.read_fixes() if fixes is None else fixes,
                                          thanks_mod.mirror_headword(mirror),
                                          ideas=thanks_mod.read_ideas() if ideas is None else ideas))
         return "written"
@@ -457,28 +566,23 @@ def write_thanks(out, stamp, mirror, fixes=None, ideas=None):
 NOINDEX_OTHER = ("/bm-en/", "/history/", "/favourites/", "/settings/", "/404.html")
 
 
-def write_sitemap(path, translated_ids, articles_path=None):
-    """`/sitemap.xml` (site decisions 128): every INDEXED page's canonical address — the home
-    page, About, Help, Coming to Ordpar (decisions 131), More (142), the three change lists (175,
-    177), then every translated article page in id order; no `noindex` page, and
-    no `<lastmod>` (the build knows no true date per page). `robots.txt` (`ordpar/root/`) names
-    it. Since site decisions 117 the index build rewrites it with the word pages and form pages,
-    leaving out the article pages whose canonical is now their word page
-    (`build_index.write_word_pages`); it reads the article pages listed here from
-    `articles_path` (`build_index.SITEMAP_ARTICLES_PATH`, outside `out/`), so a second run of
-    the index build lists the same articles. -> {"urls", "bytes"}."""
+def write_sitemap(out, translated_ids, articles_path=None):
+    """`/sitemap.xml` (site decisions 128, 156): the sitemap index and its files
+    (`sitegen/sitemap.write`, the one writer) — every INDEXED page's canonical address: the
+    home page, About, Help, Coming to Ordpar (decisions 131), More (142), the three change lists
+    (175, 177) in `sitemap-pages.xml`, then every translated article page in id order in
+    `sitemap-articles-<n>.xml`, one file per band of 50,000 ids; no `noindex` page, and no
+    `<lastmod>` (the build knows no true date per page). `robots.txt` (`ordpar/root/`) names
+    the index. The index build rewrites them with the form pages (site decisions 117; since 190
+    no word page, and every translated article page, `build_index.write_word_pages`); it reads
+    the article pages listed here from `articles_path` (`build_index.SITEMAP_ARTICLES_PATH`,
+    outside `out/`), so a second run of the index build lists the same articles.
+    -> `sitemap.write`'s result ({"urls", "bytes", "files", "per_file", "problems", …})."""
     if articles_path:
         os.makedirs(os.path.dirname(articles_path), exist_ok=True)
         with open(articles_path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(sorted(translated_ids), f)
-    urls = [head_mod.SITE_URL + p for p in indexed_other()]
-    urls += [page_mod.CANONICAL % aid for aid in sorted(translated_ids)]
-    nl = "\n"
-    body = ('<?xml version="1.0" encoding="UTF-8"?>' + nl
-            + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + nl
-            + "".join("<url><loc>%s</loc></url>%s" % (u, nl) for u in urls)
-            + "</urlset>" + nl)
-    return {"urls": len(urls), "bytes": write(path, body)}
+    return sitemap_mod.write(out, list(indexed_other()), translated_ids)
 
 
 def robots_counts(pages, privacy, sitemap, builder):
@@ -496,8 +600,14 @@ def robots_counts(pages, privacy, sitemap, builder):
             "noindex_other": noindex_other,
             "sitemap_urls": sitemap["urls"] if sitemap else None,
             "sitemap_bytes": sitemap["bytes"] if sitemap else None,
+            "sitemap_files": sitemap["files"] if sitemap else None,
             "shared_class_titles": len(builder.shared_class_titles),
             "shared_class_title_examples": [t for _a, t in sorted(builder.shared_class_titles)[:40]],
+            "titles_glossed": builder.titles_glossed,
+            "titles_snippet": builder.titles_snippet,
+            "titles_bracket_kept": builder.titles_bracket_kept,
+            "titles_without_gloss": builder.titles_without_gloss,
+            "titles_qualifier_dropped": builder.titles_qualifier_dropped,
             "descriptions_cut": builder.descriptions_cut}
 
 
@@ -514,6 +624,23 @@ def remove_page(out, aid):
     except OSError:
         pass
     return True
+
+
+def title_english(side, row_en, glosses, snip_text, snip_lang):
+    """The English an article page's title names (site decisions 214; `describe.page_title`):
+    -> (text, "summary" | "snippet") or (None, None). A translated page's first summary gloss item
+    (`glosses`, `describe.plain_glosses`); without one, its list-view snippet (`article.snippet`,
+    uncut: the first English definition line) where that is English and not empty. None on an
+    untranslated page, and for a headword found only in set phrases (its snippet is the label
+    `markup.SET_PHRASE_LABEL`, not an equivalent)."""
+    if side != "en" or row_en is None or markup.only_in_set_phrases(row_en):
+        return None, None
+    if glosses:
+        return glosses[0], "summary"
+    text = (snip_text or "").strip()
+    if snip_lang == "en" and text and text != markup.SET_PHRASE_LABEL:
+        return text, "snippet"
+    return None, None
 
 
 def head_lemmas(root, data):
@@ -801,6 +928,11 @@ def main():
               % (len(names), _shown(a.audio_names), time.perf_counter() - t0))
     else:
         print("note: no --audio-names: the pages get no play buttons (site decisions 159)")
+    # site decisions 156: the names files' map in `audio.js`, so in every page's `?v=` for
+    # `/site/ordpar.js`: the files `out/` holds now (the last build's), which a build whose names
+    # are unchanged writes again; a whole build without names writes none
+    page_mod.set_names_hash([] if (names is None and a.all and not a.limit)
+                            else audio_mod.names_map(a.out))
     # site decisions 187: the CEFR levels, read once (an article with no line gets no box)
     if a.levels:
         try:
@@ -837,7 +969,7 @@ def main():
             failures.append((aid, "no row (mirror miss or DeriveError)"))
             continue
         path = os.path.join(a.out, face_mod.PAIR, str(aid), "index.html")
-        n = write(path, got["html"])
+        n = write_page(path, got["html"])
         pages.append((aid, got, n))
         data = mirror.data(aid)
         if data is not None:
@@ -851,6 +983,48 @@ def main():
         # those pages' tables would not render (the shipped inflection.js lacks the shapes)
         failures.append((0, "paradigm shape(s) %s met after inflection.js was hashed"
                             % ", ".join(new_shapes)))
+
+    # site decisions 159: the names files, one per 500 ids (`out/audio/<k>.json`); a whole build
+    # without names leaves none, so no stale file names clips for pages that carry no marks
+    # Site decisions 156 (P7): the names in the marks' order (`out/audio/o/<k>.<hash>.json`), which
+    # the pages built now read; the text-keyed files beside them while `audio.TEXT_KEYED` (a page
+    # built before, open in a tab or held by an installed copy, reads those). Written before the
+    # scripts (`write_assets`), whose `audio.js` carries their map (site decisions 156, below)
+    audio_files = None
+    if names is not None:
+        whole = a.all and not a.limit
+        ordered_files = audio_mod.write_ordered(
+            a.out, {aid: b.audio_ordered.get(aid, []) for aid, _g, _n in pages}, replace=whole)
+        if audio_mod.TEXT_KEYED:
+            audio_files = audio_mod.write_files(
+                a.out, {aid: b.audio_entries.get(aid, {}) for aid, _g, _n in pages},
+                replace=whole)
+        else:
+            audio_files = (audio_mod.write_files(a.out, {}, replace=True) if whole
+                           else audio_mod.measure_files(a.out))
+            if whole:       # kept outside out/, for the tests' reference (`audio.TEXT_KEYED_KEPT`)
+                audio_mod.write_files(audio_mod.TEXT_KEYED_KEPT,
+                                      {aid: b.audio_entries.get(aid, {}) for aid, _g, _n in pages},
+                                      replace=True)
+        audio_files = dict(audio_files, ordered=ordered_files, text_keyed=audio_mod.TEXT_KEYED)
+        print("audio: %d names files in order, %d bytes (%d gzipped), %d articles; text-keyed "
+              "files %s: %d, %d bytes"
+              % (ordered_files["files"], ordered_files["bytes"], ordered_files["gzip"],
+                 ordered_files["articles"], "written" if audio_mod.TEXT_KEYED else "not written",
+                 audio_files["files"], audio_files["bytes"]))
+    elif a.all and not a.limit and os.path.isdir(os.path.join(a.out, audio_mod.FOLDER)):
+        shutil.rmtree(os.path.join(a.out, audio_mod.FOLDER))
+        print("removed out/%s/ (built without --audio-names)" % audio_mod.FOLDER)
+    # site decisions 156: the map of the names files just written goes into `audio.js`; where it
+    # differs from the one the pages were rendered with, the `?v=` of each script carrying it is
+    # put right in the pages this run wrote (`refresh_tokens`), so every page links the bytes served
+    old_tokens = carrier_tokens()
+    if page_mod.set_names_hash(audio_mod.names_map(a.out)):
+        t0 = time.perf_counter()
+        changed = refresh_tokens([os.path.join(a.out, face_mod.PAIR, str(aid), "index.html")
+                                  for aid, _g, _n in pages], old_tokens, carrier_tokens())
+        print("audio: the names files' map changed; the scripts' ?v= put right in %d pages in %.1f s"
+              % (changed, time.perf_counter() - t0))
 
     # --- the site folder, the strings, the front door, the stamp -------------
     site_src = os.path.join(ORDPAR, "site")
@@ -893,20 +1067,20 @@ def main():
           "%d articles; %.1f s" % (stats["articles"]["all"], stats["articles"]["translated"],
                                    stats["articles"]["complete"], stats["added"]["sentences"],
                                    stats["added"]["articles"], time.perf_counter() - t0))
-    write(os.path.join(a.out, "about", "index.html"), page_mod.about_page(stamp, EN, stats))
+    write_page(os.path.join(a.out, "about", "index.html"), page_mod.about_page(stamp, EN, stats))
     # decisions 123 as amended (Robin, 2026-10-24): the Help page, where the note on the
     # pronunciation marks lives instead of the articles
-    write(os.path.join(a.out, "help", "index.html"), page_mod.help_page(stamp, EN))
+    write_page(os.path.join(a.out, "help", "index.html"), page_mod.help_page(stamp, EN))
     # site decisions 131 (2026-10-25): "Coming to Ordpar", what is decided and what each waits for
-    write(os.path.join(a.out, "coming", "index.html"), page_mod.coming_page(stamp, EN))
+    write_page(os.path.join(a.out, "coming", "index.html"), page_mod.coming_page(stamp, EN))
     # site decisions 142 (Robin, 2026-10-26/27): "More ways to use Ordpar", the Definer pop-up, the
     # Anki deck and the offline copy
-    write(os.path.join(a.out, "more", "index.html"), page_mod.more_page(stamp, EN))
+    write_page(os.path.join(a.out, "more", "index.html"), page_mod.more_page(stamp, EN))
     # site decisions 175 and 177 (Robin, 2026-11-07): the three change lists as public pages, built
     # from their files as /coming/ is from coming.md — the site's, the dictionary's, the Anki decks'
-    write(os.path.join(a.out, "changes", "index.html"), page_mod.changes_page(stamp, EN))
-    write(os.path.join(a.out, "dictionary-changes", "index.html"), page_mod.library_changes_page(stamp, EN))
-    write(os.path.join(a.out, "deck-changes", "index.html"), page_mod.deck_changes_page(stamp, EN))
+    write_page(os.path.join(a.out, "changes", "index.html"), page_mod.changes_page(stamp, EN))
+    write_page(os.path.join(a.out, "dictionary-changes", "index.html"), page_mod.library_changes_page(stamp, EN))
+    write_page(os.path.join(a.out, "deck-changes", "index.html"), page_mod.deck_changes_page(stamp, EN))
     # site decisions 166 (Robin, 2026-11-05): "Thanks to our readers", only while reports are on
     # (`write_thanks`; the list `thanks_mod.read_fixes()`, each fix's word from the mirror)
     thanks_state = write_thanks(a.out, stamp, mirror)
@@ -923,7 +1097,7 @@ def main():
     privacy_out = os.path.join(a.out, "privacy", "index.html")
     privacy_state = "absent"
     if privacy_build:
-        write(privacy_out, page_mod.privacy_page(stamp, EN))
+        write_page(privacy_out, page_mod.privacy_page(stamp, EN))
         privacy_state = "written"
     elif os.path.exists(privacy_out):
         os.remove(privacy_out)
@@ -935,25 +1109,12 @@ def main():
         if os.path.exists(front):
             print("note: out/index.html exists already — left alone")
         else:
-            write(front, page_mod.index_page(
+            write_page(front, page_mod.index_page(
                 [(aid, ", ".join(l.get("form", "") for l in got["lemmas"]))
                  for aid, got, _n in pages], stamp, EN))
 
     snippets_written = write_snippets(a.snippets or SNIPPETS_PATH, pages,
                                       replace=a.all and not a.limit)
-    # site decisions 159: the names files, one per 500 ids (`out/audio/<k>.json`); a whole build
-    # without names leaves none, so no stale file names clips for pages that carry no marks
-    audio_files = None
-    if names is not None:
-        audio_files = audio_mod.write_files(
-            a.out, {aid: b.audio_entries.get(aid, {}) for aid, _g, _n in pages},
-            replace=a.all and not a.limit)
-        print("audio: %d names files, %d bytes (%d gzipped), %d articles"
-              % (audio_files["files"], audio_files["bytes"], audio_files["gzip"],
-                 audio_files["articles"]))
-    elif a.all and not a.limit and os.path.isdir(os.path.join(a.out, audio_mod.FOLDER)):
-        shutil.rmtree(os.path.join(a.out, audio_mod.FOLDER))
-        print("removed out/%s/ (built without --audio-names)" % audio_mod.FOLDER)
     # site decisions 187: what has no level, said at every build, so newer Bokmålsordboka data
     # shows how many new articles and set phrases lack a box (also in `build.json` `levels`)
     if b.levels is not None:
@@ -962,12 +1123,10 @@ def main():
     # knows every translated page (a `--ids` or `--limit` run leaves the last one alone)
     sitemap = None
     if a.all and not a.limit:
-        sitemap = write_sitemap(os.path.join(a.out, "sitemap.xml"),
-                                [aid for aid, g_, _n in pages if g_["translated"]],
+        sitemap = write_sitemap(a.out, [aid for aid, g_, _n in pages if g_["translated"]],
                                 index_mod.SITEMAP_ARTICLES_PATH)
-        if sitemap["urls"] > SITEMAP_MAX:
-            failures.append((0, "sitemap.xml holds %d addresses, over the %d one file may hold: "
-                                "split it into a sitemap index" % (sitemap["urls"], SITEMAP_MAX)))
+        for problem in sitemap["problems"]:      # site decisions 156: the protocol's limits
+            failures.append((0, "sitemap: " + problem))
 
     unknown = sorted(c for c in concepts_seen if c not in store.concepts)
     adv = {}
@@ -1024,6 +1183,9 @@ def main():
                    "seconds": round(store.derive_seconds, 2),
                    "errors": dict(store.errors), "error_count": sum(store.errors.values()),
                    "error_ids": store.error_ids[:50]},
+        # site decisions 220: the rows whose subsense marks their tree did not give (numbered
+        # as the deck numbers them)
+        "subsense_marks_unmatched": sorted(store.sub_marks_unmatched),
         "advisories": adv,
         "concepts_source": os.path.abspath(store.concepts_source).replace("\\", "/"),
         "concepts_codes": len(store.concepts),
@@ -1106,6 +1268,11 @@ def main():
               "embeds (no page, no search entry)" % len(b.embedded_expr_ids))
     print("derived %d row(s) in %.2f s; advisories %s; concept ids missing from the table: %d"
           % (store.derived_count, store.derive_seconds, adv or "none", len(unknown)))
+    if store.sub_marks_unmatched:
+        print("site decisions 220: %d row(s) whose tree did not give their subsense marks, "
+              "numbered as the deck numbers them: %s"
+              % (len(store.sub_marks_unmatched),
+                 ", ".join(str(i) for i in sorted(store.sub_marks_unmatched)[:20])))
     print("line-pair references: %d matched, %d Norwegian and %d English unmatched"
           % (b.face.matched, b.face.no_unmatched, b.face.en_unmatched))
     for aid, got, n in pages[:8]:
@@ -1117,7 +1284,8 @@ def main():
 
 #: The list view's snippets (site decisions 59), one per page built: `{"<id>": [text, lang]}`,
 #: `[text, lang, drop]` with a set phrase's box (60), `[text, lang, drop|null, 1]` where the
-#: snippet is the summary gloss (116), uncut. Not served — `build_index.py` reads it, cuts each to one line and ships it in the
+#: snippet is the summary gloss (116), a fifth element a translated article's first Norwegian
+#: definition (152) and a sixth the summary gloss's marks (196, `article.snippet_marks`), uncut. Not served — `build_index.py` reads it, cuts each to one line and ships it in the
 #: index (`lookup-index.md` § 3). A build by-product, so it lives OUTSIDE `out/` (the folder
 #: that gets published), in the gitignored `ordpar/.build/` (2026-10-19, site decisions 59);
 #: `build_index.py` `SNIPPETS_PATH` is the same path, and `--snippets` overrides it in both.
@@ -1150,6 +1318,12 @@ def write_snippets(path, pages, replace):
             v = snippets[str(aid)]
             v += [None, 0][len(v) - 2:] if len(v) < 4 else []
             snippets[str(aid)] = v[:4] + [got["nbsnip"]]
+        # site decisions 196: a sixth element, the summary gloss's marks in the snippet (uncut;
+        # `build_index.snippet_files` clips them to its cut into the `snip/` files' "_q")
+        if got.get("marks"):
+            v = snippets[str(aid)]
+            v = v + [None, 0, ""][len(v) - 2:] if len(v) < 5 else v
+            snippets[str(aid)] = v[:5] + [got["marks"]]
     write(path, json.dumps(snippets, ensure_ascii=False, separators=(",", ":"),
                            sort_keys=True) + "\n")
     return {"file": _shown(path) if os.path.isabs(path)
@@ -1163,10 +1337,18 @@ def write_assets(out):
     the copied `ordpar/site/` files stripped of their comments in place (decisions 61), the generated
     ones (`page.GENERATED`: `article.css`, `page.css`, `article.js`, `theme.js` and the combined
     `ordpar.css` / `ordpar.js` / `shell-pages.css` / `shell-pages.js`) written, and the service
-    worker at the root stripped too. The pages' `?v=` hashes are of exactly these bytes."""
+    worker at the root stripped too. Each also in its short class names under `out/site/c/`
+    (`SHORT_ASSETS`, site decisions 156 part B) — what the pages link, their `?v=` hashes of exactly
+    those bytes — and the map the scripts read, `out/site/classmap.json`; the long copies stay
+    where they were for a page an earlier build wrote."""
     site = os.path.join(out, "site")
+    short_dir = os.path.join(site, classes_mod.SHORT_DIR)
+    if os.path.isdir(short_dir):
+        shutil.rmtree(short_dir)                  # a file a source no longer has goes too
     urls = set(page_mod.GENERATED)
-    for root, _dirs, names in os.walk(site):
+    for root, dirs, names in os.walk(site):
+        if root == site:
+            dirs[:] = [d for d in dirs if d != classes_mod.SHORT_DIR]
         for n in names:
             if n.endswith((".js", ".css")):
                 rel = os.path.relpath(os.path.join(root, n), site).replace(os.sep, "/")
@@ -1178,6 +1360,8 @@ def write_assets(out):
             src_bytes += len(page_mod.source(url).encode("utf-8"))
             shipped_bytes += len(text.encode("utf-8"))
         write(os.path.join(site, url[len("/site/"):]), text)
+        write(os.path.join(short_dir, url[len("/site/"):]), SHORT_ASSETS.text(url))
+    write(os.path.join(site, "classmap.json"), classes_mod.published_json() + "\n")
     # decisions 61's leftover (built with 117): the shell pages' sources, copied to `out/site/`
     # with the rest of `ordpar/site/` and published there, without their comments too
     for n in sorted(os.listdir(site)):
@@ -1185,7 +1369,7 @@ def write_assets(out):
             src = os.path.join(ORDPAR, "site", n)
             if os.path.exists(src):
                 with open(src, encoding="utf-8") as f:
-                    write(os.path.join(site, n), slim_mod.strip_html(f.read()))
+                    write_page(os.path.join(site, n), slim_mod.strip_html(f.read()))
     sw_src = os.path.join(ORDPAR, "root", "sw.js")
     if os.path.exists(sw_src):
         with open(sw_src, encoding="utf-8") as f:

@@ -1,0 +1,177 @@
+{
+ "article_id": 112086,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ lagret på en $",
+      "items": [
+       {
+        "article_id": 14638,
+        "definition_id": 8,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 16945,
+          "lemma": "film",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 98397,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 156828,
+          "lemma": "dvd",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 156622,
+          "lemma": "DVD",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "kopiere en dvd-film til harddisken",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "film",
+   "hgno": 0,
+   "id": 163648,
+   "inflection_class": "m1",
+   "initial_lexeme": "dvd",
+   "junction": "-",
+   "lemma": "dvd-film",
+   "paradigm_info": [
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "dvd-film"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "dvd-filmen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "dvd-filmer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "dvd-filmene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "film",
+   "hgno": 0,
+   "id": 163647,
+   "inflection_class": "m1",
+   "initial_lexeme": "DVD",
+   "junction": "-",
+   "lemma": "DVD-film",
+   "paradigm_info": [
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "DVD-film"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "DVD-filmen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "DVD-filmer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "DVD-filmene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-25 15:19:39",
+ "suggest": [
+  "dvd-film",
+  "DVD-film"
+ ]
+}

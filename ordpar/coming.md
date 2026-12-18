@@ -14,10 +14,10 @@ session's, from the About page's "Hear the words", for his look. -->
 
 What we have decided to build, and what each is waiting for. There are no dates: each comes when what it waits for is in place.
 
-- **Ordpar in Norwegian.** The menus, the settings and the articles' labels in Norwegian, as a choice. *Waiting for:* the site's first full version (1.0), when its building stage ends.
+- **Ordpar in Norwegian.** Everything at ordpar.no in Norwegian, as a choice: the menus, the settings and the pages themselves. The labels inside an article can already be shown in Norwegian, in Settings. *Waiting for:* the site's first full version (1.0), when its building stage ends.
 - **More languages.** Bokmålsordboka's articles in other languages than English. *Waiting for:* the English to be complete.
 - **More example sentences.** New examples for the articles and senses that have none yet, each one checked by hand before it is added. *Waiting for:* time to check them.
-- **Better English equivalents.** Every English equivalent under a headword reviewed, and each linked to the sense of the article it translates; pointing at one, or pressing it, will show its senses in the article. *Waiting for:* the revision of the lexicographical principles our work builds on, then time to do the work.
+- **Better English equivalents.** Every English equivalent under a headword linked to the sense of the article it translates; pointing at one, or pressing it, will show its senses in the article. *Waiting for:* time to build it on the site.
 
 ## Built
 

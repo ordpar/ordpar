@@ -1,0 +1,130 @@
+{
+ "article_id": 125785,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "offentlig myndighet i fylke $ større by som gjør vedtak om, eller setter i verk, $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 63057,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 72156,
+          "lemma": "tvangsfullbyrdelse",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 72157,
+          "lemma": "tvangsfullbyrding",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 40122,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 46979,
+          "lemma": "namsmann",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "annotated_lemma": null,
+   "final_lexeme": "fogd",
+   "hgno": 0,
+   "id": 2845144,
+   "inflection_class": "m1",
+   "initial_lexeme": "nams",
+   "lemma": "namsfogd",
+   "markdown_lemma": "namsfogd",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "markdown_word_form": "namsfogd",
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "namsfogd"
+      },
+      {
+       "markdown_word_form": "namsfogden",
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "namsfogden"
+      },
+      {
+       "markdown_word_form": "namsfogder",
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "namsfogder"
+      },
+      {
+       "markdown_word_form": "namsfogdene",
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "namsfogdene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-08-28 13:18:02",
+ "suggest": [
+  "namsfogd"
+ ]
+}

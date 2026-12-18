@@ -1,63 +1,33 @@
 // Every statement the receiver runs against D1 (SQLite). The daily work is done in SQL, on D1's
 // side: a Cron Trigger has 10 ms of CPU on the Free plan, and time spent waiting on D1 does not
 // count (Cloudflare, Workers limits § CPU time). The same strings run under bun:sqlite in the tests.
-import { KEEP_MIN, PACE_MAX, PACE_MINUTES } from './rules.js';
 
-export const INSERT_VIEW = 'INSERT INTO views (day, minute, path, code) VALUES (?1, ?2, ?3, ?4)';
-/** ?1 a random key (worker.js `randomKey`): `searches` is ordered by it, so its rows keep no
- *  order of arrival (decisions 104; migrations/0001_init.sql). */
-export const INSERT_SEARCH =
-  'INSERT INTO searches (id, day, kind, lang, q, word, pos) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)';
+// Daily readers only (site decisions 104, 2026-11-30; migrations/0004_readers_only.sql): a visit
+// stores one line per reader per day, the day and the day's code and nothing else, keyed by the
+// two (WITHOUT ROWID: no order of arrival). A second visit with the same code that day stores
+// nothing new. No minute, no page, no count of visits.
+/** ?1 day, ?2 the day's code. */
+export const INSERT_READER =
+  'INSERT INTO reader_codes (day, code) VALUES (?1, ?2) ON CONFLICT (day, code) DO NOTHING';
+/** ?1 the UTC hour ("2026-12-05T14", reports.js `hourOf`): that hour's count of page views, one
+ *  more. Every accepted visit raises it, whether or not its code was already seen that day; it holds
+ *  no code, no path and no minute (site decisions 104, 2026-11-30). */
+export const COUNT_HOUR_VIEW =
+  'INSERT INTO hourly_views (hour, views) VALUES (?1, 1) ON CONFLICT (hour) DO UPDATE SET views = views + 1';
 export const INSERT_INSTALL =
   'INSERT INTO installs (day, n) VALUES (?1, 1) ON CONFLICT (day) DO UPDATE SET n = n + 1';
 
-/** The days before ?1 (today) that have view lines but no totals yet: yesterday, normally, and
- *  any day a failed run left behind. */
-export const DAYS_TO_TOTAL =
-  'SELECT DISTINCT day FROM views WHERE day < ?1 AND day NOT IN (SELECT day FROM daily_views) ORDER BY day';
-
-// Layer 6 (104): the codes of day ?1 with PACE_MAX or more views inside any PACE_MINUTES minutes
-// (a sliding window over the minute of the day). Our constants, written into the text: SQLite
-// wants the window's bound a constant.
-const FAST = `fast AS (
-  SELECT DISTINCT code FROM (
-    SELECT code, count(*) OVER (PARTITION BY code ORDER BY minute
-      RANGE BETWEEN ${PACE_MINUTES - 1} PRECEDING AND CURRENT ROW) AS c
-    FROM views WHERE day = ?1)
-  WHERE c >= ${PACE_MAX})`;
-
-/** Day ?1's totals, the pace rule applied; what it left out stands beside them. */
-export const TOTAL_DAY = `WITH ${FAST}
-INSERT OR REPLACE INTO daily_views (day, views, readers, paced_codes, paced_views)
-SELECT ?1,
-  (SELECT count(*) FROM views WHERE day = ?1 AND code NOT IN (SELECT code FROM fast)),
-  (SELECT count(DISTINCT code) FROM views WHERE day = ?1 AND code NOT IN (SELECT code FROM fast)),
-  (SELECT count(*) FROM fast),
-  (SELECT count(*) FROM views WHERE day = ?1 AND code IN (SELECT code FROM fast))`;
-
-export const CLEAR_PATHS = 'DELETE FROM daily_paths WHERE day = ?1';
-/** Day ?1's views per page, the same rule applied. */
-export const TOTAL_PATHS = `WITH ${FAST}
-INSERT INTO daily_paths (day, path, views)
-SELECT ?1, path, count(*) FROM views
-WHERE day = ?1 AND code NOT IN (SELECT code FROM fast)
-GROUP BY path`;
-
-/** Search lines older than ?1 (the first day kept) folded into counts: a line is kept only if
- *  its query string has been seen at least KEEP_MIN times — in all raw lines (the expiring ones
- *  and the RETAIN_DAYS after them) and in what was kept before (62). The language (`lang`, 148's
- *  follow-up) is not carried into the counts: the privacy page lists what a count keeps (the kind,
- *  the word chosen and its place), and it does not name the language. */
-export const FOLD_SEARCHES = `INSERT INTO search_kept (kind, q, word, pos, n)
-SELECT s.kind, s.q, IFNULL(s.word, ''), IFNULL(s.pos, 0), count(*) FROM searches s
-WHERE s.day < ?1 AND
-  (SELECT count(*) FROM searches t WHERE t.q = s.q)
-  + IFNULL((SELECT sum(k.n) FROM search_kept k WHERE k.q = s.q), 0) >= ${KEEP_MIN}
-GROUP BY s.kind, s.q, IFNULL(s.word, ''), IFNULL(s.pos, 0)
-ON CONFLICT (kind, q, word, pos) DO UPDATE SET n = n + excluded.n`;
-export const DELETE_SEARCHES = 'DELETE FROM searches WHERE day < ?1';
-/** View lines older than ?1 (the first day kept by VIEW_DAYS, not RETAIN_DAYS), once totalled. */
-export const DELETE_VIEWS = 'DELETE FROM views WHERE day < ?1';
+/** The finished days before ?1 (today) that still have reader lines: yesterday, normally, and any
+ *  day a failed run left behind. */
+export const DAYS_TO_COUNT = 'SELECT DISTINCT day FROM reader_codes WHERE day < ?1 ORDER BY day';
+/** Every finished day before ?1: its number of readers is its number of lines. Added to any number
+ *  already stored for the day, so a line that arrived after its day was counted is not lost. Run in
+ *  one batch with DELETE_COUNTED, so a day is counted and its lines deleted together, or neither. */
+export const COUNT_READERS = `INSERT INTO daily_readers (day, readers)
+SELECT day, count(*) FROM reader_codes WHERE day < ?1 GROUP BY day
+ON CONFLICT (day) DO UPDATE SET readers = readers + excluded.readers`;
+/** The lines of every finished day before ?1, once counted: nothing needs them again. */
+export const DELETE_COUNTED = 'DELETE FROM reader_codes WHERE day < ?1';
 
 // "Report a mistake" (site decisions 166): migrations/0002_reports.sql.
 /** ?1 day, ?2 article, ?3 build, ?4 category, ?5 text, ?6 reply, ?7 credit (the name to credit). */
@@ -87,3 +57,30 @@ export const OPEN_SURVEYS =
  *  answers kept. */
 export const SURVEY_DONE =
   'UPDATE surveys SET done = ?2, follow = NULL WHERE id = ?1 AND done IS NULL RETURNING id';
+
+// Robin's numbers (site decisions 229, 2026-12-18): GET /stats, for the Statistics tab of his
+// /reports page, behind the reports' token. Every statement here only reads, and returns counts
+// only: no code leaves the receiver, only `count(*)` of a day's lines. The same numbers as the
+// Wrangler queries in ordpar/docs/receiver.md § Reading the numbers.
+/** The first day the counting has anything for: the list of days starts no earlier. */
+export const STATS_FIRST_DAY = `SELECT min(d) AS first FROM (
+  SELECT min(day) AS d FROM daily_readers
+  UNION ALL SELECT min(day) FROM reader_codes
+  UNION ALL SELECT min(substr(hour, 1, 10)) FROM hourly_views)`;
+/** The counted days from ?1 on: readers per day as the daily run stored them. */
+export const STATS_DAY_READERS = 'SELECT day, readers FROM daily_readers WHERE day >= ?1';
+/** The days from ?1 on that still have lines (today, and a day the daily run has not reached):
+ *  the number of distinct codes, as the daily run would count them. */
+export const STATS_DAY_LINES = 'SELECT day, count(*) AS readers FROM reader_codes WHERE day >= ?1 GROUP BY day';
+/** Page views per day from ?1 on: the sum of the day's UTC hours. */
+export const STATS_DAY_VIEWS = `SELECT substr(hour, 1, 10) AS day, sum(views) AS views FROM hourly_views
+WHERE hour >= ?1 GROUP BY day`;
+/** Per month: the average of the counted days' readers (rounded, as receiver.md's query) and how
+ *  many days that is. */
+export const STATS_MONTH_READERS = `SELECT substr(day, 1, 7) AS month, round(avg(readers)) AS avg_daily_readers,
+count(*) AS days_counted FROM daily_readers GROUP BY month`;
+/** Page views per month. */
+export const STATS_MONTH_VIEWS = 'SELECT substr(hour, 1, 7) AS month, sum(views) AS views FROM hourly_views GROUP BY month';
+/** Installs per month. */
+export const STATS_MONTH_INSTALLS = 'SELECT substr(day, 1, 7) AS month, sum(n) AS installs FROM installs GROUP BY month';
+// No hourly list: the tab gives page views per day only (Robin, 2026-12-18, site decisions 229).

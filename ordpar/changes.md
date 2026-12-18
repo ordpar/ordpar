@@ -9,6 +9,181 @@ content has its own list, library-changes.md (/dictionary-changes/). -->
 
 What has changed on ordpar.no, newest first. The entries are dated; version numbers start with the first full version, 1.0. Changes to the dictionary's content have their own list: [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
 
+## 2026-12-18
+
+- **More articles in English.** 7,253 more articles are translated; the details are in
+  [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
+- **The CEFR levels are shown from the start.** Each word's level is in a small box after the headword, and an
+  article's set phrases and a search's results are ordered by level, A1 first. You can turn either off in
+  Settings.
+- **A new preset, Plain**, for using Ordpar as an ordinary dictionary: no level boxes, the set phrases and search
+  results in ordbokene.no's order, and no spoken words. Choosing another preset afterwards turns the spoken words
+  back on; if you had turned them off yourself, they stay off.
+- **If you had chosen a preset before**, the three settings above move to their new defaults once, on your next
+  visit; anything you change afterwards stays as you set it.
+- **A link inside a small article opens in the same box.** The box changes to the new word, and the line at its
+  top goes back one word at a time, so on a small screen the boxes no longer pile up. The other ways are still in
+  Settings, under *A link inside a small article*.
+- **"… is also an inflected form of".** When a search finds an article and the word you searched for is also an
+  inflected form of another, the heading over the inflected forms now says "also", and the word is shown in
+  italics instead of quotation marks. A search such as *Essen* shows the spelling you typed first and lists each
+  article once.
+- **The words under "… is an inflected form of" look like links**: they are underlined, the row lights up under
+  the pointer, and the whole row can be clicked.
+- **Sub-senses are numbered as in Bokmålsordboka.** Where ordbokene.no shows a word's sub-senses as bullets, as on
+  *spotte*, Ordpar now does too.
+- **The spoken words play as recorded.** "Slower" plays the recordings made at 80% of the voice's usual pace, and
+  "Normal" those made at 90%; the browser no longer speeds up or slows down a recording, so a line recorded at
+  only one pace plays at that pace under both.
+- **New names for the colours.** The default colour is now called "Ordpar's red". The orange is now the
+  red-orange of norsk-ordbok.no and is called "norsk-ordbok.no's orange"; if you had chosen the orange, you get
+  the new one.
+- **One font for the buttons.** Favourites, Settings and Random word now look alike, and so do Copy link, Share,
+  Suggest a correction, Send and Cancel.
+- **A tidier header on a phone.** "Norwegian–English dictionary" under the name is left out, so Favourites and
+  Settings stay beside the name, and on the narrowest screens the switch reads "English search", so Random word
+  stays beside it.
+- **The About page** says more simply how the English is written and checked.
+
+## 2026-12-15
+
+- **Many more articles in English.** 18,867 more articles are translated; the details are in
+  [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
+- **A translated article's page title gives its English**, as in "bru, bro (noun): bridge — Norwegian–English
+  dictionary", so that a search engine's results show it. For a set phrase, the title gives the English of its
+  short line.
+- **The pages for inflected forms are kept out of search engines.** A page such as *gikk* still works and
+  still leads to *gå*, but search engines are asked to list the words' own articles instead.
+- **The button for Norwegian only is off by default.** The button beside Favourites and Settings that switches
+  every page to Norwegian only now shows only if you turn on "A button for Norwegian only" in Settings, and
+  never in a phone's header, which has no room for it. Norwegian only itself is still a setting of its own.
+  With the button turned on, the pop-up dictionary has it beside the headword, as before.
+- **No offer to install Ordpar in the pop-up dictionary**, or wherever ordpar.no is shown inside another page
+  or program.
+
+## 2026-12-11
+
+- **Many more articles in English.** 19,322 more articles are translated; the details are in
+  [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
+
+## 2026-12-09
+
+- **The search box suggests inflected forms.** Typing a form such as *gikk* now suggests it, with the word
+  it is a form of, *gå*. As you type, inflected forms that start with the same letters are suggested too,
+  below the words. A search for a form alone is kept in History, with the word it is a form of.
+- **The suggestions are one plain list**, with no labels or lines between the groups.
+- **A suggested word that is not yet translated shows its Norwegian definition** when it is exactly what
+  you typed, as the other untranslated suggestions do.
+- **Similar words**: the suggested spelling is now in the text colour, as in the suggestions.
+- **Fixed: a small article showed its etymology twice** for a word found only in set phrases, such as
+  *fyllest* (since 6 December). It now shows it once, under its heading, in English unless the Etymology
+  setting says otherwise, as the article does.
+
+## 2026-12-07
+
+- **The offline copy's files and the lists of recordings now come from a second server**, so that the
+  whole dictionary will fit on the site once it is translated. Nothing looks or works differently, and an
+  offline copy kept from before updates as usual.
+
+## 2026-12-06
+
+- **Smaller pages behind the scenes**, so that the whole dictionary will fit on the site once it is
+  translated. Nothing looks or works differently; the offline copy's download is about 1 MB smaller.
+
+## 2026-12-03
+
+- **The English search orders its results by CEFR level too.** How early a Norwegian word comes in an
+  article's short English line and the word's CEFR level now count equally: a search for *hike* gives
+  *fottur* and *tur* before *vandring*.
+- **The English search finds set phrases by their English.** A search for *yesterday morning* finds
+  *i går morges*, and with "Search English words" on, Random word can now pick the English of a set phrase.
+- **Norwegian words in the English search's rows are in italics**, as everywhere else on the site.
+- **A Norwegian search's results can be ordered by CEFR level.** The setting for the order of set phrases
+  now covers a search's results too, as "Order of set phrases and search results". With "By CEFR level,
+  A1 first", which "For learners" sets, a search for *fly* lists the plane first.
+- **Screen readers read the Norwegian words inside a short English line as Norwegian.**
+
+## 2026-12-02, second update
+
+- **News on the front page.** A box under the search box says what is new. The first: how many articles
+  we translated in November, and the CEFR levels. Close it with its ×, and it stays closed until the next
+  piece of news.
+- **The spoken words: Normal and Slower.** The speed setting's two choices are now "Normal", 90% of the
+  voice's usual pace, and "Slower", 80%, a little slower than the old "90%". "For learners" now sets
+  Slower. Words and sentences recorded only at the new, slower pace now have a speaker icon too.
+- **The Privacy page** lists the announcements you have closed among what your browser keeps.
+
+## 2026-12-02
+
+- **Ordpar now counts how many people read it each day.** No cookies, and nothing stored that says who
+  you are: each page sends only that a page was opened, never which page or what you searched for. How it
+  works, and how to turn it off: [Privacy](https://ordpar.no/privacy/). The switch is in Settings,
+  "Send usage statistics".
+- **A shorter Privacy page.** Passages that were not about your data are gone, and the page now describes
+  the counting.
+- **The spoken words can be turned off.** A new setting under Article, Audio: with "Spoken words" set to
+  Off, no speaker icons are shown and no recordings are fetched.
+- **A set phrase's own article no longer shows a line of English under its headword.** Its English is in
+  the phrase's box, as before, and the English search no longer finds a set phrase by that line.
+- **Help explains brackets inside the English**, which you may read or leave out, and the "(British)" and
+  "(US)" labels.
+- **The About page counts the translated articles for single words and for set phrases**, in place of
+  "complete".
+
+## 2026-11-30
+
+- **A new Help section, "Reading an article".** It explains, with examples, how an article reads: the
+  English equivalents at the top, most common first; what the words in brackets describe; what italics
+  mean; and what the links show.
+- **The Help page is folded.** Each section is closed under its heading when the page opens; click a heading
+  to open it. A link to a section, such as the one in the level setting's "?", opens that section.
+- **The Settings page is shorter.** The six groups under Article are folded and closed when the page opens;
+  the other sections stay open.
+- **The Privacy page is corrected and more complete.** It now says exactly when the hourly count of reports
+  is deleted, what your browser's cache keeps, what a pop-up dictionary's address carries, what the site
+  fetches ahead of a click, and that we keep the day a report was dealt with.
+
+## 2026-11-29
+
+- **Lighter labels in the summary glosses.** The words in brackets after an English equivalent, such as
+  "(informal)" or "(dated)", are now in normal type, so the equivalents stand out. Where the gloss explains
+  the word instead of giving an equivalent, the explanation is in normal, upright type too.
+- **Norwegian words in a summary gloss are now in italics** in the search list and the suggestions, in
+  Recent, History and Favourites, and when you point at a link, as they were in the article itself.
+- **Many more articles in English**; the details are in
+  [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
+
+## 2026-11-27
+
+- **New summary glosses, and many more articles in English.** The summary glosses, the English equivalents
+  at the top of each article, have been written again, and 1,208 more articles are translated; the details
+  are in [Changes to the dictionary](https://ordpar.no/dictionary-changes/).
+- **Links added where a word was mentioned without one.** An article where we added such a link says so at
+  its foot, as with our corrections, and the About page counts them.
+
+## 2026-11-23
+
+- **Words used only in set phrases.** A word that Bokmålsordboka gives only inside set phrases, such as *avhenge*
+  (used in *avhenge av*), now says "only in set phrases" in the search list and the suggestions, on the pages of
+  its inflected forms, in a shared link's preview and when you point at a link to it, where it showed nothing or
+  "Norwegian only". The set phrase's English is in the article, as before.
+- **No more "Ordpar has been updated" bar.** The installed app and the downloaded copy still update by themselves:
+  the next page you open shows the new version. This list stays under the Changes tab of the About pages.
+- **Fixed:** pointing at a link could show a Norwegian word inside curly brackets in the English shown, as with
+  *helt* in the English of *hel*; it now shows the word itself.
+
+## 2026-11-18
+
+- **Ordpar in a pop-up, with less to set up.** The address for a pop-up dictionary such as Definer now shows
+  Ordpar's pages without the site's header and footer, with the Norwegian-only button beside the headword, so
+  Definer no longer needs a line of CSS. "More ways to use Ordpar" has the shorter steps; a setup made earlier
+  keeps working.
+
+## 2026-11-17
+
+- **Thanks to our readers** has a third idea: the set phrases in order of their level, after a reader, Moomoo,
+  found that some Anki cards had too many of them.
+
 ## 2026-11-16
 
 - **Set phrases in order of their level.** With the CEFR boxes on, a new setting just below them, "Order of the

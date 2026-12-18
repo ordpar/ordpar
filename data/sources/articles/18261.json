@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $, $",
         "items": [
          {
@@ -25,7 +26,6 @@
          },
          {
           "article_id": 12748,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -54,15 +54,15 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 1834,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -77,6 +77,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -93,6 +94,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -109,6 +111,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -125,6 +128,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -142,16 +146,17 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 48276,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -164,7 +169,6 @@
          },
          {
           "article_id": 36202,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -179,15 +183,15 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 1229,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -202,6 +206,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -219,10 +224,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -232,13 +239,12 @@
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -246,6 +252,7 @@
    "hgno": 0,
    "id": 21370,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "frykt",
    "paradigm_info": [
     {
@@ -293,8 +300,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-11-03 13:39:11",
- "suggest": [
-  "frykt"
- ]
+ "submitted": "2026-11-13 09:22:23"
 }

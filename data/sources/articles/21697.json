@@ -7,16 +7,17 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "pendle fram og tilbake",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 24686,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -29,7 +30,8 @@
          },
          {
           "article_id": 10321,
-          "definition_id": null,
+          "definition_id": 8,
+          "definition_order": 3,
           "lemmas": [
            {
             "hgno": 3,
@@ -44,6 +46,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -60,6 +63,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -77,16 +81,17 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$ opp og ned",
         "items": [
          {
           "article_id": 11256,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -101,11 +106,11 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 68899,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -140,11 +145,11 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 58528,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -159,6 +164,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -175,6 +181,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -241,10 +248,12 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -254,29 +263,28 @@
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "g.fris.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "gunga",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ med $",
     "items": [
      {
       "id": "besl",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "article_id": 19034,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -290,16 +298,15 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "gynge",
    "hgno": 2,
    "id": 25341,
    "inflection_class": "v1",
+   "is_standard": true,
    "lemma": "gynge",
    "paradigm_info": [
     {
@@ -654,8 +661,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-07-01 14:01:45",
- "suggest": [
-  "gynge"
- ]
+ "submitted": "2026-11-13 09:54:20"
 }

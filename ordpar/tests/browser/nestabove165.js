@@ -5,7 +5,8 @@
 //
 // For one viewport (args.w x args.h; args.mobile a phone with touch), in a fresh context, each case
 // in args.cases ({ name, mode, at }): the page padded above and below so it can be scrolled anywhere,
-// the setting `nestminis` = mode (null: nothing saved, the default `second`), the first box opened
+// the setting `nestminis` = mode (null: nothing saved, the default — `inplace` since site decisions
+// 224, so the test names `second`; the one-time move's mark stored, so it is not moved), the first box opened
 // from the page's word (args.ids.skip on args.ids.bat) by a real click, its link to args.ids.two
 // brought into view in the first box (the box's own scroll where it scrolls) and the page scrolled
 // so that the link stands where `at` says — `low`: its bottom args.low px (default 70) above the
@@ -79,7 +80,7 @@ async function clickAt(expr) {
 }
 
 async function one(c) {
-  await E(`localStorage.clear(); localStorage.setItem('theme', 'light');
+  await E(`localStorage.clear(); localStorage.setItem('theme', 'light'); localStorage.setItem('ordpar-moved-226', '1');
     ${c.mode ? `localStorage.setItem('nestminis', '${c.mode}');` : ''} true`);
   await p.goto(base + '/bm-en/' + I.bat + '/', 700);
   await E(HELP);

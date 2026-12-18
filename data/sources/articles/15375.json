@@ -48,16 +48,29 @@
          {
           "elements": [
            {
+            "attest": [],
             "content": "så mange som mulig",
             "items": [],
             "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "vi ønsker å tilby dette til flest mulig",
+             "items": []
+            },
+            "type_": "example"
            }
           ],
           "id": 2,
+          "sub_definition": false,
           "type_": "definition"
          }
-        ],
-        "pronunciation": []
+        ]
        },
        "lemmas": [
         {
@@ -256,36 +269,65 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "flest",
    "hgno": 0,
    "id": 2981389,
    "is_standard": true,
    "lemma": "flest",
-   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
      "inflection": [
       {
        "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [
+        "Sup",
+        "Ind"
+       ],
        "word_form": "flest"
+      },
+      {
+       "tags": [
+        "Sup",
+        "Def"
+       ],
+       "word_form": "fleste"
       }
      ],
-     "inflection_group": "DET_simple",
-     "paradigm_id": 427,
+     "inflection_group": "DET_adj",
+     "paradigm_id": 2614,
      "standardisation": "STANDARD",
      "tags": [
       "DET",
-      "Quant",
-      "Def",
-      "Sing"
+      "Quant"
      ],
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 0
+   "split_inf": false
   }
  ],
  "submitted": "2024-12-13 14:07:17"

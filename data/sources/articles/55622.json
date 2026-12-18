@@ -1,0 +1,250 @@
+{
+ "article_id": 55622,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "det å sitte i fengsel for noe",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 55618,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 64022,
+          "lemma": "sone",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "sitte inne til $",
+       "items": [
+        {
+         "text": "soning",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 129590,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "det å sitte i fengsel",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2873294,
+         "lemma": "lukket soning",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 129590,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "lukket soning"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 129589,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "det å $ i anstalt med lavere sikkerhetsnivå",
+            "items": [
+             {
+              "article_id": 55618,
+              "definition_id": 4,
+              "definition_order": 2,
+              "lemmas": [
+               {
+                "hgno": 2,
+                "id": 64022,
+                "lemma": "sone",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2873293,
+         "lemma": "åpen soning",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 129589,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "åpen soning"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "soning",
+   "hgno": 0,
+   "id": 64027,
+   "inflection_class": "m1, f1",
+   "lemma": "soning",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "soning"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "soninga"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "soninger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "soningene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 760,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Fem"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "soning"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "soningen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "soninger"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "soningene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-03-06 10:27:24",
+ "suggest": [
+  "soning"
+ ]
+}

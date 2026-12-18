@@ -5,122 +5,68 @@
    {
     "elements": [
      {
-      "elements": [
-       {
-        "content": "sideordnende $ ved grunn, årsak:",
-        "items": [
-         {
-          "id": "konj",
-          "type_": "grammar"
-         }
-        ],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "han lå, $ han var syk",
-         "items": [
-          {
-           "text": "for",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "$ riket er ditt",
-         "items": [
-          {
-           "text": "for",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 2,
-      "type_": "definition"
+      "attest": [],
+      "content": "brukt for å uttrykke grunn eller årsak til det foregående",
+      "items": [],
+      "type_": "explanation"
      },
      {
-      "elements": [
-       {
-        "content": "som subjunksjon:",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "se $",
-         "items": [
-          {
-           "article_id": 16057,
-           "definition_id": null,
-           "lemmas": [
-            {
-             "hgno": 0,
-             "id": 18619,
-             "lemma": "fordi",
-             "type_": "lemma"
-            },
-            {
-             "hgno": 0,
-             "id": 18457,
-             "lemma": "for di",
-             "type_": "lemma"
-            }
-           ],
-           "type_": "article_ref"
-          }
-         ]
-        },
-        "quote": {
-         "content": "$ di$fordi",
-         "items": [
-          {
-           "text": "for",
-           "type_": "usage"
-          },
-          {
-           "content": " $ ",
-           "items": [
-            {
-             "id": "el",
-             "type_": "relation"
-            }
-           ],
-           "type_": "quote_inset"
-          }
-         ]
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 4,
-      "type_": "definition"
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "han var hjemme, $ han var syk",
+       "items": [
+        {
+         "text": "for",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "vi kom hjem tidlig, for det regnet hele tiden",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "hun avviste tilbudet, for det virket ikke spennende nok",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "sammenheng med $",
+    "content": "$ med $",
     "items": [
      {
+      "id": "besl",
+      "type_": "entity"
+     },
+     {
       "article_id": 15908,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 5,
@@ -134,15 +80,16 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "for",
-   "hgno": 4,
+   "hgno": 3,
    "id": 18455,
+   "is_standard": true,
    "lemma": "for",
+   "mo_link": 3,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -164,8 +111,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 01:45:41",
- "suggest": [
-  "for"
- ]
+ "submitted": "2026-09-07 12:32:39"
 }

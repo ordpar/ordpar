@@ -1,0 +1,116 @@
+{
+ "article_id": 123143,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "bedrift som tar imot og gir opplæring til $",
+      "items": [
+       {
+        "article_id": 34388,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 42522,
+          "lemma": "lærling",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "lærlinger"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 36444,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 81715,
+          "lemma": "lære",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "bedrift",
+   "hgno": 0,
+   "id": 159764,
+   "inflection_class": "m1",
+   "initial_lexeme": "lære",
+   "lemma": "lærebedrift",
+   "paradigm_info": [
+    {
+     "from": "2015-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lærebedrift"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lærebedriften"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lærebedrifter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lærebedriftene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-05-10 07:39:10",
+ "suggest": [
+  "lærebedrift"
+ ]
+}

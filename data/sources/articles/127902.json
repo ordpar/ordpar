@@ -1,0 +1,194 @@
+{
+ "article_id": 127902,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "person som $ seg selv",
+        "items": [
+         {
+          "article_id": 11407,
+          "definition_id": 7,
+          "definition_order": 4,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 13298,
+            "lemma": "dyrke",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "dyrker"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "person som setter seg selv høyt",
+        "items": [],
+        "type_": "explanation"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "person som $ noe selv, $ egne grønnsaker",
+        "items": [
+         {
+          "article_id": 11407,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 13298,
+            "lemma": "dyrke",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "dyrker"
+         },
+         {
+          "id": "f_eks",
+          "type_": "entity"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "dyrker",
+   "hgno": 0,
+   "id": 136875,
+   "inflection_class": "m2",
+   "initial_lexeme": "selv",
+   "lemma": "selvdyrker",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "selvdyrker"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "selvdyrkeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "selvdyrkere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "selvdyrkerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  },
+  {
+   "final_lexeme": "dyrker",
+   "hgno": 0,
+   "id": 138023,
+   "inflection_class": "m2",
+   "initial_lexeme": "sjøl",
+   "lemma": "sjøldyrker",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "sjøldyrker"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "sjøldyrkeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "sjøldyrkere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "sjøldyrkerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2023-06-19 11:28:57",
+ "suggest": [
+  "selvdyrker",
+  "sjøldyrker"
+ ]
+}

@@ -17,12 +17,18 @@
  *     from the back-forward cache), at most once every 15 minutes from the last check that
  *     reached the site (`offline-update`'s `checked`, in localStorage, shared by every tab and
  *     app window). `version.json` first (a few bytes), the manifest only when the build
- *     differs; then only the packs whose names changed, and the switch only when all are in;
- *   - after a switch, the note "Ordpar has been updated, reload to see it" (a bar at the bottom
- *     in the install offer's look), once per switch.
+ *     differs; then only the packs whose names changed, and the switch only when all are in.
+ *     No note follows a switch (decisions 194): the next page loaded is the new build.
  * The article pages load this file only where a copy is in use (`page.PAGE_JS`, the line that
  * asks Cache Storage first), so they run the same check; without a copy they fetch nothing.
- * Nothing is downloaded until the reader presses the button. No request leaves the site.
+ * Nothing is downloaded until the reader presses the button.
+ *
+ * Where the packs come from (site decisions 156): on the site itself (`https://ordpar.no`) from the
+ * files Worker (`FILES`, Cloudflare), which serves them under the same paths; anywhere else (a look
+ * build, the tests) from the page's own host (`packsFrom`). `version.json` and `manifest.json` always
+ * come from the page's own host. A pack is stored under its own path on this site, `/offline/<name>`,
+ * wherever it was fetched from, so the service worker reads it as before and a copy kept before the
+ * move stays valid. No other request leaves the site.
  */
 (function (global) {
   'use strict';
@@ -30,9 +36,13 @@
   var CACHE = 'ordpar-offline-1';            // the same names as sw.js
   var CURRENT = '/offline/__current.json';
   var BASE = '/offline/';
+  // site decisions 156: the files Worker, which serves the packs to the site itself
+  var FILES = 'https://ordpar-files.ordpar.workers.dev';
+  var SITE = 'https://ordpar.no';
   var REC = 'offline';                       // localStorage: {build, at, size, persisted}
   var UPD = 'offline-update';                // localStorage: {at, result, bytes, packs, error,
-                                             //   checked, tried, checkError, note}
+                                             //   checked, tried, checkError}; a `note`
+                                             //   an older build wrote is ignored (decisions 194)
   var EVERY = 15 * 60 * 1000;                // decisions 94: at most one check per 15 minutes
   var DELAY = 1500;                          // after the page has settled / come back
   var PARALLEL = 3;
@@ -107,9 +117,15 @@
   var listeners = [];
   function emit() { listeners = listeners.filter(function (fn) { return fn() !== false; }); }
 
-  /** One pack: fetched (not into the HTTP cache), checked, stored. */
+  /** Where a page at `origin` fetches the packs from (site decisions 156): the files Worker on the
+   *  site itself, its own host anywhere else; always under `/offline/`. */
+  function packsFrom(origin) { return (origin === SITE ? FILES : '') + BASE; }
+  var FROM = packsFrom(global.location && global.location.origin);
+
+  /** One pack: fetched (not into the HTTP cache) from `FROM`, checked, stored under its own path
+   *  on this site (`BASE`), wherever it came from. */
   function fetchPack(cache, p, onBytes) {
-    return fetch(BASE + p.name, { cache: 'no-store', credentials: 'omit' }).then(function (r) {
+    return fetch(FROM + p.name, { cache: 'no-store', credentials: 'omit' }).then(function (r) {
       if (!r.ok) { throw new Error('HTTP ' + r.status); }
       var reader = r.body.getReader(), chunks = [], got = 0;
       function pump() {
@@ -287,11 +303,11 @@
                 rec.size = man.total;
                 writeJSON(REC, rec);
                 writeJSON(UPD, { at: new Date().toISOString(), result: 'updated', bytes: bytes,
-                                 packs: state.count, checked: now, note: man.build });
+                                 packs: state.count, checked: now });
               });
             });
           });
-        }).then(function () { job = null; emit(); showNote(); return 'updated'; }, function (err) {
+        }).then(function () { job = null; emit(); return 'updated'; }, function (err) {
           job = null;
           var msg = String(err && err.message || err);
           if (msg === BUSY) {
@@ -469,66 +485,6 @@
     return box;
   }
 
-  /* -------------------------------------------------------------- the note */
-
-  /** decisions 94: "Ordpar has been updated, reload to see it" (the words in strings/en.json),
-   *  a bar at the bottom of the window in the install offer's look (68), with Reload and a close
-   *  x; since site decisions 175 a link "What's new" to /changes/ between the words and Reload. Once per switch: the switch writes `note` (the new build) into the record, and the first
-   *  page to show the note clears it: the page that made the switch, or, if it went before it
-   *  could, the next page that loads this file. Stacked above the install offer's bar or note
-   *  when one shows (`ordparInstall.room`), hidden while the search suggestions are open
-   *  (shell.css). */
-  var noteBox = null;
-
-  function tr(key) {
-    var sh = global.ordparShell;
-    var s = sh && sh.t ? sh.t(key) : null;
-    return s && s !== key ? s : key;
-  }
-
-  function room() {
-    var inst = global.ordparInstall;
-    if (inst && inst.room) { inst.room(); return; }
-    doc.documentElement.style.paddingBottom = noteBox ? noteBox.offsetHeight + 'px' : '';
-  }
-
-  function showNote() {
-    var rec = readJSON(UPD);
-    if (!rec || !rec.note || noteBox || !doc.body) { return; }
-    amend({ note: undefined });
-    var box = el('div', 'ordpar-update-note');
-    box.setAttribute('role', 'status');
-    var inner = el('div', 'ordpar-install-inner');
-    inner.appendChild(el('p', 'ordpar-update-text', tr('offline.noteUpdated')));
-    // site decisions 175 (Robin, 2026-11-07): "What's new", the site's change list, after the
-    // sentence and before the buttons, in the same tab
-    var news = el('a', 'ordpar-update-link', tr('offline.noteWhatsNew'));
-    news.setAttribute('href', '/changes/');
-    inner.appendChild(news);
-    var actions = el('div', 'ordpar-install-actions');
-    var again = el('button', 'ordpar-button', tr('offline.noteReload'));
-    again.type = 'button';
-    again.addEventListener('click', function () { global.location.reload(); });
-    var x = el('button', 'ordpar-update-close', '×');
-    x.type = 'button';
-    x.setAttribute('aria-label', tr('offline.noteClose'));
-    x.addEventListener('click', hideNote);
-    actions.appendChild(again);
-    actions.appendChild(x);
-    inner.appendChild(actions);
-    box.appendChild(inner);
-    doc.body.appendChild(box);
-    noteBox = box;
-    room();
-  }
-
-  function hideNote() {
-    if (!noteBox) { return; }
-    if (noteBox.parentNode) { noteBox.parentNode.removeChild(noteBox); }
-    noteBox = null;
-    room();
-  }
-
   /* ------------------------------------------------------------ the triggers */
 
   // decisions 94: the check once the page has loaded and whenever it comes back to the screen,
@@ -542,13 +498,9 @@
       checkUpdate(false);
     }, DELAY);
   }
-  function start() {
-    showNote();               // a switch whose page went before it could show the note
-    later();
-  }
   if (supported) {
-    if (doc.readyState === 'complete') { start(); }
-    else { global.addEventListener('load', start); }
+    if (doc.readyState === 'complete') { later(); }
+    else { global.addEventListener('load', later); }
     doc.addEventListener('visibilitychange', function () {
       if (doc.visibilityState === 'visible') { later(); }
     });
@@ -564,7 +516,8 @@
     checkUpdate: checkUpdate,
     due: due,
     EVERY: EVERY,
-    showNote: showNote,
+    packsFrom: packsFrom,
+    FILES: FILES,
     remove: remove,
     current: current,
     state: function () { return job ? { kind: job.kind, done: job.done, total: job.total } : null; },

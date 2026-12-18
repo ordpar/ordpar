@@ -1,0 +1,119 @@
+{
+ "article_id": 116791,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ der arbeidstiden er lagt til $",
+      "items": [
+       {
+        "article_id": 27733,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 32898,
+          "lemma": "jobb",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 22976,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 27063,
+          "lemma": "helg",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "helgene"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "mange studenter har en helgejobb",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "jobb",
+   "hgno": 0,
+   "id": 166180,
+   "inflection_class": "m1",
+   "initial_lexeme": "helg",
+   "junction": "e",
+   "lemma": "helgejobb",
+   "paradigm_info": [
+    {
+     "from": "2021-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "helgejobb"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "helgejobben"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "helgejobber"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "helgejobbene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-08-23 15:53:08",
+ "suggest": [
+  "helgejobb"
+ ]
+}

@@ -10,10 +10,13 @@ Norwegian word to search the dictionary." dropped everywhere — the source side
   store's name linked (the address the session supplied, 2026-10-27); and site decisions 146's
   approved words (Robin, 2026-10-28) — step 4, the sentence after step 8, the theme sentence
   (`AMENDED_146`, pinned exactly in `test_ordpar_settingsaddr146.py`); site decisions 152's (`AMENDED_152`);
-  and site decisions 178's (Robin, 2026-11-08): the Anki section first, its words `ANKI_178`.
+  site decisions 178's (Robin, 2026-11-08): the Anki section first, its words `ANKI_178`; and site
+  decisions 191's (Robin, 2026-11-18, `AMENDED_191`): step 4's address with `popup=on`, the two CSS
+  steps gone, the CSS paragraph replaced.
 * **The page** (`about.more_page`, `page.more_page`, built `out/more/index.html`): the title "More
-  ways to use Ordpar — Ordpar", the sections `#anki`, `#popup`, `#offline` in order (178: Anki first), 8 Definer steps
-  and 3 Anki steps, the Definer URL and CSS each a line of code under its step, exactly; the step
+  ways to use Ordpar — Ordpar", the sections `#anki`, `#popup`, `#offline` in order (178: Anki first), 6 Definer steps
+  and 3 Anki steps, the Definer URL a line of code under its step, exactly (site decisions 191 changed
+  them: 8 steps and a second line, the CSS, before; the URL `#q={{str}}`); the step
   and code rules in the About page's sheet (`page.PAGE_CSS`, the code `user-select: all`; since
   site decisions 146 a Copy button beside each line, made by `shell.js`, so none in the built
   markup, and the URL's line marked `data-ordpar-popup`); indexed (no `noindex`, its canonical) and in the sitemap (both writers' `INDEXED_OTHER`).
@@ -47,8 +50,10 @@ DRAFT = os.path.join(REPO, "docs", "sessions", "2026-09-19-ordpar-site-review", 
 from ordpar.sitegen import about, chrome, page  # noqa: E402
 
 TITLE = "More ways to use Ordpar"
-URL = "https://ordpar.no/bm-en/#q={{str}}"
-# site decisions 152: a second rule, the headword's Norwegian-only icon in the pop-up
+#: site decisions 191 (2026-11-18): the compact mode's flag in the address (`#q={{str}}` before)
+URL = "https://ordpar.no/bm-en/#popup=on&q={{str}}"
+#: the CSS line Definer's setup used until site decisions 191 (152: its second rule, the headword's
+#: Norwegian-only icon in the pop-up); gone from the page since 191
 CSS = (".ordpar-header, .ordpar-footer, .ordpar-devnote { display: none !important; } "
        ".ordpar-nbhw { display: inline-flex !important; }")
 EDGE = "https://microsoftedge.microsoft.com/addons/detail/definer-word-translator/bmjggedeimdncfelfdcphnmbknkmfffp"
@@ -79,10 +84,39 @@ AMENDED_152 = (
      "articles"),
 )
 
+#: Site decisions 191 (Robin, 2026-11-18, his approval of the words): the address carries the compact mode's flag,
+#: so the two CSS steps are gone and the CSS paragraph is replaced (his approved words)
+AMENDED_191 = (
+    ("https://ordpar.no/bm-en/#q={{str}} Choose ADD SOURCE.",
+     "https://ordpar.no/bm-en/#popup=on&q={{str}} Choose ADD SOURCE."),
+    ("Choose ADD SOURCE. Find Custom in the list of sources and open its settings. In the CSS field, paste: "
+     + CSS + " Select a word",
+     "Choose ADD SOURCE. Select a word"),
+    ("The CSS line also shows a button beside the headword in the pop-up that switches Norwegian only on or "
+     "off, for that pop-up only. If your CSS field holds the line without its .ordpar-nbhw part, paste the "
+     "line again to get the button.",
+     "The pop-up shows the article without the site's header and footer, and a button beside the headword "
+     "switches Norwegian only on or off, for that pop-up only. If you set Definer up earlier with a CSS "
+     "line, it keeps working; to leave the CSS field empty, paste the address above into the URL field "
+     "again."),
+)
+
+#: Site decisions 217 (Robin, 2026-12-14, his approval of the words): the button beside the headword is
+#: off by default with the setting `nbicon`, so the More page no longer names it
+AMENDED_217 = (
+    ("The pop-up shows the article without the site's header and footer, and a button beside the headword "
+     "switches Norwegian only on or off, for that pop-up only. If you set",
+     "The pop-up shows the article without the site's header and footer. If you set"),
+)
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
 
 def _read(*parts):
     with open(os.path.join(*parts), encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 def _norm(markdown):
@@ -122,7 +156,7 @@ Anki is a free flashcard program that shows you the cards you find hard more oft
 
 On a phone, AnkiDroid for Android is free, and AnkiMobile for iPhone and iPad is paid. In AnkiDroid you can add the deck directly: open its Shared Decks, search for "Ordpar", and choose *Ordpar: Norwegian Core Vocabulary*. On an iPhone or iPad, add the deck on your computer and sync both through a free AnkiWeb account. The deck's page on AnkiWeb says how to practise with it, and [Changes to the Ordpar Anki decks](https://ordpar.no/deck-changes/) lists what each update changed.
 
-The same cards also come as *6000 Most Frequent Norwegian Words*, in two parts ([Part 1](https://ankiweb.net/shared/info/1989661164), [Part 2](https://ankiweb.net/shared/info/879167685)), which carry more of the audio in the download, for studying offline. If you already study the two parts, the new deck's page says how to switch and keep your progress."""
+The same cards also come as *6000 Most Frequent Norwegian Words*, in two parts ([Part 1](https://ankiweb.net/shared/info/1989661164), [Part 2](https://ankiweb.net/shared/info/879167685)). If you already study the two parts, the new deck's page says how to switch and keep your progress."""
 
 
 def _amend_178(draft):
@@ -141,7 +175,7 @@ class Words(unittest.TestCase):
     def test_the_words_are_the_drafts(self):
         draft = _norm(_draft_box()).replace("Microsoft Edge Add-ons (link to come)",
                                             "Microsoft Edge Add-ons")
-        for before, after in AMENDED_146 + AMENDED_152:
+        for before, after in AMENDED_146 + AMENDED_152 + AMENDED_191 + AMENDED_217:
             self.assertEqual(draft.count(before), 1, before)
             draft = draft.replace(before, after)
         draft = _amend_178(draft)
@@ -180,14 +214,14 @@ class ThePage(unittest.TestCase):
         self.assertEqual(self.title, TITLE)
         self.assertEqual(re.findall(r'<h2 id="([^"]+)"', self.body), ["anki", "popup", "offline"])
         sec = _sections(self.body)
-        self.assertEqual(sec["popup"].count("<li>"), 8)
+        self.assertEqual(sec["popup"].count("<li>"), 6)          # site decisions 191 (8 before)
         self.assertEqual(sec["anki"].count("<li>"), 3)
         self.assertEqual(sec["offline"].count("<li>"), 0)
         codes = re.findall(r'<div class="ordpar-code"><code[^>]*>(.*?)</code></div>', self.body)
-        self.assertEqual([html.unescape(c) for c in codes], [URL, CSS])
+        self.assertEqual([html.unescape(c) for c in codes], [URL])     # 191: the CSS line gone
         self.assertIn('the way you see them here:<div class="ordpar-code"><code data-ordpar-popup>',
                       sec["popup"])
-        self.assertIn('<li>In the CSS field, paste:<div class="ordpar-code"><code>', sec["popup"])
+        self.assertNotIn("CSS field, paste", sec["popup"])
         self.assertIn('<a href="%s">Microsoft Edge Add-ons</a>' % EDGE, sec["popup"])
         self.assertIn("<em>husene</em>", sec["popup"])
         # site decisions 146: the Copy buttons are made by the page's script, not built
@@ -273,13 +307,14 @@ class Built(unittest.TestCase):
         self.assertNotIn("noindex", t)
         self.assertEqual(re.findall(r'<h2 id="([^"]+)"', t), ["anki", "popup", "offline"])
         sec = _sections(t[t.index('<article class="ordpar-about">'):t.index("</article>")])
-        self.assertEqual(sec["popup"].count("<li>"), 8)
+        self.assertEqual(sec["popup"].count("<li>"), 6)          # site decisions 191 (8 before)
         self.assertEqual(sec["anki"].count("<li>"), 3)
         codes = re.findall(r'<div class="ordpar-code"><code[^>]*>(.*?)</code></div>', t)
-        self.assertEqual([html.unescape(c) for c in codes], [URL, CSS])
+        self.assertEqual([html.unescape(c) for c in codes], [URL])     # 191: the CSS line gone
 
     def test_in_the_sitemap(self):
-        self.assertIn("<loc>https://ordpar.no/more/</loc>", _read(OUT, "sitemap.xml"))
+        from ordpar.sitegen import sitemap as SM   # site decisions 156: through the index
+        self.assertIn("https://ordpar.no/more/", SM.read_locs(SM.from_folder(OUT)))
 
     def test_the_home_page_carries_the_line(self):
         t = _read(OUT, "index.html")

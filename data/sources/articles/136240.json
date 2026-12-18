@@ -1,0 +1,108 @@
+{
+ "article_id": 136240,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "person, $ $ som er ansvarlig for $",
+      "items": [
+       {
+        "article_id": 12880,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 15002,
+          "lemma": "entreprenør",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "e_l",
+        "type_": "entity"
+       },
+       {
+        "article_id": 65140,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 74646,
+          "lemma": "utbygging",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "bygger",
+   "hgno": 0,
+   "id": 151014,
+   "inflection_class": "m2",
+   "initial_lexeme": "ut",
+   "is_standard": true,
+   "lemma": "utbygger",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "utbygger"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "utbyggeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "utbyggere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "utbyggerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2025-01-29 15:08:06"
+}

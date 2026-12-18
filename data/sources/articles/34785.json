@@ -1,0 +1,162 @@
+{
+ "article_id": 34785,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "lærer som har mastergrad eller tilsvarende, og som har pedagogisk utdanning",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "elements": [
+       {
+        "article_id": 117804,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 104624,
+          "lemma": "høyskolelektor",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 104389,
+          "lemma": "høgskolelektor",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 50855,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 58529,
+          "lemma": "sendelektor",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 64580,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 73950,
+          "lemma": "universitetslektor",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "intro": {
+       "content": "som etterledd i ord som",
+       "items": []
+      },
+      "type_": "compound_list"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ , av $ ‘lese’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "legere",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "lekˊtor, $ lekˊtorer eller lektoˊrer",
+    "items": [
+     {
+      "content": "i $",
+      "items": [
+       {
+        "id": "fl",
+        "type_": "grammar"
+       }
+      ],
+      "type_": "pronunciation_guide"
+     }
+    ],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "lektor",
+   "hgno": 0,
+   "id": 40495,
+   "inflection_class": "m1",
+   "lemma": "lektor",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "lektor"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "lektoren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "lektorer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "lektorene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-05-19 13:09:26",
+ "suggest": [
+  "lektor"
+ ]
+}

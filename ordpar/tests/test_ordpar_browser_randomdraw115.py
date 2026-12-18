@@ -11,8 +11,8 @@ the page, as `test_ordpar_events104.py`'s stand-in page does; the built files un
   word's own page, `/bm-en/<word>/`, where it has one; History stays empty and no `hit`,
 
   `miss` or `pick` is sent — also after a reload of that address, and after Back and Forward;
-* a search typed afterwards on that page (*hus*) is recorded in History and sent as one `hit`,
-  as any search;
+* a search typed afterwards on that page (*hus*) is recorded in History, as any search, and, as
+  any search since site decisions 104 (2026-11-30: daily readers only), sent nowhere;
 * Random word from an article page (*fly* V, 15544) lands on a `#q=` search with no marker left
   in the address; History still holds only the typed search and nothing more is sent — also after
   a reload;
@@ -86,7 +86,7 @@ class ADrawIsNotASearch(unittest.TestCase):
             where = "%s: %s" % (vp, st["url"])
             self.assertEqual(st["q"], TYPED, where)
             self.assertEqual(st["history"], [TYPED], where)
-            self.assertEqual(st["sent"], [{"type": "hit", "query": TYPED, "lang": "nb"}], where)
+            self.assertEqual(st["sent"], [], where)          # site decisions 104: no search is sent
 
     def test_d_drawn_from_an_article_page(self):
         for vp in VIEWPORTS:
@@ -100,7 +100,7 @@ class ADrawIsNotASearch(unittest.TestCase):
                 self.assertGreaterEqual(st["n"], 1, where)
                 self.assertEqual((st["box"] or "").lower(), st["q"].lower(), where)
                 self.assertEqual({"history": st["history"], "sent": st["sent"]},
-                                 {"history": [TYPED], "sent": [{"type": "hit", "query": TYPED, "lang": "nb"}]},
+                                 {"history": [TYPED], "sent": []},
                                  "the draw went into History or was sent as a search: " + where)
 
 

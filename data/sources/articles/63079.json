@@ -5,16 +5,17 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "kamp mellom to",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 11090,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -30,26 +31,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "etymology": [
-   {
-    "content": "$ etter $",
-    "items": [
-     {
-      "id": "trol",
-      "type_": "entity"
-     },
-     {
-      "id": "ty.",
-      "type_": "language"
-     }
-    ],
-    "type_": "etymology_language"
-   }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -58,7 +43,9 @@
    "id": 72179,
    "inflection_class": "m1",
    "initial_lexeme": "tve",
+   "is_standard": true,
    "lemma": "tvekamp",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -105,8 +92,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:25",
- "suggest": [
-  "tvekamp"
- ]
+ "submitted": "2024-06-11 13:18:13"
 }

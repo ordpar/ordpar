@@ -14,19 +14,26 @@ What Robin picked from the preview lab, held over the page code and over the bui
 * **the titles** (128): "word (class) — Norwegian–English dictionary" — *abstrakt* III, *hus*,
   *holde på* (no class), *vei, veg*, and the shared-class pair *fange* I / II (both nouns: the
   numerals stay); the dictionary name read from the strings table, not written into the code.
+  Site decisions 214 amended 128's title: on the built pages the first summary gloss follows
+  the class ("hus (noun): house — …"); `describe.page_title` without a gloss gives 128's shape.
 * **the descriptions** (128, template H at 155 characters): *abstrakt* III and *gå* as the lab
-  wrote them, the untranslated *abstrakt* I ("Not yet in English: …"), a page with no senses
+  wrote them, an untranslated page (*ræle*; *verkebyll* until 2026-12-17, *avskalling* until
+  2026-12-11, *abstrakt* I until 2026-12-09) ("Not yet in
+  English: …"), an untranslated page with no senses (*barnsnød*, a fixture page since 2026-12-18;
+  *pikk* III until 2026-12-09)
   (today's text, unchanged); over every built page, at most 155 characters and never "….".
   The lab's nine samples are checked against its own outputs (`descriptions.json`) where the lab
   files are there.
 * **the home page's description** (Robin, 2026-10-25): its sentence, word for word, with the
   build's count of translated articles — the About page's figure, with its thousands comma.
-* **the sitemap and robots.txt**: `/sitemap.xml` lists home, About and Help and the indexed
-  article pages, no `noindex` page — since site decisions 117 (2026-10-25) less the articles whose
-  canonical is now their word page (sampled: each of those points to a word page), which the
-  word pages stand for (until 117 its count equalled `build.json`'s and the translated pages'
-  plus three); `/robots.txt` allows all and names the sitemap; Google Search Console's ownership
-  file ships at the root as Google gave it.
+* **the sitemap and robots.txt**: `/sitemap.xml` lists home, About and Help and EVERY indexed
+  article page, no `noindex` page, and besides them only the site pages (no word page; since
+  site decisions 214, which amended 190's sitemap, no form page either). Site
+  decisions 190 (2026-11-17) amended 117's canonical: from 117 (2026-10-25) to 190 the articles
+  whose canonical was their word page were left out, the word pages standing for them; since 190
+  every translated article page is its own canonical and listed again. `/robots.txt` allows all
+  and names the sitemap; Google Search Console's ownership file ships at the root as Google gave
+  it.
 * **History rows unchanged** (§ 4 of the brief): the text a History row, a favourite or a
   one-article search takes from a page (`data-snip`, else the meta description — `lookup.js`
   `pageMeta`, `personal.js` `fieldsFrom`) is pinned for nine pages as the build before 128 gave
@@ -53,6 +60,7 @@ from ordpar.sitegen import head as H  # noqa: E402
 from ordpar.sitegen import about as A  # noqa: E402
 from ordpar.sitegen.strings import EN  # noqa: E402
 from ordpar import build_index as BI  # noqa: E402
+from ordpar.sitegen import sitemap as SM  # noqa: E402
 
 OUT = os.environ.get("ORDPAR_TEST_OUT") or os.path.join(ROOT, "ordpar", "out")
 LAB = os.path.join(ROOT, "docs", "sessions", "2026-09-19-ordpar-site-review", "evidence")
@@ -64,22 +72,54 @@ DICT = " — Norwegian–English dictionary"
 # Definition: …", "to walk · … to travel on foot …", "Not yet in English: 1. …"
 ABSTRAKT_III = ("abstrakt: abstract. Definition: 1. which can only be grasped by thought; detached from the "
                 "world of the senses; opposite of concrete …")
-GAA = ("gå: to walk · to go · to run, to work (of a machine) · to turn out. Definition: 1. with a "
-       "person or being as subject: to move step by step …")
-ABSTRAKT_I = ("abstrakt I (not yet in English): 1. uhåndgripelig eller tenkt fenomen; 2. i språkvitenskap: "
-              "substantiv med abstrakt (III, 1) betydning")
+# *gå* since its gloss was re-authored (2026-11-27), the same template over the new gloss, its first
+# definition now cut one word earlier; until then "gå: to walk · to go · to run, to work (of a
+# machine) · to turn out. Definition: 1. with a person or being as subject: to move step by step …".
+# Repinned to the library of 2026-12-09, which shortened the gloss and revised the definition; until
+# then "gå: to go · to walk · to leave, to depart (of transport) · to work, to run (of a machine).
+# Definition: 1. with a person or being as subject: to move step …"
+GAA = ("gå: to go · to walk · to be possible, to work. "
+       "Definition: 1. with a person or creature as subject: to move step by step, to travel on foot, to walk …")
+# an untranslated page's description, two senses whole, a cross-reference's numbers kept: ræle
+# 128243 since the library of 2026-12-17, which translated verkebyll (107021; "verkebyll (not yet in
+# English): 1. byll full av verk (I, 2); 2. i overført betydning: noe ubehagelig som er vanskelig å
+# bli kvitt"); ræle is among the last articles the admission order reaches. Before verkebyll,
+# avskalling (3774; "avskalling (not yet in English): 1. det å skalle (III, 2) av; 2. i overført
+# betydning: frafall") until 2026-12-11 and abstrakt I (97) until 2026-12-09 ("abstrakt I (not yet in
+# English): 1. uhåndgripelig eller tenkt fenomen; 2. i språkvitenskap: substantiv med abstrakt
+# (III, 1) betydning")
+UNTRANSLATED = 128243
+UNTRANSLATED_DESC = "ræle (not yet in English): 1. prate tull; vase (III, 2); 2. raske sammen"
+# an untranslated page with no senses, only set phrases: barnsnød 4622 (no library row, not admitted)
+# since the library of 2026-12-09, which translated pikk III's set phrase, so that its page now
+# shows "only in set phrases" in place of a gloss (site decisions 193); since 2026-12-18 a fixture
+# (`fixturepages`): its page rendered with its row withheld, so it keeps its shape when a batch
+# reaches it (the admission order would within about 1,900 admissions)
+NO_SENSES = 4622
+_FX = []
 
-# what a History row showed for these pages in the build before 128 (2026-10-25T11:49)
+# what a History row showed for these pages in the build before 128 (2026-10-25T11:49); five
+# re-pinned to the build of 2026-11-27, whose summary glosses were re-authored (the text before
+# in the comment: *fange* II had no gloss then, so its row took its first definition)
 HISTORY_BEFORE = {
     98: "abstract",
-    97: "uhåndgripelig eller tenkt fenomen",
-    102828: "to be in the middle of, to be busy doing · to keep at it, to carry on · to…",
-    13787: "as much as one can hold in one's arms",
-    21740: "to walk · to go · to run, to work (of a machine) · to turn out",
-    24627: "a house · a building",
-    67204: "road · way · route · distance",
-    124369: "playing time (that a player gets on the pitch) · playing time, normal time…",
-    100502: "",
+    # ræle since 2026-12-17, in place of verkebyll's "byll full av verk" (translated then), itself in
+    # place of avskalling's "det å skalle av" from 2026-12-11 and abstrakt I's "uhåndgripelig eller
+    # tenkt fenomen" from 2026-12-09
+    128243: "prate tull",
+    102828: "to not give up",
+    # a fixed expression: until site decisions 200 its row read its stored summary gloss, "to be in
+    # the middle of, to be busy doing · to keep at it, to carry on · to…"; now its first English line
+    13787: "armful",                                    # "as much as one can hold in one's arms"
+    21740: "to go · to walk · to be possible, to work",
+    # until 2026-11-27 "to walk · to go · to run, to work (of a machine) · to turn out"; until
+    # 2026-12-09 "to go · to walk · to leave, to depart (of transport) · to work, to run (of a…"
+    24627: "house · building",                          # "a house · a building"
+    67204: "road · way",                                # "road · way · route · distance"
+    124369: "playing time · running time (of a film or concert)",
+    # until 2026-11-27 "playing time (that a player gets on the pitch) · playing time, normal time…"
+    # barnsnød, in place of pikk III (100502) since 2026-12-09: no senses, nothing to show
+    4622: "",
 }
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
@@ -88,19 +128,28 @@ CANON_RE = re.compile(r'<link rel="canonical" href="([^"]*)">')
 HTML_TAG = re.compile(r"<html\b[^>]*>")
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import fixturepages  # noqa: E402  (barnsnød's page rendered untranslated)
+import examplepins  # noqa: E402  (the untranslated examples still untranslated)
+
+
 def _read(*parts):
     p = os.path.join(*parts)
     if not os.path.exists(p):
         return None
     with open(p, encoding="utf-8") as f:
-        return f.read()
+        return builtpage.text(f.name, f.read())
 
 
 def page(path):
-    """The built page at a site path ("/bm-en/98/", "/", "/404.html")."""
+    """The built page at a site path ("/bm-en/98/", "/", "/404.html"); the fixture's page where the
+    fixture (`_FX`, laid by `Built`) has one."""
     rel = path.strip("/")
     if not rel.endswith(".html"):
         rel = os.path.join(rel, "index.html") if rel else "index.html"
+    if _FX and os.path.isfile(os.path.join(_FX[0].path, rel)):
+        return _read(_FX[0].path, rel)
     return _read(OUT, rel)
 
 
@@ -246,7 +295,7 @@ GOOGLE_BODY = "google-site-verification: " + GOOGLE   # no newline at the end, a
 # --- the built site -------------------------------------------------------------
 
 INDEXED = ("/bm-en/98/", "/", "/about/", "/help/", "/coming/")   # /coming/: decisions 131
-NOINDEX = ("/bm-en/97/", "/bm-en/", "/history/", "/favourites/", "/settings/", "/404.html")
+NOINDEX = ("/bm-en/%d/" % UNTRANSLATED, "/bm-en/", "/history/", "/favourites/", "/settings/", "/404.html")
 URLS = {"/": "https://ordpar.no/", "/bm-en/": "https://ordpar.no/bm-en/",
         "/about/": "https://ordpar.no/about/", "/help/": "https://ordpar.no/help/",
         "/coming/": "https://ordpar.no/coming/",
@@ -256,6 +305,20 @@ URLS = {"/": "https://ordpar.no/", "/bm-en/": "https://ordpar.no/bm-en/",
 
 @unittest.skipUnless(BUILT, "no built site in %s" % OUT)
 class Built(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        # the untranslated example must still be untranslated (`examplepins`); ræle is among the
+        # last the admission order reaches
+        examplepins.untranslated(__file__, (UNTRANSLATED, "ræle"), out=OUT)
+        # barnsnød on a fixture: its page rendered with it withheld (`fixturepages`)
+        if not _FX:
+            _FX.append(fixturepages.render(__file__, pages=[NO_SENSES], untranslated=[NO_SENSES]))
+
+    @classmethod
+    def tearDownClass(cls):
+        while _FX:
+            _FX.pop().close()
 
     def test_a_noindex_by_kind(self):
         for p in INDEXED:
@@ -273,18 +336,22 @@ class Built(unittest.TestCase):
             h = head(t)
             tr = 'data-translated="1"' in t[:2000]
             d = description(t) or ""
-            return (aid, tr, H.ROBOTS_NOINDEX in h, len(d), "…." in d)
+            # the headword and the glosses alone, nothing cut: the one description allowed past the
+            # cap, since the glosses are never cut (site decisions 128, held on 2026-11-27 when
+            # *vel* 67402's re-authored headline alone came to 186 characters)
+            glosses_only = tr and "Definition:" not in d and "…" not in d
+            return (aid, tr, H.ROBOTS_NOINDEX in h, len(d), "…." in d, glosses_only)
         with ThreadPoolExecutor(8) as ex:
             rows = [r for r in ex.map(one, ids, chunksize=256) if r]
         bad = [r for r in rows if r[1] == r[2]]
         self.assertFalse(bad, "%d pages whose noindex does not follow data-translated: %r"
                          % (len(bad), bad[:10]))
-        long = [r for r in rows if r[3] > D.CAP or r[4]]
+        long = [r[:5] for r in rows if (r[3] > D.CAP and not r[5]) or r[4]]
         self.assertFalse(long, "%d descriptions over %d or with '….': %r" % (len(long), D.CAP, long[:10]))
         Built.translated = sorted(int(r[0]) for r in rows if r[1])
 
     def test_c_tags_on_each_kind_of_page(self):
-        for p in ("/bm-en/98/", "/bm-en/97/", "/bm-en/102828/") + tuple(URLS):
+        for p in ("/bm-en/98/", "/bm-en/%d/" % UNTRANSLATED, "/bm-en/102828/") + tuple(URLS):
             t = page(p)
             self.assertIsNotNone(t, p)
             self.assertEqual(meta(t, "og:title"), title(t), p)
@@ -301,18 +368,21 @@ class Built(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(OUT, "site", "og", "ordpar.png")))
 
     def test_d_titles(self):
-        want = {98: "abstrakt (adjective)", 24627: "hus (noun)", 102828: "holde på",
-                67204: "vei, veg (noun)", 13789: "fange I (noun)", 13787: "fange II (noun)",
-                21740: "gå (verb)"}
+        # site decisions 214 (amended 128's title): the first summary gloss after the class, where
+        # the page has one; else its list-view snippet (*holde på*, a set phrase)
+        want = {98: "abstrakt (adjective): abstract", 24627: "hus (noun): house",
+                102828: "holde på: to not give up",
+                67204: "vei, veg (noun): road", 13789: "fange I (noun): prisoner",
+                13787: "fange II (noun): armful", 21740: "gå (verb): to go"}
         for aid, w in want.items():
             self.assertEqual(title(page("/bm-en/%d/" % aid)), w + DICT, aid)
 
     def test_e_descriptions(self):
         self.assertEqual(description(page("/bm-en/98/")), ABSTRAKT_III)
         self.assertEqual(description(page("/bm-en/21740/")), GAA)
-        self.assertEqual(description(page("/bm-en/97/")), ABSTRAKT_I)
-        # a page with no senses (pikk III: set phrases only): its description as before, empty
-        t = page("/bm-en/100502/")
+        self.assertEqual(description(page("/bm-en/%d/" % UNTRANSLATED)), UNTRANSLATED_DESC)
+        # a page with no senses (set phrases only, untranslated): its description as before, empty
+        t = page("/bm-en/%d/" % NO_SENSES)
         self.assertNotIn("Senses and Example Sentences", t)
         self.assertEqual(description(t), "")
 
@@ -329,9 +399,12 @@ class Built(unittest.TestCase):
                       re.sub(r"<[^>]+>", "", page("/about/")).replace("\n", " "))
 
     def test_g_sitemap(self):
-        sm = _read(OUT, "sitemap.xml")
-        self.assertIsNotNone(sm, "no sitemap.xml")
-        locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+        self.assertIsNotNone(_read(OUT, "sitemap.xml"), "no sitemap.xml")
+        # site decisions 156: a sitemap index; the addresses read through it, file by file
+        files = SM.read_files(SM.from_folder(OUT))
+        self.assertTrue(files, "sitemap.xml lists no sitemap file")
+        sm = "".join(t or "" for _n, t, _u in files)
+        locs = [u for _n, _t, urls in files for u in urls]
         self.assertEqual(len(locs), len(set(locs)))
         self.assertNotIn("<lastmod>", sm)
         # since site decisions 131 (2026-10-26) "Coming to Ordpar" after Help, and since 142
@@ -342,17 +415,16 @@ class Built(unittest.TestCase):
         ids = sorted(int(m) for m in re.findall(r"/bm-en/(\d+)/", sm))
         if not hasattr(Built, "translated"):
             self.test_b_noindex_exactly_on_the_untranslated_pages()
-        # every indexed article, no noindex page — but, since site decisions 117 (2026-10-25), the
-        # articles whose canonical page is now their word page are listed by that page instead
-        # (the sitemap lists canonical pages only); the word and form pages are
-        # `test_ordpar_wordpages117.py`'s. Moved with 117: until then exactly the translated
-        # articles plus the three, `build.json`'s `indexed_pages`.
-        moved = [a for a in Built.translated if a not in set(ids)]
-        self.assertTrue(set(ids) <= set(Built.translated))
-        for aid in moved[:200] + moved[-200:]:
+        # every indexed article, no noindex page: since site decisions 190 (2026-11-17) every
+        # translated article page again (from 117 to 190 those whose canonical was their word
+        # page were left out); site decisions 214: no form page (until then listed besides them;
+        # `test_ordpar_titles214.py`)
+        self.assertEqual(set(ids), set(Built.translated))
+        for aid in Built.translated[:200] + Built.translated[-200:]:
             canon = CANON_RE.search(head(page("/bm-en/%d/" % aid))).group(1)
-            self.assertRegex(canon, r"^https://ordpar\.no/bm-en/[^/0-9][^/]*/$", aid)
-        words = [u for u in locs if re.search(r"/bm-en/[^/0-9][^/]*/$", u)]
+            self.assertEqual(canon, "https://ordpar.no/bm-en/%d/" % aid)
+        words = [u for u in locs if re.search(r"/bm-en/[^/0-9][^/]*/$", u)]   # the form pages
+        self.assertEqual(words, [], "form pages in the sitemap (site decisions 214)")
         # site decisions 166 (2026-11-05): "Thanks to our readers" is listed while reports are on,
         # exactly when the build wrote the page
         thanks = [u for u in locs if u == "https://ordpar.no/thanks/"]

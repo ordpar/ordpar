@@ -8,7 +8,7 @@
  *     savedSetting(key), popupAddress(), copyText(text, node), // site decisions 146
  *     setSetting(key, value),     // stores, applies, relabels the chrome in place
  *     SETTINGS, KEYS, colours(),  // the settings' table (the settings page draws from it)
- *     lang, onChange(fn), setSearchHandler(fn), event(name, data), ...
+ *     lang, onChange(fn), setSearchHandler(fn), ...
  *   }
  *
  * The header and the footer are NOT drawn here (decisions 63): they are static markup from ONE
@@ -62,12 +62,13 @@
     // were. Its own subsection at the head of the Article settings; `layer: true` keeps the five
     // out of the presets (a layer is not a preset). "English equivalents" (the glosses, the rows'
     // and the hovers' English, the search's English switch) and, with them hidden, what the rows'
-    // right side and the hovers show; the header icon, optional
+    // right side and the hovers show; the header icon, optional and off by default (site decisions
+    // 217: `off` listed first, 107)
     { key: 'nbonly', values: ['off', 'on'], def: 'off', section: 'article', sub: 'nbonly', layer: true },
     { key: 'nbequiv', values: ['hidden', 'shown'], def: 'hidden', section: 'article', sub: 'nbonly', layer: true },
     { key: 'nbrows', values: ['nbdef', 'none'], def: 'nbdef', section: 'article', sub: 'nbonly', layer: true },
     { key: 'nbhover', values: ['none', 'nbdef'], def: 'none', section: 'article', sub: 'nbonly', layer: true },
-    { key: 'nbicon', values: ['on', 'off'], def: 'on', section: 'article', sub: 'nbonly', layer: true },
+    { key: 'nbicon', values: ['off', 'on'], def: 'off', section: 'article', sub: 'nbonly', layer: true },
     { key: 'defs', values: ['both', 'en', 'no'], def: 'both', section: 'article', sub: 'language' },
     { key: 'examples', values: ['both', 'no'], def: 'both', section: 'article', sub: 'language' },   // decisions 111: the examples' English behind a reveal
     // decisions 131 (Robin, 2026-10-25): the deck's eye beside the headword, off by default (first)
@@ -75,14 +76,20 @@
     // decisions 186: what the eye hides — the examples' English (the default, first, the eye of 131)
     // or every English line of its article but the etymology; shown only while the eye is on
     { key: 'exeyewhat', values: ['examples', 'all'], def: 'examples', section: 'article', sub: 'language' },
-    // site decisions 187: the CEFR level box after the headword and on each embedded set phrase,
-    // off by default; beside the eye's settings, the other aid for learners at the headword ("For
-    // learners" turns both on). The pages carry the box always; the class shows it
-    { key: 'levels', values: ['off', 'on'], def: 'off', section: 'article', sub: 'language' },
+    // site decisions 187: the CEFR level box after the headword and on each embedded set phrase;
+    // beside the eye's settings, the other aid for learners at the headword. On by default since
+    // site decisions 226 (2026-12-17; off until then, "For learners" turning it on), `on` listed
+    // first (107); the preset "Plain" turns it off (227). The pages carry the box always; the
+    // class shows it
+    { key: 'levels', values: ['on', 'off'], def: 'on', section: 'article', sub: 'language' },
     // site decisions 188: the order of an article's set phrases, alphabetical as in Bokmålsordboka
     // (the default) or by CEFR level, A1 first; right below the level box's setting and shown only
-    // while it is on (`settings.js` `shown`); the sheet orders by level only while the boxes are on
-    { key: 'phraseorder', values: ['alpha', 'level'], def: 'alpha', section: 'article', sub: 'language' },
+    // while it is on (`settings.js` `shown`); the sheet orders by level only while the boxes are on.
+    // Site decisions 208: the same setting orders a Norwegian search's results and its "is an
+    // inflected form of" rows by level, A1 first, again only while the boxes are on (lookup.js
+    // `levelOrder`, `drawnOrder`). By level the default since site decisions 226 (2026-12-17;
+    // ordbokene.no's order until then), listed first (107); "Plain" keeps ordbokene.no's (227)
+    { key: 'phraseorder', values: ['level', 'alpha'], def: 'level', section: 'article', sub: 'language' },
     // decisions 112: how many examples show under each sense and subsense (a drop-down, `control`),
     // and whether a "Show N more examples" line opens the rest (drawn only while a number is set)
     { key: 'exlimit', values: ['all', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], def: 'all', section: 'article', sub: 'language', control: 'select' },
@@ -113,19 +120,26 @@
     // decisions 80: the mini made from the target's own page
     { key: 'minicontent', values: ['full', 'slim'], def: 'full', section: 'article', sub: 'mini' },
     // decisions 139 (Robin, 2026-10-26), 147 (2026-10-29): a link inside a small article — its small
-    // article in the same box, in a second box and then in that box (the default), in a box of its
-    // own each time, or its whole article; no limit (147: the second boxes' limit went); `mini.js`
-    // reads it itself
-    { key: 'nestminis', values: ['second', 'inplace', 'stacked', 'off'], def: 'second', section: 'article', sub: 'mini' },
+    // article in the same box (the default since site decisions 224, 2026-12-17: nested boxes do
+    // not work well on a small screen; listed first, 107), in a second box and then in that box
+    // (the default from 147 until 224), in a box of its own each time, or its whole article; no
+    // limit (147: the second boxes' limit went); `mini.js` reads it itself
+    { key: 'nestminis', values: ['inplace', 'second', 'stacked', 'off'], def: 'inplace', section: 'article', sub: 'mini' },
     // decisions 97: the article's spacing the default (Robin, 2026-10-23); a stored 'compact' stays
     { key: 'minispacing', values: ['article', 'compact'], def: 'article', section: 'article', sub: 'mini' },
     // decisions 114: the mini's text sizes — the article's (the default, first) or today's smaller ones
     { key: 'minitext', values: ['article', 'smaller'], def: 'article', section: 'article', sub: 'mini' },
     { key: 'miniscroll', values: ['on', 'off'], def: 'on', section: 'article', sub: 'mini' },
     { key: 'minihw', values: ['link', 'article'], def: 'link', section: 'article', sub: 'mini' },   // decisions 78: the mini's headword (under Style until decisions 85)
+    // site decisions 201: the spoken words on (the default) or off — off, `audio.js` draws no
+    // sound icon anywhere and asks the audio server for nothing; first in its subsection, above
+    // the speed; `layer: true` keeps it out of the presets, so no preset turns the sound back on
+    { key: 'audio', values: ['on', 'off'], def: 'on', section: 'article', sub: 'audio', layer: true },
     // site decisions 159 (Robin, 2026-11-02: below 90 % the voice distorts): the speed of the sound
-    // icons' clips — the recordings' own (the default, first) or 90 % of it, the pitch kept
-    // (`audio.js` reads it at each press); its own subsection, last under Article
+    // icons' clips (`audio.js` reads it at each press); its own subsection, last under Article.
+    // Site decisions 204: the values keep their names, their words are "Normal" (`recorded`, the
+    // default: the clips recorded at 90% of the voice's usual pace) and "Slower" (`90`: those at
+    // 80%); 213: each clip plays as recorded, so a text with one clip only has that pace under both
     { key: 'audiospeed', values: ['recorded', '90'], def: 'recorded', section: 'article', sub: 'audio' },
     // decisions 158 (Robin, 2026-11-01): the list also when the search finds an inflected form, the
     // new default, listed first (107); `multi` (decisions 71: the list only for several articles,
@@ -173,6 +187,29 @@
   }
   function drop(key) {
     try { global.localStorage.removeItem(key); } catch (e) { /* private mode */ }
+  }
+
+  /* Site decisions 224 and 226 (2026-12-17): THE ONE-TIME MOVE of three old defaults. Pressing a
+   * preset stores every Article setting (`settings.js` `applyPreset`), so a reader who ever pressed
+   * one has the defaults of that day stored. Once per browser, at load: a stored `nestminis`
+   * `second` becomes `inplace`, `levels` `off` becomes `on`, `phraseorder` `alpha` becomes
+   * `level`; any other stored value is left. Then MOVED_KEY marks it done, so an old value chosen
+   * again afterwards is kept. The saved settings only (`localStorage`), never a visit's (146): a
+   * value in a pop-up's address is the reader's own. The site had no earlier way of moving a stored
+   * setting; this is the first. -> whether anything moved (the page's classes then redrawn). */
+  var MOVED_KEY = 'ordpar-moved-226';
+  var MOVES = [['nestminis', 'second', 'inplace'], ['levels', 'off', 'on'], ['phraseorder', 'alpha', 'level']];
+  function moveOldDefaults() {
+    var moved = false;
+    try {
+      var S = global.localStorage;
+      if (S.getItem(MOVED_KEY)) { return false; }
+      MOVES.forEach(function (m) {
+        if (S.getItem(m[0]) === m[1]) { S.setItem(m[0], m[2]); moved = true; }
+      });
+      S.setItem(MOVED_KEY, '1');
+    } catch (e) { /* storage blocked: nothing stored to move */ }
+    return moved;
   }
 
   /* Site decisions 146 (the session's call, 2026-10-28): a setting the reader changes ends the
@@ -277,11 +314,16 @@
    * Definer — the search address with the reader's SAVED settings in it, `{{str}}` where the
    * word goes, last. Every setting of the table that differs from its default, in the table's
    * order, as `key=value` after `#` (the head script reads them back: `sitegen/head.py`); with
-   * every setting at its default exactly `https://ordpar.no/bm-en/#q={{str}}`. `colour` differs
-   * when it is a scheme other than the default; `lang` when it is a language other than the
+   * every setting at its default exactly `https://ordpar.no/bm-en/#popup=on&q={{str}}`. `colour`
+   * differs when it is a scheme other than the default; `lang` when it is a language other than the
    * browser's (the default). One function for `/more/` and Settings.
+   * Site decisions 191 (Robin, 2026-11-18): the address starts with the compact mode's flag,
+   * `popup=on` (POPUP_FLAG; the head script reads it, `sitegen/head.py` POPUP_KEY), so the pop-up
+   * shows the pages without the header and footer and with the headword's Norwegian-only button,
+   * for the whole visit, and needs no CSS of its own; the settings follow it, the word last.
    */
   var POPUP_ADDRESS = 'https://ordpar.no/bm-en/#';
+  var POPUP_FLAG = 'popup=on';
   var POPUP_WORD = 'q={{str}}';
 
   function popupAddress() {
@@ -293,7 +335,7 @@
         : sp.key === 'lang' ? browserLang() : sp.def;
       if (v !== def) { pairs.push(sp.key + '=' + v); }
     });
-    return POPUP_ADDRESS + pairs.concat(POPUP_WORD).join('&');
+    return POPUP_ADDRESS + [POPUP_FLAG].concat(pairs, POPUP_WORD).join('&');
   }
 
   /**
@@ -357,6 +399,38 @@
       box.appendChild(btn);
       box.classList.add('has-copy');
     });
+  }
+
+  /*
+   * The Help page's folds (site decisions 198, `about.py` `_fold`): each section is a closed
+   * <details class="ordpar-help-fold"> under its heading, so an address naming a section
+   * (`/help/#cefr-levels`, the level setting's "?" box; `/help/#settings`, the presets' link) must
+   * open its fold as well as reach it. `openHelpFold` opens every fold around the element with the
+   * address's id and scrolls it into view: on load, on `hashchange`, and on a click on a link to
+   * the address the bar already shows (which moves the page without a `hashchange`). Wired only
+   * where the page has a fold; without script the folds open by their headings and Find.
+   */
+  function openHelpFold(hash) {
+    var id = hash.replace(/^#/, ''), el = null;
+    if (!id) { return; }
+    try { el = doc.getElementById(decodeURIComponent(id)); } catch (e) { el = doc.getElementById(id); }
+    if (!el || !el.closest) { return; }
+    for (var d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) {
+      d.open = true;
+    }
+    el.scrollIntoView();
+  }
+
+  function wireHelpFolds() {
+    if (!doc.querySelector('details.ordpar-help-fold')) { return; }
+    global.addEventListener('hashchange', function () { openHelpFold(global.location.hash); });
+    doc.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a || !a.hash || a.hash !== global.location.hash) { return; }
+      if (a.host !== global.location.host || a.pathname !== global.location.pathname) { return; }
+      openHelpFold(a.hash);
+    });
+    openHelpFold(global.location.hash);
   }
 
   function setSetting(key, value) {
@@ -428,6 +502,11 @@
     return useLang(getSetting('lang')).then(function () { rerender(); notify('import', null); });
   }
 
+  /** "Delete stored data": everything this site keeps in `localStorage`, cleared whole — the
+   *  settings, the history and favourites, and what is not a setting: the offline copy's records
+   *  (`offline`, `offline-update`), the install offer's note (`install-offer`) and the front page's
+   *  closed announcements (`ordpar-news-<key>`, site decisions 206), which "Reset settings"
+   *  (`resetSettings`, `KEYS` only) leaves. The offline copy itself stays. */
   function deleteStoredData() {
     try { global.localStorage.clear(); } catch (e) { /* private mode */ }
     applyTheme();
@@ -484,7 +563,7 @@
     cl.toggle('ordpar-nbo-noeq', L.hidden);
     cl.toggle('ordpar-nbo-rows0', L.rows === 'none');
     cl.toggle('ordpar-nbo-hovnb', hoverNb());
-    cl.toggle('ordpar-nbicon-off', getSetting('nbicon') === 'off');
+    cl.toggle('ordpar-nbicon-off', getSetting('nbicon') !== 'on');   // site decisions 217: off by default
     cl.toggle('ordpar-labels-no', getSetting('labels') === 'no');
     syncIcons();
     // decisions 131: the eye beside the headword (`ordparDefs` below inserts or removes it)
@@ -493,7 +572,8 @@
     cl.toggle('ordpar-exeye-all', getSetting('exeyewhat') === 'all');
     // decisions 187: the CEFR level box after the headword and on each embedded set phrase
     cl.toggle('ordpar-levels-on', getSetting('levels') === 'on');
-    // decisions 188: the set phrases by level (the sheet orders them only beside the class above)
+    // decisions 188: the set phrases by level (the sheet orders them only beside the class above);
+    // the search's results follow the setting itself (lookup.js `levelOrder`, decisions 208)
     cl.toggle('ordpar-phraseorder-level', getSetting('phraseorder') === 'level');
     // decisions 112: `ordpar-exlimit-<n>` (n 1 to 10; none for All) and `ordpar-exmore-off`
     var lim = getSetting('exlimit');
@@ -726,8 +806,8 @@
       fav.setAttribute('href', base() + 'favourites/');
       var set = labelled('a', 'ordpar-settings-button ordpar-settings-link', 'settings.open');
       set.setAttribute('href', base() + 'settings/');
-      // site decisions 152: Norwegian only's icon, first beside Favourites and Settings on a
-      // computer (on a phone its twin on the switch's row, `addSwitch`; shell.css shows one)
+      // site decisions 152: Norwegian only's icon, first beside Favourites and Settings; on a
+      // computer only (site decisions 217: a phone's header has no room for it, shell.css)
       nav.appendChild(nbIcon('nav'));
       nl(nav);
       nav.appendChild(fav);
@@ -870,11 +950,11 @@
     track.setAttribute('aria-hidden', 'true');
     track.appendChild(el('span', 'ordpar-switch-knob'));
     lab.appendChild(track);
-    lab.appendChild(labelled('span', 'ordpar-switch-text', 'search.english'));
+    // decisions 222 (2026-12-18): on a narrow phone the label is shortened, so Random word keeps
+    // its place on the switch's row (shell.css shows one of the two)
+    lab.appendChild(labelled('span', 'ordpar-switch-text ordpar-switch-full', 'search.english'));
+    lab.appendChild(labelled('span', 'ordpar-switch-text ordpar-switch-short', 'search.englishShort'));
     row.appendChild(lab);
-    // site decisions 152: on a phone Norwegian only's icon sits on this row (the top row has no
-    // room), after the switch; it stays when the switch is hidden with the English equivalents
-    row.appendChild(nbIcon('row'));
     var random = inner.querySelector('.ordpar-random');
     inner.insertBefore(row, random);
     if (random) { nl(inner, random); }   // a flex row (site decisions 154)
@@ -885,10 +965,10 @@
    * Site decisions 152 (like the night/light switch some sites have in the header, and
    * remembered as that is): NORWEGIAN ONLY'S ICON in the header. It switches
    * the layer for the whole site and is remembered on the device (it is the setting `nbonly`
-   * itself: the icon and Settings are one state), filled (`aria-pressed`) while on. Two copies,
-   * one per place — beside Favourites and Settings on a computer, on the switch's row on a phone
-   * (shell.css shows the one for the width); none while the setting `nbicon` is off (the sheet,
-   * `ordpar-nbicon-off`). The look: the lab's "a", two speech bubbles, round as the eye.
+   * itself: the icon and Settings are one state), filled (`aria-pressed`) while on. One copy,
+   * beside Favourites and Settings, shown on a computer only: a phone's header has no room for it
+   * (site decisions 217, shell.css); none while the setting `nbicon` is off, its default (the
+   * sheet, `ordpar-nbicon-off`). The look: the lab's "a", two speech bubbles, round as the eye.
    */
   var NB_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
     'stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 ' +
@@ -1004,7 +1084,7 @@
    * One English word as a compact row (site decisions 148 item 4, Robin 2026-10-29, as picked in
    * the lab) — the suggestions, Recent, History and the similar English words after a miss, one
    * style: the English word on the left (`lang="en"`), semibold in the text colour; on the right
-   * its Norwegian headwords, semibold in the accent, the top ranked first (order (c)), each IN
+   * its Norwegian headwords, semibold in the accent, the top ranked first (the results' order, site decisions 207), each IN
    * ITS FIRST SPELLING ALONE with that spelling's numeral ("enough to show the Norwegian
    * main-lemma"), each with its word class while every one fits; where they do not, the word
    * classes go first, then the list is cut with "+ N more" (`fitGlosses`). One headword: drawn
@@ -1195,8 +1275,68 @@
     return side;
   }
 
-  /** The side as stored (brief 60b): the gloss, "Norwegian only", or "N articles" (`n`). */
+  /**
+   * An inflected form's right-hand side, ONE style wherever a form shows as a row (site decisions
+   * 209, Robin 2026-12-07): the suggestions' form rows, the similar words' form row (lookup.js
+   * `formRow`) and a History or Recent entry for a search that found only inflected forms.
+   * "inflected form of" (`similar.formOf`, muted), then the headwords, semibold, each in the accent
+   * where an article of it is translated and in the text colour where not, at most `FORM_MAX`,
+   * joined by the muted " · " of the gloss lists, then " · …" if there are more. `heads`
+   * [{w, translated}] in the order to show them (`formHeads`). Appends to `node`.
+   */
+  var FORM_MAX = 3;
+  function formOf(node, heads) {
+    node.appendChild(el('span', 'ordpar-option-formof', t('similar.formOf') + ' '));
+    (heads || []).slice(0, FORM_MAX).forEach(function (h, i) {
+      if (i) { node.appendChild(el('span', 'ordpar-gsep', ' \u00b7 ')); }
+      var span = node.appendChild(el('span', 'ordpar-option-formhead' + (h.translated ? ' is-translated' : ''), h.w));
+      span.lang = 'nb';
+    });
+    if ((heads || []).length > FORM_MAX) {
+      node.appendChild(el('span', 'ordpar-gsep', ' \u00b7 '));
+      node.appendChild(doc.createTextNode('\u2026'));
+    }
+    return node;
+  }
+
+  /** The headwords a search's inflected-form groups lead to (lookup.js `lookup`'s `forms`), each
+   *  word once, by its first spelling, in the groups' stored order (the most common first, site
+   *  decisions 143), translated where any article of it is: `formOf`'s `heads`. */
+  function formHeads(groups) {
+    var seen = Object.create(null), out = [];
+    (groups || []).forEach(function (grp) {
+      grp.articles.forEach(function (a) {
+        var w = String(a.word || '').split(' / ')[0].replace(/ \u2026$/, '');
+        if (!w) { return; }
+        if (!seen[w]) { seen[w] = { w: w, translated: false }; out.push(seen[w]); }
+        if (a.translated) { seen[w].translated = true; }
+      });
+    });
+    return out;
+  }
+
+  /** A History or Recent entry for a search that found only inflected forms (`n` 0, site
+   *  decisions 209): its side drawn as the form rows' (`formOf`) from what the search finds now;
+   *  emptied where it finds no form. The form itself stays in the text colour, as the
+   *  suggestions' form rows. -> a promise. */
+  function fillFormSide(side, e, again) {
+    var L = global.ordparLookup;
+    return Promise.resolve(L.lookup(e.q)).then(function (res) {
+      var heads = formHeads(res && res.forms);
+      side.textContent = '';
+      if (heads.length) {
+        var g = side.appendChild(el('span', 'ordpar-option-gloss ordpar-option-formline'));
+        g.lang = 'en';
+        formOf(g, heads);
+      }
+      again();
+    }, function () { side.textContent = ''; again(); });
+  }
+
+  /** The side as stored (site decisions 60 and 88): the gloss, "Norwegian only", or "N articles" (`n`); nothing
+   *  for a search that found only inflected forms (`n` 0, site decisions 209). */
   function plainSide(side, e, n) {
+    if (e.n === 0) { return side; }
     if (e.n > 1) {
       side.appendChild(el('span', 'ordpar-option-count', t('results.count', { n: n || e.n })));
     } else if (e.translated) {
@@ -1238,9 +1378,10 @@
         return { n: arts.length, list: arts.map(function (a) {
           var id = String(a.id);
           var text = a.translated ? glossText(snips, id) : (snips[id] || '');
+          var gl = !!a.translated && glossIs(snips, id);
           return { id: a.id, hg: a.hg || 0, translated: !!a.translated, head: a.word || '',
             text: text, lang: rowLang(a.translated),
-            gloss: !!a.translated && glossIs(snips, id) };
+            gloss: gl, marks: gl ? marksOf(snips, id) : '' };
         }) };
       });
     }).catch(function () { return null; });
@@ -1261,10 +1402,10 @@
       if (h == null) { return null; }
       var pairs = typeof h === 'number' ? [[h, 0]] : h;
       return { n: pairs.length, list: pairs.map(function (p) {
-        var id = String(p[0]), on = !!(tr && tr.has(p[0]));
+        var id = String(p[0]), on = !!(tr && tr.has(p[0])), gl = on && glossIs(snips, id);
         return { id: p[0], hg: p[1] || 0, translated: on, head: q,
           text: on ? glossText(snips, id) : (snips[id] || ''), lang: rowLang(on),
-          gloss: on && glossIs(snips, id) };
+          gloss: gl, marks: gl ? marksOf(snips, id) : '' };
       }) };
     }).catch(function () { return null; });
   }
@@ -1307,7 +1448,8 @@
     // one's (each homograph's number and its Norwegian line), never English
     if (nbRows()) { arts = (arts || []).map(function (a) { return { hg: a.hg, translated: false, text: a.text }; }); }
     var en = (arts || []).filter(function (a) { return a.translated && a.text; })
-      .map(function (a) { return { hg: a.hg || 0, text: a.text, gloss: !!a.gloss, lang: 'en' }; });
+      .map(function (a) { return { hg: a.hg || 0, text: a.text, gloss: !!a.gloss, lang: 'en',
+        marks: a.gloss ? (a.marks || '') : '' }; });
     if (en.length || (arts || []).some(function (a) { return a.translated; })) { return en; }
     return (arts || []).filter(function (a) { return a.text; })
       .map(function (a) { return { hg: a.hg || 0, text: a.text, gloss: false, lang: 'nb' }; });
@@ -1324,8 +1466,9 @@
     return sideGlosses(articles.map(function (a) {
       var id = String(a.id);
       var text = !snips ? '' : a.translated ? glossText(snips, id) : (snips[id] || '');
+      var gl = !!a.translated && !!text && glossIs(snips, id);
       return { hg: a.hg || 0, translated: !!a.translated, text: text,
-               gloss: !!a.translated && !!text && glossIs(snips, id) };
+               gloss: gl, marks: gl ? marksOf(snips, id) : '' };
     }));
   }
 
@@ -1351,7 +1494,7 @@
     return historyArticles(e.q).then(function (got) {
       var one = entryArticle(got, e);
       if (one && one.gloss && one.text === e.text) {
-        writeGloss(span, one.text, true);
+        writeGloss(span, one.text, true, one.marks);
         (refit || function () {})();
       }
     });
@@ -1378,6 +1521,7 @@
     var held = side && side.querySelector('.is-pending');
     if (!held) { return checkStored(side, e, refit); }
     var again = refit || function () {};
+    if (e.n === 0) { return fillFormSide(side, e, again); }   // site decisions 209
     return (source || historyArticles)(e.q).then(function (got) {
       if (got) {
         markTranslated(side.parentNode, got.list.some(function (a) { return a.translated; }));
@@ -1404,7 +1548,7 @@
       }
       var one = entryArticle(got, e);
       if (one && one.text) {
-        writeGloss(held, one.text, one.gloss);     // site decisions 116
+        writeGloss(held, one.text, one.gloss, one.marks);     // site decisions 116, 196
         held.lang = one.lang;
         held.classList.remove('is-pending');
       } else {
@@ -1434,10 +1578,18 @@
     return !drop && !!(L && L.isGloss && L.isGloss(snips, id));
   }
 
-  /* A row's gloss text into `node`, a summary gloss semibold (lookup.js `writeGloss`). */
-  function writeGloss(node, text, gloss) {
+  /* The marks of the summary gloss `glossText` gives (site decisions 196: its qualifiers,
+   * explanation entries and mentions, lookup.js `glossMarks`); '' where it is not one. */
+  function marksOf(snips, id) {
     var L = global.ordparLookup;
-    if (L && L.writeGloss) { L.writeGloss(node, text, gloss); } else { node.textContent = text; }
+    return glossIs(snips, id) && L && L.glossMarks ? L.glossMarks(snips, id) : '';
+  }
+
+  /* A row's gloss text into `node`, a summary gloss semibold, its `marks` drawn (lookup.js
+   * `writeGloss`; site decisions 116, 196). */
+  function writeGloss(node, text, gloss, marks) {
+    var L = global.ordparLookup;
+    if (L && L.writeGloss) { L.writeGloss(node, text, gloss, marks); } else { node.textContent = text; }
   }
 
   /**
@@ -1464,7 +1616,10 @@
         one.appendChild(said);
         one.appendChild(doc.createTextNode(' '));
       }
-      one.appendChild(doc.createTextNode(s.text));
+      // site decisions 196: a summary gloss's qualifiers, explanation entries and mentions
+      var L = global.ordparLookup;
+      if (s.gloss && s.marks && L && L.appendGlossText) { L.appendGlossText(one, s.text, s.marks); }
+      else { one.appendChild(doc.createTextNode(s.text)); }
       g.list.appendChild(one);
     });
     g.list.classList.remove('is-pending');
@@ -1546,12 +1701,8 @@
       });
       if (i >= 0 && rows[i]) {
         input.setAttribute('aria-activedescendant', rows[i].id);
-        // the list scrolls (decisions 22 reversed): the chosen row is brought into view, and
-        // the first row of the "Norwegian only" group its label with it
-        var sub = rows[i].parentNode;
-        var head = !rows[i].previousElementSibling && sub !== listbox && sub.parentNode
-          ? sub.parentNode.querySelector('.ordpar-option-label') : null;
-        if (head && head.scrollIntoView) { head.scrollIntoView({ block: 'nearest' }); }
+        // the list scrolls (decisions 22 reversed): the chosen row is brought into view (the
+        // groups' labels are hidden since site decisions 210, so none comes with it)
         if (rows[i].scrollIntoView) { rows[i].scrollIntoView({ block: 'nearest' }); }
       } else { input.removeAttribute('aria-activedescendant'); }
       aheadSelect(i >= 0 ? rows[i] : null);
@@ -1561,14 +1712,14 @@
      * The suggestions (site decisions 86, Robin 2026-10-22: the style lab's frame D2-136L; 22
      * reversed the same day: all 20 rows, the list scrolling, as ordbokene's). The rows in
      * `lookup.suggestSections`'s order — the ranked order, but after a trailing space the set
-     * phrases grouped translated first — and its section, the *Norwegian only* headwords, drawn
-     * as a `role="group"` named by its label: a thin rule above it (not where it would open the
-     * list), the label box "Norwegian only" (the tag's grey look at the gloss's size, shell.css
-     * `--ordpar-gloss-size`), its rows, then a thin rule where rows follow. A translated row's
-     * word is in the accent (as the history's rows), an untranslated row's in the text colour —
-     * an "N articles" row whose articles are all untranslated too. A one-article row in the
-     * section shows its Norwegian definition on the right instead of the tag (`optionSide`); an
-     * untranslated row outside it (the exact match, a set phrase) keeps the tag.
+     * phrases grouped translated first — and its sections, the *Norwegian only* headwords and
+     * the inflected forms at the bottom (209), each a `role="group"` named by a visually hidden
+     * label: since site decisions 210 the dropdown is a plain list, with no visible label and no
+     * rule. A translated row's word is in the accent (as the history's rows), an untranslated
+     * row's in the text colour — an "N articles" row whose articles are all untranslated too. A
+     * one-article untranslated row in the section, or the exact match (210), shows its Norwegian
+     * definition on the right instead of the tag (`optionSide`); a set phrase outside it keeps
+     * the tag, as does an exact match with no snippet.
      */
     var ranked = [];                          // the last suggestions in full, for a refit
     function open(items) {
@@ -1581,33 +1732,39 @@
       active = -1;
       recentHead.hidden = true;
       listbox.setAttribute('aria-label', t('search.suggestions'));
+      // site decisions 210: the exact match (a headword row spelled as the text, bare-equal, as
+      // `suggestSections` tests it), whose one untranslated article shows its definition too
+      var sq = lookup && lookup.suggestQuery ? lookup.suggestQuery(input.value) : null;
+      var bq = sq ? lookup.bare(lookup.fold(sq.query)) : null;
+      var exactOf = function (item) {
+        return !item.form && bq !== null && lookup.bare(lookup.fold(item.word)) === bq;
+      };
       var host = listbox;
+      // site decisions 210: a plain list, no visible label and no rule; each section stays a
+      // `role="group"` named for a screen reader by a visually hidden label, read once as its name
+      var group = function (cls, id, name) {
+        var g = el('li', 'ordpar-option-section' + (cls ? ' ' + cls : ''));
+        g.setAttribute('role', 'group');
+        g.setAttribute('aria-labelledby', id);
+        var head = el('div', 'ordpar-option-label ordpar-visually-hidden', name);
+        head.id = id;
+        head.setAttribute('aria-hidden', 'true');   // read as the group's name, not twice
+        g.appendChild(head);
+        var sub = el('ul', 'ordpar-option-sublist');
+        sub.setAttribute('role', 'none');
+        g.appendChild(sub);
+        listbox.appendChild(g);
+        return sub;
+      };
       items.forEach(function (item, i) {
-        if (i === sec.start) {
-          var group = el('li', 'ordpar-option-section');
-          group.setAttribute('role', 'group');
-          group.setAttribute('aria-labelledby', 'ordpar-option-nbhead');
-          if (i > 0) {
-            var above = el('div', 'ordpar-option-sep');
-            above.setAttribute('aria-hidden', 'true');
-            group.appendChild(above);
-          }
-          var head = el('div', 'ordpar-option-label');
-          head.id = 'ordpar-option-nbhead';
-          head.setAttribute('aria-hidden', 'true');   // read as the group's name, not twice
-          head.appendChild(el('span', 'ordpar-tag', t('tag.norwegianOnly')));
-          group.appendChild(head);
-          host = el('ul', 'ordpar-option-sublist');
-          host.setAttribute('role', 'none');
-          group.appendChild(host);
-          listbox.appendChild(group);
-        } else if (i === sec.end) {
-          host = listbox;
-          var after = el('li', 'ordpar-option-sep');
-          after.setAttribute('role', 'none');
-          listbox.appendChild(after);
-        }
+        if (i === sec.start) { host = group('', 'ordpar-option-nbhead', t('tag.norwegianOnly')); }
+        else if (i === sec.end) { host = listbox; }
+        // site decisions 209: the inflected forms at the bottom, their own section (never inside
+        // the "Norwegian only" one)
+        if (i === sec.fstart) { host = group('ordpar-option-forms', 'ordpar-option-formslabel', t('suggest.forms')); }
+        else if (i === sec.fend) { host = listbox; }
         var li = el('li', 'ordpar-option ' + (item.translated ? 'is-translated' : 'is-nb'));
+        if (item.form) { li.classList.add('ordpar-option-form'); }       // site decisions 209
         li.id = 'ordpar-option-' + i;
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
@@ -1621,10 +1778,10 @@
         var pos = (item.ids || []).length === 1 ? posSpan(item.pos) : null;
         if (pos) { main.appendChild(pos); }
         li.appendChild(main);
-        li.appendChild(optionSide(item, glosses, li, i >= sec.start && i < sec.end));
+        li.appendChild(optionSide(item, glosses, li, i >= sec.start && i < sec.end, exactOf(item)));
         // site decisions 180: its search, for ahead.js (`aim`): what `submit` is handed
         li.setAttribute('data-q', pickWord(item));
-        li.addEventListener('mousedown', function (e) { e.preventDefault(); picked(i); submit(pickWord(item), false); });
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); submit(pickWord(item), false); });
         host.appendChild(li);
       });
       popup.hidden = items.length === 0;
@@ -1660,7 +1817,7 @@
         li.setAttribute('aria-selected', 'false');
         li.setAttribute('data-q', it.word);                  // site decisions 180 (ahead.js)
         li.setAttribute('data-en', '');
-        li.addEventListener('mousedown', function (e) { e.preventDefault(); picked(i); submit(it.word, true); });
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); submit(it.word, true); });
         listbox.appendChild(li);
       });
       popup.hidden = items.length === 0;
@@ -1767,7 +1924,8 @@
      * divergence from ordbokene's dropdown, which shows the word alone): several articles under
      * the word, "N articles"; one untranslated article, "Norwegian only" — or, in the "Norwegian
      * only" section (`nbsec`, site decisions 86, Robin 2026-10-22), its Norwegian definition, the
-     * list view's snippet, with no tag (nothing where it has none); one translated article, the
+     * list view's snippet, with no tag (nothing where it has none), and so too the exact match
+     * (`exact`, site decisions 210), which keeps the tag where it has none; one translated article, the
      * first unit of its summary gloss (else of its first English sense) — no tag. (The word class
      * sits on the left, after the word.) The gloss is the article's `snip/` line up to the
      * first " · ", from the file of the word's own key (a headword's key always has its file,
@@ -1775,9 +1933,16 @@
      * file's whole line. Both are a gloss to the row fit (`fitRow`): cut at their end.
      */
     var glosses = [];
-    function optionSide(item, pending, row, nbsec) {
+    function optionSide(item, pending, row, nbsec, exact) {
       var side = el('span', 'ordpar-option-side');
       var ids = item.ids || [];
+      if (item.form) {
+        // site decisions 209: an inflected form's row, "inflected form of" and its headwords
+        var line = side.appendChild(el('span', 'ordpar-option-gloss ordpar-option-formline'));
+        line.lang = 'en';
+        formOf(line, item.heads);
+        return side;
+      }
       if (ids.length > 1) {
         // decisions 82: the glosses of the articles under the form, filled by `fillGlosses`
         var list = el('span', 'ordpar-option-glosses is-pending', '\u00a0');
@@ -1792,11 +1957,13 @@
         gloss.lang = rowLang(true);                      // site decisions 152
         side.appendChild(gloss);
         pending.push({ span: gloss, word: item.word, id: String(ids[0]), row: row, item: item });
-      } else if (nbsec && ids.length === 1) {
+      } else if ((nbsec || exact) && ids.length === 1) {
+        // site decisions 210: the exact match too, its tag kept where it has no snippet (`tag`)
         var def = el('span', 'ordpar-option-gloss ordpar-option-nb is-pending', '\u00a0');
         def.lang = 'nb';
         side.appendChild(def);
-        pending.push({ span: def, word: item.word, id: String(ids[0]), row: row, item: item, nb: true });
+        pending.push({ span: def, word: item.word, id: String(ids[0]), row: row, item: item, nb: true,
+          tag: !nbsec });
       } else {
         side.appendChild(el('span', 'ordpar-tag', t('tag.norwegianOnly')));
       }
@@ -1820,7 +1987,8 @@
             if (g.list) { glossList(g, snips); return; }
             var text = g.nb ? (snips[g.id] || '') : glossText(snips, g.id);
             if (text) {
-              writeGloss(g.span, text, !g.nb && glossIs(snips, g.id));     // site decisions 116
+              writeGloss(g.span, text, !g.nb && glossIs(snips, g.id),
+                         g.nb ? '' : marksOf(snips, g.id));     // site decisions 116, 196
               if (nbRows()) { g.span.lang = 'nb'; }
               g.span.classList.remove('is-pending');
               fitRow(g.row, g.item);          // the gloss's width is known now
@@ -1835,8 +2003,10 @@
             return;
           }
           if (g.span.classList.contains('is-pending') && g.span.parentNode) {
-            g.span.parentNode.removeChild(g.span);
-            fitRow(g.row, g.item);            // nothing on the right after all
+            // nothing on the right after all; an exact match keeps its tag (site decisions 210)
+            if (g.tag) { g.span.parentNode.replaceChild(el('span', 'ordpar-tag', t('tag.norwegianOnly')), g.span); }
+            else { g.span.parentNode.removeChild(g.span); }
+            fitRow(g.row, g.item);
           }
         });
       });
@@ -1961,16 +2131,6 @@
       if (room < popup.offsetHeight) { popup.style.maxHeight = Math.max(room, floor) + 'px'; }
     }
 
-    /* A suggestion chosen while typing (site decisions 62 (2)): the text typed so far, the word
-     * chosen, its position from 1 — one event per choice, never per keystroke (events.js). An
-     * English suggestion the same, marked English (and counted, 148's follow-up). A Recent row is not a suggestion: it sends nothing here, its search counts as any
-     * other. */
-    function picked(i) {
-      var item = options[i];
-      if (!item || item.recent) { return; }
-      event('pick', { typed: input.value, word: item.word, position: i + 1, en: !!item.en });
-    }
-
     /* Decisions 113 (Robin, 2026-10-24): on a touch screen a search made by Enter or by a
      * chosen suggestion lets go of the box, so the phone's keyboard closes and the result shows.
      * With a mouse the box keeps the focus, ready for the next word — as ordbokene.no's, which
@@ -2043,7 +2203,6 @@
         case 'Enter':
           if (active >= 0) {
             e.preventDefault();
-            picked(active);
             var o = options[active];
             submit(pickWord(o), o.en ? true : o.recent ? !!o.recent.en : false);
           }
@@ -2080,22 +2239,6 @@
     markCurrent(doc);
     syncIcons();                     // site decisions 152: the icons' words
     notify('render', lang);
-  }
-
-  /**
-   * An event for our receiver (site decisions 26, 62, 104), handed to `events.js`
-   * (`window.ordparEvents`), which decides whether anything is sent at all: nothing without the
-   * receiver's address, under automation, offline, or with Global Privacy Control or Do Not
-   * Track. Only 'pick' comes through here (`data.en`: an English suggestion, site decisions 148's
-   * follow-up); the page view, the searches and the install are `events.js`'s own, called by it,
-   * `lookup.js` and `install.js`.
-   */
-  function event(name, data) {
-    var E = global.ordparEvents;
-    if (!E || !data) { return; }
-    try {
-      if (name === 'pick') { E.pick(data.typed, data.word, data.position, !!data.en); }
-    } catch (e) { /* never in the reader's way */ }
   }
 
   /* ------------------------------------ an open "?" box swallows the outside click (decisions 124) */
@@ -2182,6 +2325,9 @@
     getSetting: getSetting,
     savedSetting: savedSetting,                                      // site decisions 146
     popupAddress: popupAddress, copyText: copyText, wireCodeLines: wireCodeLines,
+    // site decisions 199: the Settings page opens Article's folded groups by the address with
+    // Help's opener (decisions 198), wired by `settings.js` once it has drawn them
+    openFold: openHelpFold,
     SETTINGS: SETTINGS,
     colours: colours,
     setSetting: setSetting,
@@ -2191,6 +2337,7 @@
     deleteStoredData: deleteStoredData,
     onChange: function (fn) { listeners.push(fn); },
     searchRowMain: searchRowMain, searchRowSide: searchRowSide, fillSearchRow: fillSearchRow,
+    formOf: formOf, formHeads: formHeads,                    // site decisions 209
     sideGlosses: sideGlosses, similarArticles: similarArticles,     // site decisions 144
     // site decisions 148: the direction switch and the English rows
     direction: direction, setDirection: setDirection,
@@ -2217,11 +2364,13 @@
       return true;
     },
     render: rerender,
-    event: event,
     ready: null
   };
   global.ordparShell = shell;
 
+  // site decisions 224, 226: the old defaults moved once (`moveOldDefaults`); the head script drew
+  // this page's classes from the values before the move, so they are drawn again
+  if (moveOldDefaults()) { applyClassKeys(); }
   applyTheme();
   applyColour();
   applyDefs();
@@ -2234,6 +2383,7 @@
   addChrome();
 
   function start() {
+    wireHelpFolds();            // site decisions 198: the Help page's folds open by the address
     shell.ready = useLang(getSetting('lang')).then(function () {
       rerender();
       wireCodeLines(doc);       // site decisions 146: the Copy buttons on a page's code lines (`/more/`)

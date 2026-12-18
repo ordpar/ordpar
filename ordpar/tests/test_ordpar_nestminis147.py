@@ -3,14 +3,15 @@ the same box the new default, no limit; and nothing done inside a box scrolls th
 
 Pins:
 
-* **The row** (`site/shell.js` `SETTINGS`): `nestminis` = second | inplace | stacked | off, the default first (decisions 107; Robin's
-  order, default `second`, right after `minicontent` under Article -> Small articles; **`nestlimit`
+* **The row** (`site/shell.js` `SETTINGS`): `nestminis` = inplace | second | stacked | off, the default
+  first (decisions 107; default `inplace` since site decisions 224, 2026-12-17, `second` from 147
+  until then, listed first), right after `minicontent` under Article -> Small articles; **`nestlimit`
   gone** from the table, from the export list (`personal.js` `SETTING_KEYS`), from the presets, from
   the strings, from `settings.js` (`shown`) and from `mini.js`.
 * **The words** (`site/strings/en.json`), exactly as approved (decisions 147).
-* **The presets** (decisions 136): Concise and For learners name `nestminis` at the new default
-  (as recommended); Default names nothing.
-* **The script** (`site/mini.js`): it reads the four values with the default `second`, a saved
+* **The presets** (decisions 136): Concise and For learners name `nestminis` at the default
+  (`second` from 147, `inplace` since 224); Default names nothing.
+* **The script** (`site/mini.js`): it reads the four values with the default `inplace` (224), a saved
   `stacked` kept; `inPlaceAt` (from which depth a link is a step in the box it is in: in place 1,
   second 2, stacked never); one `step`/`stepBack` for every box, its steps the box's own
   (`c.steps`); `target` refuses only under `off` (no limit).
@@ -97,12 +98,13 @@ def _run(body):
 
 class TheRow(unittest.TestCase):
 
-    def test_a_four_values_second_the_default(self):
+    def test_a_four_values_inplace_the_default(self):
         keys = [k for k, _ in rows()]
         i = keys.index("minicontent")
         self.assertEqual(keys[i + 1], "nestminis")
+        # site decisions 224: the same box the default, listed first (107)
         self.assertEqual(dict(rows())["nestminis"],
-                         "{ key: 'nestminis', values: ['second', 'inplace', 'stacked', 'off'], def: 'second', "
+                         "{ key: 'nestminis', values: ['inplace', 'second', 'stacked', 'off'], def: 'inplace', "
                          "section: 'article', sub: 'mini' }")
 
     def test_b_nestlimit_gone_everywhere(self):
@@ -121,20 +123,20 @@ class TheRow(unittest.TestCase):
             self.assertEqual(STRINGS.get(k), v, k)
         # the default first in the file, as the settings page draws them (107)
         ks = [k for k in STRINGS if k.startswith("settings.nestminis.") and not k.endswith(".hint")]
-        self.assertEqual(ks, ["settings.nestminis." + v for v in ("second", "inplace", "stacked", "off")])
+        self.assertEqual(ks, ["settings.nestminis." + v for v in ("inplace", "second", "stacked", "off")])   # 224
 
     def test_d_the_presets(self):
         got = {p["id"]: p["values"] for p in presets()}
         self.assertEqual(got["default"], {})
         for pid in ("concise", "learners"):
-            self.assertEqual(got[pid].get("nestminis"), "second", pid)
+            self.assertEqual(got[pid].get("nestminis"), "inplace", pid)   # site decisions 224
             self.assertNotIn("nestlimit", got[pid], pid)
 
 
 class TheScript(unittest.TestCase):
 
     def test_a_reads_four_values(self):
-        self.assertIn("setting('nestminis', ['second', 'inplace', 'stacked', 'off'], 'second')", MINI_JS)
+        self.assertIn("setting('nestminis', ['inplace', 'second', 'stacked', 'off'], 'inplace')", MINI_JS)   # 224
         self.assertIn("function inPlaceAt(mode) { return mode === 'inplace' ? 1 : mode === 'second' ? 2 : 0; }",
                       MINI_JS)
 
@@ -159,11 +161,11 @@ for (const v of [null, 'inplace', 'second', 'stacked', 'off', 'bogus', '2']) { V
 out.at = ['inplace', 'second', 'stacked', 'off'].map(M.inPlaceAt);
 out.hasLimit = 'nestLimit' in M;
 process.stdout.write(JSON.stringify(out));""" % json.dumps(os.path.join(SITE, "mini.js")))
-        self.assertEqual(got["null"], "second")                    # nothing saved: the new default
+        self.assertEqual(got["null"], "inplace")                   # nothing saved: the default (224)
         for v in ("inplace", "second", "stacked", "off"):
             self.assertEqual(got[v], v)                            # a saved `stacked` kept
-        self.assertEqual(got["bogus"], "second")
-        self.assertEqual(got["2"], "second")
+        self.assertEqual(got["bogus"], "inplace")
+        self.assertEqual(got["2"], "inplace")
         self.assertEqual(got["at"], [1, 2, 0, 0])
         self.assertFalse(got["hasLimit"])
 
@@ -200,7 +202,7 @@ class TheAddress(unittest.TestCase):
 
     def test_second_accepted_nestlimit_ignored(self):
         table = dict(head.settings_table())
-        self.assertEqual(table["nestminis"], ["second", "inplace", "stacked", "off"])
+        self.assertEqual(table["nestminis"], ["inplace", "second", "stacked", "off"])   # 224
         self.assertNotIn("nestlimit", table)
         got = _run(r"""
 globalThis.window = globalThis;
@@ -236,7 +238,7 @@ process.stdout.write(JSON.stringify(out));""" % (json.dumps(head.THEME_JS), json
         self.assertEqual(got["replaced"][0], "/bm-en/#nestlimit=2&q=hus")   # and left in the address
         self.assertEqual(got["mode"], "second")
         self.assertEqual(got["badVisit"], {})
-        self.assertEqual(got["badMode"], "second")
+        self.assertEqual(got["badMode"], "inplace")                # the default since 224
 
 
 if __name__ == "__main__":

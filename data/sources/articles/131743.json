@@ -1,0 +1,130 @@
+{
+ "article_id": 131743,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "$ som lagrer innhold og leverer til andre datamaskiner",
+      "items": [
+       {
+        "article_id": 9313,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 10992,
+          "lemma": "datamaskin",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 61183,
+        "definition_id": 6,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 69966,
+          "lemma": "tjener",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 98554,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 158332,
+          "lemma": "server",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 156877,
+          "lemma": "sørver",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "maskin",
+   "hgno": 0,
+   "id": 2037433,
+   "inflection_class": "m1",
+   "initial_lexeme": "tjener",
+   "is_standard": true,
+   "lemma": "tjenermaskin",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1998-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "tjenermaskin"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "tjenermaskinen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "tjenermaskiner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "tjenermaskinene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-07-05 11:00:22"
+}

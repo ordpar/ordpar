@@ -12,15 +12,38 @@ Every gloss is tagged `en`.
 Through `browser/minilang130.js`, every request delayed 400 ms through CDP, the header read in the
 click's own task (`aria-busy` set) and again once the body is in:
 
-* *hus* (24627), *bosted* on the Norwegian line: headword `nb`, gloss " — place of residence · dwelling
-  place" `en` (both pieces);
-* *hus*, "place of residence" on the English line (a partner word; swapped): headword *bosted* `nb`,
-  gloss `en`;
+* *hus* (24627), *bosted* on the Norwegian line: headword `nb`, gloss " — place of residence, home"
+  `en` (every piece);
+* *hus*, "a place of residence" on the English line (a partner word; swapped): headword *bosted*
+  `nb`, gloss `en`;
 * *hus*, the same partner link with its peek removed in the page (no built page has an English link
-  with no peek): headword "place of residence" `en`, no gloss;
-* *stø* II (58037, untranslated): *lene* (II) (a bare link, its target's English glosses): headword
-  `nb`, gloss `en`; *stø* (IV, 1) (one sense, `ordpar-nbdef`: the header the headword alone) and
-  *skorde* (I, 1) (no peek): headword `nb`, no gloss.
+  with no peek): headword "a place of residence" `en`, no gloss;
+* *skipsur* (52907, untranslated): *ur* (II) (a bare link, its target's English glosses):
+  headword `nb`, gloss " — clock · watch" `en` (both pieces);
+* *viljeutsagn* (135214, untranslated): *viljen* (2) (one sense, `ordpar-nbdef`: the header the
+  headword alone); *gørrvom* (136322, untranslated): *gørrsekk* (1) (no peek, its target
+  untranslated): headword `nb`, no gloss.
+
+Until 2026-12-09 the last two were *stø* II's *stø* (IV, 1) and *skorde* (I, 1): *stø* II and
+*skorde* I were translated, so neither link is a Norwegian-only page's any more. Until 2026-12-15
+they were *ekvipering*'s (12222) *forretning* (4) and *rosse*'s (48912) *flage* (1), and the bare
+link *dreneringsrør*'s (10816) *rør* (I): *ekvipering*, *rosse*, *flage* and *dreneringsrør* were
+translated, so all three links stood on translated pages, the first two with their page's own
+gloss ("shop", "a blast"). Until 2026-12-17 they were *råme*'s (49539) *rå* (IV, 2) and
+*sverdside*'s (58678) *spinneside* (1): *råme*, *sverdside* and *spinneside* were translated, so
+both links stand on translated pages with their own glosses ("damp", "the distaff side"). *viljeutsagn*, *gørrvom* and
+*gørrsekk* are among the last articles the admission order reaches, and they are checked to be
+still untranslated before the browser starts (`examplepins`). *skipsur* is a fixture since
+2026-12-18 (`fixturepages`): its page rendered with it withheld (no library row on 2026-12-17; the
+admission order would reach it within about 4,200 admissions) and served over the build
+(`ORDPAR_TEST_OVERLAY`), its link to *ur* II the library's; under `ORDPAR_TEST_BASE` the fixture
+is not served. On 2026-12-09 the English line's partner
+word on *hus* became "a place of residence" ("a dwelling place" until then).
+
+The glosses are the library's of 2026-11-27. Until then *bosted*'s were "place of residence ·
+dwelling place" and the English line's partner word "place of residence"; and the bare link was
+*stø* II's *lene* (II), whose two glosses became one ("to lean"), so a bare link of two glosses
+stands there (*skipsur*'s *ur* (II) since 2026-12-15). What is checked is the tags, not the words.
 
 The header's headword may carry its sound icon (decisions 159, 2026-11-02): the header's text is
 read without it (its hidden "Play" / "Spill av" is no word of the header), and the icon is checked
@@ -37,9 +60,15 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "browser"))
 import harness  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import examplepins  # noqa: E402  (the untranslated examples still untranslated)
+import fixturepages  # noqa: E402  (skipsur's page rendered untranslated)
 
 LATENCY = 400
-HUS, STO = 24627, 58037
+# *skipsur* since 2026-12-15 (*dreneringsrør* until then), *viljeutsagn* and *gørrvom* since
+# 2026-12-17 (*råme* and *sverdside* until then, *ekvipering* and *rosse* before them; see the
+# docstring)
+HUS, VILJEUTSAGN, GORRVOM, SKIPSUR = 24627, 135214, 136322, 52907
 
 
 def _find(href, xen=None):
@@ -55,30 +84,37 @@ CASES = [
     {"name": "nb-line", "page": HUS, "find": _find("/bm-en/7136/", xen=False)},
     {"name": "en-partner", "page": HUS, "find": _find("/bm-en/7136/", xen=True)},
     {"name": "en-nopeek", "page": HUS, "find": _find("/bm-en/7136/", xen=True), "unpeek": True},
-    {"name": "untr-bare", "page": STO, "find": _find("/bm-en/34820/")},
-    {"name": "untr-sense", "page": STO, "find": _find("/bm-en/58039/#def2")},
-    {"name": "untr-nopeek", "page": STO, "find": _find("/bm-en/53420/#def2")},
+    {"name": "untr-bare", "page": SKIPSUR, "find": _find("/bm-en/64749/")},
+    {"name": "untr-sense", "page": VILJEUTSAGN, "find": _find("/bm-en/68299/#def4")},
+    {"name": "untr-nopeek", "page": GORRVOM, "find": _find("/bm-en/136320/#def2")},
 ]
 # name -> (headword text, its lang, the header's whole text)
 WANT = {
-    "nb-line": ("bosted", "nb", "bosted — place of residence · dwelling place"),
-    "en-partner": ("bosted", "nb", "bosted — place of residence"),
-    "en-nopeek": ("place of residence", "en", "place of residence"),
-    "untr-bare": ("lene (II)", "nb", "lene (II) — to lean · to rest, to prop (something) against"),
-    "untr-sense": ("stø (IV, 1)", "nb", "stø (IV, 1)"),
-    "untr-nopeek": ("skorde (I, 1)", "nb", "skorde (I, 1)"),
+    "nb-line": ("bosted", "nb", "bosted — place of residence, home"),
+    "en-partner": ("bosted", "nb", "bosted — a place of residence"),
+    "en-nopeek": ("a place of residence", "en", "a place of residence"),
+    "untr-bare": ("ur (II)", "nb", "ur (II) — clock · watch"),
+    "untr-sense": ("viljen (2)", "nb", "viljen (2)"),
+    "untr-nopeek": ("gørrsekk (1)", "nb", "gørrsekk (1)"),
 }
 
 SITE = None
+FIXTURE = None
 RESULT = {}
-SKIP = harness.skip_reason()
+SKIP = harness.skip_reason() or fixturepages.available()
 
 
 def setUpModule():
-    global SITE
+    global SITE, FIXTURE
     if SKIP:
         print("test_ordpar_browser_minilang130: skipped —", SKIP)
         return
+    examplepins.untranslated(__file__, (VILJEUTSAGN, "viljeutsagn"),
+                             (GORRVOM, "gørrvom"), (136320, "gørrsekk"))
+    FIXTURE = fixturepages.render(__file__, [SKIPSUR], [SKIPSUR])     # skipsur, a fixture
+    if harness.OVERLAY:
+        print("test_ordpar_browser_minilang130: its own overlay %s, not %s" % (FIXTURE.path, harness.OVERLAY))
+    harness.OVERLAY = FIXTURE.path
     SITE = harness.Site()
     RESULT.update(SITE.check("minilang130.js", dict(latency=LATENCY, cases=CASES,
                                                     shot=os.environ.get("ORDPAR_MINILANG_SHOT", ""))))
@@ -87,6 +123,8 @@ def setUpModule():
 def tearDownModule():
     if SITE:
         SITE.close()
+    if FIXTURE:
+        FIXTURE.close()
 
 
 @unittest.skipIf(SKIP, SKIP or "")

@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 41622,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -25,10 +25,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -37,49 +37,9 @@
    "id": 76399,
    "inflection_class": "m1, f1",
    "initial_lexeme": "vann",
+   "is_standard": true,
    "lemma": "vannlilje",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vannlilje"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vannliljen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vannliljer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vannliljene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 566,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -120,18 +80,7 @@
       "Fem"
      ],
      "to": null
-    }
-   ],
-   "split_inf": false
-  },
-  {
-   "final_lexeme": "lilje",
-   "hgno": 0,
-   "id": 77100,
-   "inflection_class": "m1, f1",
-   "initial_lexeme": "vass",
-   "lemma": "vasslilje",
-   "paradigm_info": [
+    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -140,28 +89,28 @@
         "Sing",
         "Ind"
        ],
-       "word_form": "vasslilje"
+       "word_form": "vannlilje"
       },
       {
        "tags": [
         "Sing",
         "Def"
        ],
-       "word_form": "vassliljen"
+       "word_form": "vannliljen"
       },
       {
        "tags": [
         "Plur",
         "Ind"
        ],
-       "word_form": "vassliljer"
+       "word_form": "vannliljer"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "vassliljene"
+       "word_form": "vannliljene"
       }
      ],
      "inflection_group": "NOUN_regular",
@@ -172,55 +121,10 @@
       "Masc"
      ],
      "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vasslilje"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vasslilja"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vassliljer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vassliljene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 762,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Fem"
-     ],
-     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:28",
- "suggest": [
-  "vannlilje",
-  "vasslilje"
- ]
+ "submitted": "2026-11-26 10:33:29"
 }

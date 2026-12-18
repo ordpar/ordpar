@@ -5,20 +5,21 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "i handel: fritt fram til jernbane, uten kostnad for kjøper",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$ $ og $",
       "items": [
        {
         "id": "jf",
-        "type_": "relation"
+        "type_": "entity"
        },
        {
         "article_id": 8867,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -31,7 +32,6 @@
        },
        {
         "article_id": 15742,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -46,6 +46,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -63,6 +64,7 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -76,24 +78,25 @@
      },
      {
       "id": "eng.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "free on rail",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "for",
-   "hgno": 3,
+   "hgno": 4,
    "id": 18453,
+   "is_standard": true,
    "lemma": "for",
+   "mo_link": 4,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -118,7 +121,9 @@
    "final_lexeme": "f.o.r.",
    "hgno": 0,
    "id": 15713,
+   "is_standard": true,
    "lemma": "f.o.r.",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -140,9 +145,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-01-19 10:35:13",
- "suggest": [
-  "for",
-  "f.o.r."
- ]
+ "submitted": "2026-09-07 12:32:51"
 }

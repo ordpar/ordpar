@@ -7,29 +7,30 @@
      {
       "elements": [
        {
-        "content": "framstilling (tegning, film eller lignende) der typiske trekk ved den $ det som framstilles, er overdrevet $ forvrengt på en satirsk eller komisk måte",
+        "attest": [],
+        "content": "framstilling (tegning, film eller lignende) der typiske trekk ved den $ det som framstilles, er overdrevne $ forvrengte på en satirisk eller komisk måte",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 44255,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -44,6 +45,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -60,6 +62,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -77,16 +80,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "forvrengt motstykke av noe eller noen",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -104,10 +110,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -117,31 +125,30 @@
     "items": [
      {
       "id": "gj",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "fr.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "fra $ ‘overlessing’",
     "items": [
      {
       "id": "it.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "jamfør $",
     "items": [
      {
       "article_id": 28778,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -155,8 +162,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -164,6 +170,7 @@
    "hgno": 0,
    "id": 34013,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "karikatur",
    "paradigm_info": [
     {
@@ -211,8 +218,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-01-27 11:16:55",
- "suggest": [
-  "karikatur"
- ]
+ "submitted": "2026-11-17 12:51:20"
 }

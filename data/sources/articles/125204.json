@@ -1,0 +1,188 @@
+{
+ "article_id": 125204,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "bok som er trykt på papir",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $ og $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 109395,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 160075,
+          "lemma": "e-bok",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 36180,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 82922,
+          "lemma": "lydbok",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "han foretrekker papirbøker",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "e-bøker er billigere enn papirbøker",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "annotated_lemma": null,
+   "final_lexeme": "bok",
+   "hgno": 0,
+   "id": 2010406,
+   "inflection_class": "f1,m1",
+   "initial_lexeme": "papir",
+   "lemma": "papirbok",
+   "markdown_lemma": "papirbok",
+   "paradigm_info": [
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "markdown_word_form": "papirbok",
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "papirbok"
+      },
+      {
+       "markdown_word_form": "papirboken",
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "papirboken"
+      },
+      {
+       "markdown_word_form": "papirboker",
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "papirboker"
+      },
+      {
+       "markdown_word_form": "papirbokene",
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "papirbokene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "markdown_word_form": "papirbok",
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "papirbok"
+      },
+      {
+       "markdown_word_form": "papirboka",
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "papirboka"
+      },
+      {
+       "markdown_word_form": "papirboker",
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "papirboker"
+      },
+      {
+       "markdown_word_form": "papirbokene",
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "papirbokene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 760,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Fem"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-08-29 12:33:29",
+ "suggest": [
+  "papirbok"
+ ]
+}

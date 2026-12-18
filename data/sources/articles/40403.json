@@ -1,0 +1,125 @@
+{
+ "article_id": 40403,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "gutt $ mann med samme navn som en annen",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 40400,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 47280,
+          "lemma": "navne",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 40410,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 47291,
+          "lemma": "navnesøster",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "bror",
+   "hgno": 0,
+   "id": 47282,
+   "inflection_class": "m.",
+   "initial_lexeme": "navn",
+   "junction": "e",
+   "lemma": "navnebror",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "navnebror"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "navnebroren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "navnebrødre"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "navnebrødrene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 620,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-07-27 12:49:04",
+ "suggest": [
+  "navnebror"
+ ]
+}

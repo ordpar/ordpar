@@ -20,11 +20,30 @@ label — *krukke* (32341): `<em>used as a suffix in:</em> <em>blomsterkrukke</e
    "used as a suffix in:" before the re-derive of 2026-10-30, so `test_d_hus_unchanged` fails on
    a build older than that).
 
-Two parts: the renderer over synthetic blocks (always runs), and the built pages of *krukke*,
-*stø* II (58037) and *hus* (24627) — from `ordpar/out/` (or `ORDPAR_TEST_OUT`), or fetched from
-`ORDPAR_TEST_BASE` (the live site before the build, snapshot be80aae5188: fails on *krukke* and
-*stø*). A page missing from the build skips its test. The browser's side, with the minis and the
-`formulas` setting: `test_ordpar_browser_nbcomp118.py`.
+Two parts: the renderer over synthetic blocks (always runs), and the pages of *truen* (62521),
+*telg* (60230) and *hus* (24627). *truen* stands where *krukke* (32341) stood until 2026-11-27 and
+*gambit* (18958) until 2026-12-17, each translated since: one list whose compounds are all links to
+untranslated articles (three here, under its own label "i ord som"). *telg* stands where *stø* II
+(58037) stood until 2026-12-09, *ekvipering* (12222) until 2026-12-15 and *råme* (49539) until
+2026-12-17, each translated since: one list beside a reference to a translated target (*bregner*)
+on the same page; its list holds an untranslated compound (*broddtelg*) and a translated one with
+its peek (*ormetelg*, decisions 119).
+
+**truen and telg are fixtures** (since 2026-12-17; `fixturepages`): only five Norwegian-only pages
+of the build of 2026-12-17 had a compound list at all, so their pages are rendered here through the
+build's own renderer with *truen*, its three compounds, *telg* and *broddtelg* withheld from the
+library (each then drawn exactly as an article no batch has reached; the lists asserted are the ones
+the build drew on 2026-12-17). *hus* is read from `ordpar/out/` (or `ORDPAR_TEST_OUT`), or every page
+fetched from `ORDPAR_TEST_BASE` (the live site before the build, snapshot be80aae5188: failed on
+*krukke* and *stø*), where the fixtures are not used.
+
+A reference to an untranslated target with no peek, in the same markup as a compound, is a real
+page of the build: *vrangstrikket*'s (135603) *rettstrikket* since 2026-12-17 (on the compound's own
+page until then: *råme*'s *råske*, *koloritt*'s *klangfarge* 1, *rosse*'s *flage* 1, *kappleik*'s
+*bygdedans* 1, *stø* II's *skorde*; no Norwegian-only page of that build had such a reference beside
+a compound list), checked to be still untranslated before the built-page tests run
+(`examplepins`). A page missing from the build skips its test. The browser's side, with the minis
+and the `formulas` setting: `test_ordpar_browser_nbcomp118.py`.
 """
 import os
 import re
@@ -124,19 +143,35 @@ class Renderer(unittest.TestCase):
         self.assertNotIn("<em></em>", out)
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import examplepins  # noqa: E402  (the untranslated examples still untranslated)
+import fixturepages  # noqa: E402  (the Norwegian-only pages with a compound list, rendered for the test)
+
+# the fixtures (the docstring): the pages, and every article withheld from the library
+FIXTURE_PAGES = (62521, 60230)
+UNTRANSLATED = (62521, 20497, 107080, 38705, 60230, 132637)
+FIXTURE = []
+
+
 def page(aid):
-    """The built article page's HTML, or None when this copy has no such page."""
+    """The article page's HTML: a fixture's (unless `ORDPAR_TEST_BASE` names another copy), else the
+    built page, or None when this copy has no such page."""
+    if aid in FIXTURE_PAGES and not BASE:
+        if not FIXTURE:
+            FIXTURE.append(fixturepages.render(__file__, FIXTURE_PAGES, UNTRANSLATED))
+        return FIXTURE[0].html(aid)
     if BASE:
         try:
             with urllib.request.urlopen("%s/bm-en/%d/" % (BASE, aid), timeout=30) as r:
-                return r.read().decode("utf-8")
+                return builtpage.full(r.read().decode("utf-8"))
         except Exception:
             return None
     path = os.path.join(OUT, "bm-en", str(aid), "index.html")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as fh:
-        return fh.read()
+        return builtpage.full(fh.read())
 
 
 COMP_RE = re.compile(r'<div class="ordbok-sub ordpar-comp">\s*(<span class="ordbok-def">.*?</span>)\s*</div>', re.S)
@@ -158,27 +193,54 @@ def link(word, aid, key):
 
 class BuiltPages(unittest.TestCase):
 
-    def test_a_krukke(self):
-        self.assertEqual(comps(32341, self), [
-            '<span class="ordbok-def"><em>%s</em> %s, %s</span>'
-            % (LABEL_NB, link("blomsterkrukke", 109847, "b-l-o"), link("honningkrukke", 117653, "h-o-n"))])
+    @classmethod
+    def setUpClass(cls):
+        # *truen* and *telg* are fixtures, which no batch can overtake (the docstring)
+        examplepins.untranslated(__file__, (135603, "vrangstrikket"), (135602, "rettstrikket"), out=OUT)
 
-    def test_b_sto_ii(self):
-        self.assertEqual(comps(58037, self), [
-            '<span class="ordbok-def"><em>%s</em> %s</span>' % (LABEL_NB, link("ryggstø", 49253, "r-y-g"))])
+    @classmethod
+    def tearDownClass(cls):
+        while FIXTURE:
+            FIXTURE.pop().close()
+
+    def test_a_truen(self):
+        # *truen* since 2026-12-17 (*krukke* until 2026-11-27, then *gambit*, each translated since;
+        # see the docstring): the capture's own intro, "i ord som"
+        self.assertEqual(comps(62521, self), [
+            '<span class="ordbok-def"><em>i ord som</em> %s, %s, %s</span>'
+            % (link("godtruen", 20497, "g-o-d"), link("lettruen", 107080, "l-e-t"), link("mistruen", 38705, "m-i-s"))])
+
+    def test_b_telg(self):
+        # *telg* since 2026-12-17 (*stø* II and its *ryggstø* until 2026-12-09, then *ekvipering* and
+        # its *herreekvipering*, then *råme* and its *jordråme*, each translated since): the
+        # untranslated *broddtelg* bare, the translated *ormetelg* with its target's gloss
+        self.assertEqual(comps(60230, self), [
+            '<span class="ordbok-def"><em>%s</em> %s, %s</span>'
+            % (LABEL_NB, link("broddtelg", 132637, "b-r-o"),
+               '<span class="ordbok-xref"><a class="ordbok-xword" href="/bm-en/43372/" data-s="o-r-m"><em>ormetelg</em></a>'
+               '<span class="ordbok-xpeek" lang="en" data-nosnippet>male fern</span></span>')])
 
     def test_c_the_links_as_the_pages_other_references(self):
-        # *stø* II's own definition references: the same markup, so the compounds match them
-        # (since decisions 119 *lene* II, a translated target, has its glosses' peek after the link;
-        # `test_ordpar_nbpeek119.py`)
-        html = page(58037)
+        # *telg*'s own definition references: the same markup, so the compound matches them (since
+        # decisions 119 *bregner*, a translated target, has its glosses' peek after the link;
+        # `test_ordpar_nbpeek119.py`). *stø* II's *lene* II until 2026-12-09, *ekvipering*'s *utstyr*
+        # until 2026-12-15, *råme*'s *fuktighet* until 2026-12-17, each when its page was translated
+        html = page(60230)
         if html is None:
-            self.skipTest("no page 58037")
-        self.assertIn('<span class="ordbok-xref"><a class="ordbok-xword" href="/bm-en/34820/" data-s="l-e-n"><em>lene (II)</em></a>',
+            self.skipTest("no page 60230")
+        self.assertIn('<span class="ordbok-xref"><a class="ordbok-xword" href="/bm-en/7369/" data-s="b-r-e"><em>bregner</em></a>',
                       html)
-        self.assertIn('<span class="ordbok-xref"><a class="ordbok-xword" href="/bm-en/53420/#def2" data-s="s-k-o">'
-                      '<em>skorde (I, 1)</em></a></span>',
-                      html)
+        # a reference to an untranslated target, with no peek, and a compound: one markup. Since
+        # 2026-12-17 on two pages, *vrangstrikket*'s *rettstrikket* and *telg*'s *broddtelg* (no
+        # Norwegian-only page has both); until then on one: *råme*'s *råske* and *jordråme* from
+        # 2026-12-15, *koloritt*'s *klangfarge* 1 and *lokalkoloritt* from 2026-12-11, *rosse*'s
+        # *flage* 1 and *vindrosse* from 2026-12-09, *kappleik*'s *bygdedans* 1 and *felekappleik* from
+        # 2026-11-29 and *stø* II's *skorde* I 1, translated since
+        other = page(135603)
+        if other is None:
+            self.skipTest("no page 135603")
+        self.assertIn(link("rettstrikket", 135602, "r-e-t"), other)
+        self.assertIn(link("broddtelg", 132637, "b-r-o"), html)
 
     def test_d_hus_unchanged(self):
         got = comps(24627, self)

@@ -7,6 +7,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -27,6 +28,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -43,6 +45,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -232,16 +235,17 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 114320,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -256,6 +260,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -273,16 +278,17 @@
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 18554,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -297,6 +303,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -309,10 +316,12 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -322,67 +331,66 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fýrr",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "fra $",
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "samme opprinnelse som $ $",
     "items": [
      {
       "id": "ty.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "Feuer",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ $ $",
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "eng.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fire",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "fyr",
    "hgno": 2,
    "id": 21672,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "fyr",
    "paradigm_info": [
     {
@@ -430,8 +438,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-07 12:42:48",
- "suggest": [
-  "fyr"
- ]
+ "submitted": "2026-11-17 12:32:08"
 }

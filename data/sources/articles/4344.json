@@ -1,0 +1,153 @@
+{
+ "article_id": 4344,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ som holdes i $ for jakt eller vakt",
+      "items": [
+       {
+        "article_id": 24522,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 28927,
+          "lemma": "hund",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 8587,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 10039,
+          "lemma": "bånd",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 5126,
+          "lemma": "band",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "en bandhund bjeffer ved hundehuset",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "relation"
+     },
+     {
+      "article_id": 8587,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 10039,
+        "lemma": "bånd",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 1,
+        "id": 5126,
+        "lemma": "band",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "hund",
+   "hgno": 0,
+   "id": 5138,
+   "inflection_class": "m1",
+   "initial_lexeme": "band",
+   "lemma": "bandhund",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "bandhund"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "bandhunden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "bandhunder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "bandhundene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-11-27 11:27:03",
+ "suggest": [
+  "bandhund"
+ ]
+}

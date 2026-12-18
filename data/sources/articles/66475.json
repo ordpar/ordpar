@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "mengde av vann som renner i en elv, vannledning $",
       "items": [
        {
@@ -15,6 +16,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -32,10 +34,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -44,49 +46,9 @@
    "id": 76335,
    "inflection_class": "m1, f1",
    "initial_lexeme": "vann",
+   "is_standard": true,
    "lemma": "vannføring",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vannføring"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vannføringen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vannføringer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vannføringene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -127,18 +89,7 @@
       "Fem"
      ],
      "to": null
-    }
-   ],
-   "split_inf": false
-  },
-  {
-   "final_lexeme": "føring",
-   "hgno": 0,
-   "id": 77004,
-   "inflection_class": "m1, f1",
-   "initial_lexeme": "vass",
-   "lemma": "vassføring",
-   "paradigm_info": [
+    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -147,28 +98,28 @@
         "Sing",
         "Ind"
        ],
-       "word_form": "vassføring"
+       "word_form": "vannføring"
       },
       {
        "tags": [
         "Sing",
         "Def"
        ],
-       "word_form": "vassføringen"
+       "word_form": "vannføringen"
       },
       {
        "tags": [
         "Plur",
         "Ind"
        ],
-       "word_form": "vassføringer"
+       "word_form": "vannføringer"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "vassføringene"
+       "word_form": "vannføringene"
       }
      ],
      "inflection_group": "NOUN_regular",
@@ -179,55 +130,10 @@
       "Masc"
      ],
      "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vassføring"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vassføringa"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vassføringer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vassføringene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 760,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Fem"
-     ],
-     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:28",
- "suggest": [
-  "vannføring",
-  "vassføring"
- ]
+ "submitted": "2026-11-26 10:00:05"
 }

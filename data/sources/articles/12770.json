@@ -1,0 +1,114 @@
+{
+ "article_id": 12770,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "billett for $",
+      "items": [
+       {
+        "article_id": 112945,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 95849,
+          "lemma": "enkeltreise",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "relation"
+       },
+       {
+        "article_id": 62962,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71972,
+          "lemma": "tur-retur-billett",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "billett",
+   "hgno": 0,
+   "id": 14874,
+   "inflection_class": "m1",
+   "initial_lexeme": "enkelt",
+   "lemma": "enkeltbillett",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "enkeltbillett"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "enkeltbilletten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "enkeltbilletter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "enkeltbillettene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-06-11 12:55:22",
+ "suggest": [
+  "enkeltbillett"
+ ]
+}

@@ -75,7 +75,7 @@ async function run(request) {
 }
 
 /** Robin's read paths: the reports' and the survey's (site decisions 173). */
-const ROBINS = /^\/(reports|surveys)(\/|$)/;
+const ROBINS = /^\/(reports|surveys|stats)(\/|$)/;  // stats: site decisions 229
 
 /** --lan: the origin rule above, and Robin's read paths for this computer only. */
 async function lan(request, server) {

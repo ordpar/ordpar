@@ -1,0 +1,150 @@
+{
+ "article_id": 17620,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "med betalt porto $ frakt",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "fritt, kostnadsfritt",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 114454,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "uten kostnad",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "de fikk det gratis og franko",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1142639,
+         "lemma": "gratis og franko",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 114454,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "gratis og franko"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ ($) $ ‘fri (forsendelse)'",
+    "items": [
+     {
+      "id": "it.",
+      "type_": "entity"
+     },
+     {
+      "text": "porto",
+      "type_": "usage"
+     },
+     {
+      "text": "franco",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "samme opprinnelse som $",
+    "items": [
+     {
+      "article_id": 17615,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 20516,
+        "lemma": "frank",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": true,
+   "final_lexeme": "franko",
+   "hgno": 2,
+   "id": 20520,
+   "is_standard": true,
+   "lemma": "franko",
+   "mo_link": 2,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "franko"
+      }
+     ],
+     "inflection_group": "ADV",
+     "paradigm_id": 560,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADV"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 2
+  }
+ ],
+ "submitted": "2025-09-03 07:59:20"
+}

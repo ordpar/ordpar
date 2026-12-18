@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "virksomhet knyttet til utvinning av $",
       "items": [
        {
@@ -38,49 +39,9 @@
    "id": 49112,
    "inflection_class": "m1, f1",
    "initial_lexeme": "olje",
+   "is_standard": true,
    "lemma": "oljevirksomhet",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "oljevirksomhet"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "oljevirksomheten"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "oljevirksomheter"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "oljevirksomhetene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -121,13 +82,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "oljevirksomhet"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "oljevirksomheten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "oljevirksomheter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "oljevirksomhetene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2022-09-03 15:23:30",
- "suggest": [
-  "oljevirksomhet"
- ]
+ "submitted": "2026-11-13 09:31:09"
 }

@@ -98,6 +98,7 @@ class SiteStats(unittest.TestCase):
     def test_measure(self):
         m = S.measure(self.mirror, self.lib)
         self.assertEqual(m["articles"], {"all": 2, "translated": 2, "share": 1.0,
+                                         "headword": 2, "expression": 0,
                                          "complete": 1, "no_summary": 1})
         self.assertEqual((m["lines"]["all"], m["lines"]["translated"]), (9, 9))
         self.assertEqual((m["words"]["all"], m["words"]["translated"]), (21, 21))
@@ -120,6 +121,7 @@ class SiteStats(unittest.TestCase):
             f.write(json.dumps({"id": 2}) + "\n")
         m = S.measure(self.mirror, lib)
         self.assertEqual(m["articles"], {"all": 2, "translated": 1, "share": 0.5,
+                                         "headword": 1, "expression": 0,
                                          "complete": 0, "no_summary": 1})
         self.assertEqual((m["lines"]["translated"], m["words"]["translated"]), (2, 6))
 
@@ -136,6 +138,14 @@ class SiteStats(unittest.TestCase):
         self.assertEqual((m["articles"]["translated"], m["articles"]["complete"]), (2, 1))
         self.assertEqual(S.measure(self.mirror, self.lib)["added"],
                          {"sentences": 0, "articles": 0, "senses": 0})
+
+    def test_headword_and_expression(self):
+        # site decisions 202: the translated split by the library row's `pos_en`, a fixed
+        # expression counted as an expression article whether or not it holds a gloss
+        rows = [{"id": 1, "pos_en": "fixed expression", "summary": {"gloss": ["x"]}},
+                {"id": 2, "pos_en": "noun (masculine)"}]
+        art = S.measure(self.mirror, rows=rows)["articles"]
+        self.assertEqual((art["translated"], art["headword"], art["expression"]), (2, 1, 1))
 
     def test_json(self):
         out = os.path.join(self.tmp, "s.json")

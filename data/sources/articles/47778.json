@@ -89,6 +89,7 @@
    "hgno": 0,
    "id": 54871,
    "initial_lexeme": "regel",
+   "is_standard": true,
    "lemma": "regelbundet",
    "paradigm_info": [
     {
@@ -150,10 +151,75 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "bunden",
+   "hgno": 0,
+   "id": 2200868,
+   "initial_lexeme": "regel",
+   "is_standard": true,
+   "lemma": "regelbunden",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "regelbunden"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "regelbundne"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "regelbundne"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "regelbundet"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 470,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2024-10-11 15:00:32",
- "suggest": [
-  "regelbundet"
- ]
+ "submitted": "2026-11-02 09:24:33"
 }

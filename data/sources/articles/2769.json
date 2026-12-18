@@ -7,16 +7,17 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "egenskapene til noe eller noen",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $, $, $",
         "items": [
          {
           "article_id": 5465,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -29,7 +30,6 @@
          },
          {
           "article_id": 54171,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -42,7 +42,6 @@
          },
          {
           "article_id": 60939,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -71,6 +70,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -87,6 +87,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -103,6 +104,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -119,6 +121,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -131,21 +134,24 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "undergruppe av dyre- $ planteslekt der individene får ensartet avkom med evne til å få eget avkom",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -162,17 +168,19 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "utryddingstruede arter",
+         "content": "utryddelsestruede arter",
          "items": []
         },
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -185,16 +193,19 @@
        }
       ],
       "id": 9,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "medfødt egenskap, (naturlig) anlegg",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -207,10 +218,12 @@
        }
       ],
       "id": 8,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 5,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -220,13 +233,12 @@
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -234,49 +246,9 @@
    "hgno": 0,
    "id": 3313,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "art",
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "art"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "arten"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "arter"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "artene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -317,13 +289,51 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "art"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "arten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "arter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "artene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2020-11-23 10:19:17",
- "suggest": [
-  "art"
- ]
+ "submitted": "2026-11-17 07:27:54"
 }

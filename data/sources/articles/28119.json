@@ -1,0 +1,242 @@
+{
+ "article_id": 28119,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "kortspill for én person der målet er å legge alle kortene i en bestemt orden",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "legge $",
+         "items": [
+          {
+           "text": "kabal",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 118894,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "elements": [
+               {
+                "content": "lykkes i å fullføre $ slik at alle kortene ligger i en bestemt orden",
+                "items": [
+                 {
+                  "article_id": 28119,
+                  "definition_id": 2,
+                  "definition_order": 1,
+                  "lemmas": [
+                   {
+                    "hgno": 0,
+                    "id": 33316,
+                    "lemma": "kabal",
+                    "type_": "lemma"
+                   }
+                  ],
+                  "type_": "article_ref",
+                  "word_form": "kabalen"
+                 }
+                ],
+                "type_": "explanation"
+               }
+              ],
+              "id": 3,
+              "type_": "definition"
+             },
+             {
+              "elements": [
+               {
+                "content": "ordne opp i en sammensatt og innviklet situasjon",
+                "items": [],
+                "type_": "explanation"
+               },
+               {
+                "explanation": {
+                 "content": "",
+                 "items": []
+                },
+                "quote": {
+                 "content": "slutte i jobben for å få kabalen til å gå opp hjemme",
+                 "items": []
+                },
+                "type_": "example"
+               }
+              ],
+              "id": 4,
+              "type_": "definition"
+             }
+            ],
+            "id": 2,
+            "type_": "definition"
+           }
+          ],
+          "pronunciation": []
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 1141634,
+           "lemma": "få kabalen til å gå opp",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 118894,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "få kabalen til å gå opp"
+        ],
+        "type_": "sub_article"
+       }
+      ],
+      "id": 2,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "$: innviklet situasjon som en må ordne opp i",
+        "items": [
+         {
+          "id": "overf",
+          "type_": "rhetoric"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "bemanning i skolen er en vanskelig kabal",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "type_": "definition"
+     }
+    ],
+    "id": 3,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $ $",
+    "items": [
+     {
+      "id": "gj",
+      "type_": "relation"
+     },
+     {
+      "id": "fr.",
+      "type_": "language"
+     },
+     {
+      "text": "cabale",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "fra $ $, opprinnelig ‘tradisjon, overlevering’",
+    "items": [
+     {
+      "id": "hebr.",
+      "type_": "language"
+     },
+     {
+      "text": "kabbala",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_language"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "kabal",
+   "hgno": 0,
+   "id": 33316,
+   "inflection_class": "m1",
+   "lemma": "kabal",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kabal"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kabalen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kabaler"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kabalene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-07-09 15:05:48",
+ "suggest": [
+  "kabal"
+ ]
+}

@@ -5,16 +5,39 @@
    {
     "elements": [
      {
-      "content": "som ikke bør krenkes",
+      "attest": [],
+      "content": "som ikke kan eller må $",
+      "items": [
+       {
+        "article_id": 32038,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 37638,
+          "lemma": "krenke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "krenkes"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "som må respekteres",
       "items": [],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$, $",
       "items": [
        {
         "article_id": 42472,
-        "definition_id": null,
+        "definition_id": 4,
+        "definition_order": 2,
         "lemmas": [
          {
           "hgno": 0,
@@ -39,7 +62,8 @@
        },
        {
         "article_id": 23028,
-        "definition_id": null,
+        "definition_id": 2,
+        "definition_order": 1,
         "lemmas": [
          {
           "hgno": 0,
@@ -54,6 +78,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -68,13 +93,25 @@
        ]
       },
       "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "menneskeverdet er ukrenkelig",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -83,7 +120,9 @@
    "id": 73369,
    "inflection_class": "a2",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "ukrenkelig",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2014-01-01",
@@ -146,8 +185,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:44",
- "suggest": [
-  "ukrenkelig"
- ]
+ "submitted": "2024-06-20 11:25:06"
 }

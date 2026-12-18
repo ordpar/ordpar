@@ -1,0 +1,154 @@
+{
+ "article_id": 40283,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ i en bank som er innrettet slik at kundene kan anbringe penger, verdisaker $ der utenom åpningstidene",
+      "items": [
+       {
+        "article_id": 49603,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 56925,
+          "lemma": "safe",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 158280,
+          "lemma": "seif",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "o_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "safe",
+   "hgno": 0,
+   "id": 47153,
+   "inflection_class": "m1",
+   "initial_lexeme": "natt",
+   "lemma": "nattsafe",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nattsafe"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nattsafen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nattsafer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nattsafene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "seif",
+   "hgno": 0,
+   "id": 158030,
+   "inflection_class": "m1",
+   "initial_lexeme": "natt",
+   "lemma": "nattseif",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "nattseif"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "nattseifen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "nattseifer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "nattseifene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-18 13:12:03",
+ "suggest": [
+  "nattsafe",
+  "nattseif"
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "article_id": 56567,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "om eldre forhold: offentlig lege i større by",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 18498,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 21623,
+          "lemma": "fylkeslege",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 56559,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 65064,
+        "lemma": "stad",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 18583,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 21715,
+        "lemma": "fysikus",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "fysikus",
+   "hgno": 0,
+   "id": 65073,
+   "inflection_class": "m1",
+   "initial_lexeme": "stad",
+   "is_standard": true,
+   "junction": "s",
+   "lemma": "stadsfysikus",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "stadsfysikus"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "stadsfysikusen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "stadsfysikuser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "stadsfysikusene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-05-03 07:57:48"
+}

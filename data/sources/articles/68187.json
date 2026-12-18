@@ -5,6 +5,17 @@
    {
     "elements": [
      {
+      "attest": [],
+      "content": "som går i $ tilhører videregående skole",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
       "article": {
        "article_id": 106300,
        "body": {
@@ -13,7 +24,7 @@
           "elements": [
            {
             "attest": [],
-            "content": "skoleslag med studieretninger som bygger på grunnskolen og omfatter 11.–13. skoleår",
+            "content": "skoletrinn med studieretninger som bygger på grunnskolen og omfatter 11. til 12. eller 13. skoleår",
             "items": [],
             "type_": "explanation"
            }
@@ -42,22 +53,123 @@
        "videregående skole"
       ],
       "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 137152,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "opplæring som bygger på grunnskolen, og som blant annet kan lede fram til $ eller $",
+            "items": [
+             {
+              "article_id": 130563,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 143819,
+                "lemma": "studiekompetanse",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             },
+             {
+              "article_id": 135523,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 155026,
+                "lemma": "yrkeskompetanse",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "noen typer videregående opplæring kvalifiserer til videre studier",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 3098190,
+         "lemma": "videregående opplæring",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 137152,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "videregående opplæring"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt som substantiv: videregående skole",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "fullføre videregående",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 1,
+      "sub_definition": true,
+      "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "gående",
    "hgno": 0,
    "id": 78715,
    "inflection_class": "a3",
    "initial_lexeme": "videre",
+   "is_standard": true,
    "lemma": "videregående",
    "paradigm_info": [
     {
@@ -121,8 +233,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:02:00",
- "suggest": [
-  "videregående"
- ]
+ "submitted": "2026-11-12 09:03:00"
 }

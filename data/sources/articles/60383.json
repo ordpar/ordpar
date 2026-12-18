@@ -1,0 +1,284 @@
+{
+ "article_id": 60383,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som har med temperatur $ varme å gjøre",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "$ energi",
+       "items": [
+        {
+         "text": "termisk",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "søke med termisk optikk",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 105783,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "$",
+            "items": [
+             {
+              "article_id": 66729,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 76710,
+                "lemma": "varmekraftverk",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1145531,
+         "lemma": "termisk kraftverk",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 105783,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "termisk kraftverk"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 105784,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "det at luft $ vann blir tilført for mye varme, slik at den økologiske balansen blir endret",
+            "items": [
+             {
+              "id": "el",
+              "type_": "relation"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1141864,
+         "lemma": "termisk forurensning",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 105784,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "termisk forurensning"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 105785,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "linje rundt jorda som går gjennom stedene med høyest middeltemperatur på hver meridian",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1144588,
+         "lemma": "termisk ekvator",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 105785,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "termisk ekvator"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $",
+    "items": [
+     {
+      "id": "ty.",
+      "type_": "entity"
+     }
+    ],
+    "type_": "etymology_reference"
+   },
+   {
+    "content": "av $ $ ‘varm’",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "text": "thermos",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "termisk",
+   "hgno": 0,
+   "id": 69051,
+   "inflection_class": "a2",
+   "is_standard": true,
+   "lemma": "termisk",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "termisk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "termiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "termiske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "termisk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-03-07 11:49:44"
+}

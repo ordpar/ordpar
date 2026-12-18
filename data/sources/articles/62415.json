@@ -1,0 +1,254 @@
+{
+ "article_id": 62415,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ med et $ som lager friksjon mot innsiden av en $ som er festet til hjulet på kjøretøy",
+      "items": [
+       {
+        "article_id": 7420,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 8753,
+          "lemma": "brems",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 1,
+          "id": 8757,
+          "lemma": "bremse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 7422,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 8759,
+          "lemma": "bremsebånd",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 8758,
+          "lemma": "bremseband",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 62414,
+        "definition_id": 3,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71372,
+          "lemma": "trommel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 52948,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 61047,
+          "lemma": "skivebrems",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 61048,
+          "lemma": "skivebremse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "brems",
+   "hgno": 0,
+   "id": 71373,
+   "inflection_class": "m1",
+   "initial_lexeme": "trommel",
+   "lemma": "trommelbrems",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "trommelbrems"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "trommelbremsen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "trommelbremser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "trommelbremsene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "bremse",
+   "hgno": 0,
+   "id": 71374,
+   "inflection_class": "m1, f1",
+   "initial_lexeme": "trommel",
+   "lemma": "trommelbremse",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "trommelbremse"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "trommelbremsa"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "trommelbremser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "trommelbremsene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 762,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Fem"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "trommelbremse"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "trommelbremsen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "trommelbremser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "trommelbremsene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-05-06 13:58:36",
+ "suggest": [
+  "trommelbrems",
+  "trommelbremse"
+ ]
+}

@@ -5,16 +5,27 @@
    {
     "elements": [
      {
-      "content": "lage et $, hyle, tute",
+      "attest": [],
+      "content": "lage en lang lyd som ligner språklyden $",
       "items": [
        {
-        "article_id": 64073,
-        "definition_id": null,
+        "text": "u",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 24948,
         "lemmas": [
          {
-          "hgno": 1,
-          "id": 73397,
-          "lemma": "ul",
+          "hgno": 0,
+          "id": 29462,
+          "lemma": "hyle",
           "type_": "lemma"
          }
         ],
@@ -24,12 +35,34 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 63029,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 72110,
+          "lemma": "tute",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
       },
       "quote": {
-       "content": "ulvene, vinden $",
+       "content": "ulvene $",
        "items": [
         {
          "text": "uler",
@@ -38,34 +71,104 @@
        ]
       },
       "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "vinden ulte hele natta",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "alarmen begynte å ule",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 133747,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "attest": [],
+            "content": "gå veldig fort",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "content": "gå veldig bra",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "attest": [],
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "økonomien går så det uler",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2981700,
+         "lemma": "gå så det uler",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 133747,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "gå så det uler"
+      ],
+      "type_": "sub_article"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "etymology": [
-   {
-    "content": "$ lydord",
-    "items": [
-     {
-      "id": "trol",
-      "type_": "entity"
-     }
-    ],
-    "type_": "etymology_litt"
-   }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "ule",
    "hgno": 0,
    "id": 73407,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "ule",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -187,8 +290,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:44",
- "suggest": [
-  "ule"
- ]
+ "submitted": "2024-06-25 14:37:02"
 }

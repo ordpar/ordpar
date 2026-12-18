@@ -1,0 +1,114 @@
+{
+ "article_id": 70330,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som er i $",
+      "items": [
+       {
+        "article_id": 70329,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 157836,
+          "lemma": "kirkeasyl",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 70203,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 157167,
+          "lemma": "asylant",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "asylant",
+   "hgno": 0,
+   "id": 157837,
+   "inflection_class": "m1",
+   "initial_lexeme": "kirke",
+   "lemma": "kirkeasylant",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "kirkeasylant"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "kirkeasylanten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "kirkeasylanter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "kirkeasylantene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-12 07:42:55",
+ "suggest": [
+  "kirkeasylant"
+ ]
+}

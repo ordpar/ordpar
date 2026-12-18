@@ -17,6 +17,7 @@ import re
 import time
 
 from . import deck
+from . import subsenses
 
 derive = deck.derive
 coverage = deck.coverage
@@ -79,6 +80,9 @@ class Store(object):
         self._raw_embedded = {}
         self.derived_count = 0
         self.derive_seconds = 0.0
+        # site decisions 220: the rows whose subsense marks could not be read from their tree
+        # (`sub_marks`); their pages number a solo sense's subsenses as the deck does
+        self.sub_marks_unmatched = []
 
     # --- rows ----------------------------------------------------------------
 
@@ -178,6 +182,33 @@ class Store(object):
             self.derive_seconds += time.perf_counter() - t0
         self.embedded[eid] = row
         return row
+
+    def tree(self, aid, parent_id=None):
+        """The definition tree `aid`'s row was derived from (site decisions 220): for a library
+        row its committed capture (`sources/articles/<id>.json`) where there is one, else the
+        mirror's row as `derived` reads it, else the copy `parent_id` embeds (`embedded_expr`).
+        None when there is none."""
+        if aid in self.library:
+            art = fetch.load_source(aid)
+            if art is not None:
+                return art
+        data = self.mirror.data(aid)
+        if data is None and parent_id is not None:
+            data = _embedded_copy(self.mirror.data(parent_id), aid)
+        return None if data is None else fetch.prune_article(data)
+
+    def sub_marks(self, aid, row, parent_id=None):
+        """`subsenses.for_row` for `row` (`aid`'s row; `parent_id` the page it is embedded in,
+        for an expression with no row of its own), read from `tree` — only for a row with one
+        sense and two or more subsenses (`subsenses.needs_marks`), the one shape the marks
+        change; None for every other. A row its tree does not match is counted
+        (`sub_marks_unmatched`)."""
+        if not subsenses.needs_marks(row):
+            return None
+        marks = subsenses.for_row(row, self.tree(aid, parent_id))
+        if marks is None and aid not in self.sub_marks_unmatched:
+            self.sub_marks_unmatched.append(aid)
+        return marks
 
     def expr_row(self, parent_id, eid):
         """The row for one of `parent_id`'s expressions: its own (library or mirror), else

@@ -5,10 +5,13 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$, $",
       "items": [
        {
         "article_id": 32235,
+        "definition_id": 10,
+        "definition_order": 4,
         "lemmas": [
          {
           "hgno": 0,
@@ -17,12 +20,12 @@
           "type_": "lemma"
          }
         ],
-        "type_": "article_ref",
-        "definition_id": 10,
-        "definition_order": 4
+        "type_": "article_ref"
        },
        {
         "article_id": 23934,
+        "definition_id": 6,
+        "definition_order": 2,
         "lemmas": [
          {
           "hgno": 0,
@@ -37,6 +40,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -76,90 +80,9 @@
    "hgno": 1,
    "id": 82113,
    "inflection_class": "m1, m., f1, f.",
+   "is_standard": true,
    "lemma": "ro",
    "paradigm_info": [
-    {
-     "from": "2005-07-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "ro"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "roen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "roer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "roene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 564,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
-    {
-     "from": "2005-07-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "ro"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "roen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "rør"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "rørne"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 640,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -241,13 +164,92 @@
       "Fem"
      ],
      "to": null
+    },
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ro"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "roen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "roer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "roene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ro"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "roen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "rør"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "rørne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 640,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2024-05-24 10:40:35",
- "suggest": [
-  "ro"
- ]
+ "submitted": "2026-11-13 11:32:51"
 }

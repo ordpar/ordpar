@@ -46,16 +46,29 @@
            {
             "elements": [
              {
+              "attest": [],
               "content": "sove litt etter middagen",
               "items": [],
               "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "mor hviler alltid middag",
+               "items": []
+              },
+              "type_": "example"
              }
             ],
             "id": 2,
+            "sub_definition": false,
             "type_": "definition"
            }
-          ],
-          "pronunciation": []
+          ]
          },
          "lemmas": [
           {
@@ -99,7 +112,7 @@
           {
            "hgno": 0,
            "id": 1146727,
-           "lemma": "hvile på sine laurbær",
+           "lemma": "hvile på [laurbærene|sine laurbær]",
            "type_": "lemma"
           }
          ]
@@ -110,7 +123,7 @@
          "items": []
         },
         "lemmas": [
-         "hvile på sine laurbær"
+         "hvile på [laurbærene|sine laurbær]"
         ],
         "type_": "sub_article"
        },
@@ -649,11 +662,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "hvile",
    "hgno": 2,
    "id": 29267,
    "inflection_class": "v2",
+   "is_standard": true,
    "lemma": "hvile",
    "paradigm_info": [
     {
@@ -776,8 +789,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2023-06-20 08:29:53",
- "suggest": [
-  "hvile"
- ]
+ "submitted": "2023-06-20 08:29:53"
 }

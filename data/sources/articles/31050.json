@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 60837,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -41,20 +41,21 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$: eldre betegnelse for $",
         "items": [
          {
           "id": "i_gramm",
-          "type_": "domain"
+          "type_": "entity"
          },
          {
           "article_id": 111958,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -70,10 +71,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -83,17 +86,16 @@
     "items": [
      {
       "id": "lat.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "complere",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -101,6 +103,7 @@
    "hgno": 0,
    "id": 36568,
    "inflection_class": "n3",
+   "is_standard": true,
    "lemma": "komplement",
    "paradigm_info": [
     {
@@ -137,47 +140,6 @@
      ],
      "inflection_group": "NOUN_regular",
      "paradigm_id": 669,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "komplement"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "komplementet"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "komplementer"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "komplementa"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 670,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -255,6 +217,47 @@
         "Plur",
         "Def"
        ],
+       "word_form": "komplementa"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 670,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "komplement"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "komplementet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "komplementer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
        "word_form": "komplementene"
       }
      ],
@@ -271,8 +274,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-09-17 12:42:16",
- "suggest": [
-  "komplement"
- ]
+ "submitted": "2026-11-13 09:28:15"
 }

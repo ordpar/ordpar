@@ -1,0 +1,143 @@
+{
+ "article_id": 67124,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "mat og drikke som ikke inneholder kjøtt eller fisk",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ kosthold",
+      "items": [
+       {
+        "article_id": 67123,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 77362,
+          "lemma": "vegetariansk",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 77363,
+          "lemma": "vegetarisk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "leve på $",
+       "items": [
+        {
+         "text": "vegetarkost",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 31801,
+      "lemmas": [
+       {
+        "hgno": 3,
+        "id": 81651,
+        "lemma": "kost",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kost",
+   "hgno": 0,
+   "id": 77365,
+   "inflection_class": "m1",
+   "initial_lexeme": "vegetar",
+   "is_standard": true,
+   "lemma": "vegetarkost",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "vegetarkost"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "vegetarkosten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "vegetarkoster"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "vegetarkostene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-07-23 09:30:09"
+}

@@ -12,11 +12,13 @@
  *
  *   {q, n, t}                                          several articles found
  *   {q, n: 1, t, word, hg, pos, translated, text}      one article found
+ *   {q, n: 0, t}                                       only inflected forms found (site decisions 209)
  *
  * — the query, the number of distinct articles whose own headword the search matched (site
- * decisions 88 as amended, Robin 2026-10-22: the inflected-form rows are not counted, a search
- * that found only those is not recorded, and an article opened from one is recorded as a search
- * for its headword — lookup.js `recordSearch`, `recordOpened`; entries stored before count
+ * decisions 88 as amended, Robin 2026-10-22: the inflected-form rows are not counted, and an
+ * article opened from one is recorded as a search for its headword — lookup.js `recordSearch`,
+ * `recordOpened`; a search that found only those is recorded with `n` 0 since site decisions
+ * 209, drawn as the suggestions' form rows — shell.js `fillFormSide`; entries stored before count
  * them, and draw by what their search finds now — shell.js `fillSearchRow`), the time it was
  * stored (ms since 1970), and for one article its headword as the
  * index shows it, homograph number (0 for none), the index's word-class code (NOUN, VERB, EXPR …;
@@ -77,8 +79,8 @@
     'emph', 'subsenses', 'layout', 'examples', 'exeye', 'exeyewhat', 'exlimit', 'exmore', 'stats',
     // site decisions 152: the labels setting, and Norwegian only with its settings
     'labels', 'nbonly', 'nbequiv', 'nbrows', 'nbhover', 'nbicon',
-    // site decisions 159: the sound icons' speed
-    'audiospeed',
+    // site decisions 159: the sound icons' speed; 201: the sound icons on or off
+    'audiospeed', 'audio',
     // site decisions 187: the CEFR level box; 188: the set phrases' order
     'levels', 'phraseorder'];
 
@@ -145,7 +147,8 @@
     if (!isStr(e.q, 300)) { return null; }
     var q = e.q.trim();
     if (!q) { return null; }
-    if (!isInt(e.n) || e.n < 1) { return null; }
+    // site decisions 209: `n` 0, a search that found only inflected forms (not an English one)
+    if (!isInt(e.n) || e.n < 0 || (e.n === 0 && e.en === true)) { return null; }
     if (typeof e.t !== 'number' || !isFinite(e.t) || e.t < 0) { return null; }
     var out = { q: q, n: e.n, t: e.t };
     // site decisions 148 item 9: an English search, marked as English (`en`), its query and

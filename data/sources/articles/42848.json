@@ -1,0 +1,252 @@
+{
+ "article_id": 42848,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "fra (et sted i) $",
+        "items": [
+         {
+          "article_id": 42842,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 1,
+            "id": 81102,
+            "lemma": "øst",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 1,
+            "id": 3817,
+            "lemma": "aust",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$",
+        "items": [
+         {
+          "article_id": 42880,
+          "definition_id": 3,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 81164,
+            "lemma": "østfra",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 3850,
+            "lemma": "austfra",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "de kom $ skogene",
+         "items": [
+          {
+           "text": "østafra",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "brukt som $: fra $",
+        "items": [
+         {
+          "id": "adv",
+          "type_": "grammar"
+         },
+         {
+          "article_id": 42842,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 1,
+            "id": 81102,
+            "lemma": "øst",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 1,
+            "id": 3817,
+            "lemma": "aust",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$",
+        "items": [
+         {
+          "article_id": 42880,
+          "definition_id": 4,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 81164,
+            "lemma": "østfra",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 3850,
+            "lemma": "austfra",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det hadde blåst $ i dagevis",
+         "items": [
+          {
+           "text": "østafra",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "type_": "definition"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "fra",
+   "hgno": 0,
+   "id": 81115,
+   "initial_lexeme": "østa",
+   "lemma": "østafra",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "østafra"
+      }
+     ],
+     "inflection_group": "ADP",
+     "paradigm_id": 556,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADP"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "fra",
+   "hgno": 0,
+   "id": 3830,
+   "initial_lexeme": "austa",
+   "lemma": "austafra",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "austafra"
+      }
+     ],
+     "inflection_group": "ADP",
+     "paradigm_id": 556,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADP"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "fra",
+   "hgno": 0,
+   "id": 81138,
+   "initial_lexeme": "østen",
+   "lemma": "østenfra",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "østenfra"
+      }
+     ],
+     "inflection_group": "ADP",
+     "paradigm_id": 556,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADP"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-17 09:50:34",
+ "suggest": [
+  "østafra",
+  "austafra",
+  "østenfra"
+ ]
+}

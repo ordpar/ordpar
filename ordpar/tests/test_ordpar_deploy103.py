@@ -7,7 +7,8 @@ and a local bare repository standing in for GitHub — never the real clone, nev
 * the rollback: after two pushed snapshots, `rollback` makes ONE new parentless commit holding the
   first snapshot's files exactly as they were, build id and packs included (changed 2026-10-23 from a
   new id, which proved needless); nothing is pushed
-  until `push`; a second rollback never goes back to the snapshot a rollback left;
+  until `push`; a second rollback never goes back to the snapshot a rollback left; a snapshot is
+  skipped when its latest check failed, and taken again once a later check passed (2026-12-15);
 * the check after the push: `verify` waits until the site's `version.json` names the pushed build,
   then runs the browser test files against it (`ORDPAR_TEST_BASE`), and on a failure names the file
   and prints the rollback command.
@@ -228,6 +229,25 @@ class TestRollback(Scratch):
         r = self.run_deploy("rollback")
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("no earlier published snapshot", r.stderr)
+
+    def test_a_check_passed_after_a_failure_counts(self):
+        # (2026-12-15) a snapshot whose check failed once, under load, and then passed when run
+        # again is a good snapshot: only its latest check decides. Before the fix, any failure
+        # ever logged for it ruled it out, so a rollback would skip past it to an older one.
+        good, bad = self.two_pushed()
+        logf = os.path.join(self.clone, ".git", "ordpar-deploys.jsonl")
+        def add(verdict):
+            with io.open(logf, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps({"at": "2026-12-15T18:32:27+00:00", "verified": good, "build":
+                                     "1111111111111111", "verify": verdict, "failing": []}) + "\n")
+        add("failed")
+        r = self.run_deploy("rollback")                 # failed last: skipped, nothing earlier
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("no earlier published snapshot", r.stderr)
+        add("passed")
+        r = self.run_deploy("rollback")                 # passed last: it is the target again
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.git("diff", "--name-only", good, "HEAD"), "")
 
     def test_nothing_to_roll_back(self):
         r = self.run_deploy("rollback")

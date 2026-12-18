@@ -1,10 +1,13 @@
 -- The receiver's tables (site decisions 26, 62, 104). Applied with
 --   wrangler d1 migrations apply ordpar-events --remote      (on Robin's go; --local for tests)
--- What each holds and how long: ordpar/docs/receiver.md.
+-- What each holds and how long: ordpar/docs/receiver.md. Every table here but `installs` is dropped
+-- by 0004_readers_only.sql (site decisions 104, 2026-11-30: daily readers only), which makes the
+-- reader lines and the daily readers in their place; the comments below describe this file as it
+-- was applied.
 
 -- One line per page view: the UTC day, the minute of that day (for the pace rule, layer 6),
--- the page's path (26: the path only) and the day's scrambled code (104). Kept 7 days (104,
--- revised 2026-10-23 from 90), then only the totals below.
+-- the page's path (26: the path only) and the day's scrambled code (104). Kept 1 day after its
+-- day, then only the totals below. Dropped by 0004_readers_only.sql.
 CREATE TABLE IF NOT EXISTS views (
   day TEXT NOT NULL,
   minute INTEGER NOT NULL,
@@ -19,7 +22,7 @@ CREATE INDEX IF NOT EXISTS views_by_day ON views (day, code, minute);
 -- 148's follow-up, 2026-10-29); query and word lower-cased. No code, no time of day, and no order
 -- of arrival (decisions 104): keyed by 32 random hex digits (worker.js `randomKey`), WITHOUT ROWID, so
 -- the rows sit in the key's order and there is no insertion-order rowid to match against the view
--- lines' minutes. Kept 90 days, then folded into search_kept (without lang). (Edited in place on
+-- lines' minutes. Kept 30 days (rules.js RETAIN_DAYS), then folded into search_kept (without lang). (Edited in place on
 -- 2026-10-23, and again on 2026-10-29 for lang, before any database was created on Cloudflare,
 -- rather than by a second migration.)
 CREATE TABLE IF NOT EXISTS searches (
@@ -50,7 +53,7 @@ CREATE TABLE IF NOT EXISTS daily_views (
   paced_views INTEGER NOT NULL
 );
 
--- Views per page per day, the same rule applied; no code. Kept.
+-- Views per page per day, the same rule applied; no code. Dropped by 0004_readers_only.sql.
 CREATE TABLE IF NOT EXISTS daily_paths (
   day TEXT NOT NULL,
   path TEXT NOT NULL,
@@ -58,8 +61,8 @@ CREATE TABLE IF NOT EXISTS daily_paths (
   PRIMARY KEY (day, path)
 );
 
--- Search lines past 90 days, as counts with no date, and only for query strings seen at least 3
--- times (62). word '' and pos 0 stand for "none".
+-- Search lines past 30 days (rules.js RETAIN_DAYS), as counts with no date, and only for query
+-- strings seen at least 3 times (62). word '' and pos 0 stand for "none".
 CREATE TABLE IF NOT EXISTS search_kept (
   kind TEXT NOT NULL,
   q TEXT NOT NULL,

@@ -3,7 +3,7 @@
 
 Pins, in `lookup.js` `suggestSections` (run under bun or node): the rows keep their ranked order
 and the run of one-word *Norwegian only* headwords is the section drawn under the "Norwegian
-only" label; the exact match is first and never in it, whatever its status (decisions 59); set
+only" label (visually hidden since site decisions 210); the exact match is first and never in it, whatever its status (decisions 59); set
 phrases stay below the headwords, outside it — except after a trailing space, where they are
 grouped as headwords are (exact match, translated, then the untranslated as the section); an
 "N articles" row whose articles are all untranslated falls in the section. In `shell.js`, what
@@ -137,14 +137,14 @@ class Shell86(unittest.TestCase):
     def test_the_group_is_not_an_option(self):
         o = self.open
         self.assertIn("lookup.suggestSections(items, input.value)", o)
-        self.assertIn("group.setAttribute('role', 'group');", o)
-        self.assertIn("group.setAttribute('aria-labelledby', 'ordpar-option-nbhead');", o)
+        self.assertIn("g.setAttribute('role', 'group');", o)
+        # since site decisions 210 the label is visually hidden and there is no rule
+        # (test_ordpar_suggestplain210.py); the group keeps its name
+        self.assertIn("g.setAttribute('aria-labelledby', id);", o)
+        self.assertIn("host = group('', 'ordpar-option-nbhead', t('tag.norwegianOnly'));", o)
         self.assertIn("head.setAttribute('aria-hidden', 'true');", o)
-        self.assertIn("host.setAttribute('role', 'none');", o)
-        self.assertIn("after.setAttribute('role', 'none');", o)
-        self.assertIn("above.setAttribute('aria-hidden', 'true');", o)
-        self.assertIn("if (i > 0) {", o)                     # no rule above where it opens the list
-        self.assertIn("t('tag.norwegianOnly')", o)           # the label's words: the tag's
+        self.assertIn("sub.setAttribute('role', 'none');", o)
+        self.assertNotIn("ordpar-option-sep", o)
         # the label is no `ordpar-option`, so the arrow keys and aria-activedescendant skip it
         self.assertIn("function optionRows() { return listbox.querySelectorAll('.ordpar-option'); }", self.js)
         choose = self.js[self.js.index("    function choose(i) {"):self.js.index("    var ranked = [];")]
@@ -155,12 +155,12 @@ class Shell86(unittest.TestCase):
     def test_colours_and_the_definition(self):
         self.assertIn("var li = el('li', 'ordpar-option ' + (item.translated ? 'is-translated' : 'is-nb'));",
                       self.open)
-        self.assertIn("optionSide(item, glosses, li, i >= sec.start && i < sec.end)", self.open)
+        self.assertIn("optionSide(item, glosses, li, i >= sec.start && i < sec.end, exactOf(item))", self.open)
         side = self.js[self.js.index("    function optionSide("):self.js.index("    function fillGlosses(")]
-        self.assertIn("} else if (nbsec && ids.length === 1) {", side)
+        self.assertIn("} else if ((nbsec || exact) && ids.length === 1) {", side)   # 210: the exact match too
         self.assertIn("'ordpar-option-gloss ordpar-option-nb is-pending', '\\u00a0'", side)
         self.assertIn("def.lang = 'nb';", side)
-        # outside the section an untranslated row keeps the tag
+        # outside the section an untranslated row (a set phrase) keeps the tag
         self.assertIn("side.appendChild(el('span', 'ordpar-tag', t('tag.norwegianOnly')));", side)
         # the definition is the list view's snippet, whole; a gloss its first unit
         self.assertIn("var text = g.nb ? (snips[g.id] || '') : glossText(snips, g.id);", self.js)
@@ -182,8 +182,9 @@ class Shell86(unittest.TestCase):
 
 
 class Label86(unittest.TestCase):
-    """The label's text at the gloss's size, tied to it (decisions 86: if the gloss
-    size changes later, the label follows)."""
+    """The right-hand text at the gloss's size, through ONE value (decisions 86). The label over
+    the section, which took the same value, has been visually hidden since site decisions 210,
+    and the rules above and after the section are gone (no `.ordpar-option-sep` rule)."""
 
     def test_one_value(self):
         css = _read(SITE, "shell.css")
@@ -194,11 +195,8 @@ class Label86(unittest.TestCase):
         rule = lambda sel: css[css.index(sel + " {"):].split("}")[0]
         self.assertIn("font-size: var(--ordpar-gloss-size);",
                       rule(".ordpar-option-gloss, .ordpar-option-count, .ordpar-option-glosses"))
-        self.assertIn("font-size: var(--ordpar-gloss-size);", rule(".ordpar-option-label"))
-        # the box inside takes the label's size, not the tag's own 0.72rem
-        self.assertIn("font-size: inherit;", rule(".ordpar-option-label .ordpar-tag"))
-        # the rules above and after the section
-        self.assertIn("border-top: 1px solid var(--ordpar-border);", rule(".ordpar-option-sep"))
+        self.assertNotIn(".ordpar-option-sep", css)
+        self.assertNotIn(".ordpar-option-label", css)
 
 
 class Setting86(unittest.TestCase):

@@ -69,6 +69,10 @@ def _sha1(b):
     return hashlib.sha1(b).hexdigest()
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+
+
 def _rb(*parts):
     with open(os.path.join(*parts), "rb") as f:
         return f.read()
@@ -423,7 +427,8 @@ class NoIndex(unittest.TestCase):
 
     def shells(self):
         B.copy_shell(self.tmp)
-        return {rel: _rt(self.tmp, rel)
+        # written packed; read in full (site decisions 156)
+        return {rel: builtpage.full(_rt(self.tmp, rel))
                 for rel in ("index.html", "bm-en/index.html", "404.html",
                             "favourites/index.html", "history/index.html",
                             "settings/index.html")}

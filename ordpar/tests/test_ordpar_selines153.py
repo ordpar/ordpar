@@ -24,11 +24,19 @@ draws it (`article.see_html`) on the expression's **own page** only:
    resolve; an embedded expression's are not loaded.
 
 Two parts: stub rows through the face (always runs; fails on the code before this build — no
-`see_lines`, no `see_html`), and the built pages — *absolutt flertall* (100586, translated),
-*aksle seg* (100615, untranslated), *aksle* (569, embedding *aksle seg*) — from `ordpar/out/` (or
-`ORDPAR_TEST_OUT`), or fetched from `ORDPAR_TEST_BASE` (the live site before the build fails
-100586 and 100615). A page missing from the build skips its test. The built-page tests wait on
-the library's re-derive (100586's row gains its `see`) and the site build.
+`see_lines`, no `see_html`), and the pages — *absolutt flertall* (100586, translated), *i halvspenn*
+(121214, untranslated), *halvspenn* (22086, embedding *i halvspenn*) — from `ordpar/out/` (or
+`ORDPAR_TEST_OUT`), or fetched from `ORDPAR_TEST_BASE` (the live site before the build fails 100586
+and *aksle seg*, 100615). *aksle seg* and *aksle* (569) stood where *i halvspenn* and *halvspenn*
+stand until 2026-12-17, when *aksle seg* was translated; *i halvspenn* has its shape, a see-only unit
+above two subsenses. A page missing from the build skips its test. The built-page tests wait on the
+library's re-derive (100586's row gains its `see`) and the site build.
+
+**i halvspenn and halvspenn are fixtures** (since 2026-12-17; `fixturepages`): only three
+untranslated see-line pages of that build had subsenses and were embedded by their target. Their
+pages are rendered here through the build's own renderer with both withheld from the library (each
+then drawn exactly as an article no batch has reached), unless `ORDPAR_TEST_BASE` names another
+copy.
 """
 import os
 import re
@@ -254,22 +262,42 @@ class ThePageLibrary(unittest.TestCase):
 
 # --- the built pages -------------------------------------------------------------
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import fixturepages  # noqa: E402  (the untranslated pages rendered for the test)
+
+# the fixtures (the docstring): the pages, and the articles withheld from the library
+FIXTURE_PAGES = UNTRANSLATED = (121214, 22086)
+FIXTURE = []
+
+
 def page(aid):
-    """The built article page's HTML, or None when this copy has no such page."""
+    """The article page's HTML: a fixture's (unless `ORDPAR_TEST_BASE` names another copy), else the
+    built page, or None when this copy has no such page."""
+    if aid in FIXTURE_PAGES and not BASE:
+        if not FIXTURE:
+            FIXTURE.append(fixturepages.render(__file__, FIXTURE_PAGES, UNTRANSLATED))
+        return FIXTURE[0].html(aid)
     if BASE:
         try:
             with urllib.request.urlopen("%s/bm-en/%d/" % (BASE, aid), timeout=30) as r:
-                return r.read().decode("utf-8")
+                return builtpage.full(r.read().decode("utf-8"))
         except Exception:
             return None
     path = os.path.join(OUT, "bm-en", str(aid), "index.html")
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as fh:
-        return fh.read()
+        return builtpage.full(fh.read())
 
 
 class BuiltPages(unittest.TestCase):
+
+    @classmethod
+    def tearDownClass(cls):
+        # i halvspenn and halvspenn are fixtures, which no batch can overtake (the docstring)
+        while FIXTURE:
+            FIXTURE.pop().close()
 
     def get(self, aid):
         html = page(aid)
@@ -289,21 +317,23 @@ class BuiltPages(unittest.TestCase):
         # after the definition line, before the set-phrase box
         self.assertLess(html.index('class="ordpar-pair"'), html.index('class="ordpar-see"'))
 
-    def test_b_aksle_seg_untranslated(self):
-        html = self.get(100615)
+    def test_b_i_halvspenn_untranslated(self):
+        # *i halvspenn* since 2026-12-17 (*aksle seg*, 100615, until then, when it was translated)
+        html = self.get(121214)
         self.assertTrue(re.search(r'<span class="ordpar-see"( lang="nb")?>Se: <span class="ordbok-xref">'
-                                  r'<a class="ordbok-xword" href="/bm-en/569/"[^>]*><em>aksle</em></a>',
-                                  html), "no see line on 100615")
+                                  r'<a class="ordbok-xword" href="/bm-en/22086/"[^>]*><em>halvspenn</em></a>',
+                                  html), "no see line on 121214")
         self.assertLess(html.index('class="ordpar-see"'), html.index('id="def3"'))
         # the meta description still reads the definitions alone
         desc = re.search(r'<meta name="description" content="([^"]*)"', html).group(1)
         self.assertNotIn("Se:", desc)
 
-    def test_c_aksle_embeds_it_without(self):
-        html = self.get(569)
+    def test_c_halvspenn_embeds_it_without(self):
+        # *halvspenn* since 2026-12-17 (*aksle*, 569, until then)
+        html = self.get(22086)
         # the set phrase's term embedded, by its class and its text; the sound mark (decisions 159,
         # `data-a`) or any other attribute allowed
-        self.assertRegex(html, r'class="ordbok-expr-term"[^>]*>aksle seg<')
+        self.assertRegex(html, r'class="ordbok-expr-term"[^>]*>i halvspenn<')
         self.assertNotIn('class="ordpar-see"', html)
 
 

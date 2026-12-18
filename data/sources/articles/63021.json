@@ -5,59 +5,111 @@
    {
     "elements": [
      {
-      "content": "$ om skumring: dunkel belysning, halvmørke",
+      "attest": [],
+      "content": "svak belysning",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
       "items": [
        {
-        "id": "saerl",
-        "type_": "entity"
+        "article_id": 22074,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 25783,
+          "lemma": "halvmørke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
        }
       ],
       "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 53839,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 62066,
+          "lemma": "skumring",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "mange dyr ser godt i tussmørke",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "det er vanskelig å kjøre i tussmørket",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
   "etymology": [
    {
-    "content": "$ $ $ og",
+    "content": "$ $ $ og $ $ ‘halvmørke, skumring’",
     "items": [
      {
       "id": "jf",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "eng.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "twilight",
       "type_": "usage"
-     }
-    ],
-    "type_": "etymology_language"
-   },
-   {
-    "content": "$ $ ‘halvmørke, skumring’",
-    "items": [
+     },
      {
       "id": "ty.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "Zwielicht",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
-    "content": "av $ $ $ med $ og $",
+    "content": "førsteleddet av $ $ $ med $ og $",
     "items": [
      {
       "article_id": 63009,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -76,35 +128,40 @@
      },
      {
       "id": "el",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "id": "besl",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
-      "text": "tve-",
-      "type_": "usage"
+      "article_id": 63072,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 72170,
+        "lemma": "tve-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
      },
      {
-      "text": "tvi-",
-      "type_": "usage"
+      "article_id": 63121,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 72226,
+        "lemma": "tvi-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
      }
     ],
     "type_": "etymology_reference"
-   },
-   {
-    "content": "$",
-    "items": [
-     {
-      "text": "tuss-",
-      "type_": "usage"
-     }
-    ],
-    "type_": "etymology_litt"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -113,7 +170,9 @@
    "id": 72101,
    "inflection_class": "n2",
    "initial_lexeme": "tuss",
+   "is_standard": true,
    "lemma": "tussmørke",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -201,8 +260,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:24",
- "suggest": [
-  "tussmørke"
- ]
+ "submitted": "2024-11-04 10:17:48"
 }

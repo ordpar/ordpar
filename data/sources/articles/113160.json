@@ -1,0 +1,154 @@
+{
+ "article_id": 113160,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "elements": [
+       {
+        "content": "sted en reiser på ferie eller der det er vanlig å reise på ferie",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "det fins mange populære feriesteder i området",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "hus, hytte, område eller lignende, særlig som en eier selv, der en $",
+        "items": [
+         {
+          "article_id": 14400,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 16685,
+            "lemma": "feriere",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "ferierer"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "content": "$ $",
+        "items": [
+         {
+          "id": "jf",
+          "type_": "relation"
+         },
+         {
+          "article_id": 113161,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 97476,
+            "lemma": "feriehus",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "presidentens feriested i Frankrike",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 4,
+      "type_": "definition"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "sted",
+   "hgno": 0,
+   "id": 97496,
+   "inflection_class": "n.",
+   "initial_lexeme": "ferie",
+   "lemma": "feriested",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "feriested"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "feriestedet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "feriesteder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "feriestedene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 680,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-10-27 16:54:28",
+ "suggest": [
+  "feriested"
+ ]
+}

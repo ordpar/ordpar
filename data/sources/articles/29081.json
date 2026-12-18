@@ -7,16 +7,19 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "slå eller fekte rundt seg med armer eller bein",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "bevege armer og bein veldig",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -28,6 +31,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -40,16 +44,17 @@
        }
       ],
       "id": 3,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 57640,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -64,11 +69,11 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 29417,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -83,6 +88,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -155,10 +161,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -168,21 +176,20 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "kafa",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "beslektet med $",
     "items": [
      {
       "article_id": 29069,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 1,
@@ -196,16 +203,15 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "kave",
    "hgno": 2,
    "id": 34350,
    "inflection_class": "verb, v3",
+   "is_standard": true,
    "lemma": "kave",
    "paradigm_info": [
     {
@@ -676,8 +682,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-22 12:31:36",
- "suggest": [
-  "kave"
- ]
+ "submitted": "2026-11-16 13:41:29"
 }

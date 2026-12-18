@@ -22,12 +22,6 @@
           "id": 76534,
           "lemma": "vannverk",
           "type_": "lemma"
-         },
-         {
-          "hgno": 0,
-          "id": 77210,
-          "lemma": "vassverk",
-          "type_": "lemma"
          }
         ],
         "type_": "article_ref"
@@ -44,7 +38,6 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "anlegg",
    "hgno": 0,
    "id": 152403,
@@ -53,49 +46,7 @@
    "is_standard": true,
    "junction": "s",
    "lemma": "vannforsyningsanlegg",
-   "mo_link": 0,
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vannforsyningsanlegg"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vannforsyningsanlegget"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vannforsyningsanlegg"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vannforsyningsanleggene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 679,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -136,62 +87,6 @@
       "Neuter"
      ],
      "to": null
-    }
-   ],
-   "split_inf": false
-  },
-  {
-   "added_norm": false,
-   "final_lexeme": "anlegg",
-   "hgno": 0,
-   "id": 152854,
-   "inflection_class": "n1",
-   "initial_lexeme": "vassforsyning",
-   "is_standard": true,
-   "junction": "s",
-   "lemma": "vassforsyningsanlegg",
-   "mo_link": 0,
-   "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vassforsyningsanlegg"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vassforsyningsanlegget"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vassforsyningsanlegg"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vassforsyningsanleggene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 679,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
     },
     {
      "from": "1996-01-01",
@@ -201,32 +96,32 @@
         "Sing",
         "Ind"
        ],
-       "word_form": "vassforsyningsanlegg"
+       "word_form": "vannforsyningsanlegg"
       },
       {
        "tags": [
         "Sing",
         "Def"
        ],
-       "word_form": "vassforsyningsanlegget"
+       "word_form": "vannforsyningsanlegget"
       },
       {
        "tags": [
         "Plur",
         "Ind"
        ],
-       "word_form": "vassforsyningsanlegg"
+       "word_form": "vannforsyningsanlegg"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "vassforsyningsanlegga"
+       "word_form": "vannforsyningsanleggene"
       }
      ],
      "inflection_group": "NOUN_regular",
-     "paradigm_id": 669,
+     "paradigm_id": 679,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -238,5 +133,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-11-19 14:53:19"
+ "submitted": "2026-11-26 12:43:55"
 }

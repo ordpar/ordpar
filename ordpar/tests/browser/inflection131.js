@@ -20,7 +20,8 @@ run(async () => {
   const src = readFileSync(args.path, 'utf8');
   const res = await p.eval(`(async () => {
     const page = await (await fetch('/bm-en/${args.id}/')).text();
-    const m = /<script type="application\\/json" id="ordpar-paradigm"[^>]*>([\\s\\S]*?)<\\/script>/.exec(page);
+    // the type quoted or not (site decisions 156: the build leaves out the quotes a value needs none for)
+    const m = /<script type="?application\\/json"? id="ordpar-paradigm"[^>]*>([\\s\\S]*?)<\\/script>/.exec(page);
     const box = document.createElement('div');
     box.innerHTML = '<template id="t131-island">' + m[1] + '</template>'
       + '<div class="ordpar-inflection" data-paradigm="t131-island"></div>';

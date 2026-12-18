@@ -1,10 +1,14 @@
 """Site decisions 152 (Robin, 2026-10-30/31): Norwegian only, in the browser (headless Edge).
 
-Through `browser/nbonly152.js`, on a computer (clicked) and a phone (tapped), storage cleared first:
+Through `browser/nbonly152.js`, on a computer (clicked) and a phone (tapped), storage cleared first.
+Site decisions 217 amended 152's phone copy: a phone's header has no icon (on a phone the layer is
+switched by Norwegian only's radio in Settings, the page opened again), and the icon's setting is off
+by default (stored "on" here where a check needs the icon; the default itself:
+`test_ordpar_browser_nbicon217.py`).
 
-* **Off, as before**: *hus* 24627 with the eye on shows its English, the eye and the header icon
-  (beside Favourites and Settings on a computer, on the switch's row on a phone), not pressed.
-* **The icon pressed**: the layer's classes, `nbonly` stored "on"; the ENGLISH SCAN of `<main>` finds
+* **Off, as before**: *hus* 24627 with the eye and the icon on shows its English, the eye and, on a
+  computer, the header icon beside Favourites and Settings, not pressed; on a phone no icon.
+* **The layer switched on** (the icon pressed on a computer, Settings on a phone): the layer's classes, `nbonly` stored "on"; the ENGLISH SCAN of `<main>` finds
   no English from the dictionary's content on *hus*, *gå* 21740, *direkte* 10214, *heise* 22892 and
   *elastisk* 12237, in a small article opened from *hus*, on the search for *lys* (its rows and their
   form labels Norwegian), in the suggestions for *hus*, in History and in Favourites (an entry each);
@@ -12,13 +16,15 @@ Through `browser/nbonly152.js`, on a computer (clicked) and a phone (tapped), st
   follow-up); the eye hidden; remembered across a reload and a new page, the classes there when
   `<body>` is first made (before the first paint).
 * **The English equivalents hidden**: the "Search English words" switch gone, the box Norwegian,
-  Random word Norwegian, the stored direction ("en") untouched, and on a phone the icon still on the
-  switch's row; shown again, the switch is back and on.
+  Random word Norwegian, the stored direction ("en") untouched, the switch's row gone with it (on a
+  phone too, no icon left on it); shown again, the switch is back and on.
 * **The rows' and hovers' choices**: rows on "nothing", no row line shown; hovers on "Norwegian
   definition" (a computer), a link's Norwegian peek and no English one; on "nothing" (the default),
   no peek.
 * **The icon's setting off**: no icon.
-* **Definer**: `#nbonly=on&q=hus` with `/more/`'s CSS line — the header hidden, the headword's icon
+* **Definer**: `#nbonly=on&q=hus` with the CSS line `/more/` gave until site decisions 191 (an old
+  setup, which keeps working; the compact mode that replaced it: `test_ordpar_browser_popup191.py`) —
+  the header hidden, the headword's icon
   shown and pressed; pressed again, the layer off for that pop-up, nothing saved, the visit "off".
 * **The labels setting**: Norwegian with the layer off — the headings (Opphav, Betydning og bruk,
   Faste uttrykk) and the word class, the English definitions still shown.
@@ -27,9 +33,9 @@ Through `browser/nbonly152.js`, on a computer (clicked) and a phone (tapped), st
   headings ("Opphav", "Betydning og bruk"), "Vis bøyning" and every other label copy shown in
   Norwegian, no English copy shown, on *hus*, *gå* 21740, the word page *hus* and in a small article
   (in ordbokene's layout, its "Eksempel" heading);
-  the layer off by the icon, English again and `labels` still "en" in storage. Fails on the live
+  the layer switched off, English again and `labels` still "en" in storage. Fails on the live
   site before the follow-up (`ORDPAR_TEST_BASE=https://ordpar.no`: the headings English).
-* **Back off by the icon**: the reader's own settings again, the English and the eye back.
+* **Back off** (the icon on a computer, Settings on a phone): the reader's own settings again, the English and the eye back.
 
 The static half: `test_ordpar_nbonly152.py`. `ORDPAR_TEST_BASE` points it at another copy (the
 site before 152: fails — no icon, no layer); `ORDPAR_TEST_OVERLAY` lays a scratch render over the
@@ -87,16 +93,16 @@ class NorwegianOnly(unittest.TestCase):
         for vp in VIEWPORTS:
             yield vp, RESULT[vp]
 
-    def place(self, vp):
-        return "ordpar-nbo-row" if vp == "phone" else "ordpar-nbo-nav"
-
     def test_a_off_as_before(self):
         for vp, R in self.each():
             off = R["off"]
             self.assertFalse({c for c in cls(off) if "nbo" in c}, vp)
             self.assertTrue(off["gloss"] and off["enDefs"] and off["eye"], (vp, off))
+            if vp == "phone":                                 # site decisions 217: none on a phone
+                self.assertEqual(off["icon"], [], vp)
+                continue
             self.assertEqual(len(off["icon"]), 1, (vp, off["icon"]))
-            self.assertIn(self.place(vp), off["icon"][0][0], vp)
+            self.assertIn("ordpar-nbo-nav", off["icon"][0][0], vp)
             self.assertEqual(off["icon"][0][1], "false", vp)
 
     def test_b_the_icon_switches_the_site(self):
@@ -105,7 +111,7 @@ class NorwegianOnly(unittest.TestCase):
             self.assertTrue(R["pressed"], vp)
             self.assertTrue(LAYER <= cls(on), (vp, on["cls"]))
             self.assertEqual(on["stored"], "on", vp)
-            self.assertEqual(on["icon"][0][1], "true", vp)
+            self.assertEqual([i[1] for i in on["icon"]], [] if vp == "phone" else ["true"], vp)
             self.assertEqual(on["scan"]["content"], [], (vp, on["scan"]))
             self.assertEqual((on["gloss"], on["enDefs"], on["eye"]), ([], 0, 0), vp)
             self.assertEqual(on["pos"], ["substantiv intetkjønn"], vp)
@@ -149,7 +155,11 @@ class NorwegianOnly(unittest.TestCase):
             self.assertEqual((sw["switchShown"], sw["boxLang"]), (0, "nb"), vp)
             self.assertNotIn("#en=", sw["random"], vp)            # Random word Norwegian (155)
             self.assertEqual(sw["stored"], "en", vp)              # the stored direction untouched
-            self.assertTrue(any(self.place(vp) in c for c in sw["icon"]), (vp, sw["icon"]))
+            # site decisions 217: the switch's row goes with the switch, on a phone too, where no
+            # icon is left on it; a computer's icon stays beside Favourites and Settings
+            self.assertEqual(sw["row"], 0, (vp, sw))
+            self.assertEqual(["ordpar-nbo-nav" in c for c in sw["icon"]], [] if vp == "phone" else [True],
+                             (vp, sw["icon"]))
             self.assertEqual((sw["shown"]["switchShown"], sw["shown"]["checked"]), (1, True), vp)
 
     def test_g_rows_and_hovers(self):

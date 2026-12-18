@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "edelt, overbærende $",
       "items": [
        {
         "article_id": 51646,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -24,11 +24,11 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$",
       "items": [
        {
         "article_id": 57448,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -44,10 +44,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -56,6 +56,7 @@
    "id": 104619,
    "inflection_class": "n1",
    "initial_lexeme": "høy",
+   "is_standard": true,
    "lemma": "høysinn",
    "paradigm_info": [
     {
@@ -142,10 +143,101 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "sinn",
+   "hgno": 0,
+   "id": 104383,
+   "inflection_class": "n1",
+   "initial_lexeme": "høg",
+   "is_standard": true,
+   "lemma": "høgsinn",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "høgsinn"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "høgsinnet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "høgsinn"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "høgsinna"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 669,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "høgsinn"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "høgsinnet"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "høgsinn"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "høgsinnene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 679,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2021-07-16 11:42:01",
- "suggest": [
-  "høysinn"
- ]
+ "submitted": "2026-11-03 08:14:20"
 }

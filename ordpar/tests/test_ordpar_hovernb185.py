@@ -11,7 +11,8 @@ choice everywhere — the static half (the browser half: `test_ordpar_browser_ho
   `ordpar-peek-off`; under the Norwegian-only view with the English equivalents hidden its own
   `nbhover` decides, whatever `peek` says; with them shown, `peek` does. The shell draws the same
   classes, and on a change of `peek` alone. `#peek=nb` starts a visit with it, nothing saved; the
-  pop-up address carries it.
+  pop-up address carries it (after the compact mode's flag `popup=on`, first since site decisions
+  191, 2026-11-18).
 * **The presets** (136, 161, 174): none names `peek`, so each sets today's value, `on`.
 * **The Loading setting** (`mini.js` `nbPeek`): under `click` the peek is made only from a `snip/`
   file the page has (`lookup.js` `loadedSnippets`, which never fetches); an English partner word
@@ -165,7 +166,7 @@ console.log(JSON.stringify(out));""" % json.dumps(cls.CASES))
         self.assertIn("ordpar-nbo-hovnb", self.r["visit"]["classes"])
         self.assertEqual(self.r["visit"]["visit"], {"peek": "nb"})
         self.assertEqual(self.r["visit"]["writes"], [])
-        self.assertEqual(self.r["addr"], "https://ordpar.no/bm-en/#peek=nb&q={{str}}")
+        self.assertEqual(self.r["addr"], "https://ordpar.no/bm-en/#popup=on&peek=nb&q={{str}}")
 
 
 if __name__ == "__main__":

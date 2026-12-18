@@ -1,0 +1,230 @@
+{
+ "article_id": 8751,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ materiale som er laget av $ og $",
+      "items": [
+       {
+        "article_id": 60402,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 69072,
+          "lemma": "termoplastisk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 8758,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 10414,
+          "lemma": "cellulosenitrat",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 158317,
+          "lemma": "sellulosenitrat",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 28426,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33652,
+          "lemma": "kamfer",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $",
+    "items": [
+     {
+      "id": "eng.",
+      "type_": "language"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 8752,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 10408,
+        "lemma": "cellulose",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 158311,
+        "lemma": "sellulose",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 41870,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 266,
+        "lemma": "-oid",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": [
+   {
+    "content": "selulo-iˊd",
+    "items": [],
+    "type_": "pronunciation"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "celluloid",
+   "hgno": 0,
+   "id": 10407,
+   "inflection_class": "m1",
+   "lemma": "celluloid",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "celluloid"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "celluloiden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "celluloider"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "celluloidene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "selluloid",
+   "hgno": 0,
+   "id": 158310,
+   "inflection_class": "m1",
+   "lemma": "selluloid",
+   "paradigm_info": [
+    {
+     "from": "2005-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "selluloid"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "selluloiden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "selluloider"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "selluloidene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-06-30 10:28:53",
+ "suggest": [
+  "celluloid",
+  "selluloid"
+ ]
+}

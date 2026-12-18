@@ -10,7 +10,8 @@ Until this build no page showed `body.pronunciation`. Now (`sitegen/pronunciatio
 2. **the words around the respellings**: on a translated page both halves, `ordpar-pg-en` (the
    default, and under `formulas = both`) and `ordpar-pg-nb` (`formulas = no`) — *doktor* (10539)
    "in the plural" / "i flertall", "or" / "eller"; on a Norwegian-only page Norwegian alone, no
-   pair — *lektor* (34785) "lekˊtor, *i flertall* lekˊtorer eller lektoˊrer";
+   pair — *liktor* (35225) "likˊtor, *i flertall* likˊtorer eller liktoˊrer" (*lektor*, 34785, the
+   same shape, until 2026-12-09, when it was translated; *liktor* has no library row and no card);
 3. **the note on the marks** is the Help page's § Pronunciation (`/help/#pronunciation`, from
    `ordpar/help.md`), linked from every page's footer ("Help", before "About and licence"), in the
    offline copy as About is. No note text in any page, and since 2026-11-02 no "?" beside the
@@ -22,7 +23,10 @@ Until this build no page showed `body.pronunciation`. Now (`sitegen/pronunciatio
 Two parts: the renderer over the mirror's own entries as fixtures (always runs), and the built
 pages — from `ordpar/out/` (or `ORDPAR_TEST_OUT`), or fetched from `ORDPAR_TEST_BASE` (the live
 site before the build, snapshot 98be9479dbc: fails — no section, no Help page, no footer link).
-A page missing from the copy skips its test. The browser's side, with the setting:
+A page missing from the copy skips its test. **liktor's page is a fixture** (since 2026-12-17;
+`fixturepages`): only 14 untranslated pages of that build had a pronunciation in this shape, so it
+is rendered here through the build's own renderer with *liktor* withheld from the library (drawn
+exactly as an article no batch has reached), unless `ORDPAR_TEST_BASE` names another copy. The browser's side, with the setting:
 `test_ordpar_browser_pron123.py`.
 """
 import os
@@ -153,12 +157,25 @@ class Renderer(unittest.TestCase):
             self.assertIn("!has(sec, 'ordpar-pron')", fh.read())
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402  (a built page written out in full: site decisions 156)
+import fixturepages  # noqa: E402  (the Norwegian-only page rendered for the test)
+
+LIKTOR = 35225       # a fixture (the docstring), which no batch can overtake
+FIXTURE = []
+
+
 def fetch(path):
-    """A page of the copy under test, by its path (`/bm-en/98/`, `/help/`), or None."""
+    """A page of the copy under test, by its path (`/bm-en/98/`, `/help/`), or None; *liktor*'s
+    the fixture's, unless `ORDPAR_TEST_BASE` names another copy."""
+    if path == "/bm-en/%d/" % LIKTOR and not BASE:
+        if not FIXTURE:
+            FIXTURE.append(fixturepages.render(__file__, [LIKTOR], [LIKTOR]))
+        return FIXTURE[0].html(LIKTOR)
     if BASE:
         try:
             with urllib.request.urlopen(BASE + path, timeout=30) as r:
-                return r.read().decode("utf-8")
+                return builtpage.full(r.read().decode("utf-8"))
         except Exception:
             return None
     f = os.path.join(OUT, path.strip("/").replace("/", os.sep), "index.html") if path != "/" \
@@ -166,7 +183,7 @@ def fetch(path):
     if not os.path.exists(f):
         return None
     with open(f, encoding="utf-8") as fh:
-        return fh.read()
+        return builtpage.full(fh.read())
 
 
 # site decisions 152: on a site page the heading is a label pair, "Pronunciation" and its hidden
@@ -204,13 +221,13 @@ class Pages(unittest.TestCase):
         self.assertEqual(visible(m.group(2), "no"), "dokˊtor, i flertall dokˊtorer eller doktoˊrer")
 
     def test_c_a_template_on_a_norwegian_only_page(self):
-        m = SEC_RE.search(self.page("/bm-en/34785/"))
-        self.assertTrue(m, "no Pronunciation on lektor 34785 (%s)" % (BASE or OUT))
+        m = SEC_RE.search(self.page("/bm-en/35225/"))     # *lektor* (34785) until 2026-12-09
+        self.assertTrue(m, "no Pronunciation on liktor 35225 (%s)" % (BASE or OUT))
         self.assertNotIn("ordpar-pg", m.group(2))
-        self.assertEqual(visible(m.group(2)), "lekˊtor, i flertall lekˊtorer eller lektoˊrer")
+        self.assertEqual(visible(m.group(2)), "likˊtor, i flertall likˊtorer eller liktoˊrer")
 
     def test_d_no_note_text_and_no_key_in_a_page(self):
-        for aid in (98, 10539, 34785, 4005, 8651):
+        for aid in (98, 10539, 35225, 4005, 8651):
             html = self.page("/bm-en/%d/" % aid)
             art = html[html.find('<article class="ordpar-card'):html.find("</article>")]
             self.assertNotIn(NOTE_START, art, aid)
@@ -246,6 +263,11 @@ class Pages(unittest.TestCase):
         sys.path.insert(0, os.path.join(ROOT, "ordpar"))
         import build_offline
         self.assertEqual(build_offline.SHELL_PAGES.get("/help/"), "help/index.html")
+
+
+def tearDownModule():
+    while FIXTURE:
+        FIXTURE.pop().close()
 
 
 if __name__ == "__main__":

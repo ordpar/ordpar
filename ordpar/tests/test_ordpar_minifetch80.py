@@ -30,7 +30,7 @@ What it pins:
   one label Norwegian and its compounds linked since decisions 118 (2026-10-24).
 * **84 — the etymology line** (Robin, 2026-10-21): the setting `ety` (en | no | both, default en)
   beside `formulas`, its class on `<html>`, its words, and the sheet's rules over the markup as
-  built (`.ordbok-inline>.ordpar-pair`, in a mini `.ordpar-mbody>.mini-pair`) — no page changes.
+  built (`.ordbok-inline>.ordpar-pair`, in a mini `.ordpar-mbody>.ordbok-inline>.mini-pair`) — no page changes.
 * **80 — the mini's header on either line** (2026-10-22): a Norwegian word MENTIONED on an English
   line (an etymology's "developed from *hus*") is tagged a Norwegian word with an English peek
   (`face.py` `_partner`, as `xref`); `mini.js` `header` reads the Norwegian face, then the English,
@@ -160,7 +160,10 @@ class MiniScript(unittest.TestCase):
         self.assertIn("fetchArticle: fetchArticle,", _read(SITE, "lookup.js"))
         js = _read(SITE, "mini.js")
         self.assertIn("S.fetchArticle(id)", js)
-        self.assertIn("parseFromString(html, 'text/html').querySelector('.ordpar-article')", js)
+        # parsed in standards mode, the doctype first (site decisions 211: quirks mode matches a
+        # class selector without regard to case, and the short class names differ by case alone)
+        self.assertIn("parseFromString('<!doctype html>' + html, 'text/html')", js)
+        self.assertIn(".querySelector('.ordpar-article')", js)
 
     def test_rules_named_in_the_script(self):
         js = _read(SITE, "mini.js")
@@ -485,18 +488,18 @@ class Etymology84(unittest.TestCase):
         self.assertEqual(article.line_pair("av norrønt", "from Old Norse", cls="ordbok-body"),
                          '<span class="ordpar-pair"><span class="ordbok-body" lang="nb">av norrønt</span>\n'
                          '<span class="ordbok-body" lang="en">from Old Norse</span></span>')
-        # a senseless page's mini: the section's children copied to the body's top level
+        # a senseless page's mini: the section copied whole, its heading with it (site decisions 211)
         mjs = _read(SITE, "mini.js")
-        self.assertIn("if (k.tagName !== 'H3') { body.appendChild(k.cloneNode(true)); }", mjs)
+        self.assertIn("body.appendChild(sec.cloneNode(true));", mjs)
 
     def test_the_sheet_decides_per_setting(self):
         css = page.article_css()
         E = "html:not(.ordpar-ety-no):not(.ordpar-ety-both)"
         for rule in (E + " .ordbok-inline>.ordpar-pair>span[lang=nb],",
-                     E + " .ordpar-mbody>.mini-pair>span[lang=nb]{display:none}",
-                     E + " .ordpar-mbody>.mini-pair>span[lang=en]{display:block;",
+                     E + " .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=nb]{display:none}",
+                     E + " .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=en]{display:block;",
                      "html.ordpar-ety-no .ordbok-inline>.ordpar-pair>span[lang=en],",
-                     "html.ordpar-ety-no .ordpar-mbody>.mini-pair>span[lang=nb]{display:block}",
+                     "html.ordpar-ety-no .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=nb]{display:block}",
                      "html.ordpar-defs-no:not(.ordpar-ety-both) .ordbok-inline>.ordpar-pair>.ordpar-encue{display:none}",
                      E + " .ordbok-inline>.ordpar-pair>span[lang=en] .ordpar-xen>.ordbok-xword" + NM + ","):  # NM: decisions 91
             self.assertIn(rule, css)
@@ -567,7 +570,7 @@ class BothInEveryDefs(unittest.TestCase):
 
     SHOW = ("html.ordpar-defs-en.ordpar-ety-both .ordbok-inline>.ordpar-pair>span[lang=nb]",
             "html.ordpar-defs-en.ordpar-formulas-both .ordpar-fml.ordpar-pair>span[lang=nb]",
-            "html.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.mini-pair>span[lang=nb]",
+            "html.ordpar-mini-en.ordpar-ety-both .ordpar-mbody>.ordbok-inline>.mini-pair>span[lang=nb]",
             "html.ordpar-mini-en.ordpar-formulas-both .ordpar-fml.mini-pair>span[lang=nb]{display:block}")
 
     def test_the_norwegian_line_shows(self):

@@ -7,73 +7,11 @@
      {
       "elements": [
        {
-        "content": "det å lese",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
-        "content": "$",
-        "items": [
-         {
-          "article_id": 34920,
-          "definition_id": null,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 40640,
-            "lemma": "lesing",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "eleven er god i $",
-         "items": [
-          {
-           "text": "lesning",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "det blir mye $ på egen hånd",
-         "items": [
-          {
-           "text": "lesning",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 2,
-      "type_": "definition"
-     },
-     {
-      "elements": [
-       {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 34915,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -88,6 +26,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -105,16 +44,17 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
           "article_id": 34904,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -129,6 +69,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$",
         "items": [
          {
@@ -149,6 +90,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -161,16 +103,19 @@
        }
       ],
       "id": 9,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "kunnskaper en har skaffet seg ved å lese",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -188,22 +133,25 @@
        }
       ],
       "id": 8,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "lesning",
-   "hgno": 0,
+   "hgno": 2,
    "id": 40646,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "lesning",
+   "mo_link": 2,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -291,8 +239,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2022-02-13 12:49:30",
- "suggest": [
-  "lesning"
- ]
+ "submitted": "2026-09-16 07:24:48"
 }

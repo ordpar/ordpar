@@ -39,7 +39,7 @@
             "elements": [
              {
               "attest": [],
-              "content": "svartmale tilstanden eller framtiden",
+              "content": "gi en (altfor) negativ beskrivelse av tilstanden eller framtiden",
               "items": [],
               "type_": "explanation"
              }
@@ -467,34 +467,54 @@
    "final_lexeme": "fanden",
    "hgno": 1,
    "id": 15981,
+   "inflection_class": "m1",
    "is_standard": true,
    "lemma": "fanden",
-   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
      "inflection": [
       {
-       "tags": [],
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
        "word_form": "fanden"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "fandenen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "fandener"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "fandenene"
       }
      ],
-     "inflection_group": "NOUN_uninfl",
-     "paradigm_id": 801,
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
-      "Uninfl"
+      "Masc"
      ],
      "to": null
     }
    ],
-   "split_inf": false,
-   "stress_vowel": 1
+   "split_inf": false
   }
  ],
- "submitted": "2025-02-28 14:13:43",
- "suggest": [
-  "fanden"
- ]
+ "submitted": "2025-02-28 14:13:43"
 }

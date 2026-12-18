@@ -276,12 +276,43 @@
          {
           "article_id": 66700,
           "definition_id": 7,
-          "definition_order": 6,
+          "definition_order": 5,
           "lemmas": [
            {
             "hgno": 0,
             "id": 76678,
             "lemma": "varm",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 23879,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 28189,
+            "lemma": "hjertelig",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 117897,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 166966,
+            "lemma": "imøtekommende",
             "type_": "lemma"
            }
           ],
@@ -471,12 +502,13 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "varme",
    "hgno": 1,
    "id": 76682,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "varme",
+   "mo_link": 1,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -523,8 +555,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-10-18 12:04:41",
- "suggest": [
-  "varme"
- ]
+ "submitted": "2026-08-25 06:00:53"
 }

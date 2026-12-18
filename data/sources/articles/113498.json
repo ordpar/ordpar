@@ -1,0 +1,123 @@
+{
+ "article_id": 113498,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "symbol for $",
+      "items": [
+       {
+        "text": "kilometer i timen",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 113497,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 156737,
+          "lemma": "km/h",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 29231,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 82745,
+          "lemma": "kilometer",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "km/t",
+   "hgno": 0,
+   "id": 156337,
+   "lemma": "km/t",
+   "paradigm_info": [
+    {
+     "from": "2023-10-09",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "km/t"
+      }
+     ],
+     "inflection_group": "SYM",
+     "paradigm_id": 43,
+     "standardisation": "STANDARD",
+     "tags": [
+      "SYM"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "km/time",
+   "hgno": 0,
+   "id": 164325,
+   "lemma": "km/time",
+   "paradigm_info": [
+    {
+     "from": "2020-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "km/time"
+      }
+     ],
+     "inflection_group": "SYM",
+     "paradigm_id": 43,
+     "standardisation": "STANDARD",
+     "tags": [
+      "SYM"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-03 09:00:17",
+ "suggest": [
+  "km/t",
+  "km/time"
+ ]
+}

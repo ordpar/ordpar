@@ -5,109 +5,302 @@
    {
     "elements": [
      {
-      "content": "$, $, $, $",
-      "items": [
+      "elements": [
        {
-        "article_id": 36664,
-        "definition_id": null,
-        "lemmas": [
+        "attest": [],
+        "content": "det å $ noen til noe",
+        "items": [
          {
-          "hgno": 0,
-          "id": 43042,
-          "lemma": "makt",
-          "type_": "lemma"
+          "article_id": 63143,
+          "definition_id": 3,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 72251,
+            "lemma": "tvinge",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
-        "type_": "article_ref"
+        "type_": "explanation"
        },
        {
-        "article_id": 46066,
-        "definition_id": 5,
-        "definition_order": 2,
-        "lemmas": [
+        "attest": [],
+        "content": "det å få noen til å gjøre noe de ikke vil (med makt, trusler $)",
+        "items": [
          {
-          "hgno": 2,
-          "id": 53075,
-          "lemma": "press",
-          "type_": "lemma"
+          "id": "e_l",
+          "type_": "entity"
          }
         ],
-        "type_": "article_ref"
+        "type_": "explanation"
        },
        {
-        "article_id": 64430,
-        "definition_id": null,
-        "lemmas": [
+        "attest": [],
+        "content": "$, $",
+        "items": [
          {
-          "hgno": 0,
-          "id": 73790,
-          "lemma": "undertrykkelse",
-          "type_": "lemma"
+          "article_id": 36664,
+          "definition_id": 7,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 43042,
+            "lemma": "makt",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          },
          {
-          "hgno": 0,
-          "id": 73793,
-          "lemma": "undertrykking",
-          "type_": "lemma"
+          "article_id": 46066,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 53075,
+            "lemma": "press",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
          }
         ],
-        "type_": "article_ref"
+        "type_": "explanation"
        },
        {
-        "article_id": 63867,
-        "definition_id": null,
-        "lemmas": [
-         {
-          "hgno": 0,
-          "id": 73129,
-          "lemma": "ufrihet",
-          "type_": "lemma"
-         }
-        ],
-        "type_": "article_ref"
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "bruke $ mot noen",
+         "items": [
+          {
+           "text": "tvang",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "vold og tvang",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
-      "type_": "explanation"
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
      },
      {
-      "content": "det å tvinge",
-      "items": [],
-      "type_": "explanation"
-     },
-     {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "bruke $ mot noen",
-       "items": [
-        {
-         "text": "tvang",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
-     },
-     {
-      "explanation": {
-       "content": "",
-       "items": []
-      },
-      "quote": {
-       "content": "handle under $",
-       "items": [
-        {
-         "text": "tvang",
-         "type_": "usage"
-        }
-       ]
-      },
-      "type_": "example"
+      "elements": [
+       {
+        "attest": [],
+        "content": "det å være $ til noe",
+        "items": [
+         {
+          "article_id": 63143,
+          "definition_id": 3,
+          "definition_order": 2,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 72251,
+            "lemma": "tvinge",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref",
+          "word_form": "tvunget"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 45258,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 1,
+            "id": 52239,
+            "lemma": "plikt",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 47047,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 54068,
+            "lemma": "påbud",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 63867,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 73129,
+            "lemma": "ufrihet",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 64430,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 73790,
+            "lemma": "undertrykkelse",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 73793,
+            "lemma": "undertrykking",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "handle under $",
+         "items": [
+          {
+           "text": "tvang",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "dette er helt frivilling og ingen tvang",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "kjenne arbeidet som en tvang",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "elements": [
+         {
+          "article_id": 8596,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 10056,
+            "lemma": "båndtvang",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 5158,
+            "lemma": "bandtvang",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 124549,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 129603,
+            "lemma": "passtvang",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 68809,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 79417,
+            "lemma": "visumtvang",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "intro": {
+         "content": "som etterledd i ord som",
+         "items": []
+        },
+        "type_": "compound_list"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
-    "id": 2,
+    "id": 1,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -117,7 +310,6 @@
     "items": [
      {
       "article_id": 63143,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 2,
@@ -131,8 +323,7 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -140,7 +331,9 @@
    "hgno": 0,
    "id": 72147,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "tvang",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -187,8 +380,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2019-01-08 07:54:27",
- "suggest": [
-  "tvang"
- ]
+ "submitted": "2024-11-04 11:48:28"
 }

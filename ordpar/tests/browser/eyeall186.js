@@ -23,7 +23,10 @@
 //              and "Show N more" opens them blanked;
 //   where      no eye under `defs` en (one under the examples' value, as today), none under
 //              Norwegian only; one on kid (100084: English but no example), none there under the
-//              examples' value; none on an untranslated article (10); a word page, a search answered
+//              examples' value; none on an untranslated article (137164, tics, with examples, no
+//              library row, reached by nothing in the admission order, since 2026-12-18; 60666,
+//              tiggerstav, until then; 10, a- II, until 2026-12-09 and 48942, rotfast, until
+//              2026-12-15, each translated since); a word page, a search answered
 //              in place, each full result of fange (a press blanks only its own), an article opened
 //              in a list row (its row's glosses hidden while blanked);
 //   mini       a small article opened in a blanked article: no cue, nothing hidden, no eye in it;
@@ -33,7 +36,7 @@
 // args: { mobile }   Result: { base, cases: {...} }
 import { open, base, args, run, done, sleep } from './cdp.js';
 
-const HUS = 24627, SLETT = 100500, KID = 100084, UNTR = 10;
+const HUS = 24627, SLETT = 100500, KID = 100084, UNTR = 137164;   // UNTR 10 until 2026-12-09, 48942 until 2026-12-15, 60666 until 2026-12-18
 const SHOWN = `(e => !!e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden')`;
 
 async function until(p, expr, ms = 15000) {

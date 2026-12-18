@@ -34,7 +34,8 @@ const PAGE = `(() => {
   if (!f) return null;
   const qs = [...f.querySelectorAll('[data-q]')].map((q) => {
     const kind = q.getAttribute('data-kind');
-    const field = q.querySelector('textarea, input[type=text]');
+    // a text box: its type left out where it is the default (site decisions 156, P5)
+    const field = q.querySelector('textarea, input[type=text], input:not([type])');
     const label = kind === 'one' || kind === 'many' ? q.querySelector('legend').textContent
       : (field && field.labels[0] ? field.labels[0].textContent : null);
     const holder = q.querySelector('[aria-describedby]');

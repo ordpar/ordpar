@@ -1,0 +1,118 @@
+{
+ "article_id": 99343,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "mer $ mindre provisorisk byggverk som i hovedsak består av en $ duk av plast",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 2706,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 3248,
+          "lemma": "armere",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "armert"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "jamfør $",
+    "items": [
+     {
+      "article_id": 21940,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 25632,
+        "lemma": "hall",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "hall",
+   "hgno": 0,
+   "id": 130572,
+   "inflection_class": "m1",
+   "initial_lexeme": "plast",
+   "lemma": "plasthall",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "plasthall"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "plasthallen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "plasthaller"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "plasthallene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-11-02 11:34:44",
+ "suggest": [
+  "plasthall"
+ ]
+}

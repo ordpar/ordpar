@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "utføre, være med på $",
         "items": [
          {
           "article_id": 9262,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -26,6 +26,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -37,6 +38,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -53,6 +55,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -69,6 +72,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -85,34 +89,26 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "$ ballett",
-         "items": [
-          {
-           "text": "danse",
-           "type_": "usage"
-          }
-         ]
+         "content": "hun danser ballett hver torsdag",
+         "items": []
         },
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "$ på line",
-         "items": [
-          {
-           "text": "danse",
-           "type_": "usage"
-          }
-         ]
+         "content": "gjestene danset til musikken",
+         "items": []
         },
         "type_": "example"
        },
@@ -194,16 +190,23 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
+        "content": "bevege seg urolig",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "content": "$, $, $",
         "items": [
          {
           "article_id": 24168,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -216,7 +219,6 @@
          },
          {
           "article_id": 62299,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -229,7 +231,6 @@
          },
          {
           "article_id": 18488,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -244,11 +245,7 @@
         "type_": "explanation"
        },
        {
-        "content": "bevege seg urolig",
-        "items": [],
-        "type_": "explanation"
-       },
-       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -265,6 +262,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -281,6 +279,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -297,6 +296,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -313,6 +313,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -325,10 +326,12 @@
        }
       ],
       "id": 6,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 4,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -338,36 +341,36 @@
     "items": [
      {
       "id": "g.fr.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "av $ $",
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "dansa",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "danse",
    "hgno": 0,
    "id": 10944,
    "inflection_class": "v1",
+   "is_standard": true,
    "lemma": "danse",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -721,8 +724,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2020-11-26 14:58:30",
- "suggest": [
-  "danse"
- ]
+ "submitted": "2026-04-13 10:48:57"
 }

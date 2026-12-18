@@ -1,0 +1,110 @@
+{
+ "article_id": 114602,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$, sum i regnskap $ $",
+      "items": [
+       {
+        "article_id": 45721,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 3,
+          "id": 81782,
+          "lemma": "post",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 106635,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 138651,
+          "lemma": "skattemelding",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "post",
+   "hgno": 0,
+   "id": 100809,
+   "inflection_class": "m1",
+   "initial_lexeme": "fradrag",
+   "junction": "s",
+   "lemma": "fradragspost",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "fradragspost"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "fradragsposten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "fradragsposter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "fradragspostene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-11-03 13:39:13",
+ "suggest": [
+  "fradragspost"
+ ]
+}

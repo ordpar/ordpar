@@ -7,11 +7,13 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "sykehus eller sykehusavdeling der pasienter blir behandlet",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -20,7 +22,6 @@
          "content": "psykiatrisk $",
          "items": [
           {
-           "items": [],
            "text": "klinikk",
            "type_": "usage"
           }
@@ -69,6 +70,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "arbeidslokale for lege, tannlege $",
         "items": [
          {
@@ -107,6 +109,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "sted der syke dyr får behandling",
         "items": [],
         "type_": "explanation"
@@ -140,6 +143,7 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "praktisk medisinsk undervisning med pasient til stede",
         "items": [],
         "type_": "explanation"
@@ -178,7 +182,6 @@
       "type_": "entity"
      },
      {
-      "items": [],
       "text": "kline",
       "type_": "usage"
      }
@@ -193,6 +196,7 @@
    "hgno": 0,
    "id": 35527,
    "inflection_class": "m1",
+   "is_standard": true,
    "lemma": "klinikk",
    "paradigm_info": [
     {
@@ -240,8 +244,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2023-05-08 12:43:13",
- "suggest": [
-  "klinikk"
- ]
+ "submitted": "2026-11-17 12:56:26"
 }

@@ -1,0 +1,87 @@
+{
+ "article_id": 40404,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "dag der ens fornavn samsvarer med helgennavnet som er ført opp i almanakken for den dagen, $ feiret i $ land",
+      "items": [
+       {
+        "id": "saerl",
+        "type_": "entity"
+       },
+       {
+        "id": "kat_e",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "dag",
+   "hgno": 0,
+   "id": 47283,
+   "inflection_class": "m1",
+   "initial_lexeme": "navn",
+   "junction": "e",
+   "lemma": "navnedag",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "navnedag"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "navnedagen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "navnedager"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "navnedagene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-08-30 12:50:05",
+ "suggest": [
+  "navnedag"
+ ]
+}

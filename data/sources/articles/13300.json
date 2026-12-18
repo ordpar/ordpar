@@ -1,0 +1,118 @@
+{
+ "article_id": 13300,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ en drikker om $",
+      "items": [
+       {
+        "article_id": 28161,
+        "definition_id": 5,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 33363,
+          "lemma": "kaffe",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 13299,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 15451,
+          "lemma": "ettermiddag",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "ettermiddagen"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "ta en sjokoladebit til ettermiddagskaffen",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kaffe",
+   "hgno": 0,
+   "id": 15452,
+   "inflection_class": "m1",
+   "initial_lexeme": "ettermiddag",
+   "junction": "s",
+   "lemma": "ettermiddagskaffe",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ettermiddagskaffe"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ettermiddagskaffen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ettermiddagskaffer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ettermiddagskaffene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-01-25 10:52:09",
+ "suggest": [
+  "ettermiddagskaffe"
+ ]
+}

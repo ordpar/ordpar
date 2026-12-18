@@ -7,7 +7,29 @@
      {
       "elements": [
        {
-        "content": "$, $",
+        "attest": [],
+        "content": "som ikke er $",
+        "items": [
+         {
+          "article_id": 31667,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 37232,
+            "lemma": "korrekt",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$, $, $",
         "items": [
          {
           "article_id": 18874,
@@ -24,8 +46,23 @@
           "type_": "article_ref"
          },
          {
+          "article_id": 14124,
+          "definition_id": 6,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 84430,
+            "lemma": "feil",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
           "article_id": 38713,
-          "definition_id": null,
+          "definition_id": 2,
+          "definition_order": 1,
           "lemmas": [
            {
             "hgno": 0,
@@ -40,12 +77,13 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
         },
         "quote": {
-         "content": "$ opplysninger",
+         "content": "de har gitt $ opplysninger",
          "items": [
           {
            "text": "ukorrekte",
@@ -57,32 +95,38 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "ikke (allment) akseptert",
         "items": [],
         "type_": "explanation"
        },
        {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "$ opptreden, språkbruk",
-         "items": [
-          {
-           "text": "ukorrekt",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 64715,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 74099,
+            "lemma": "upassende",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -97,27 +141,120 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "$ opptreden",
+         "items": [
+          {
+           "text": "ukorrekt",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       },
+       {
+        "article": {
+         "article_id": 133703,
+         "body": {
+          "definitions": [
+           {
+            "elements": [
+             {
+              "attest": [],
+              "content": "som ikke er i samsvar med rådende oppfatninger",
+              "items": [],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "content": "$ $",
+              "items": [
+               {
+                "id": "mots",
+                "type_": "entity"
+               },
+               {
+                "article_id": 125147,
+                "lemmas": [
+                 {
+                  "hgno": 0,
+                  "id": 2010290,
+                  "lemma": "politisk korrekt",
+                  "type_": "lemma"
+                 }
+                ],
+                "type_": "article_ref"
+               }
+              ],
+              "type_": "explanation"
+             },
+             {
+              "attest": [],
+              "explanation": {
+               "content": "",
+               "items": []
+              },
+              "quote": {
+               "content": "en politisk ukorrekt kommentar",
+               "items": []
+              },
+              "type_": "example"
+             }
+            ],
+            "id": 1,
+            "sub_definition": false,
+            "type_": "definition"
+           }
+          ]
+         },
+         "lemmas": [
+          {
+           "hgno": 0,
+           "id": 2981655,
+           "lemma": "politisk ukorrekt",
+           "type_": "lemma"
+          }
+         ]
+        },
+        "article_id": 133703,
+        "intro": {
+         "content": "",
+         "items": []
+        },
+        "lemmas": [
+         "politisk ukorrekt"
+        ],
+        "type_": "sub_article"
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "korrekt",
    "hgno": 0,
    "id": 73365,
    "inflection_class": "a2",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "ukorrekt",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "2014-01-01",
@@ -180,8 +317,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2019-01-08 07:54:29",
- "suggest": [
-  "ukorrekt"
- ]
+ "submitted": "2024-06-19 14:12:01"
 }

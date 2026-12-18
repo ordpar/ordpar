@@ -1,0 +1,248 @@
+{
+ "article_id": 22529,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som lager hatter",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 38868,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 45595,
+          "lemma": "modist",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 116254,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "det er forskjell på en betydelig og en ubetydelig person",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1141548,
+         "lemma": "det er forskjell på kong Salomo og Jørgen hattemaker",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 116254,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "det er forskjell på kong Salomo og Jørgen hattemaker"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 117852,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "en betydelig og en ubetydelig person",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $",
+            "items": [
+             {
+              "id": "jf",
+              "type_": "entity"
+             },
+             {
+              "article_id": 116254,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1141548,
+                "lemma": "det er forskjell på kong Salomo og Jørgen hattemaker",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "også bak fengselsmurene er det forskjell på kong Salomo og Jørgen hattemaker",
+             "items": []
+            },
+            "type_": "example"
+           },
+           {
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "det var en budrunde mellom kong Salomo og Jørgen hattemaker",
+             "items": []
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1142586,
+         "lemma": "kong Salomo og Jørgen hattemaker",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 117852,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "kong Salomo og Jørgen hattemaker"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 3,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "relation"
+     },
+     {
+      "article_id": 36619,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 230,
+        "lemma": "-maker",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "maker",
+   "hgno": 0,
+   "id": 26399,
+   "inflection_class": "m2",
+   "initial_lexeme": "hatt",
+   "junction": "e",
+   "lemma": "hattemaker",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "hattemaker"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "hattemakeren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "hattemakere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "hattemakerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-05-26 15:53:31",
+ "suggest": [
+  "hattemaker"
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "article_id": 10861,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ for $ av et foretak eller en avdeling",
+      "items": [
+       {
+        "article_id": 45117,
+        "definition_id": 5,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 52093,
+          "lemma": "plan",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 10841,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12673,
+          "lemma": "drift",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "driften"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "følge bedriftens driftsplan",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "relation"
+     },
+     {
+      "article_id": 45117,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 52093,
+        "lemma": "plan",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "plan",
+   "hgno": 0,
+   "id": 12694,
+   "inflection_class": "m1",
+   "initial_lexeme": "drift",
+   "junction": "s",
+   "lemma": "driftsplan",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "driftsplan"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "driftsplanen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "driftsplaner"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "driftsplanene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-12-10 11:11:05",
+ "suggest": [
+  "driftsplan"
+ ]
+}

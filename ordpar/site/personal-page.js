@@ -123,7 +123,8 @@
    * where its headword's `snip/` file names it one and still has that same text (site
    * decisions 116, Robin 2026-10-24: only the summary glosses semibold); an English definition
    * line, a text that has changed since, or no file (offline without the copy) stays regular.
-   * The entry's own shape is unchanged, so a favourite saved before 116 follows too. */
+   * The entry's own shape is unchanged, so a favourite saved before 116 follows too; its marks
+   * (site decisions 196: qualifiers, explanation entries, mentions) come from the same file. */
   function markGloss(snip, e) {
     var L = global.ordparLookup;
     if (!L || !L.loadSnippets || !L.isGloss || !L.writeGloss) { return; }
@@ -133,7 +134,10 @@
     try { got = L.loadSnippets(L.snipKey(L.fold(word))); } catch (err) { return; }
     Promise.resolve(got).then(function (snips) {
       var id = String(e.id);
-      if (snips && snips[id] === e.snip && L.isGloss(snips, id)) { L.writeGloss(snip, e.snip, true); }
+      // site decisions 196: its qualifiers, explanation entries and mentions drawn too
+      if (snips && snips[id] === e.snip && L.isGloss(snips, id)) {
+        L.writeGloss(snip, e.snip, true, L.glossMarks ? L.glossMarks(snips, id) : '');
+      }
     }).catch(function () {});
   }
 

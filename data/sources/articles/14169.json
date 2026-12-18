@@ -7,25 +7,26 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "kjempe med hogg- $ stikkvåpen, særlig som sport",
         "items": [
          {
           "id": "el",
-          "type_": "relation"
+          "type_": "entity"
          }
         ],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$ $",
         "items": [
          {
           "id": "jf",
-          "type_": "relation"
+          "type_": "entity"
          },
          {
           "article_id": 14174,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -41,16 +42,19 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 68239,
-          "definition_id": null,
+          "definition_id": 2,
+          "definition_order": 1,
           "lemmas": [
            {
             "hgno": 2,
@@ -63,7 +67,6 @@
          },
          {
           "article_id": 19558,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -78,6 +81,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -94,6 +98,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -209,10 +214,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -222,35 +229,34 @@
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "samme opprinnelse som $ $ ‘kjempe’",
     "items": [
      {
       "id": "eng.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "fight",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    },
    {
     "content": "$ med $",
     "items": [
      {
       "id": "besl",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "article_id": 13627,
-      "definition_id": null,
       "lemmas": [
        {
         "hgno": 0,
@@ -264,16 +270,15 @@
     ],
     "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "fekte",
    "hgno": 0,
    "id": 16419,
    "inflection_class": "v1",
+   "is_standard": true,
    "lemma": "fekte",
    "paradigm_info": [
     {
@@ -628,8 +633,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-04-12 10:18:13",
- "suggest": [
-  "fekte"
- ]
+ "submitted": "2026-11-13 09:47:07"
 }

@@ -34,8 +34,11 @@ import { open, base, args, run, done, sleep } from './cdp.js';
 const SAVED = { defs: 'no', exlimit: '2', listview: 'multi' };
 const THEME = args.dark ? 'dark' : 'light';
 const OTHER = args.dark ? 'light' : 'dark';
-const EXPECT = `https://ordpar.no/bm-en/#theme=${THEME}&defs=no&exlimit=2&listview=multi&q={{str}}`;
-const CSS = '.ordpar-header, .ordpar-footer, .ordpar-devnote { display: none !important; }';
+// site decisions 191 (2026-11-18): the compact mode's flag first; /more/'s CSS line gone, so its
+// code lines are counted (LINES, one since 191) rather than taken to be two
+const EXPECT = `https://ordpar.no/bm-en/#popup=on&theme=${THEME}&defs=no&exlimit=2&listview=multi&q={{str}}`;
+const LINES = `document.querySelectorAll('.ordpar-about .ordpar-code').length`;
+const WIRED = `document.querySelectorAll('.ordpar-code-copy').length > 0 && document.querySelectorAll('.ordpar-code-copy').length === ${LINES}`;
 const KEYS_NOT_SETTINGS = ['history', 'favourites', 'offline', 'offline-update', 'install-offer'];
 
 async function until(s, expr, ms = 15000) {
@@ -220,7 +223,8 @@ run(async () => {
 
   // ---- /more/ in the new tab
   await goto(t2, base + '/more/#popup');
-  await until(t2, `document.querySelectorAll('.ordpar-code-copy').length === 2`, 8000);
+  await until(t2, WIRED, 8000);
+  const nLines = await t2.eval(LINES);
   res.more = await t2.eval(`(() => { const boxes = [...document.querySelectorAll('.ordpar-about .ordpar-code')];
     return { lines: boxes.map(b => b.querySelector('code').textContent),
       buttons: boxes.map(b => { const x = b.querySelector('.ordpar-code-copy'); return x ? x.textContent : null; }),
@@ -233,7 +237,7 @@ run(async () => {
   res.more.shotBefore = await shot(t2, 'more-popup', '#popup', '#popup ~ ol + p + p');
   // each button in turn (`data-next` marks the one to press), the clipboard emptied first
   res.more.clicks = [];
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < nLines; i++) {
     await t2.eval(`(async () => { try { await navigator.clipboard.writeText('-'); } catch (e) {} return true; })()`);
     await t2.eval(`(document.querySelectorAll('.ordpar-about .ordpar-code-copy').forEach((b, j) => b.toggleAttribute('data-next', j === ${i})), true)`);
     await press(p, t2, '.ordpar-about .ordpar-code-copy[data-next]');
@@ -248,7 +252,7 @@ run(async () => {
   }
   // one click on a line still selects it whole
   res.more.select = [];
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < nLines; i++) {
     await t2.eval(`(getSelection().removeAllRanges(), document.querySelectorAll('.ordpar-about .ordpar-code code').forEach((c, j) => c.toggleAttribute('data-next', j === ${i})), true)`);
     await press(p, t2, '.ordpar-about .ordpar-code code[data-next]');
     await sleep(150);
@@ -290,7 +294,7 @@ run(async () => {
     selected: getSelection().toString() })`) };
   res.fallback.settings.shot = await shot(t2, 'settings-refused', '.ordpar-stored', '.ordpar-settings-status');
   await goto(t2, base + '/more/#popup');
-  await until(t2, `document.querySelectorAll('.ordpar-code-copy').length === 2`, 8000);
+  await until(t2, WIRED, 8000);
   await t2.eval(refuse);
   await t2.eval(`(getSelection().removeAllRanges(), true)`);
   await press(p, t2, '.ordpar-about .ordpar-code-copy');
@@ -313,5 +317,5 @@ run(async () => {
   }
   res.final = await t2.eval(STORED);
   try { await p.raw('Target.closeTarget', { targetId }); } catch (e) { /* closed with the context */ }
-  await done({ base, expect: EXPECT, css: CSS, before, ...res });
+  await done({ base, expect: EXPECT, before, ...res });
 });

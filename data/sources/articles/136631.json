@@ -1,0 +1,120 @@
+{
+ "article_id": 136631,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "teknikk innen $ der en eksponerer en $ på et stort materiale ($ tekst eller bilder) og målet er at datamodellen kan $ data som etterligner materialet den er trent på",
+      "items": [
+       {
+        "article_id": 123721,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2007941,
+          "lemma": "maskinlæring",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 109156,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 93444,
+          "lemma": "datamodell",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "f_eks",
+        "type_": "entity"
+       },
+       {
+        "article_id": 19455,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 22730,
+          "lemma": "generere",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "teksten er laget ved hjelp av generativ kunstig intelligens",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "content": "Se: $",
+      "items": [
+       {
+        "article_id": 19450,
+        "lemmas": [
+         {
+          "lemma": "generativ"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "generativ kunstig intelligens",
+   "hgno": 0,
+   "id": 3077914,
+   "is_standard": true,
+   "lemma": "generativ kunstig intelligens",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2025-09-16",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "generativ kunstig intelligens"
+      }
+     ],
+     "inflection_group": "EXPR",
+     "paradigm_id": 2470,
+     "standardisation": "REGISTERED",
+     "tags": [
+      "EXPR"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-05-28 14:42:20"
+}

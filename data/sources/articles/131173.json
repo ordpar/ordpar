@@ -1,0 +1,128 @@
+{
+ "article_id": 131173,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "i nynorsk: $ som dannes ved at $ $ $ legges til en verbstamme",
+      "items": [
+       {
+        "article_id": 44372,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 51340,
+          "lemma": "passiv",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "text": "-ast",
+        "type_": "usage"
+       },
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "text": "-st",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 131174,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2926833,
+          "lemma": "st-verb",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "passiv",
+   "hgno": 0,
+   "id": 2926832,
+   "inflection_class": "m1",
+   "initial_lexeme": "st",
+   "is_standard": true,
+   "junction": "-",
+   "lemma": "st-passiv",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "st-passiv"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "st-passiven"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "st-passiver"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "st-passivene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-09-23 12:40:07"
+}

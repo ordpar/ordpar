@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ av $",
       "items": [
        {
         "article_id": 11243,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 1,
@@ -21,19 +21,18 @@
         "type_": "article_ref"
        },
        {
-        "article_id": 15128,
-        "definition_id": 2,
-        "definition_order": 1,
+        "article_id": 136668,
+        "definition_id": null,
         "lemmas": [
          {
-          "hgno": 0,
-          "id": 17541,
+          "hgno": 1,
+          "id": 3078181,
           "lemma": "fjær",
           "type_": "lemma"
          },
          {
-          "hgno": 0,
-          "id": 17578,
+          "hgno": 1,
+          "id": 3078182,
           "lemma": "fjør",
           "type_": "lemma"
          }
@@ -44,6 +43,7 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -56,10 +56,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -68,6 +68,7 @@
    "id": 98341,
    "inflection_class": "m1",
    "initial_lexeme": "fjær",
+   "is_standard": true,
    "lemma": "fjærdusk",
    "paradigm_info": [
     {
@@ -113,10 +114,60 @@
     }
    ],
    "split_inf": false
+  },
+  {
+   "final_lexeme": "dusk",
+   "hgno": 0,
+   "id": 98318,
+   "inflection_class": "m1",
+   "initial_lexeme": "fjør",
+   "is_standard": true,
+   "lemma": "fjørdusk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "fjørdusk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "fjørdusken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "fjørdusker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "fjørduskene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
   }
  ],
- "submitted": "2021-09-17 16:14:25",
- "suggest": [
-  "fjærdusk"
- ]
+ "submitted": "2026-11-02 07:30:53"
 }

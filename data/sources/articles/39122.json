@@ -298,7 +298,7 @@
   ],
   "etymology": [
    {
-    "content": "av $  og $",
+    "content": "av $ og $ i betydningen ‘fornøyelse’, $ $ $",
     "items": [
      {
       "article_id": 39214,
@@ -313,16 +313,20 @@
       "type_": "article_ref"
      },
      {
-      "article_id": 48727,
-      "lemmas": [
-       {
-        "hgno": 2,
-        "id": 81809,
-        "lemma": "ro",
-        "type_": "lemma"
-       }
-      ],
-      "type_": "article_ref"
+      "text": "ro",
+      "type_": "usage"
+     },
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "id": "sv",
+      "type_": "entity"
+     },
+     {
+      "text": "rolig",
+      "type_": "usage"
      }
     ],
     "type_": "etymology_reference"
@@ -331,11 +335,11 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "moro",
    "hgno": 1,
    "id": 45874,
    "inflection_class": "m1, f1",
+   "is_standard": true,
    "lemma": "moro",
    "paradigm_info": [
     {
@@ -424,8 +428,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-10-08 12:23:55",
- "suggest": [
-  "moro"
- ]
+ "submitted": "2026-11-16 13:25:35"
 }

@@ -6,7 +6,28 @@
     "elements": [
      {
       "attest": [],
-      "content": "$",
+      "content": "ond $",
+      "items": [
+       {
+        "article_id": 19936,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 23237,
+          "lemma": "gjerning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
       "items": [
        {
         "article_id": 63913,
@@ -15,6 +36,18 @@
           "hgno": 0,
           "id": 73178,
           "lemma": "ugjerning",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 38616,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 45279,
+          "lemma": "misgjerning",
           "type_": "lemma"
          }
         ],
@@ -60,12 +93,12 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "dåd",
    "hgno": 0,
    "id": 72984,
    "inflection_class": "m1",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "udåd",
    "paradigm_info": [
     {
@@ -113,8 +146,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-06-11 09:17:55",
- "suggest": [
-  "udåd"
- ]
+ "submitted": "2026-11-03 07:57:51"
 }

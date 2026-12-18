@@ -5,11 +5,11 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ til å pumpe vann opp $ fram med",
       "items": [
        {
         "article_id": 46874,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 1,
@@ -22,12 +22,13 @@
        },
        {
         "id": "el",
-        "type_": "relation"
+        "type_": "entity"
        }
       ],
       "type_": "explanation"
      },
      {
+      "attest": [],
       "explanation": {
        "content": "",
        "items": []
@@ -45,10 +46,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -57,6 +58,7 @@
    "id": 76445,
    "inflection_class": "m1, f1",
    "initial_lexeme": "vann",
+   "is_standard": true,
    "lemma": "vannpumpe",
    "paradigm_info": [
     {
@@ -143,104 +145,7 @@
     }
    ],
    "split_inf": false
-  },
-  {
-   "final_lexeme": "pumpe",
-   "hgno": 0,
-   "id": 77165,
-   "inflection_class": "m1, f1",
-   "initial_lexeme": "vass",
-   "lemma": "vasspumpe",
-   "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vasspumpe"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vasspumpen"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vasspumper"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vasspumpene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 566,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Masc"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vasspumpe"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vasspumpa"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vasspumper"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vasspumpene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 762,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Fem"
-     ],
-     "to": null
-    }
-   ],
-   "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:29",
- "suggest": [
-  "vannpumpe",
-  "vasspumpe"
- ]
+ "submitted": "2026-11-26 11:31:46"
 }

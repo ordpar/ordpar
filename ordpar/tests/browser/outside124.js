@@ -61,6 +61,11 @@ run(async () => {
     await p.goto(base + '/bm-en/', 300);
     await p.eval('localStorage.clear(); true');
     await p.goto(base + '/settings/', 800);
+    // site decisions 199: Language (defs, exlimit and the rest) is folded and closed when the page
+    // opens; opened first by a press on its heading, as a reader would (nothing on a build without
+    // the folds), and the page back at its top
+    const sum = await mid(`document.querySelector('details.ordpar-settings-subfold:not([open]):has(fieldset[data-setting="defs"]) > summary')`, true);
+    if (sum) { await press(sum); await p.eval('window.scrollTo(0, 0); true'); await sleep(150); }
   };
 
   // --- settings: a choice of another setting
@@ -138,7 +143,9 @@ run(async () => {
     await sleep(700);
     scroll.moved = Math.round((await p.eval('scrollY')) - y0);
     scroll.after = await state('defs');
-    scroll.stored = await p.eval(`Object.keys(localStorage).length`);
+    // what a tap would have stored: the settings' keys (the one-time move's mark of site decisions
+    // 224/226, `shell.js` `moveOldDefaults`, is written by any page's first load, so not counted)
+    scroll.stored = await p.eval(`Object.keys(localStorage).filter(k => k !== 'ordpar-moved-226').length`);
   }
 
   await done({ base, w: W, pointer: TOUCH ? 'touch' : 'mouse', settings, select, other, scroll });

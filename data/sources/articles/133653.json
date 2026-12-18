@@ -1,0 +1,154 @@
+{
+ "article_id": 133653,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "psykisk sykdom kjennetegnet av $ og $",
+      "items": [
+       {
+        "article_id": 63067,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 72167,
+          "lemma": "tvangstanke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "tvangstanker"
+       },
+       {
+        "article_id": 63059,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 72158,
+          "lemma": "tvangshandling",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "tvangshandlinger"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$, $",
+      "items": [
+       {
+        "article_id": 133545,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 2847884,
+          "lemma": "tvangslidelse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 63065,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 72165,
+          "lemma": "tvangsnevrose",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 72164,
+          "lemma": "tvangsneurose",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ $ for $",
+    "items": [
+     {
+      "id": "eng",
+      "type_": "entity"
+     },
+     {
+      "id": "fork",
+      "type_": "entity"
+     },
+     {
+      "text": "obsessive-compulsive disorder",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "OCD",
+   "hgno": 0,
+   "id": 2981570,
+   "inflection_class": "m.",
+   "is_standard": true,
+   "lemma": "OCD",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "2020-03-03",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "OCD"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "OCD-en"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 572,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-10-24 13:57:43"
+}

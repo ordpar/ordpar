@@ -1,0 +1,261 @@
+{
+ "article_id": 42897,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$: fellesbetegnelse på dialektene på Østlandet, Nordmøre og i Trøndelag",
+      "items": [
+       {
+        "id": "i_spraakv",
+        "type_": "domain"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "relation"
+       },
+       {
+        "article_id": 68082,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 1,
+          "id": 78608,
+          "lemma": "vestnorsk",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 110252,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "normalisert talemål på Østlandet",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "type_": "definition"
+         }
+        ],
+        "pronunciation": []
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1140732,
+         "lemma": "standard østnorsk",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 110252,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "standard østnorsk"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "substantivering av $",
+    "items": [
+     {
+      "article_id": 42898,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 81196,
+        "lemma": "østnorsk",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 2,
+        "id": 3882,
+        "lemma": "austnorsk",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "norsk",
+   "hgno": 1,
+   "id": 81197,
+   "inflection_class": "m1, n.",
+   "initial_lexeme": "øst",
+   "lemma": "østnorsk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "østnorsk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "østnorsken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "østnorsker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "østnorskene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "østnorsk"
+      }
+     ],
+     "inflection_group": "NOUN_uninfl",
+     "paradigm_id": 758,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter",
+      "Uninfl"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "added_norm": false,
+   "final_lexeme": "norsk",
+   "hgno": 1,
+   "id": 3883,
+   "inflection_class": "m1, n.",
+   "initial_lexeme": "aust",
+   "lemma": "austnorsk",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "austnorsk"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "austnorsken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "austnorsker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "austnorskene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "austnorsk"
+      }
+     ],
+     "inflection_group": "NOUN_uninfl",
+     "paradigm_id": 758,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter",
+      "Uninfl"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-17 09:50:33",
+ "suggest": [
+  "østnorsk",
+  "austnorsk"
+ ]
+}

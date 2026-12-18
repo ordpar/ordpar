@@ -1,0 +1,87 @@
+{
+ "article_id": 135466,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "fengselsstraff som må sones",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$ $",
+      "items": [
+       {
+        "id": "t_forsk_f",
+        "type_": "entity"
+       },
+       {
+        "article_id": 109390,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 162229,
+          "lemma": "fullbyrdingsutsettelse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "Se: $",
+      "items": [
+       {
+        "article_id": 63690,
+        "lemmas": [
+         {
+          "lemma": "ubetinget"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "ubetinget fengsel",
+   "hgno": 0,
+   "id": 3044993,
+   "is_standard": true,
+   "lemma": "ubetinget fengsel",
+   "paradigm_info": [
+    {
+     "from": "2024-10-24",
+     "inflection": [
+      {
+       "tags": [],
+       "word_form": "ubetinget fengsel"
+      }
+     ],
+     "inflection_group": "EXPR",
+     "paradigm_id": 2470,
+     "standardisation": "REGISTERED",
+     "tags": [
+      "EXPR"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2026-10-29 09:11:12"
+}

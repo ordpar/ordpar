@@ -1,0 +1,181 @@
+{
+ "article_id": 38109,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som er av $ minner om $",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 38104,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 44712,
+          "lemma": "metall",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "stemmen hadde en $ klang",
+       "items": [
+        {
+         "items": [],
+         "text": "metallisk",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 122778,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "$",
+            "items": [
+             {
+              "article_id": 38104,
+              "definition_id": 2,
+              "definition_order": 1,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 44712,
+                "lemma": "metall",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2006305,
+         "lemma": "metallisk grunnstoff",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 122778,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "metallisk grunnstoff"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "metallisk",
+   "hgno": 0,
+   "id": 44717,
+   "inflection_class": "a2",
+   "lemma": "metallisk",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "metallisk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "metalliske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "metalliske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "metallisk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2016-12-05 01:52:34",
+ "suggest": [
+  "metallisk"
+ ]
+}

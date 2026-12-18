@@ -1,0 +1,134 @@
+{
+ "article_id": 16307,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "større forstue",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 68064,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 78587,
+          "lemma": "vestibyle",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 15911,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 18466,
+        "lemma": "for-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 21940,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 25632,
+        "lemma": "hall",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "hall",
+   "hgno": 0,
+   "id": 18912,
+   "inflection_class": "m1",
+   "initial_lexeme": "for",
+   "lemma": "forhall",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "forhall"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "forhallen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "forhaller"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "forhallene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2021-09-17 10:15:23",
+ "suggest": [
+  "forhall"
+ ]
+}

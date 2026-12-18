@@ -22,12 +22,6 @@
           "id": 76397,
           "lemma": "vannledning",
           "type_": "lemma"
-         },
-         {
-          "hgno": 0,
-          "id": 77098,
-          "lemma": "vassledning",
-          "type_": "lemma"
          }
         ],
         "type_": "article_ref"
@@ -61,7 +55,6 @@
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "rør",
    "hgno": 0,
    "id": 76459,
@@ -69,49 +62,7 @@
    "initial_lexeme": "vann",
    "is_standard": true,
    "lemma": "vannrør",
-   "mo_link": 0,
    "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vannrør"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vannrøret"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vannrør"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vannrørene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 679,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
-    },
     {
      "from": "1996-01-01",
      "inflection": [
@@ -152,61 +103,6 @@
       "Neuter"
      ],
      "to": null
-    }
-   ],
-   "split_inf": false
-  },
-  {
-   "added_norm": false,
-   "final_lexeme": "rør",
-   "hgno": 0,
-   "id": 77179,
-   "inflection_class": "n1",
-   "initial_lexeme": "vass",
-   "is_standard": true,
-   "lemma": "vassrør",
-   "mo_link": 0,
-   "paradigm_info": [
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Sing",
-        "Ind"
-       ],
-       "word_form": "vassrør"
-      },
-      {
-       "tags": [
-        "Sing",
-        "Def"
-       ],
-       "word_form": "vassrøret"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Ind"
-       ],
-       "word_form": "vassrør"
-      },
-      {
-       "tags": [
-        "Plur",
-        "Def"
-       ],
-       "word_form": "vassrørene"
-      }
-     ],
-     "inflection_group": "NOUN_regular",
-     "paradigm_id": 679,
-     "standardisation": "STANDARD",
-     "tags": [
-      "NOUN",
-      "Neuter"
-     ],
-     "to": null
     },
     {
      "from": "1996-01-01",
@@ -216,32 +112,32 @@
         "Sing",
         "Ind"
        ],
-       "word_form": "vassrør"
+       "word_form": "vannrør"
       },
       {
        "tags": [
         "Sing",
         "Def"
        ],
-       "word_form": "vassrøret"
+       "word_form": "vannrøret"
       },
       {
        "tags": [
         "Plur",
         "Ind"
        ],
-       "word_form": "vassrør"
+       "word_form": "vannrør"
       },
       {
        "tags": [
         "Plur",
         "Def"
        ],
-       "word_form": "vassrøra"
+       "word_form": "vannrørene"
       }
      ],
      "inflection_group": "NOUN_regular",
-     "paradigm_id": 669,
+     "paradigm_id": 679,
      "standardisation": "STANDARD",
      "tags": [
       "NOUN",
@@ -253,5 +149,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2025-02-11 12:50:57"
+ "submitted": "2026-11-26 11:44:28"
 }

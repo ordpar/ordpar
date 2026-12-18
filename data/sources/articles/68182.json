@@ -5,16 +5,75 @@
    {
     "elements": [
      {
-      "content": "elektronisk spill på videokassett",
-      "items": [],
+      "attest": [],
+      "content": "$ som spilles på ulike typer spillkonsoller, PC eller smarttelefon",
+      "items": [
+       {
+        "article_id": 56057,
+        "definition_id": 11,
+        "definition_order": 6,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 64512,
+          "lemma": "spill",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 64352,
+          "lemma": "spell",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
       "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "$",
+      "items": [
+       {
+        "article_id": 106657,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 93478,
+          "lemma": "dataspill",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 163487,
+          "lemma": "dataspell",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "videospill kan være lærerike",
+       "items": []
+      },
+      "type_": "example"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -23,6 +82,7 @@
    "id": 78710,
    "inflection_class": "n1",
    "initial_lexeme": "video",
+   "is_standard": true,
    "lemma": "videospill",
    "paradigm_info": [
     {
@@ -116,6 +176,7 @@
    "id": 78709,
    "inflection_class": "n1",
    "initial_lexeme": "video",
+   "is_standard": true,
    "lemma": "videospell",
    "paradigm_info": [
     {
@@ -204,9 +265,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:01:59",
- "suggest": [
-  "videospill",
-  "videospell"
- ]
+ "submitted": "2026-10-29 08:56:08"
 }

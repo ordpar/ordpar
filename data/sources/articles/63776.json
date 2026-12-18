@@ -6,7 +6,7 @@
     "elements": [
      {
       "attest": [],
-      "content": "som ikke er farlig",
+      "content": "som ikke innebærer fare",
       "items": [],
       "type_": "explanation"
      },
@@ -49,16 +49,36 @@
     "sub_definition": false,
     "type_": "definition"
    }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 13910,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 16134,
+        "lemma": "farlig",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
   ]
  },
  "lemmas": [
   {
-   "added_norm": false,
    "final_lexeme": "farlig",
    "hgno": 0,
    "id": 73020,
    "inflection_class": "a2",
    "initial_lexeme": "u",
+   "is_standard": true,
    "lemma": "ufarlig",
    "paradigm_info": [
     {
@@ -122,8 +142,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2024-06-11 09:55:06",
- "suggest": [
-  "ufarlig"
- ]
+ "submitted": "2026-11-03 11:43:06"
 }

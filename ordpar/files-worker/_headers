@@ -1,0 +1,20 @@
+# The files Worker's response headers (site decisions 156), copied into the assets folder by
+# `ordpar/deploy.py prepare`. Every file under /offline/ and /audio/ is named by its content's hash,
+# so it never changes under its name: a year's cache, immutable. Only https://ordpar.no may read
+# them (CORS); the site's look builds and tests read their own copies, same-origin.
+/offline/*
+  Access-Control-Allow-Origin: https://ordpar.no
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/audio/*
+  Access-Control-Allow-Origin: https://ordpar.no
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+# the list of every file this version serves, which the deploy reads before it publishes the site:
+# never cached
+/files.json
+  Access-Control-Allow-Origin: https://ordpar.no
+  Cache-Control: no-store
+  X-Content-Type-Options: nosniff

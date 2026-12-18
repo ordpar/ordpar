@@ -5,85 +5,29 @@
    {
     "elements": [
      {
-      "elements": [
+      "attest": [],
+      "content": "$",
+      "items": [
        {
-        "content": "$",
-        "items": [
+        "article_id": 66812,
+        "definition_id": 2,
+        "definition_order": 1,
+        "lemmas": [
          {
-          "article_id": 66812,
-          "definition_id": null,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 76817,
-            "lemma": "vaske",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
+          "hgno": 0,
+          "id": 76817,
+          "lemma": "vaske",
+          "type_": "lemma"
          }
         ],
-        "type_": "explanation"
+        "type_": "article_ref"
        }
       ],
-      "id": 2,
-      "type_": "definition"
-     },
-     {
-      "elements": [
-       {
-        "content": "$ $ $: $",
-        "items": [
-         {
-          "id": "arkais",
-          "type_": "rhetoric"
-         },
-         {
-          "id": "el",
-          "type_": "relation"
-         },
-         {
-          "id": "i_rel",
-          "type_": "domain"
-         },
-         {
-          "article_id": 48132,
-          "definition_id": null,
-          "lemmas": [
-           {
-            "hgno": 0,
-            "id": 55286,
-            "lemma": "rense",
-            "type_": "lemma"
-           }
-          ],
-          "type_": "article_ref"
-         }
-        ],
-        "type_": "explanation"
-       },
-       {
-        "explanation": {
-         "content": "",
-         "items": []
-        },
-        "quote": {
-         "content": "$ for synd",
-         "items": [
-          {
-           "text": "tvette",
-           "type_": "usage"
-          }
-         ]
-        },
-        "type_": "example"
-       }
-      ],
-      "id": 4,
-      "type_": "definition"
+      "type_": "explanation"
      }
     ],
-    "id": 3,
+    "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -93,17 +37,16 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "þvætta",
       "type_": "usage"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -111,7 +54,9 @@
    "hgno": 0,
    "id": 72223,
    "inflection_class": "v1",
+   "is_standard": true,
    "lemma": "tvette",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -465,8 +410,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26",
- "suggest": [
-  "tvette"
- ]
+ "submitted": "2024-11-04 12:43:57"
 }

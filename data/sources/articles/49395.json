@@ -1,0 +1,262 @@
+{
+ "article_id": 49395,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "som kan røres $ flyttes",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "som ikke er bundet",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "rørlige deler",
+       "items": []
+      },
+      "type_": "example"
+     },
+     {
+      "article": {
+       "article_id": 104705,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "$",
+            "items": [
+             {
+              "article_id": 34559,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 42734,
+                "lemma": "løsøre",
+                "type_": "lemma"
+               },
+               {
+                "hgno": 0,
+                "id": 39960,
+                "lemma": "lausøre",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1141344,
+         "lemma": "rørlig gods",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 104705,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "rørlig gods"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "article": {
+       "article_id": 104706,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "som kan disponeres fritt",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $",
+            "items": [
+             {
+              "id": "jf",
+              "type_": "entity"
+             },
+             {
+              "article_id": 100999,
+              "definition_id": null,
+              "lemmas": [
+               {
+                "hgno": 0,
+                "id": 1141508,
+                "lemma": "binde kapital",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           }
+          ],
+          "id": 2,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1143218,
+         "lemma": "rørlig kapital",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 104706,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "rørlig kapital"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $",
+    "items": [
+     {
+      "article_id": 49385,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 82114,
+        "lemma": "røre",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "rørlig",
+   "hgno": 0,
+   "id": 56817,
+   "inflection_class": "a2",
+   "is_standard": true,
+   "lemma": "rørlig",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "rørlig"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "rørlige"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "rørlige"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "rørlig"
+      },
+      {
+       "tags": [
+        "Cmp"
+       ],
+       "word_form": "rørligere"
+      },
+      {
+       "tags": [
+        "Sup",
+        "Ind"
+       ],
+       "word_form": "rørligst"
+      },
+      {
+       "tags": [
+        "Sup",
+        "Def"
+       ],
+       "word_form": "rørligste"
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 442,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2023-03-29 13:31:41"
+}

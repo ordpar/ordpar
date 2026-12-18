@@ -30,9 +30,11 @@
   /* -------------------------------------------------------- the pure rules */
 
   /** May the bar show now? `rec` the device's record (or null), `sessionShown` whether it
-   *  has already shown in this browsing session, `standalone` whether this is the app. */
-  function mayOffer(rec, sessionShown, standalone) {
-    if (standalone || sessionShown) { return false; }
+   *  has already shown in this browsing session, `standalone` whether this is the app,
+   *  `compact` whether the page is in the pop-up's compact mode (site decisions 191) or inside a
+   *  frame, where an offer never shows (site decisions 216: a look-up inside another program). */
+  function mayOffer(rec, sessionShown, standalone, compact) {
+    if (standalone || sessionShown || compact) { return false; }
     rec = rec || {};
     if (rec.answer || rec.installed) { return false; }
     return (rec.shown | 0) < MAX_SHOWN;
@@ -82,9 +84,10 @@
                     ios: 'install.ios', menu: 'install.menu' };
 
   /** Should the footer's hint be made? On a touch screen (its width is the sheet's rule, so a
-   *  turned phone follows), never in the app, and only where Settings has a line to lead to. */
+   *  turned phone follows), never in the app, never in the pop-up's compact mode nor inside a
+   *  frame (site decisions 216), and only where Settings has a line to lead to. */
   function hintWanted(env) {
-    return !!(env.touch && !env.standalone && !env.relatedInstalled && !env.installedHere
+    return !!(env.touch && !env.standalone && !env.compact && !env.framed && !env.relatedInstalled && !env.installedHere
               && (env.chromium || env.ios));
   }
 
@@ -126,6 +129,21 @@
     return 'BeforeInstallPromptEvent' in global || 'onbeforeinstallprompt' in global;
   }
   function touch() { return media('(pointer: coarse) and (hover: none)'); }
+  /** The pop-up's compact mode (site decisions 191): the class the head script sets on `<html>`,
+   *  or the visit's flag it keeps (`sessionStorage` `ordpar-popup`, `head.POPUP_KEY`), which also
+   *  covers a page of the visit drawn without the class, such as Settings (site decisions 216). */
+  function compact() {
+    var root = doc && doc.documentElement;
+    if (root && (' ' + (root.className || '') + ' ').indexOf(' ordpar-compact ') !== -1) { return true; }
+    try { return global.sessionStorage.getItem('ordpar-popup') === 'on'; } catch (e) { return false; }
+  }
+  /** A page inside a frame (another site or program embedding it: an older pop-up setup, a page
+   *  showing an article), compact or not (site decisions 216): there the storage is kept apart,
+   *  so an answer may not stick, and an offer has no place. A frame another origin forbids us to
+   *  look at counts as a frame. */
+  function framed() {
+    try { return global.top != null && global.self !== global.top; } catch (e) { return true; }
+  }
 
   var deferred = null;            // this page's install event, until prompt() is called
   var installedHere = false;      // the app was installed from this page (or appinstalled fired)
@@ -137,7 +155,7 @@
     var rec = readRec() || {};
     return { standalone: standalone(), relatedInstalled: related === true, installedHere: installedHere,
              event: !!deferred, recordInstalled: !!rec.installed, ios: ios(), chromium: chromium(),
-             touch: touch() };
+             touch: touch(), compact: compact(), framed: framed() };
   }
 
   /** `getInstalledRelatedApps()` once per page (the manifest's `related_applications` entry
@@ -259,14 +277,13 @@
     room(null);
   }
 
-  /** The bands along the bottom of the window, lowest first: this file's bar or note, then the
-   *  update note (`offline.js`, decisions 94), which stacks above them so neither covers the
-   *  other. */
-  var BANDS = ['.ordpar-install-bar', '.ordpar-install-note', '.ordpar-update-note'];
+  /** The bands along the bottom of the window, lowest first: this file's bar and its note. Until
+   *  decisions 194 the update note (`offline.js`) stacked above them; it is gone. */
+  var BANDS = ['.ordpar-install-bar', '.ordpar-install-note'];
 
   /** Room below the page for the bands, on <html>, so the footer can be scrolled clear of them,
    *  and nothing on the page moves (the body's own height is untouched); each band set above
-   *  the ones below it. Called whenever a band comes or goes (`offline.js` too). */
+   *  the ones below it. Called whenever a band comes or goes. */
   function room() {
     var root = doc.documentElement, h = 0;
     for (var i = 0; i < BANDS.length; i++) {
@@ -327,7 +344,7 @@
 
   function offer() {
     if (bar) { return; }
-    if (!mayOffer(readRec(), sessionShown(), standalone())) { return; }
+    if (!mayOffer(readRec(), sessionShown(), standalone(), compact() || framed())) { return; }
     writeRec(afterShown(readRec(), Date.now()));
     markSession();
     showBar();

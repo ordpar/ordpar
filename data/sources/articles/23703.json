@@ -5,6 +5,7 @@
    {
     "elements": [
      {
+      "attest": [],
       "content": "$ som bryter ned $ og fører til $",
       "items": [
        {
@@ -23,7 +24,6 @@
        },
        {
         "article_id": 108635,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -37,7 +37,6 @@
        },
        {
         "article_id": 412,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 0,
@@ -52,15 +51,15 @@
       "type_": "explanation"
      },
      {
+      "attest": [],
       "content": "$ $",
       "items": [
        {
         "id": "jf",
-        "type_": "relation"
+        "type_": "entity"
        },
        {
         "article_id": 23698,
-        "definition_id": null,
         "lemmas": [
          {
           "hgno": 1,
@@ -76,10 +75,10 @@
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -88,6 +87,7 @@
    "id": 27915,
    "inflection_class": "n1",
    "initial_lexeme": "hiv",
+   "is_standard": true,
    "lemma": "hivvirus",
    "paradigm_info": [
     {
@@ -176,8 +176,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2021-06-10 09:25:32",
- "suggest": [
-  "hivvirus"
- ]
+ "submitted": "2026-11-11 12:47:20"
 }

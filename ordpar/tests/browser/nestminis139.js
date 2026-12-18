@@ -8,7 +8,8 @@
 // groups args.groups names, with real mouse clicks (`Input.dispatchMouseEvent`, so the sheet's
 // pointer-events count) and real keys. The articles (args.ids): bat (båt) -> skip (skip (II)) ->
 // two (slagskip) -> three (krigsskip) -> four (orlogsskip), all translated; lang -> sid -> fotsid,
-// the last Norwegian-only.
+// the last Norwegian-only (since 2026-12-17 knøvlete -> knøvle -> knø under those names; skam ->
+// vanære I -> æreløshet from 2026-12-11).
 //
 //   inplace   open, two steps, the back line (its words, its name, the focus), back by the line
 //             (the first word's scroll position kept), Escape steps back then closes, the focus
@@ -86,7 +87,7 @@ async function settle(n) {
   await sleep(250);
 }
 async function go(id, settings = {}) {
-  await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}');
+  await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}'); localStorage.setItem('ordpar-moved-226', '1');
     ${Object.entries(settings).map(([k, v]) => `localStorage.setItem('${k}', '${v}');`).join(' ')} true`);
   await p.goto(base + '/bm-en/' + id + '/', 700);
   await E(HELP);
@@ -308,7 +309,9 @@ const GROUPS = {
     const g = {};
     for (const [name, url] of [['search', args.searchUrl], ['word', args.wordUrl]]) {
       const r = g[name] = {};
-      await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}'); true`);
+      // `second` saved (the default until site decisions 224), with the one-time move's mark
+      await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}');
+        localStorage.setItem('nestminis', 'second'); localStorage.setItem('ordpar-moved-226', '1'); true`);
       if (name === 'search') {
         // the search page itself, then the search in its address: answered in place there (a page
         // loaded at `/bm-en/#q=<word>` goes on to the word's own page, 117)
@@ -323,7 +326,7 @@ const GROUPS = {
       r.path = await here();
       r.found = await E(`!!H.page(${I.skip})`);
       r.rendered = await E(`!!(H.page(${I.skip}) && H.page(${I.skip}).closest('[data-ordpar-results], .ordpar-results, main'))`);
-      // the default (147): a second box, then a step inside it
+      // `second` (147's default until 224): a second box, then a step inside it
       await click(`H.page(${I.skip})`); await settle(1);
       await click(`H.link(H.box(0), ${I.two})`); await settle(2);
       r.second = { boxes: await E(`H.boxes()`) };
@@ -332,7 +335,8 @@ const GROUPS = {
         path: await here() };
     }
     const r = g.row = {};
-    await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}'); true`);
+    await E(`localStorage.clear(); localStorage.setItem('theme', '${args.theme || 'light'}');
+      localStorage.setItem('nestminis', 'second'); localStorage.setItem('ordpar-moved-226', '1'); true`);
     await p.goto(base + args.rowsUrl, 1500);
     await E(HELP);
     r.rows = await E(`document.querySelectorAll('.ordpar-row-button').length`);
@@ -372,6 +376,11 @@ const GROUPS = {
       await shot(name);
     };
     g.start = await read();
+    // site decisions 199: Small articles is folded and closed when the page opens; opened first by a
+    // real click on its heading, as a reader would (nothing on a build without the folds)
+    await click(`(() => { const d = document.querySelector('fieldset[data-setting="nestminis"]');
+      const s = d && d.closest('details.ordpar-settings-subfold:not([open])'); return s ? s.querySelector(':scope > summary') : null; })()`);
+    await sleep(250);
     await shotBlock((args.shotPrefix || '') + 'settings-default');
     await click(`document.querySelector('label[for=ordpar-nestminis-stacked]')`); await sleep(300);
     g.stacked = await read();

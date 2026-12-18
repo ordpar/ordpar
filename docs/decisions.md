@@ -8,8 +8,9 @@ as **(2)**, **item 9** or **21a**, that label marks the part in the entry.
 Ordpar is Robin Fauskanger's project; the entries call him Robin. The project keeps a longer working record of its
 decisions, with the discussion behind them. The entries here were retold from that record for outside readers and
 checked against it, then cut to what someone working on the code needs: each decision as built, and its reason.
-Decisions about the project rather than its code are left out, so the numbers have gaps: 6, 7, 8, 10, 11, 28, 35,
-50, 51, 66, 73, 79, 96, 122, 135, 140 and 181 are not here.
+Decisions about the project rather than its code, and those the code does not cite, are left out, so the numbers
+have gaps: 6, 7, 8, 10, 11, 28, 35, 50, 51, 66, 73, 79, 96, 122, 135, 140, 181, 189, 192, 215, 223 and 228
+are not here.
 
 Each entry opens with its number, a plain title and the date the question was opened. The **Status** line beneath
 says where the decision stands: open, ruled, built, live since a date, or dropped, and, where a later entry changed
@@ -122,7 +123,7 @@ When a reader searches an inflected form such as *husene*, should the site jump 
 <a id="d19"></a>
 ### 19. No cookies and no third party; what is counted (2026-09-19)
 
-**Status:** ruled; the visit counts corrected by [26](#d26); the English site's search logging amended by [62](#d62); the receiver built, its counting not yet switched on ([104](#d104)).
+**Status:** ruled; the visit counts corrected by [26](#d26); the English site's search logging amended by [62](#d62); the receiver built ([104](#d104)), counting daily readers only since 2 December 2026, no searches.
 
 ordbokene.no's privacy page said it counts visits without cookies and uses only the browser's local storage. Ordpar needs a count per page to test features such as the question box on a fraction of articles. Ruled: no cookies, as ordbokene.no; no paid third-party counter for now, so that no third party sees the readers. A small receiver of Ordpar's own records the few events the plan needs. The privacy page says what is sent. Settings stay in local storage. The English dictionary logs no failed searches, since every word will be translated anyway; for partial dictionaries in other languages, a lookup that lands on a Bokmål article not yet translated into the reader's language is logged, to show which articles to translate next. [26](#d26) found that a free host gives no per-page count without a script, so visits are counted by Ordpar's own receiver. [62](#d62) reopened logging for the English site, so that the spelling help can learn from real searches.
 
@@ -187,11 +188,11 @@ Ordpar has no server, so its lookups (the inflected-form panel, suggestions whil
 <a id="d26"></a>
 ### 26. Foundation (c): the host, and a receiver of Ordpar's own (2026-09-20)
 
-**Status:** ruled; the site on GitHub Pages since 20 October 2026 ([61](#d61)); the receiver built in [104](#d104), receiving correction reports since 5 November 2026 ([166](#d166)), its counting not yet switched on; hosting beyond GitHub Pages' size limit raised again in [156](#d156).
+**Status:** ruled; the site on GitHub Pages since 20 October 2026 ([61](#d61)); the receiver built in [104](#d104), receiving correction reports since 5 November 2026 ([166](#d166)) and counting daily readers since 2 December 2026; the offline packs and the audio names on a second host, a Cloudflare Worker, since 7 December 2026 ([156](#d156)).
 
 Two standing rules framed it: the domain's name servers stay with its registrar ([13](#d13)), and no cookies and no third party on the pages ([19](#d19)). The free hosts compared, from their own documentation (20 September 2026): Cloudflare Pages allowed at most 20,000 files per site and needed the name servers moved; GitHub Pages allowed 1 GB, had no documented file limit, but no functions or logs; Netlify's free plan stopped hard at its monthly allowance. No free host gave a count of visits per page without a script on the page, so [19](#d19)'s plan to count visits from the host's request log could not work.
 
-Ruled, **(1)**: GitHub Pages for the site, with `ordpar.no` pointed at it from the registrar; a Cloudflare Worker on its free `workers.dev` address as the receiver, storing to Cloudflare's free database; and visits counted by a page-view event sent to that receiver, carrying the page's path and nothing else: no identifier, no cookie, no third party. The privacy page says so. The cost is nothing beyond the domain: the free tiers have no card on file, and their limits are far above the expected traffic. Cloudflare for everything would have meant moving the name servers.
+Ruled, **(1)**: GitHub Pages for the site, with `ordpar.no` pointed at it from the registrar; a Cloudflare Worker on its free `workers.dev` address as the receiver, storing to Cloudflare's free database; and visits counted by an event sent to that receiver, carrying nothing but its kind ([104](#d104)): no identifier, no cookie, no third party. The privacy page says so. The cost is nothing beyond the domain: the free tiers have no card on file, and their limits are far above the expected traffic. Cloudflare for everything would have meant moving the name servers.
 
 <a id="d27"></a>
 ### 27. Foundation (d): the build from the translation library to the site (2026-09-20)
@@ -313,7 +314,7 @@ Two further differences found in the build followed ordbokene.no too: **question
 <a id="d42"></a>
 ### 42. The summary gloss in the article head (2026-09-20)
 
-**Status:** built (20 September 2026); the sense marks wait on a sense tag for each gloss item.
+**Status:** built (20 September 2026); the sense marks wait to be built on the sense tags the glosses carry since [195](#d195).
 
 Ruled: the gloss goes in the article head, under the word-class line, visible by default. It keeps the authors' order, by salience, not by sense, since ordbokene's sense 1 is often the older meaning (*bli* 1 is *to remain*; *to become* is far commoner). Each item is to carry its sense number as a small superscript linking to that sense (*to become ² · to stay, to remain ¹ · to be (forming the passive) ³*), so the head is also a table of contents. Those marks need a sense tag per gloss item, which the data does not yet hold; until then the items show unmarked. An item covering every sense, or none, carries no mark.
 
@@ -447,7 +448,7 @@ A page in Norwegian is unchanged.
 <a id="d59"></a>
 ### 59. The search results: full articles by default, the list view a setting (2026-10-19)
 
-**Status:** built, 19 October 2026; the default view changed by [71](#d71) and [158](#d158); the suggestions (item 11) amended by [82](#d82) and [86](#d86); the "translated" tag (5) dropped by [137](#d137); the "Article page" link (2) dropped by [168](#d168).
+**Status:** built, 19 October 2026; the default view changed by [71](#d71) and [158](#d158); the suggestions (item 11) amended by [82](#d82), [86](#d86) and [210](#d210), and their order (item 13) by [209](#d209); the "translated" tag (5) dropped by [137](#d137); the "Article page" link (2) dropped by [168](#d168).
 
 Ruled, as ordbokene.no: every hit's article is shown in full in the results, one after another, behaving as on its own page. A setting, "List view in search", shows one row per hit instead (headword, homograph, word class, the translated or *Norwegian only* tag, a one-line snippet); a row opens the full article in place and closes again, several at once. The article's own page stays its canonical address.
 
@@ -495,7 +496,7 @@ Tested by `ordpar/tests/test_ordpar_history60.py`.
 <a id="d61"></a>
 ### 61. An offline copy: the installable web app, early (2026-10-19)
 
-**Status:** built; live at `https://ordpar.no` since 20 October 2026; the `noindex` of (2) lifted on the translated pages by [128](#d128).
+**Status:** built; live at `https://ordpar.no` since 20 October 2026; the `noindex` of (2) lifted on the translated pages by [128](#d128); the packs served from a second host since [156](#d156).
 
 The request: a copy of the dictionary that works offline on a phone and a computer, and opens from an Android home-screen button. A single HTML file was tried first. A test file holding the whole dictionary (about 25 MB) opened and stored settings, but on Android a home-screen shortcut to a local file stopped working after a restart. **(1)** Ruled: the installable web app planned for the site, built early, since `ordpar.no` would serve it at launch anyway.
 
@@ -510,7 +511,7 @@ The published scripts and stylesheets ship without comments, stripped by a small
 <a id="d62"></a>
 ### 62. Search logging on the English site, reopening 19 for the spelling help (2026-10-19)
 
-**Status:** ruled 20 October 2026; built with the receiver of [104](#d104) on 23 October 2026, not yet switched on.
+**Status:** ruled 20 October 2026; built with the receiver of [104](#d104) on 23 October 2026, never switched on: taken out before the counting started, which counts daily readers only ([104](#d104)).
 
 [19](#d19) had ruled that the English site logs no searches, since every word will be translated anyway. But on the English site a miss is mostly a spelling or a form the search did not understand, which [55](#d55) and [56](#d56) tuned by hand from guessed cases. Logging is the only way the spelling help and the suggestions can learn from real readers. Ruled: log, through our own receiver ([26](#d26)), one event per search sent or choice made, never per keystroke:
 
@@ -523,7 +524,7 @@ No session, cookie or identifier; no IP address stored. A query with digits or o
 <a id="d63"></a>
 ### 63. One header and one footer on every page, and the article in a card (2026-10-19)
 
-**Status:** built, live since 20 October 2026 (the site's first deploy); partly reopened by [106](#d106); the optional ordbokene typography carried into [75](#d75).
+**Status:** built, live since 20 October 2026 (the site's first deploy); partly reopened by [106](#d106); the optional ordbokene typography carried into [75](#d75); the About page's split of the translated articles changed by [202](#d202); Wine renamed Ordpar's red by [221](#d221).
 
 The article page had a plain search form without suggestions and a different header from the search page. ordbokene.no uses one header for both, so every page now has the search page's header, an "Article view" line with "← Home", and the article in a card with its controls at the foot. One footer on every page carries the credit and the links Home · Settings · Favourites · History · About and licence, with no logos of the University of Bergen or the Language Council, since Ordpar is independent of both. The credit links ordbokene.no in general and the About page carries the full attribution, which CC BY 4.0 allows "in any reasonable manner"; a per-article source link was dropped as bloat that leads to no further content. Settings moved to their own page, `/settings/`, in sections.
 
@@ -571,7 +572,7 @@ Random word drew from every translated article, set phrases included, and could 
 <a id="d68"></a>
 ### 68. The app's install offer: once per device, then a button in Settings (2026-10-20)
 
-**Status:** built 20 October 2026; live since 21 October 2026.
+**Status:** built 20 October 2026; live since 21 October 2026; no offer in the pop-up or inside a frame since [216](#d216).
 
 Chrome offers to install the site as an app. Ruled: the site shows its own small install offer once per device, then an **Install app** button in Settings → Offline, beside the offline download, for any time after. A one-time offer is useful because readers may never discover the feature otherwise. "Install" or "No thanks" ends the offer for good; an offer left unanswered (the page closed or left) shows once more on a later visit, then never again. It is remembered on the device, so clearing the site's data shows it again.
 
@@ -715,7 +716,7 @@ The Article section of the settings page now has four: *Language* (definitions, 
 <a id="d86"></a>
 ### 86. The Norwegian definition in an untranslated suggestion, and the row spacing (2026-10-22)
 
-**Status:** built, live since 22 October 2026; the Recent rows' cap added 23 October 2026.
+**Status:** built, live since 22 October 2026; the Recent rows' cap added 23 October 2026; the label and the rules dropped, and the exact match given its definition, by [210](#d210).
 
 An untranslated article's row in the search suggestions showed only the tag "Norwegian only" ([82](#d82)), while the list view showed its short Norwegian definition ([59](#d59)). The one labelled **D2** (with a 13.6 px label and a line above it):
 
@@ -740,7 +741,7 @@ The new default made Norwegian examples read like the English definitions, so th
 <a id="d88"></a>
 ### 88. History rows show the suggestions' glosses (2026-10-22)
 
-**Status:** built, live since 22 October 2026; amended twice the same day.
+**Status:** built, live since 22 October 2026; amended twice the same day; a search that found only inflected forms recorded since [209](#d209).
 
 History rows draw as the suggestion row for the same word does ([82](#d82), [86](#d86)): the translated articles listed by their numbered glosses ("I it · II that · III the"), the untranslated ones counted under "+ N more", "N articles" only when all are untranslated, and one untranslated article shown by its Norwegian definition. There is no section label. The headword is in the accent colour only when a translated article is behind it, as in [86](#d86). Rows are drawn when shown, not stored: each re-runs its search, so older entries are fixed too and the stored format is unchanged.
 
@@ -809,7 +810,7 @@ The "translated" tag was kept for the time being; [137](#d137) later dropped it.
 <a id="d94"></a>
 ### 94. The offline copy did not take an update by itself (2026-10-22)
 
-**Status:** built, live since 22 October 2026; confirmed on a real phone at the next deploy.
+**Status:** built, live since 22 October 2026; confirmed on a real phone at the next deploy; the update note removed by [194](#d194).
 
 An installed copy of the site on Android did not pick up a new build until Chrome itself was closed. The update check ran once per opening, marked with a session flag. On Android, closing the installed app's window does not end Chrome's session, so the flag from an earlier check survived every reopening. Now the copy checks when the app opens and whenever it comes back to the screen, at most once every 15 minutes, timed from the last check that reached the site. Article pages check too, where a copy is in use. Once the copy has switched to the new build, a small bar says "Ordpar has been updated — reload to see it", with a Reload button and a close button, in the install offer's look. Tested by `ordpar/tests/test_ordpar_offline94.py`.
 
@@ -891,19 +892,19 @@ As the site gains readers, a bug should not reach thousands of them before it is
 <a id="d104"></a>
 ### 104. Counting daily users without cookies (2026-10-23)
 
-**Status:** the receiver live since 5 November 2026, taking correction reports ([166](#d166)), with the counting off; the counting is set to start on 1 December 2026 unless Nkom objects first.
+**Status:** the receiver live since 5 November 2026, taking correction reports ([166](#d166)); counting daily readers since 2 December 2026; its numbers read through `GET /stats` since [229](#d229).
 
 The frame: no cookies and no third party ([19](#d19)), counts from our own receiver, a Cloudflare Worker ([26](#d26), [62](#d62)).
 
-**The method.** A daily code made on the receiver from the IP address and browser name with a secret replaced every day (Plausible's published method). Distinct codes give the day's users; nothing is stored on the reader's device. The secret is kept where no history can restore it, so yesterday's codes cannot be matched once it is deleted. App installs are counted too, with nothing identifying. A statistic is added only when it answers a question we actually have, and each is described on the privacy page. Searches carry no daily code, no time of day and no arrival order, so they are not tied to a reader's page views.
+**The method.** A daily code made on the receiver from the IP address and browser name with a secret replaced every day (Plausible's published method). Distinct codes give the day's users; nothing is stored on the reader's device. The secret is kept where no history can restore it, so yesterday's codes cannot be matched once it is deleted. App installs are counted too, with nothing identifying. A statistic is added only when it answers a question we actually have, and each is described on the privacy page. Only daily readers, page views per hour and installs are counted: no search, no suggestion chosen and no page address is sent or kept.
 
-**People, not bots,** in six layers, the method stated beside any number: only the page's script sends; known crawler names are dropped (a public list kept locally); nothing is sent from an automated browser, or before the page has been visible a moment or used; data-centre networks are skipped; a daily code reading at an inhuman pace is dropped when counting.
+**People, not bots,** in five layers, the method stated beside any number: only the page's script sends; known crawler names are dropped (a public list kept locally); nothing is sent from an automated browser, or before the page has been visible a moment or used; data-centre networks are skipped. There is no pace rule: a day's line has no minute, so nothing stored tells a fast reader from a slow one.
 
-**What is kept.** Page-view lines for one day after the day they arrive, then daily totals only; search lines for 30 days, then only strings seen at least three times, as counts, lower-cased and in random order. Search terms can touch on very personal matters, and a day's page views are one device's reading trail. The database can restore a deleted line for 7 days, which the privacy page says. At the go-live the databases are to be created in Cloudflare's EU jurisdiction, its request logs off. Nothing is sent under Global Privacy Control or Do Not Track, or when the reader turns off "Send usage statistics" in Settings (one switch for everything; "Delete stored data" turns it back on).
+**What is kept.** A visit is stored as one line per reader per day, the day and the code only, until the day is counted shortly after midnight (UTC), and is then deleted; kept after that are the number of readers per day, the page views per hour and the installs per day, as counts. The database can restore a deleted line for 7 days, which the privacy page says. The database and the store of the daily secrets were created in Cloudflare's EU jurisdiction, the receiver's logs off. Nothing is sent under Global Privacy Control or Do Not Track, or when the reader turns off "Send usage statistics" in Settings (one switch for everything; "Delete stored data" turns it back on).
 
 **The search left the address.** Searches reached the host's servers in the page address. The search now travels after `#` (`/bm-en/#q=`), never sent to a server; old `?q=` links still work.
 
-**Going live.** Whether such a page script needs the reader's consent under Norway's electronic communications act (§ 3-15) is not settled by any source, so Ordpar asked Nkom, the regulator. Set aside: counting on the server with Cloudflare in front of ordpar.no (it hands Cloudflare every page request) and Plausible itself (a third party, counting by the same kind of script). The privacy page (`ordpar/privacy.md`, with a list of its sections at the top) is live ([166](#d166)); its passages on the counting, and the switch, stay hidden until the counting starts. See `ordpar/docs/receiver.md`.
+**Going live.** Whether such a page script needs the reader's consent under Norway's electronic communications act (§ 3-15) is not settled by any source, so Ordpar asked Nkom, the regulator. Set aside: counting on the server with Cloudflare in front of ordpar.no (it hands Cloudflare every page request) and Plausible itself (a third party, counting by the same kind of script). The privacy page (`ordpar/privacy.md`, with a list of its sections at the top) is live ([166](#d166)); its passages on the counting, and the switch, show since the counting started. See `ordpar/docs/receiver.md`.
 
 <a id="d105"></a>
 ### 105. The homograph numeral closer to ordbokene's look (2026-10-23)
@@ -917,7 +918,7 @@ The rule is shared with the Anki deck (`.ordbok-homograph` in `ordbok_gen.py`), 
 <a id="d106"></a>
 ### 106. A change notice and a link to ordbokene.no on the articles whose Norwegian we changed (2026-10-23)
 
-**Status:** built, live since 23 October 2026.
+**Status:** built, live since 23 October 2026; added links given a group and a sentence of their own by [195](#d195).
 
 Ordpar corrects some of Bokmålsordboka's text (typos, cross-references that point to the wrong place, notation). CC BY 4.0 asks a reuser to indicate changes, and the About page already described them in general. Ruled: every article with a live correction carries one line at its foot, beside Copy link, Share and Favourite, naming only the kinds of change (no before and after), with a link, "Bokmålsordboka's article on ordbokene.no". It replaces the About page's sentence of [93](#d93) (3). This partly reopens [63](#d63), which ruled out a source link on every article: on a changed article, the original *is* different content. Fixed cross-references count, and come first, since they change what a reference means; a reordered headword reads "We put the more common spelling of the headword first."
 
@@ -1025,7 +1026,7 @@ inflected-form row from a drawn search is the reader's own act and is recorded (
 <a id="d116"></a>
 ### 116. Summary glosses semibold in list rows and suggestions, the separator faded (2026-10-24)
 
-**Status:** built, live since 24 October 2026.
+**Status:** built, live since 24 October 2026; a summary gloss's qualifiers and explanation entries in normal weight since [196](#d196).
 
 Ruled, as a general rule: **summary glosses are semibold (600) wherever they show; definitions, Norwegian or
 English, are regular wherever they show.** An English definition line, shown where an article has no summary
@@ -1043,7 +1044,7 @@ phrase's box stays regular; **(4)** the hover peek's gloss is already bold and i
 <a id="d117"></a>
 ### 117. Word pages search engines can index, as ordbokene.no's search pages (2026-10-24)
 
-**Status:** built, live since 26 October 2026.
+**Status:** built, live since 26 October 2026; the canonical amended by [190](#d190); the form pages kept out of search engines' index by [214](#d214).
 
 A search on ordbokene.no has its own address, and Google lists those search pages. Ordpar's searches lived after `#q=` ([104](#d104)), which
 no search engine sees. Putting the typed search in the address was not taken up: every search would reach the host
@@ -1215,8 +1216,7 @@ of the tags to save space and kept them.
 <a id="d128"></a>
 ### 128. Search engines: `noindex` lifted on the translated pages, fuller descriptions, a sitemap (2026-10-25)
 
-**Status:** built, live since 25 October 2026; this reopened the `noindex` row of [110](#d110); the description
-amended by [154](#d154).
+**Status:** built, live since 25 October 2026; this reopened the `noindex` row of [110](#d110); the description amended by [154](#d154); the title amended by [214](#d214); the sitemap made a sitemap index by [156](#d156).
 
 About 72,000 of the 94,000 pages were untranslated, word for word the
 articles ordbokene.no already shows, and a site mostly of copied text may be judged lower as a whole (an
@@ -1353,8 +1353,7 @@ Ruled in this entry:
 <a id="d136"></a>
 ### 136. A Help section on the settings, and presets on the settings page (2026-10-26)
 
-**Status:** built, live since 26 October 2026; amended by [174](#d174) (new defaults for emphasis and the formula
-lines, and a fourth preset, English emphasized).
+**Status:** built, live since 26 October 2026; amended by [174](#d174) (new defaults for emphasis and the formula lines, and a fourth preset, English emphasized), [204](#d204) (For learners sets the slower speed), [208](#d208) (its CEFR order covers the search results), [224](#d224) and [226](#d226) (new defaults for small articles' links and the CEFR levels) and [227](#d227) (a fifth preset, Plain).
 
 Ruled:
 
@@ -1406,7 +1405,7 @@ the old answer staying on screen. Tested by `ordpar/tests/test_ordpar_browser_ra
 <a id="d139"></a>
 ### 139. A small article inside a small article (2026-10-26)
 
-**Status:** built, live since 27 October 2026; the setting's choices and default amended by [147](#d147).
+**Status:** built, live since 27 October 2026; the setting's choices and default amended by [147](#d147), the default again by [224](#d224).
 
 Until now a link inside a small article kept its hover peek but a click opened the whole page; only one small article
 was open at a time. Two ways: *stacked*
@@ -1438,8 +1437,7 @@ nested small articles alike; near the window's top it goes below its word. Built
 <a id="d142"></a>
 ### 142. A page for using Ordpar elsewhere: More ways to use Ordpar (2026-10-26)
 
-**Status:** built, live since 27 October 2026; its Definer step extended by [146](#d146); its Anki section moved
-first by [178](#d178), live since 9 November 2026.
+**Status:** built, live since 27 October 2026; its Definer step extended by [146](#d146); its Anki section moved first by [178](#d178), live since 9 November 2026; Definer's setup shortened by the compact mode, [191](#d191).
 
 Help explains how to read the
 dictionary; this page is about Ordpar elsewhere and will grow.
@@ -1460,7 +1458,7 @@ superfluous. `/more/` is also among the offline copy's pages. Tested by
 <a id="d143"></a>
 ### 143. The rows under "is an inflected form of", ordered by how common each word is (2026-10-26)
 
-**Status:** built, live since 27 October 2026.
+**Status:** built, live since 27 October 2026; ordered by CEFR level under the setting of [208](#d208).
 
 A search for an inflected form lists the headwords it belongs to, ordered purely by how common each word is, since similarity plays no part here. A headword's own
 homographs, at the top of the search, keep their order.
@@ -1531,7 +1529,7 @@ was not changed.
 <a id="d146"></a>
 ### 146. Settings in the address, for a pop-up dictionary such as Definer (2026-10-27)
 
-**Status:** built, live since 28 October 2026.
+**Status:** built, live since 28 October 2026; the pop-up address carries the compact mode's flag first since [191](#d191).
 
 Definer shows ordpar.no in a frame on another site, and browsers keep a frame's storage apart from the site's own,
 so the pop-up never saw the reader's saved settings and always showed the defaults.
@@ -1552,7 +1550,7 @@ serves. Tested by `ordpar/tests/test_ordpar_settingsaddr146.py` and
 <a id="d147"></a>
 ### 147. Nested small articles: a second box, then the same box, as the default (2026-10-29)
 
-**Status:** built, live since 29 October 2026; amends [139](#d139).
+**Status:** built, live since 29 October 2026; amends [139](#d139); the default changed to the same box by [224](#d224).
 
 The setting "A link inside a small article" has four choices, the default listed first ([107](#d107)): "Opens its
 small article in a second box; a link there changes that box" (new, the default); "Opens its small article in the
@@ -1571,8 +1569,7 @@ box's own scroll. The Anki deck runs the site's `ordpar/site/mini.js`. A box cut
 <a id="d148"></a>
 ### 148. The English–Norwegian search (2026-10-29)
 
-**Status:** built, live since 30 October 2026; builds on [17](#d17); item 11's Random word amended by
-[155](#d155).
+**Status:** built, live since 30 October 2026; builds on [17](#d17); item 11's Random word amended by [155](#d155); fixed expressions indexed by their set phrases since [200](#d200); item 6's order replaced by [207](#d207).
 
 The English search ruled in [17](#d17) was built: a switch under the search box; switched on, a query is matched
 against the English equivalents in the summary glosses, not the Norwegian headwords. As 17 ruled, the index is the
@@ -1685,7 +1682,7 @@ against the live dictionary first and logged for ordbokene; the corrected pages 
 <a id="d152"></a>
 ### 152. Norwegian only: the articles in Norwegian, with Ordpar's features (2026-10-30)
 
-**Status:** built, live since 31 October 2026.
+**Status:** built, live since 31 October 2026; the pop-up's header hidden by the compact mode of [191](#d191); the header's button off by default and never on a phone since [217](#d217).
 
 Because a publicly funded service may report its
 reach, and readers who stay on Ordpar do not count there, the credit and links to ordbokene stay prominent. The text is
@@ -1765,7 +1762,7 @@ Tested by `ordpar/tests/test_ordpar_snippets154.py` and `ordpar/tests/test_ordpa
 <a id="d155"></a>
 ### 155. Random word in English when "Search English words" is on (2026-10-31)
 
-**Status:** built, live since 31 October 2026.
+**Status:** built, live since 31 October 2026; the set phrases' keys in the pool since [200](#d200).
 
 With
 the switch on, Random word draws an English word and opens its English search, exactly as if the word had been typed
@@ -1782,20 +1779,27 @@ as in [115](#d115), and the search box stays in English. Tested by `ordpar/tests
 <a id="d156"></a>
 ### 156. Hosting beyond GitHub Pages' 1 GB (2026-10-31)
 
-**Status:** ruled, not built; the build is left for later.
+**Status:** built; the sitemap index and the savings, parts A and B, live since 6 December 2026; the offline packs and the audio names on a second host, and the names by text switched off, live since 7 December 2026.
 
-GitHub Pages publishes a site of at most 1 GB.
-A measurement projected the whole dictionary, translated, at about 1,097 MB: over the limit. The article pages barely
-grow as they are translated; the growth is in the word pages.
+GitHub Pages publishes a site of at most 1 GB, and the target is the whole dictionary translated, with its word pages and offline copy, inside that limit. Projected at about 1,188 MB as built, it is met by three things: the savings below, which bring it to about 985 MB; moving the offline packs and the audio names to a second host, about 73 MB more, to about 915 MB on Pages; and a sitemap index, without which the build stops at 50,000 addresses.
 
-A second measurement, with the audio added, put the projection at about 1,124 MB and sized the savings that change
-nothing a reader, a search engine or a link preview sees: shorter class names, attribute quotes left out where HTML
-needs none, optional end tags and line breaks dropped, the audio's names stored more compactly. Together about
-205 MB, to about 919 MB. Ruled: **no saving a reader can see**. Drawing the header and footer, or the Norwegian label
-copies, by script is out, and so is any change to what a link preview shows. Dropping the duplicated preview tags
-(`og:title`, `og:description`, `og:url`) was to be taken only if every platform fell back without them; Signal takes a preview's description only from `og:description`, and several platforms document
-no fallback, so the three tags stay. Signal also needs the quotes on those tags, so the head's tags stay quoted. The savings are
-to be built later, as one change to the page frame.
+**No saving a reader can see.** Every saving changes nothing a reader, a search engine or a link preview sees, with or without script. Drawing the header and footer, or the Norwegian label copies, by script is out, and so is any change to what a link preview shows. The duplicated preview tags (`og:title`, `og:description`, `og:url`) stay: Signal takes a preview's description only from `og:description`, and several platforms document no fallback. The savings are site-side only: the renderer the Anki deck shares keeps its long class names and its own audio marks, which the page script still reads.
+
+**The sitemap index.** `/sitemap.xml` is always a sitemap index, over `sitemap-pages.xml` and `sitemap-articles-<n>.xml`, one per band of 50,000 article ids, so no file can pass the protocol's 50,000 addresses and a page stays in the same file from build to build. One writer, `ordpar/sitegen/sitemap.py` `write`, serves both builds, and either build fails when a file passes 50,000 addresses or 50 MB.
+
+**Part A**, every page packed at write time (`ordpar/sitegen/slim.py` `pack`), after every pass that reads the markup:
+
+- **N1**: `data-nosnippet` left off an element inside a `span`, `div` or `section` that carries it, since Google's and Bing's documentation have the attribute cover descendants; kept where a small article stands between the two.
+- **P2**: the quotes HTML needs none for are dropped. Kept quoted: every `og:` and `twitter:` tag and the meta description (Signal reads the preview tags only double-quoted), and the attributes the scripts read from a fetched page as text (`slim.KEEP_QUOTED_ATTRS`, `KEEP_QUOTED_TAGS`).
+- **P3**: the line breaks between the head's elements. **P4**: the optional `</head>`, `</body>` and `</html>`. **P5**: the attributes that repeat HTML's default, the search box's `type="text"` and the form's `method="get"`.
+- **P6**: the audio marks by structure. The script knows which texts are voiced, so a page marks only the exceptions: `data-n` on a voiced text with no clip, and `data-a` with one digit per segment on a definition line only some of whose segments have one. This amends the marks of [159](#d159).
+- **P7**: the audio names in the order of the page's voiced texts, `out/audio/o/<k>.<hash>.json`, one file per 500 ids, one value per button; a small article is numbered in its target page's order. Where an article's count of values and the file's differ, nothing plays, so a page and a names file that disagree never play the wrong word. Each file is named by its content's hash, and the map of hashes is written into `audio.js`. The names by text of [159](#d159) are no longer published (`audio.TEXT_KEYED` off), so a page from before plays no sound until it is reloaded.
+
+**Part B**, **P1**: every class name short, one or two letters (`ordpar/sitegen/classes.py`, by the committed map `ordpar/sitegen/classmap.json`), applied at write time to every page, and to every script and stylesheet, which are written a second time in short names under `/site/c/` and linked from there. A short name is never changed or reused; a new class gets the next free one (`python ordpar/sitegen/classes.py add NAME`), and the build fails on a class in no map, and on a script that builds or pattern-matches a mapped name. Names built from a value at run time stay long. The long copies stay at `/site/` for pages written before, because GitHub Pages serves the newest file at a path whatever its `?v=`; a fetched page in the other set of names is converted (`lookup.js` `ownClasses`). A script from before part B, in a tab still open, cannot cut a page written short, and falls back to a link.
+
+**The second host.** The offline copy's packs (`offline/*.bin`) and the names files are served by the files Worker, a Cloudflare Worker with no script at `https://ordpar-files.ordpar.workers.dev` (`ordpar/files-worker/`): static assets, readable cross-origin by pages on `https://ordpar.no` only, cached for a year, its logs off. The scripts fetch from it only on `https://ordpar.no`; anywhere else, from the same path on the page's own host. A pack is stored under its path on ordpar.no wherever it came from, so the service worker reads it as before. A copy installed before the move asks the site itself for its packs; the service worker answers that request from the Worker (`sw.js` `packFrom`), and this route stays. `deploy.py prepare` fills the Worker's folder, keeping the files of the snapshots that can be restored, and never deletes anything on Cloudflare; `push` and `rollback` refuse unless the Worker serves every file the snapshot names. The privacy page is unchanged: a pack says nothing of the words a reader looks up, and a names file is fetched only for a recording, whose own request already reaches Cloudflare.
+
+Tested by `ordpar/tests/test_ordpar_sitemapindex156.py`, `test_ordpar_savings156.py`, `test_ordpar_classes156.py`, `test_ordpar_browser_classes156.py`, `test_ordpar_browser_ordered156.py` and `test_ordpar_browser_copies156.py`, among others.
 
 <a id="d157"></a>
 ### 157. The small article's shadow over the page's text, in dark mode (2026-11-01)
@@ -1837,7 +1841,7 @@ settings ([146](#d146)). Tested by `ordpar/tests/test_ordpar_listview158.py` and
 <a id="d159"></a>
 ### 159. The audio on the site: Ida's clips from R2, play controls and a speed setting (2026-11-01)
 
-**Status:** built, live since 2 November 2026; when the names are fetched, amended by [170](#d170).
+**Status:** built, live since 2 November 2026; when the names are fetched, amended by [170](#d170); the marks and the names files changed by [156](#d156) (P6, P7); the speed's choices Normal and Slower since [204](#d204); a setting to turn the audio off beside it, [201](#d201).
 
 The project's audio work recorded about 400,000 MP3 clips in Ida, Amazon Polly's synthetic Norwegian voice (every
 headword, example and definition line, and the inflection tables of the core vocabulary and every irregular word),
@@ -1848,9 +1852,11 @@ clips read-only: only `GET` and `HEAD` of a clip's name reach the bucket, which 
 year-long cache are supported, cross-origin access is granted to ordpar.no only, and its logs are switched off.
 
 **Which texts play.** A clip's name is derived from the text the page shows; the build marks each voiced text whose
-clip exists (`ordpar/sitegen/audio.py`), and a missing clip means no button. The names reach the
+clip exists (`ordpar/sitegen/audio.py`), and a missing clip means no button. The names first reached the
 browser in 225 files keyed by the text itself, not in every page and not in the offline copy: about 2 % of the 1 GB
-target of [156](#d156), and no reliance on the order of elements on the page. The public build takes the names file
+target of [156](#d156), and no reliance on the order of elements on the page. Since [156](#d156) (P6, P7) a page
+marks only the exceptions, and the names come in the order of the page's voiced texts, from a second host, still in
+no page and not in the offline copy. The public build takes the names file
 as an argument and does not depend on the audio tooling.
 
 **The controls.** A small sound icon after every voiced text: the headword, each example, each definition line, and
@@ -1958,7 +1964,7 @@ rows, and keep their pages. About's article count leaves out the three without o
 <a id="d164"></a>
 ### 164. The search heading and the header's tagline (2026-11-04)
 
-**Status:** (1) built, live since 4 November 2026; (2) kept as it is, to be raised again in the look work ([75](#d75)).
+**Status:** (1) built, live since 4 November 2026; (2) kept as it is, to be raised again in the look work ([75](#d75)); hidden on a phone since [222](#d222).
 
 On a search, the header read "Ordpar" over its tagline "Norwegian–English dictionary", and the results opened with
 "Bokmål–English dictionary".
@@ -1998,8 +2004,8 @@ the window is resized) and kept while the page or a box scrolls. Tested by
 **Status:** built, live since 5 November 2026; the question of a per-address limit settled 6 November 2026.
 
 A button at the foot of each article where a reader can write, in free text, about a mistake in the
-translation, the audio or the Norwegian text. A report is sent only when the reader writes it and presses Send,
-unlike the page-view counting, which stays off. Ruled: the reports go to Ordpar's own receiver, a `POST /report` on
+translation, the audio or the Norwegian text. A report is sent only when the reader writes it and presses Send.
+Ruled: the reports go to Ordpar's own receiver, a `POST /report` on
 the Cloudflare Worker of [104](#d104) (`ordpar/receiver/`), with no third party and no captcha.
 
 A pill "Suggest a correction" after Share, opening a
@@ -2020,7 +2026,7 @@ them without its section on reporting a mistake (`ordpar/privacy.md`).
 <a id="d167"></a>
 ### 167. Accent colour: Oxblood out, Burnt orange in (2026-11-05)
 
-**Status:** built, live since 5 November 2026.
+**Status:** built, live since 5 November 2026; the colour and the name changed by [221](#d221).
 
 Oxblood was barely
 distinguishable from Wine, the default (contrast on white 11.4:1 against 12.1:1, the hues a few degrees apart). The
@@ -2156,7 +2162,7 @@ opens with the new defaults. The Anki deck keeps the old values as its own defau
 <a id="d175"></a>
 ### 175. The change lists public before launch (2026-11-07)
 
-**Status:** built, live since 7 November 2026; amends [95](#d95).
+**Status:** built, live since 7 November 2026; amends [95](#d95); the update note's "What's new" link gone with the note, [194](#d194).
 
 [95](#d95) had kept the site's change list (`ordpar/changes.md`) internal until launch. Ruled: the site's list goes public now, at `/changes/`; the
 entries stay dated, with no version number until 1.0.0, the first numbered entry. The dictionary's list
@@ -2327,7 +2333,7 @@ The eye beside the headword ([131](#d131)) gains a second setting, shown only wh
 
 ### 187. A CEFR level after the headword (2026-11-15)
 
-**Status:** built, live since 15 November 2026.
+**Status:** built, live since 15 November 2026; on by default since [226](#d226).
 
 A setting in the Article section shows each article's CEFR level in a small outlined box at the end of the headword line, and each embedded set phrase's own level at the end of its line. It is off by default; the "For learners" preset ([136](#d136)) turns it on, and no other preset does. The box shows A1, A2, B1, B2 or C, where C covers both C1 and C2. It shows on every article shown whole, translated or Norwegian only, and not on search or list rows, in hover peeks or in small articles. The visible letters carry a tooltip naming the level and are hidden from screen readers, which hear ", level B1" instead. The pages always carry the box, and a class the head script sets before the first paint shows it, so nothing moves on load. The levels are Ordpar's own, judged article by article with AI against the CEFR's descriptions of the levels; the build reads them from `ordpar/levels.tsv`, written by `ordpar/levels_import.py`. An article with no level gets no box, and each build reports how many have none. The Help page describes each level and how the levels were made.
 
@@ -2335,6 +2341,581 @@ A setting in the Article section shows each article's CEFR level in a small outl
 
 ### 188. The set phrases ordered by CEFR level (2026-11-16)
 
-**Status:** built, live since 16 November 2026.
+**Status:** built, live since 16 November 2026; the setting widened to the search results and renamed by [208](#d208); by level the default since [226](#d226).
 
 A setting right below the CEFR level box's ([187](#d187)), shown only while the boxes are on, orders an article's embedded set phrases alphabetically, as Bokmålsordboka does (the default), or by CEFR level, A1 first and C last, keeping the alphabetical order within a level. In a translated article the untranslated set phrases still come after the translated ones, each group in this order. The level order applies only while the boxes are on. The "For learners" preset ([136](#d136)) chooses it; every other preset keeps the alphabetical order. The stylesheet draws the order from a class the head script sets before the first paint, so nothing moves on load, and the page script then puts the page's own order in step with it, so screen readers and the keyboard follow the order shown.
+
+<a id="d190"></a>
+### 190. The article pages as search engines' main version (2026-11-17)
+
+**Status:** built, live since 17 November 2026; amends the canonical of [117](#d117); the form pages taken out of the sitemap and the index by [214](#d214).
+
+In November 2026 Google stopped showing ordpar.no. No penalty and no technical fault were found. But the pages
+Google was sent to were the word pages ([117](#d117)), which carry a one-row list of about 80 words before their
+script runs, while the article itself sat on a page marked as their copy. What Google finds when it fetches a page
+is the one thing in the site's hands, and this change adds no bytes.
+
+Ruled: every translated article page is its own canonical and is listed in the sitemap. A word page whose word has
+one article (each spelling's page alike: *bru* and *bro* both name `/bm-en/7663/`) names that article's page as its
+canonical and its `og:url`, and is left out of the sitemap; where that article page was not built, the word page
+names itself, and the build counts such pages. A word page with several articles is its own canonical and stays
+indexable, but is also out of the sitemap. The word pages stay where a search lands, and searching is unchanged: the
+browser's index reads only the plan's words and forms. Each build sets every article page's canonical back to itself
+(`wordpages.patch_article`), a page an earlier build pointed at a word page included, and points its "N more entries
+for …" link, drawn only where a word has more than one article, at the word's page. The form pages stayed in the
+sitemap here, as ordbokene.no's own search pages are listed by Google; [214](#d214) later gave them `noindex` and
+took them out. The sitemap is now the site pages and every translated article page, as an index over
+`sitemap-pages.xml` and `sitemap-articles-<n>.xml` ([156](#d156)). Built in `ordpar/build_index.py`
+(`write_word_pages`); tested by `ordpar/tests/test_ordpar_canonical190.py`, with `test_ordpar_wordpages117.py` and
+`test_ordpar_search128.py`.
+
+<a id="d191"></a>
+### 191. A compact mode for pop-up dictionaries, and Ordpar's own browser extension (2026-11-18)
+
+**Status:** the compact mode built, live since 18 November 2026; the install offer kept out of it by [216](#d216); the headword's button shown in it only while `nbicon` is on, by [217](#d217). The extension ruled worth doing, not built.
+
+Setting Ordpar up in Definer, a browser extension that shows a site in a pop-up, took a line of CSS pasted into
+Definer's settings to hide the site's header and footer, a barrier for many readers. Ruled: a compact mode on the site
+first, which a pop-up asks for in its address, and an extension of Ordpar's own later.
+
+**The compact mode.** `popup=on` in the address's fragment, beside the settings or alone, makes the head script
+(`ordpar/sitegen/head.py`) put `ordpar-compact` on `<html>` before the first paint. The stylesheet then hides the
+header, the footer and the development note (`shell.css`) and shows the headword's Norwegian-only button
+(`.ordpar-nbhw`, [152](#d152)), which the page script makes only while `nbicon` is on ([217](#d217)). The front
+page's announcement box ([206](#d206)) and the install offer ([216](#d216)) are hidden in it too. It is not a setting:
+no row in the settings table, none on the Settings page. It is a flag of the visit, kept in `sessionStorage` under
+`ordpar-popup` for every page the tab or pop-up opens after, never in `localStorage`, never applied on `/settings/`;
+`popup=off` ends it. Only `popup=<value>` counts, so a bare `#popup`, the More page's section, stays an anchor. The
+flag comes off the address with the settings and starts no visit of its own ([146](#d146)). The class is not
+`ordpar-popup`, which is the search dropdown's. The pop-up address on the More page and at the bottom of Settings
+carries the flag first, `https://ordpar.no/bm-en/#popup=on&q={{str}}` (`about.POPUP_ADDRESS`, `shell.js`
+`popupAddress`), and Definer's setup lost its CSS line, going from eight steps to six.
+
+**The extension, not built.** It is to look a word up on a double-click, at once; an extension that acts on every
+page needs access to every page, so the browser warns at install. It has no document reader of its own, so Definer
+stays recommended on the More page for reading PDFs and other documents with Ordpar a click away. An inflected form
+shows the site's search as it is ("is an inflected form of", then the words), not its article directly. A browser
+keeps a framed site's storage apart from the site's own, so a reader's settings reach a pop-up only through the
+address ([146](#d146)).
+
+Tested by `ordpar/tests/test_ordpar_browser_popup191.py` and the browser test `ordpar/tests/browser/popup191.js`.
+
+<a id="d193"></a>
+### 193. A headword found only in set phrases: "only in set phrases" where its gloss would stand (2026-11-20)
+
+**Status:** built, live since 23 November 2026.
+
+The library gives no summary gloss to a headword that has no senses of its own and at least one set phrase
+(*avhenge*, used only in *avhenge av*); where its gloss would show, the library's renderer draws the label "only in
+set phrases" (`scripts/markup.py`: `SET_PHRASE_LABEL`, `only_in_set_phrases`). The site read the gloss directly, so
+such an article had an empty description and its form pages said "Norwegian only".
+
+Ruled: wherever the site shows a headword's summary gloss away from the article itself, such a headword shows the
+label, through the library's one function and never a copy of its words: the page's description and link preview,
+the snippet and every row and page built from it (the list view, the suggestions, History, Favourites, the word and
+form pages), and a hover peek of a link to it (`ordpar/sitegen/face.py`). The article's own head shows no gloss line
+for such a headword, neither the label nor any gloss the row still stores: the set phrases are on the article itself,
+just below. In rows and suggestions the label takes the gloss's place and bold weight. The English search's index takes
+no label: it is not an English word for the headword. Places that already drew the label (the hover peek from a
+translated page's Norwegian line) are unchanged.
+
+**A fault found with it.** A hover peek of a bare link showed a mention's raw braces wherever the target's summary
+gloss names a Norwegian word ("completely, entirely (adverb {helt})"), on translated and Norwegian-only pages alike.
+No peek shows the braces now; since [196](#d196) the word is in italics. Built in `ordpar/sitegen/article.py`
+(`gloss_items`, `_fragment`) and `face.py`; tested by `ordpar/tests/test_ordpar_setphrase193.py` and
+`ordpar/tests/test_ordpar_peekbraces193.py`.
+
+<a id="d194"></a>
+### 194. The "Ordpar has been updated" note removed; announcements go on the front page (2026-11-21)
+
+**Status:** built, live since 23 November 2026; removes the update note of [94](#d94) and its "What's new" link ([175](#d175)); the front page's box built by [206](#d206).
+
+After every switch to a new build, the offline copy showed a bar: "Ordpar has been updated — reload to see it", with
+What's new, Reload and a close button ([94](#d94)). With an update most days, a daily reader saw it almost daily, and
+it did almost nothing: the next page loaded is the new build either way.
+
+Ruled: **(1)** the note is removed, for every reader. The update itself is unchanged: the check, the packs, the switch
+and the "Updated <date>" line in the Offline section. `ordpar/site/offline.js` shows no note after a switch and
+ignores a `note` field an older build left in its record; `install.js` stacks only the install offer's own bands. The
+change lists stay linked from the About pages' Changes tab and from the sitemap, not from the footer, the front page
+or Help. **(2)** An announcement, when there is one, goes on the front page, as ordbokene.no shows its own: a box under
+the search box with a heading, a few sentences, a link to read more and a close button. It reaches every reader, not
+only those with the offline copy, and is read on arrival instead of interrupting a page. It was built with the first
+announcement worth making ([206](#d206)). Tested by `ordpar/tests/test_ordpar_offline94.py`,
+`test_ordpar_changes175.py` and `test_ordpar_loadahead92.py`, which pin that the note is gone.
+
+<a id="d195"></a>
+### 195. The re-authored summary glosses on the site: the headline only, the inventory ignored (2026-11-27)
+
+**Status:** ruled, nothing to build; live with the re-authored glosses since 27 November 2026, with the change notice's group for added links.
+
+The library's summary glosses were re-authored. A gloss now holds its headline entries and, below a headline marker,
+may hold an inventory of glosses for all the article's senses; its entries are tagged with the senses they cover.
+Ruled: the site shows only the headline entries, wherever it shows a summary gloss (the article head, the
+description, the rows and suggestions, the hover peek, Random word's pool), and the English search indexes only
+them; the inventory is ignored everywhere. A gloss with no marker is all headline. The site already read every gloss
+through the library's one accessor (`scripts/gloss.py`, `headline_rendered`), so nothing was built. No renderer reads
+the sense tags; the sense marks of [42](#d42) can now be built on them.
+
+**Added links in the change notice ([106](#d106)).** The log of edits to Bokmålsordboka's text gained two kinds.
+`word-class` joins the word-class group. `ref-link`, a word Bokmålsordboka names as plain text made a link to its
+article, gets a group of its own, `xreflink`, because an added link is not a correction: the article's notice is
+built from clauses, each with its own verb ("We added a missing cross-reference and corrected a typo in this
+article."; `ordpar/sitegen/corrections.py` `clause_sentence`), and the About page counts these on a line of their
+own, "Words mentioned without a link, now linked to their own article". Tested by
+`ordpar/tests/test_ordpar_changenotice106.py`.
+
+<a id="d196"></a>
+### 196. The summary gloss's qualifiers in normal weight, and its markup wherever it shows (2026-11-27)
+
+**Status:** built, live since 29 November 2026; amends [116](#d116); its italics carried to the English search's rows, and `lang="nb"` on every mention, live since 3 December 2026.
+
+A summary gloss was drawn as one plain string, the whole line semibold ([116](#d116)), so a qualifier weighed as much
+as the equivalents it qualifies, and in a long gloss the equivalents were hard to pick out. Ruled: a qualifier's words
+and its brackets are in normal weight, in the gloss's colour and size, the brackets kept; a synonym's own qualifier
+(a `variety` label included) is styled the same; an explanation entry (`expl`) is upright and in normal weight; the
+equivalents keep the line's weight; a mention of a Norwegian word is in italics. The markup: `ordpar-gq` (a
+qualifier's words), `ordpar-gb` (a bracket) and `ordpar-gexpl` (an explanation entry), drawn by
+`.ordpar-gq, .ordpar-gb { font-weight: 400; }` and `.ordpar-gexpl { font-weight: 400; font-style: normal; }` in
+`shell.css`.
+
+The gloss is drawn the same way wherever it shows: the article head, the list view's rows, the suggestions and the
+rows that reuse them (Recent, History, Favourites, the similar headwords, a word page's rows), the hover peek and the
+small article's header (`ordpar/sitegen/glossmarks.py`). The pieces come from the library's
+`gloss.render_entry_parts`, so the markup adds tags, never words. For what the browser draws from the index, the
+snippet stays plain text, and each `snip/` file carries beside it a map `_q`, `{"<id>": marks}`: character ranges
+into the snippet, `p` a bracketed qualifier, `x` an explanation entry, `m` a mention's word, written as one string
+(`"p9-41 x0-20 m14-17"`) and clipped to what the list view's cut keeps (`glossmarks.clip`); `lookup.js`
+`appendGlossText` draws them. A file with no `_q` draws every gloss in one weight. The descriptions, the snippets'
+text and the English index's text are unchanged.
+
+**Amended:** in the English search's rows a mention is in italics too. An English file's article carries an optional
+seventh element, `{"<unit number>": marks}` in the same notation, only where a unit names a Norwegian word;
+`lookup.js` `englishGloss` cuts a unit at every edge of a match or a mention, so both show. Every mention the site
+draws from a summary gloss carries `lang="nb"`, so that a screen reader reads it as Norwegian. Tested by
+`ordpar/tests/test_ordpar_qualifiers196.py`, `test_ordpar_enmentions196.py`, `test_ordpar_mentionlang196.py` and
+their browser tests.
+
+<a id="d197"></a>
+### 197. A "Reading an article" section on the help page (2026-11-29)
+
+**Status:** built, live since 30 November 2026; amended 30 November 2026 (brackets inside the English, the variety labels), live since 2 December 2026.
+
+The first section of `ordpar/help.md`, "Reading an article" (its id `#reading-an-article`), explains the conventions
+of the translations to a reader: the headline under the headword and its order, most common meaning first; what
+the brackets describe; what italics mean in an article's English; how a linked Norwegian word shows its English.
+It is approved text and stands word for word: change it only as a change to the text, not as an edit in passing.
+The Anki decks' read-me is to take the same section by its heading, with its own last paragraph for the decks, so
+the heading is kept as it is.
+
+<a id="d198"></a>
+### 198. The Help page's sections folded under their headings (2026-11-29)
+
+**Status:** built, live since 30 November 2026.
+
+The Help page had grown long. Ruled: each section is folded under its heading in the browser's own `<details>`, all
+closed when the page opens, one level, marked by the browser's own triangle, with no contents list (the closed
+headings are one). Not tabs: they show one section at a time and are harder on a phone and for screen readers, while
+`<details>` needs no script, so the offline copy, the keyboard and screen readers have it as it is. ordbokene.no
+splits its help over several pages; Ordpar keeps one page, a deliberate divergence. `about.render`'s `fold` (Help's
+alone) puts each section, from its `<h2>` to the next, in a `<details class="ordpar-help-fold">` whose `<summary>` is
+the `<h2>`; the lead before the first section stays outside. An address naming a section (`/help/#cefr-levels`, from
+the level setting's "?" box; `/help/#settings`, from the presets) must open its fold: `shell.js` `openHelpFold` opens
+every fold around the element with the address's id and scrolls to it, on load, on `hashchange`, and on a click on a
+link to the address the bar already shows. Without script the folds still open by their headings. Tested by
+`ordpar/tests/test_ordpar_helpfold198.py` and `ordpar/tests/test_ordpar_browser_helpfold198.py`.
+
+<a id="d199"></a>
+### 199. The Settings page's Article groups folded (2026-11-29)
+
+**Status:** built, live since 30 November 2026.
+
+Most of the settings are under Article, in six groups, so folding the page's four sections alone would leave one long
+fold. Ruled: only Article's groups fold (Norwegian only, Language, Inflection, Cross-references, Small articles,
+Audio), all closed when the page opens; the four sections stay open. Each group is a
+`<details class="ordpar-settings-fold ordpar-settings-subfold">` whose `<summary>` is the group's `h3`, its id
+unchanged (`settings.js` `fold`), with the browser's own triangle as on Help ([198](#d198)). A closed fold shows no
+count of changes, and a preset leaves the folds as they are. A fold the reader opened stays open across a redraw
+within the visit, kept in memory; nothing about the folds is stored, so the privacy page's list is unchanged. An
+address naming anything inside a group opens it (`shell.js` `openFold`, Help's opener), on load, on `hashchange` and
+on a click on a link to it; `#article` and `#data` land on their open sections. Tested by
+`ordpar/tests/test_ordpar_browser_settingsfold199.py` and `ordpar/tests/browser/settingsfold199.js`.
+
+<a id="d200"></a>
+### 200. A fixed expression's summary gloss shown nowhere on the site; the English search finds it by its set phrases (2026-11-30)
+
+**Status:** built, live since 2 December 2026; the English search's part live since 3 December 2026.
+
+An article for a fixed expression (*i går morges*) has no summary gloss by the library's rule. The glosses some such
+rows still hold belong to the Anki deck, which uses them as a card's answer; the site had shown them, a gloss line
+above a sense whose set-phrase box said the same. Ruled: no surface of ordpar.no shows a fixed expression's summary
+gloss; the library keeps it and the deck keeps reading it. One gate, `ordpar/sitegen/sitegloss.py` (`block`,
+`hides_gloss`, `has_gloss`), stands in for the library's gloss reader in every reader under `ordpar/`: a row whose
+`pos_en` is "fixed expression" reads as having no gloss, so every surface falls back to what it shows for an
+expression without one (no gloss line under the headword, the first set-phrase box in the suggestions, the first
+sense's English in the rows). That covers the article head, the page's title, description and link preview, the rows,
+suggestions, History, Favourites and similar rows, the hover peek, a small article's header, and the English
+search's index. `scripts/gloss.py` and the deck are untouched. A reader's stored History and Favourites keep their old
+text until rewritten.
+
+**The English search finds a fixed expression by its English.** Every fixed expression's set phrases (the English of
+its "Eng. phrase" boxes, `idiom`, in sense order, each sense's before its subsenses', a repeated string once;
+`build_index.set_phrases`) go into the English index, every one of them, each as one unit and one key, never cut at
+a comma or semicolon: *yesterday morning* finds *i går morges*. An expression with no set phrase is not indexed. A
+phrase is filed under the letter of every word in it, little words included; the English files grow by it, and this
+was accepted. The phrases' keys join the English Random word's pool by the pool's own rule ([155](#d155)). Tested by
+`ordpar/tests/test_ordpar_exprgloss200.py`, `ordpar/tests/test_ordpar_englishphrases200.py` and their browser tests.
+
+<a id="d201"></a>
+### 201. A setting that turns the spoken words off (2026-11-30)
+
+**Status:** built, live since 2 December 2026; turned off by the preset Plain, [227](#d227).
+
+Ruled: a setting under Settings → Article → Audio turns the audio off, and with it off the reader sees no speaker icon
+anywhere on the site. The setting is *Spoken words* (`audio`), On (the default) or Off, first in the Audio group,
+above the speed ([159](#d159)), which is left as it is. With Off, `ordpar/site/audio.js` draws no icon in any place it
+draws one (articles, looked-up articles, small articles, the inflection tables: `scan`, `mount` and the table cells
+return at once) and connects to nothing and fetches nothing from the audio server or the names files, whatever the
+Loading setting says; the build's marks stay in the page, unused. The setting is read as each article or small
+article is drawn, so a change applies to the next one drawn; an icon drawn before it, in another tab or on a page the
+Back button brings back, stays until the page is reloaded. It is a layer setting (`layer: true` in `shell.js`):
+Default, English emphasized, Concise and For learners leave it as it is, so choosing a preset never turns the sound
+back on; only Plain ([227](#d227)) names it, and turns it off. It travels like every setting, in the personal-data
+export and in a pop-up's address. Its hint says that Off hides the speaker icons everywhere and fetches no recording;
+Help's paragraph on the spoken words and the privacy page's audio paragraph each gained a sentence. Tested by
+`ordpar/tests/test_ordpar_audiooff201.py` and `ordpar/tests/test_ordpar_browser_audiooff201.py`.
+
+<a id="d202"></a>
+### 202. The site's numbers: articles for single words and for set phrases, not complete and incomplete (2026-11-30)
+
+**Status:** built, live since 2 December 2026; changes the About page's split of [63](#d63).
+
+The About page divided the translated articles into complete ones and those still without a summary gloss. An article
+for a fixed expression has no summary gloss by design ([200](#d200)), so counting it as incomplete was false. Ruled:
+the About page and the dictionary's change list divide the translated articles into articles for single words and
+articles for set phrases. A translated article counts as a set phrase where its library row's `pos_en` is "fixed
+expression", as [200](#d200)'s gate reads it; a few rows the library calls fixed expressions are not tagged as
+expressions in Bokmålsordboka's data, and are counted as the site treats them. The About sentence reads "…and
+{translated} of them have been translated so far: {headword} articles for single words and {expression} for set
+phrases."; the change list's entries and its Totals line follow the same divide. `ordpar/site_stats.py` (`measure`)
+counts `headword` and `expression`; `complete` and `no_summary` are still counted in `build.json`, and no page shows
+them. Tested by `ordpar/tests/test_ordpar_about63.py` and `ordpar/tests/test_ordpar_site_stats.py`.
+
+<a id="d203"></a>
+### 203. The privacy page keeps only what concerns a person's own data (2026-12-02)
+
+**Status:** built, live since 2 December 2026.
+
+The privacy page had a section "Counting people, not robots", on how the counts keep robots out, which says nothing
+about any one person's data. Ruled: the section is removed, and the page keeps to one rule: it says what a reader needs
+to know about their own data (what is kept on their device, what is sent, who sees it and for how long, the legal
+basis, their rights) and leaves out what is not about any one person's privacy. The clause under "What your browser
+sends us" naming the recognition of robots as one purpose of reading the IP address and the browser's name stays,
+since every purpose must be named. The browser tests still run with `--enable-automation`, which keeps them out of the
+counts; the page no longer says so. Removed by the same rule: the counts' accuracy, the reports' hourly cap and its
+echo under the survey, the browser's own cache, the section "Offline and the installed app", the one-line pointer to
+Audio, and two passages said twice (the offline copy under GitHub, the seven-day restore history under the rights);
+the paragraph on fetching before a click was shortened. The receiver's cap itself, 30 reports an hour, is unchanged
+in its code. The tests pin each removed passage as gone and still read the page's numbers from the code:
+`ordpar/tests/test_ordpar_privacy104.py`, `test_ordpar_privacy166.py`, `test_ordpar_report166.py` and
+`test_ordpar_survey173.py`.
+
+<a id="d204"></a>
+### 204. The player chooses a recording by speed: Normal and Slower (2026-12-02)
+
+**Status:** built, live since 2 December 2026; amends the speed setting of [159](#d159); every clip plays at its recorded pace since [213](#d213).
+
+Every recording was made at 90 % of the voice's usual pace. New recordings are made at 80 %, and many texts now have
+both. Ruled: **the names file** the build reads (`build_site.py --audio-names`) has a fifth column, the text's 80 %
+clip, beside the fourth, the 90 % clip, each 16 hex digits or `-`; its first line is `# ordpar audio names v2`.
+`ordpar/sitegen/audio.py` (`Names.read`) reads it and the older four-column file (v1). A text with either clip is
+marked and gets a button; where both are `-`, none. In the names files the site serves, a text's value is the 90 %
+clip's hex alone, `"<90% hex>,<80% hex>"` for both, or `",<80% hex>"` for the 80 % clip alone (`audio.js`
+`clipsOf`). The Anki deck reads the same file, so `Names.get` and `mark` without `both` still give the 90 % clip
+alone, and there a text with only an 80 % clip is not marked.
+
+**The setting.** *Speed of the spoken words* has two choices: **Normal** (`recorded`, the default) plays the 90 %
+clip, or the 80 % clip where the text has no other; **Slower** (`90`) plays the 80 % clip, or else the 90 % clip
+(`audio.js` `PLAY`, `choose`). Each clip of a button is chosen on its own. The stored values keep their names, so a
+reader's stored choice, an exported file and a pop-up address keep working; a stored `90` is now Slower. Since
+[213](#d213) every clip plays at rate 1, so a text recorded at only one pace plays at that pace under both. The *For
+learners* preset sets Slower. The setting's hint and Help's sentence on the spoken words name the two paces. Tested
+by `ordpar/tests/test_ordpar_audio204.py` and `ordpar/tests/test_ordpar_browser_audio204.py`.
+
+<a id="d205"></a>
+### 205. The Norwegian half of each definition line kept out of Google's previews (2026-12-02)
+
+**Status:** built, live since 2 December 2026.
+
+A search engine may only be shown what readers see, so the site cannot give Google its English alone; but
+`data-nosnippet` keeps marked text out of the preview Google builds under a result, and someone searching for a
+Norwegian word's meaning in English is better served by an English preview. Ruled: on the article pages, the
+Norwegian member of a Norwegian–English pair carries `data-nosnippet`: each definition line with its English beside
+it, and the etymology (`article.NB_NOSNIPPET`, written on the site only). Not marked: the headword and its spellings,
+so a search for *båt* still shows *båt*; set phrases' terms; cross-reference and compound-list words; the tables; any
+Norwegian with no English beside it, so an untranslated page keeps text for a preview; and the examples, since an
+example's English is of no use in a preview without the Norwegian it translates (`article._ex_item`). Readers see no
+change. Google honours the attribute only on `span`, `div` and `section`, in valid markup, written in the markup or
+carried by an element from its making in script, never added afterwards ([154](#d154)). The audio finds the voiced
+lines by their exact start tags (`ordpar/sitegen/audio.py` `_DEF`, `_LI`), which accept the attribute; one added there
+carelessly would remove the speaker icons. The deck's fragments carry none. Tested by
+`ordpar/tests/test_ordpar_nosnippet205.py` and `ordpar/tests/test_ordpar_browser_nosnippet205.py`.
+
+<a id="d206"></a>
+### 206. A monthly line on the front page, as an announcement (2026-12-02)
+
+**Status:** built, live since 2 December 2026.
+
+Ruled: a monthly line on how many articles were translated in the past month is an ordinary dated announcement in the
+front page's box of [194](#d194), written by hand for each month's first update, the newer replacing the older. It
+counts translated articles, with the total for context, and ends when Bokmålsordboka is fully translated, with a last
+announcement saying so. The box's look follows ordbokene.no's front page, never its code: directly under the search
+box, a tinted box with a thin border at the page's content width, an "i" in a circle, the heading in semibold, the
+text at the body's size and colour, "Read more" after the text, a close button at the top right.
+
+**The source and the build.** One hand-written file, `ordpar/news.md`: after its comment, `key:` (letters, digits and
+hyphens), `heading:`, then paragraphs in the site's Markdown. `build_index.copy_shell` draws it through
+`ordpar/sitegen/news.py` in place of the marker `<!--ORDPAR_NEWS-->` in `ordpar/site/search.html`, on the front page only
+(and so on the offline copy's front page); a file with nothing after its comment draws no box. The box is in the
+markup, so a reader without script and a search engine see it, and it carries the key as `data-news`. Its close
+button stores `ordpar-news-<key>` = `closed` in `localStorage`, and a closed box is removed before it is painted, so a
+closed announcement stays closed and a new key shows again. "Delete stored data" clears these keys, "Reset settings"
+leaves them, and the privacy page lists the item. The box is hidden while a search is drawn on the page and in the
+compact mode ([191](#d191)); two paragraphs of one announcement have a small gap between them.
+
+**Every article levelled.** The first announcement said that every article has a suggested CEFR level
+([187](#d187)). Articles that ordbokene.no still serves but leaves out of its search keep their pages ([46](#d46)) and
+get levels too, and an article new to Bokmålsordboka is levelled before the update that first publishes it; each build
+reports the article pages without a level (`articles_without_box`). Tested by `ordpar/tests/test_ordpar_news206.py`
+and `ordpar/tests/test_ordpar_browser_news206.py`.
+
+<a id="d207"></a>
+### 207. The English search's results ordered by entry and CEFR level, weighed equally (2026-12-03)
+
+**Status:** built, live since 3 December 2026; replaces the order of [148](#d148) (item 6).
+
+The English search ordered its results in tiers: the equivalents in a gloss's first two entries, then the rest, each
+tier by the Norwegian word's frequency band. The CEFR levels ([187](#d187)) are more reliable than the frequency
+counts, and a set phrase, which has no band, sank. Ruled, for every reader and with no setting: the results are
+ordered by a score, lowest first: the number of the gloss entry the word is in, less one, plus the article's level
+step (A1 0, A2 1, B1 2, B2 3, C 4, no level 5), the two weighed equally; then the Norwegian word's frequency band,
+highest first; then the earlier entry, the place in the entry and the article's rank. *hike* gives *fottur* (A2, entry
+1: score 1), then *tur* (A1, entry 3: score 2), then *vandring*. The results, the suggestions, the similar-word rows
+and the History rows all follow this order (`lookup.js` `enOrder`, mirrored by `build_index.py`
+`EnglishIndex.order`). Each English file carries `l`, one digit per article (its step, `5` for none) in the order of
+the ids as numbers, ascending; `build_index.py` reads the levels from `ordpar/levels.tsv` (`--levels`, the same
+default as `build_site.py`). A file without `l` orders every article as having no level. Tested by
+`ordpar/tests/test_ordpar_enlevel207.py`, `ordpar/tests/test_ordpar_browser_enlevel207.py` and
+`test_ordpar_english148.py`.
+
+<a id="d208"></a>
+### 208. A Norwegian search's results by CEFR level, under the set phrases' order setting (2026-12-03)
+
+**Status:** built, live since 3 December 2026; widens the setting of [188](#d188); by level the default since [226](#d226).
+
+A Norwegian search lists its results in Bokmålsordboka's order, where a common word can come after rarer homographs:
+*fly* III (aeroplane, A1) came fourth, after *fly, flyge*, *fly* I and *fly* II. Ruled: [188](#d188)'s setting orders
+a Norwegian search's results as it orders an article's set phrases, one setting for both, since the choice is the
+same in both places. It is named *Order of set phrases and search results*, its choices *Same order as ordbokene.no*
+and *By CEFR level, A1 first*; its key and values are unchanged (`phraseorder`: `alpha`, `level`), so no stored
+choice is lost. By level, A1 comes first, then A2, B1, B2 and C, and within a level the usual order; translated
+results still come before untranslated ones, each part by level. The order by level applies only while the level
+boxes are on (`levels`; `lookup.js` `levelOrder`). It applies to the results, in the list and the full view, to each
+group under "is an inflected form of", and to a word page's redraw; not to the similar headwords, which are ordered
+by how close the spelling is, the suggestions, Random word's pool, a word page's built rows and title, History or
+Favourites. By level, one word's homographs can be split under "is an inflected form of". Each Norwegian shard
+carries `l`, one digit per article of `words` in the order of their ids as numbers, in the English files' notation
+([207](#d207)); `build_index.py` writes it from `ordpar/levels.tsv`, `--levels ""` builds without it, and a shard
+without `l` keeps the usual order. The hint says what "Same order as ordbokene.no" means: set phrases alphabetically,
+and a search's results in ordbokene.no's order, except that translated articles come first and the words under "is
+an inflected form of" are listed most common first ([143](#d143)). Tested by `ordpar/tests/test_ordpar_nborder208.py`,
+`ordpar/tests/test_ordpar_browser_nborder208.py` and `test_ordpar_phraseorder188.py`.
+
+<a id="d209"></a>
+### 209. Inflected forms in the Norwegian search's suggestions (2026-12-07)
+
+**Status:** built, live since 9 December 2026; amends [59](#d59) (item 13) and [88](#d88); the group's visible label dropped by [210](#d210).
+
+Until then a suggestion was a headword only: a search for an inflected form worked, but nothing in the dropdown led to it. The forms are already in the index: each shard's `forms` (form → article ids) sits in the shard the suggestions read for that prefix, so nothing more is fetched. The rules (`ordpar/site/lookup.js` `addFormRows`; `ordpar/build_index.py` `form_rows`, its Python twin, gives the same rows):
+
+- **Rule 1, the top.** Where the text typed is spelled exactly as an inflected form (bare-equal, as a headword's exact match is tested) and no headword is, the form's row goes first, where an exact headword would stand. It takes one of the rows, so the last row goes.
+- **The bottom.** The forms that continue the text fill the rows the headwords leave free under the limit of 20, after the headwords; they never push a headword off.
+- **One row per article.** A one-article form row whose article already has a one-article row is left out, rule 1's too (*tenk* beside *tenke*), so the forms of one article collapse to the first. A form spelled as a headword is never a form row (*hus*): its headword's row already searches it.
+- **Their order.** The headwords' tie order, a form having no frequency: the continuations reached only through the accent fold last; then the forms of a translated article first; then length, capitals against the text as typed, and spelling.
+- **The set phrases after the forms** when no space is typed: from the first row with a space on, the headword rows move below the form rows, and where not all fit, the phrases give way. After a trailing space the order is as before.
+
+A form row shows the form in the text colour, as an untranslated headword's, since it is not a headword. On the right it shows "inflected form of" and up to three of its headwords, semibold, each in the accent where translated, joined by " · " (`ordparShell.formOf`). That is a form's one look wherever it is a row: in the suggestions, in the similar words, and in History. The form rows are a group of their own, named "Inflected forms", never inside the untranslated one. History records a search that found only inflected forms as the form typed, `{q, n: 0}`, its right side drawn from what the search finds now, so a form chosen from the suggestions shows under Recent; the History format's version is unchanged. The idea came from a reader and is credited on the Thanks page. Tested by `ordpar/tests/test_ordpar_suggestforms209.py` and `ordpar/tests/test_ordpar_browser_suggestforms209.py`.
+
+<a id="d210"></a>
+### 210. The suggestions a plain list, and an untranslated exact match with its Norwegian definition (2026-12-07)
+
+**Status:** built, live since 9 December 2026; amends [59](#d59) (item 11), [86](#d86) and [209](#d209).
+
+Two changes to the Norwegian search's dropdown.
+
+**The exact match.** A one-article exact match (a headword row spelled as the text, bare-equal, as `suggestSections` tests it) whose article is untranslated shows its first Norwegian definition on the right, the whole line of the index's snippet, as the untranslated rows below it do. Before, it showed the tag "Norwegian only". It stays at the top, outside the untranslated group, its word in the text colour. Where the index has no snippet for it, the tag stays, so the row is never bare (*dann*). An exact match with several articles keeps its list or count.
+
+**A plain list.** The dropdown draws no visible label and no rule: not the "Norwegian only" label over the untranslated rows or the rules around them ([86](#d86)), not the rules around the set phrases after a trailing space, not the "Inflected forms" label of [209](#d209). The groups show by colour and by what stands on the right: an untranslated row by its word in the text colour and its Norwegian definition, a form row by "inflected form of". Each group stays a `role="group"` named by a visually hidden label ("Norwegian only", "Inflected forms"), since colour and a definition's language are no cue to a screen reader. With the labels hidden, a row chosen with the arrow keys brings only itself into view. The similar words' row for a form shows the form in the text colour too, as the suggestions do. Tested by `ordpar/tests/test_ordpar_suggestplain210.py` and `ordpar/tests/test_ordpar_browser_suggestplain210.py`.
+
+<a id="d211"></a>
+### 211. A small article shows its etymology once, under its heading (2026-12-08)
+
+**Status:** built, live since 9 December 2026.
+
+The small article of a page with no senses (a headword found only in set phrases, such as *fyllest*) showed its etymology twice: the bare line it copies, then the whole etymology section again, with both its Norwegian and its English line. The cause was in the parsing. `ordpar/site/mini.js` parses a fetched article with `DOMParser`; the fragment had no doctype, so it was parsed in quirks mode, where a class selector ignores case. The shorter class names of [156](#d156) differ by case alone in many pairs, and the set-phrase query `.aB` (`ordbok-expr`) also matched `ab` (`ordbok-inline`), the etymology section.
+
+The fix: `parse` puts a doctype before the fragment, so it parses in standards mode, as the page it came from. Any query on a parsed page relies on that. The small article of a senseless page now copies the etymology section whole, its "Etymology" heading with it, and its line follows the etymology setting (`ety`) as on the article: the English alone by default (`en`), the Norwegian under `no`, both under `both`. `ordpar/sitegen/page.py` carries that setting's rules for this copy (`.ordpar-mbody>.ordbok-inline>.mini-pair`). Only a senseless page's small article shows an etymology; the Anki deck's small articles are unchanged. Tested by `ordpar/tests/test_ordpar_browser_minietym211.py` and `ordpar/tests/test_ordpar_minifetch80.py`.
+
+<a id="d212"></a>
+### 212. The About page and the text pages brought up to date, and the date of the data (2026-12-11)
+
+**Status:** built, live since 12 December 2026 (the site's change list dates that update 11 December); the sentence on the English amended, live since 18 December 2026.
+
+Every text page was read against the site as it stands (About, Help, More, Privacy, Coming, Thanks, the front page's news, the change lists' openings, the interface's words), and what had gone stale was put right. What the code and the tests rely on:
+
+- **The date of the data.** The About page lists our changes to Bokmålsordboka "as of its data of …". The build took that date from the mirror's `manifest.json`, which only the first full download writes; the nightly updates commit to the mirror folder's own git repository and leave the manifest alone, so the date stayed at the first download. `ordpar/sitegen/mirror.py` `snapshot_stamp` now takes the later of the two: the folder's last commit, where the folder has a repository of its own and its commit is newer, else the manifest's date. The build puts it in its report and on the About page. Tested by `ordpar/tests/test_ordpar_snapshot212.py`.
+- **About.** The sentence on the translated articles' share of the dictionary's text is gone: with most of the dictionary translated, it no longer held. The English's sentence reads "The English is written with AI (Claude, by Anthropic) under Robin Fauskanger's direction and review. Each article is checked by further AI passes and by automatic checks; not every article has been read by a person." A mistake in an article is to be reported with the "Suggest a correction" button; the e-mail address is for everything else. A section "The code" links this repository, under MIT-0. The note in the built site's README says that its scripts and styles are built from this code and, to the extent there are any rights in them, are given under the same licence.
+- **The survey** drops two ideas the project no longer plans (the learner notes and traps). Answers are stored as the choice's text, so no stored answer changes.
+- **Coming.** "Ordpar in Norwegian" means everything at ordpar.no, the pages themselves included; "Better English equivalents" waits for time to build it on the site.
+
+The page texts are pinned by `ordpar/tests/test_ordpar_about63.py`, `test_ordpar_site131.py` and `test_ordpar_survey173.py`.
+
+<a id="d213"></a>
+### 213. The player never changes a recording's speed (2026-12-11)
+
+**Status:** built, live since 18 December 2026; amends [204](#d204).
+
+A line can have a recording at 90 % of the voice's usual pace, one at 80 %, or both. Where the one the speed setting wanted was missing, the browser changed the rate of the other (an 80 % recording at 1.125 under Normal, a 90 % one at 0.889 under Slower), and a stretched recording sounds worse than a real one. Now every recording plays at rate 1 (`ordpar/site/audio.js` `PLAY`, read by `choose`): Normal (the setting's value `recorded`) plays the 90 % recording, else the 80 %; Slower (`90`) the 80 %, else the 90 %. A line recorded at only one pace therefore plays at that pace under both, so under Slower the pace can vary from line to line. The setting's hint and Help's paragraph on the spoken words say so. The Anki deck's card player reads the same `choose`, its build replacing only the rate's seam, so its recordings play at 1 too. Tested by `ordpar/tests/test_ordpar_browser_audio213.py` and `ordpar/tests/test_ordpar_audio204.py`.
+
+<a id="d214"></a>
+### 214. The English equivalent in an article page's title, and the form pages out of the index (2026-12-13)
+
+**Status:** built, live since 15 December 2026; amends [128](#d128) (the title), [117](#d117) and [190](#d190) (the form pages); a cap on the title's length is open.
+
+Two changes for search engines.
+
+**The title.** A translated article page is titled with its headword line and word class, then a colon and its English: "bru, bro (noun): bridge — Norwegian–English dictionary". The English is the first item of the summary gloss; without a summary gloss, the list view's snippet, uncut, which is the page's first English definition line (mostly set phrases: "fra A til Å: from beginning to end — …") (`ordpar/build_site.py` `title_english`, `ordpar/sitegen/describe.py` `page_title`). A closing bracket is dropped only where the library marks it as the gloss's qualifier, such as "(US)"; a bracket that is part of the English stays ("to reek (of)", "bowler (hat)"), and so does a label inside an item. Untranslated pages, and a headword found only in set phrases (whose snippet is a label, not an equivalent), keep [128](#d128)'s shape. A word page with one article takes its article's title, as before; a word page for several articles and a form page keep theirs. The title has no length cap.
+
+**The form pages** (a page for an inflected form, such as *tær*, holding only inflected-form rows) carry `<meta name="robots" content="noindex">`, so their links are still followed, and are left out of the sitemap, which lists the site pages and every translated article page (`ordpar/sitegen/wordpages.py` `is_form_page`). They drew about 1 % of the site's search impressions. The change is to be undone once search engines show the article pages again.
+
+Tested by `ordpar/tests/test_ordpar_titles214.py`, `ordpar/tests/test_ordpar_title_headword.py` and `ordpar/tests/test_ordpar_sitemapindex156.py`.
+
+<a id="d216"></a>
+### 216. No install offer in the pop-up dictionary or inside a frame (2026-12-14)
+
+**Status:** built, live since 15 December 2026; amends [68](#d68).
+
+The pop-up dictionary ([191](#d191)) opens an article inside another program, in a frame. The install offer showed there, docked at the bottom, and since a frame's storage is kept apart, "No thanks" might not stick, so the offer could come back at every look-up. Now neither the offer's bar nor the footer's install hint shows in the pop-up's compact mode or inside any frame, compact or not; a normal tab is unchanged. Frames without the compact mode exist too: older pop-up setups, hand-written addresses, a site embedding an article.
+
+`ordpar/site/install.js` reads the compact mode with `compact()`: the class `ordpar-compact` on `<html>`, or the visit's flag (`sessionStorage` `ordpar-popup` = `on`), which also covers a page of the visit drawn without the class, such as Settings. It reads the frame with `framed()`: `self !== top`, where a frame another origin forbids us to look at counts as a frame and no `top` at all (a script run outside a browser) counts as none. `mayOffer` then refuses the bar and `hintWanted` the hint. The install event is still cancelled and nothing is recorded, so the offer stays whole for a later visit outside the pop-up. Tested by `ordpar/tests/test_ordpar_install216.py`, on a stand-in page: the browser tests' headless Edge fires no install event, so no browser test could show the offer either way.
+
+<a id="d217"></a>
+### 217. The Norwegian-only button off by default, and never in a phone's header (2026-12-14)
+
+**Status:** built, live since 15 December 2026; amends [152](#d152) and [191](#d191).
+
+The button that switches Norwegian only for every page ([152](#d152)) had two copies: one beside Favourites and Settings on a computer, and one on a phone (up to 32rem) on the row of the "Search English words" switch. A phone's header has no room for it: the top row would need about 413 px of 375. Now the setting `nbicon`, "A button for Norwegian only", is off by default, `off` listed first ([107](#d107)), so no button shows anywhere until a reader turns it on. Turned on, it shows beside Favourites and Settings on a computer and never on a phone, where `ordpar/site/shell.js` no longer makes the row's copy. Inside Norwegian only with the English equivalents hidden, the English switch is hidden, and on every width its row goes with it, nothing else being on it.
+
+The same setting governs the pop-up's button beside the headword ([191](#d191), `.ordpar-nbhw`): by default the pop-up has none, and the page's script makes none while `nbicon` is off, so an older pop-up setup's CSS line that shows it has nothing to show. With `nbicon` on, the pop-up's address carries `nbicon=on`. Norwegian only itself stays a setting of its own, and the setting's hint says all this. Tested by `ordpar/tests/test_ordpar_browser_nbicon217.py`, `ordpar/tests/test_ordpar_nbonly152.py` and `ordpar/tests/test_ordpar_browser_popup191.py`.
+
+<a id="d218"></a>
+### 218. The dictionary's change list counts only citations revised in articles already on the site (2026-12-15)
+
+**Status:** built, live since 15 December 2026.
+
+In `ordpar/library-changes.md`, an entry's citations line gives only the citations revised in articles that were
+translated and on ordpar.no before that update, and in how many articles. The checks and revisions inside newly
+translated articles are part of their translation and are not listed, since they change nothing a reader has
+seen. The file's top comment carries the rule.
+
+<a id="d219"></a>
+### 219. "… is also an inflected form of:", the searched word in italics, and each article listed once (2026-12-15)
+
+**Status:** built, live since 18 December 2026.
+
+The heading over a search's inflected-form section reads "*buffer* is an inflected form of:", or "*buffer* is also an inflected form of:" when an article is listed above it, a headword's or an earlier form section's. The searched word is in italics in place of quotation marks, in the heading's own weight and colour (`<i class="ordpar-searched" lang="nb">`; the strings `results.inflected` and `results.inflectedAlso`), as ordbokene.no shows it. The other sentences that quote the searched word, such as "Could not find “…”.", keep their quotation marks, since they do not mention it as a word. A form page's description is plain text, which cannot carry italics, so it quotes the word.
+
+**Capitals.** A search can show two form sections that differ only in capitals (*Essen*, *essen*). The section spelled exactly as typed comes first; each later section keeps only the articles not listed above it and is dropped when none are left. Where no section is spelled as typed (*ESSEN*), the index's order stands, still without repeats. A word page opened without a search of its own orders its sections as if its headline were typed. The search's count counts each article once (*a-en*'s one article had counted twice).
+
+The rules are in `ordpar/site/lookup.js` (`oneListing`, `inflectedSection`) and, the same, in the index build (`ordpar/build_index.py` `one_listing`, `result_count`), so the built word and form pages agree with a search. Tested by `ordpar/tests/test_ordpar_inflhead219.py` and `ordpar/tests/test_ordpar_browser_inflhead219.py`.
+
+<a id="d220"></a>
+### 220. Subsenses numbered only where ordbokene.no numbers them (2026-12-15)
+
+**Status:** built, live since 18 December 2026.
+
+An article with one sense showed its subsenses numbered once it had two or more (*spotte*: "1. brukt som adjektiv", "2. brukt som adverb"), where ordbokene.no shows bullets. ordbokene's rule is in the data (`ordpar/sitegen/subsenses.py`):
+
+1. only the direct children of the article's root definition can carry a number: one marked `sub_definition: true` is a bullet, one marked `false` or not marked is numbered;
+2. anything nested deeper is a bullet, whatever its mark;
+3. a level with a single item has no number.
+
+A set phrase's root is usually a reference or empty, with unmarked children, so its senses stay numbered. A library row keeps a sense's subsenses as one flat list, the deriver having flattened the deeper ones into it, so the build reads the marks from the tree the row was derived from: its committed capture, else the mirror, else the copy its parent embeds (`ordpar/sitegen/library.py` `Store.tree`), matched by position and checked by definition id. A flattened subsense is drawn as a bullet under the one it came from (*hva*, *hvem*). Where the row and the tree disagree, the page numbers as before and the build lists the row in its report. Without marks, as on the Anki deck's cards, which share the renderer, a single sense numbers every subsense once there are two. A cross-reference to a bulleted subsense still names its position as a number, which ordbokene.no does not; that fix lies in the pipeline's shared code. Tested by `ordpar/tests/test_ordpar_subsenses220.py`.
+
+<a id="d221"></a>
+### 221. norsk-ordbok.no's orange, and Ordpar's red (2026-12-17)
+
+**Status:** built, live since 18 December 2026; amends [63](#d63) and [167](#d167).
+
+The optional scheme Burnt orange ([167](#d167)) takes the red-orange of Norsk Ordbok's header, `#a92200`, sampled from norsk-ordbok.no: 7.1:1 as text on the page, 6.1:1 on the idiom tag's pill, white on it 7.2:1, all above WCAG AA's 4.5:1. Its night colour is its computed tint (its hue at the default's night lightness and saturation, about `#e3c0b7`), with no night underline. Since the colour is now another dictionary's, the scheme is named for its source, as "ordbokene.no's maroon" is: **"norsk-ordbok.no's orange"**, with the note "The colour norsk-ordbok.no uses. Ordpar is independent of norsk-ordbok.no." The default scheme, Wine ([63](#d63), `#6b0f2e`), is renamed **"Ordpar's red"**, with no note, so the three schemes read alike, each its owner's colour. The ids stay `burnt-orange` and `wine`, so a reader's stored choice is kept: a new id would drop them to the default. All in `ordpar/sitegen/colours.py` (`COLOURS`). Tested by `ordpar/tests/test_ordpar_chrome63.py`, `ordpar/tests/test_ordpar_hints99.py` and `ordpar/tests/test_ordpar_browser_buttonfont222.py`.
+
+<a id="d222"></a>
+### 222. One font for every button, and a header that fits a phone (2026-12-17)
+
+**Status:** built, live since 18 December 2026; amends [164](#d164) (the tagline).
+
+Random word looked bolder than Favourites and Settings at the same weight (400) and size: it is a `<button>`, drawn in the browser's button font (Arial on Windows), while the two links took the page's font. One rule in `ordpar/site/shell.css` now names `Arial, Helvetica, sans-serif` for every button-styled control: the header's three, every `.ordpar-button` and `.ordpar-settings-button`, and the pill buttons (`.ordpar-result-btn`: the foot's Copy link, Share and Suggest a correction, the report form's Send and Cancel). The family is named rather than left to the browser, whose button font differs by system, so the links and the buttons match everywhere. Size, weight and line height stay each control's own. Icon buttons, the word page's rows and the article's Inflection button keep the page's font; the Inflection button reads better in it. Random word's stand-in box, held before the script runs, is sized for Arial.
+
+**On a phone** (up to 32rem), Arial made Favourites and Settings about 4 px wider, and on a 375 px phone they wrapped below the name. So the tagline "Norwegian–English dictionary" under the name is hidden on a phone (it stays in the page and shows on wider screens), and the links keep their 0.7rem sides, which then fit down to 320 px. Below 360 px (`max-width: 22.4375rem`) the switch reads "English search" instead of "Search English words", so Random word stays on its row; both labels are in the page, and the stylesheet shows one. Tested by `ordpar/tests/test_ordpar_browser_buttonfont222.py` and `ordpar/tests/test_ordpar_chrome63.py`.
+
+<a id="d224"></a>
+### 224. A link inside a small article opens in the same box, by default and in every preset (2026-12-17)
+
+**Status:** built, live since 18 December 2026; amends [136](#d136), [139](#d139) and [147](#d147).
+
+The setting `nestminis`, "A link inside a small article" ([139](#d139), [147](#d147)), defaults to `inplace`, "Opens its small article in the same box", instead of `second`, and lists it first ([107](#d107)): nested boxes do not work well on a small screen. The presets that name it, Concise and For learners, name `inplace`; the others follow the default. The other choices stay.
+
+**The one-time move** (`ordpar/site/shell.js` `moveOldDefaults`, shared with [226](#d226)). Pressing a preset stores every Article setting, so most readers who ever pressed one had the old defaults stored. Once per browser, at load, a stored `nestminis` `second` becomes `inplace`, `levels` `off` becomes `on` and `phraseorder` `alpha` becomes `level`; any other stored value is left. Then the mark `ordpar-moved-226` is stored, so an old value chosen again afterwards is kept. Only the saved settings (`localStorage`) move, never a visit's ([146](#d146)): a value in a pop-up's address is the reader's own. After a move the page's classes are drawn again, since the head script drew them from the values before it. This is the site's first way of moving a stored setting. Tested by `ordpar/tests/test_ordpar_defaults226.py`, `ordpar/tests/test_ordpar_browser_defaults226.py` and `ordpar/tests/test_ordpar_nestminis147.py`.
+
+<a id="d225"></a>
+### 225. The rows under "… is an inflected form of:" look clickable (2026-12-17)
+
+**Status:** built, live since 18 December 2026.
+
+The rows of a search's inflected-form section are links to their articles, but they did not look it. In that section only (`ordpar/site/shell.css`):
+
+- the headword is underlined always, as the articles' cross-references are (solid, 1.5 px, 3 px below), in the accent at 45 % (`--ordpar-link-line`: the day accent; at night the scheme's night line or its tint);
+- the whole row is the link: the link's box is stretched over the row by its `::after`, so the word class, the form, the tag and the snippet click through to it, and the row holds no other link; its focus ring is drawn on the row;
+- the row under the pointer or with focus takes the list rows' hover colour (`--ordpar-pill`);
+- no arrow.
+
+The dictionary's result rows above are fold-out buttons, not links, and keep their look. Tested by `ordpar/tests/test_ordpar_browser_inflinks225.py`.
+
+<a id="d226"></a>
+### 226. The CEFR levels on by default, ordering the set phrases and the search results (2026-12-17)
+
+**Status:** built, live since 18 December 2026; amends [136](#d136), [187](#d187), [188](#d188) and [208](#d208).
+
+The level box after the headword (`levels`, [187](#d187)) is on by default, and the order of the set phrases and of a Norwegian search's results (`phraseorder`, [188](#d188), [208](#d208)) is by CEFR level, A1 first, by default; each lists its new default first ([107](#d107)). Until then only For learners turned them on. Default, English emphasized and Concise name neither, so they follow the new defaults; For learners names both; Plain ([227](#d227)) turns both off. Default's note names the levels.
+
+The head script sets `ordpar-levels-on` unless `levels` `off` is stored, and `ordpar-phraseorder-level` unless `phraseorder` `alpha` is, so the boxes and the order show from the first paint. As with [174](#d174)'s defaults, the new defaults keep the classes they had as choices, so the state with no class, which is what a page shows with JavaScript off, is still no box and the set phrases in alphabetical order. Readers who had the old values stored by a preset move to the new ones once ([224](#d224)). Tested by `ordpar/tests/test_ordpar_defaults226.py`, `ordpar/tests/test_ordpar_levels187.py` and `ordpar/tests/test_ordpar_phraseorder188.py`.
+
+<a id="d227"></a>
+### 227. A fifth preset, Plain: an ordinary dictionary (2026-12-17)
+
+**Status:** built, live since 18 December 2026; amends [136](#d136) and [201](#d201).
+
+A preset for using Ordpar as an ordinary dictionary: the defaults, but with no CEFR level boxes (`levels` off), the set phrases and the search results in ordbokene.no's order (`phraseorder` `alpha`), and no spoken words (`audio` off). Its id is `plain`, and it stands second, after Default (`ordpar/site/settings.js` `PRESETS`); its note says what it leaves out, and Help's presets paragraph names five presets, Plain's paragraph first.
+
+A preset sets every Article setting and nothing else, but `audio` is a layer setting, which no preset overrode ([201](#d201)). A preset now sets a layer setting only where it names one, as Plain names `audio`, and matches on it only then (`presetValues`).
+
+**The sound back on.** A layer setting a preset turned off is turned back on by the next preset that does not name it, unless the reader changed it by hand in between. The stored item `ordpar-by-preset` (`BY_PRESET`) keeps, for each such key, the value before the preset changed it and the value the preset set. A preset applied gives the old value back where the setting still holds what the earlier preset set; the reader's own choice of that setting, or Reset settings, forgets it. So Plain followed by Default turns the spoken words back on, while spoken words the reader turned off stay off. Tested by `ordpar/tests/test_ordpar_presets136.py`, `ordpar/tests/test_ordpar_defaults174.py`, `ordpar/tests/test_ordpar_audiooff201.py` and `ordpar/tests/test_ordpar_browser_presets136.py`.
+
+<a id="d229"></a>
+### 229. The counting's numbers read through the receiver (2026-12-18)
+
+**Status:** built; the receiver's change live since 18 December 2026.
+
+The receiver of [104](#d104) answers `GET /stats` with the counting's numbers, so they can be read without Cloudflare's own tools. Robin's local reports page, which is not part of the site, shows them on a Statistics tab beside the reports and the survey answers. It is behind the same token as `GET /reports` (`REPORTS_TOKEN`; 401 without it), sends no CORS headers, so no web page can read it, and answers any other method or path with 404. It only reads, and it returns counts only: no daily code ever leaves the receiver (`ordpar/receiver/src/worker.js` `handleStats`, `stats`; the `STATS_` statements in `ordpar/receiver/src/sql.js`, the same numbers as the queries in `ordpar/docs/receiver.md` § Reading the numbers).
+
+The answer, as JSON: `today`, the readers and page views so far; `days`, newest first, 30 by default (`?days=`, at most 400), none before the first day the counting has anything for, each with its readers and page views (today's readers are `null` there, not counted until the daily run; a past day the daily run has not reached is counted from its lines); `months`, each with its average daily readers, the days counted, page views and installs; and `installs_total`. Page views are given per day only: there is no hourly list, though the receiver still counts views by the hour, as the privacy page says. The local stand-in (`ordpar/receiver/tools/local.mjs`) answers `/stats`, like the reports' paths, only to the computer it runs on. Tested by `ordpar/receiver/test/stats.test.js`.

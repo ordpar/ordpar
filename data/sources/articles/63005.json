@@ -7,11 +7,46 @@
      {
       "elements": [
        {
-        "content": "gå tassende, subbe",
+        "attest": [],
+        "content": "gå sakte, smått og stille",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 59959,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 68627,
+            "lemma": "tasse",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 58179,
+          "definition_id": 5,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 2,
+            "id": 66629,
+            "lemma": "subbe",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -28,6 +63,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -42,24 +78,21 @@
          ]
         },
         "type_": "example"
-       }
-      ],
-      "id": 2,
-      "type_": "definition"
-     },
-     {
-      "elements": [
-       {
-        "content": "komme $ gå på en beskjeden måte",
-        "items": [
-         {
-          "id": "el",
-          "type_": "relation"
-         }
-        ],
-        "type_": "explanation"
        },
        {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "morfar tuslet rundt i stua",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -76,6 +109,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -92,17 +126,53 @@
         "type_": "example"
        }
       ],
-      "id": 4,
+      "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "bevege seg stillferdig, pusle",
+        "attest": [],
+        "content": "arbeide stille med noe",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 46947,
+          "definition_id": 2,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 1,
+            "id": 53989,
+            "lemma": "pusle",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 57892,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 66290,
+            "lemma": "stulle",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -117,24 +187,30 @@
          ]
         },
         "type_": "example"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "han tusler rundt ute i garasjen",
+         "items": []
+        },
+        "type_": "example"
        }
       ],
       "id": 5,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "etymology": [
-   {
-    "content": "lydord",
-    "items": [],
-    "type_": "etymology_litt"
-   }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -142,7 +218,9 @@
    "hgno": 0,
    "id": 72084,
    "inflection_class": "verb",
+   "is_standard": true,
    "lemma": "tusle",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -473,7 +551,7 @@
        "tags": [
         "Imp"
        ],
-       "word_form": "tusl"
+       "word_form": "tusle"
       },
       {
        "tags": [],
@@ -485,7 +563,7 @@
       }
      ],
      "inflection_group": "VERB_regular",
-     "paradigm_id": 6,
+     "paradigm_id": 13,
      "standardisation": "STANDARD",
      "tags": [
       "VERB"
@@ -684,7 +762,7 @@
         "Def",
         "Sing"
        ],
-       "word_form": "tuslete"
+       "word_form": "tuslede"
       },
       {
        "tags": [
@@ -692,7 +770,7 @@
         "<PerfPart>",
         "Plur"
        ],
-       "word_form": "tuslete"
+       "word_form": "tuslede"
       },
       {
        "tags": [
@@ -717,7 +795,7 @@
       }
      ],
      "inflection_group": "VERB_regular",
-     "paradigm_id": 13,
+     "paradigm_id": 15,
      "standardisation": "STANDARD",
      "tags": [
       "VERB"
@@ -800,7 +878,7 @@
         "Def",
         "Sing"
        ],
-       "word_form": "tuslede"
+       "word_form": "tuslete"
       },
       {
        "tags": [
@@ -808,7 +886,7 @@
         "<PerfPart>",
         "Plur"
        ],
-       "word_form": "tuslede"
+       "word_form": "tuslete"
       },
       {
        "tags": [
@@ -821,7 +899,7 @@
        "tags": [
         "Imp"
        ],
-       "word_form": "tusle"
+       "word_form": "tusl"
       },
       {
        "tags": [],
@@ -833,7 +911,7 @@
       }
      ],
      "inflection_group": "VERB_regular",
-     "paradigm_id": 15,
+     "paradigm_id": 6,
      "standardisation": "STANDARD",
      "tags": [
       "VERB"
@@ -844,8 +922,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2019-01-08 07:54:27",
- "suggest": [
-  "tusle"
- ]
+ "submitted": "2024-11-04 10:14:42"
 }

@@ -1,0 +1,170 @@
+{
+ "article_id": 55452,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "article": {
+       "article_id": 131461,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "konsekvensen av å synde",
+            "items": [],
+            "type_": "explanation"
+           },
+           {
+            "content": "$ $",
+            "items": [
+             {
+              "id": "jf",
+              "type_": "entity"
+             },
+             {
+              "article_id": 34436,
+              "definition_id": 3,
+              "definition_order": 2,
+              "lemmas": [
+               {
+                "hgno": 1,
+                "id": 42569,
+                "lemma": "lønn",
+                "type_": "lemma"
+               }
+              ],
+              "type_": "article_ref"
+             }
+            ],
+            "type_": "explanation"
+           },
+           {
+            "explanation": {
+             "content": "",
+             "items": []
+            },
+            "quote": {
+             "content": "syndens $ er døden",
+             "items": [
+              {
+               "text": "sold",
+               "type_": "usage"
+              }
+             ]
+            },
+            "type_": "example"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2979341,
+         "lemma": "syndens sold",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 131461,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "syndens sold"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 4,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ $ ‘gullmynt’, $ ‘solid’",
+    "items": [
+     {
+      "id": "lat.",
+      "type_": "entity"
+     },
+     {
+      "text": "solidus",
+      "type_": "usage"
+     },
+     {
+      "id": "oppr",
+      "type_": "entity"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "sold",
+   "hgno": 0,
+   "id": 63848,
+   "inflection_class": "m1",
+   "lemma": "sold",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "sold"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "solden"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "solder"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "soldene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2024-02-14 12:24:13",
+ "suggest": [
+  "sold"
+ ]
+}

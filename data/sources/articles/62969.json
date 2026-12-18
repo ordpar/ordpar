@@ -5,16 +5,37 @@
    {
     "elements": [
      {
-      "content": "vei for turgåere, særlig ut fra by",
+      "attest": [],
+      "content": "vei for $",
+      "items": [
+       {
+        "article_id": 62915,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 71991,
+          "lemma": "turgåer",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "turgåere"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "vei som passer å gå tur langs",
       "items": [],
       "type_": "explanation"
      }
     ],
     "id": 2,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -23,7 +44,9 @@
    "id": 72043,
    "inflection_class": "m1",
    "initial_lexeme": "tur",
+   "is_standard": true,
    "lemma": "turvei",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -75,7 +98,9 @@
    "id": 72042,
    "inflection_class": "m1",
    "initial_lexeme": "tur",
+   "is_standard": true,
    "lemma": "turveg",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -122,9 +147,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:23",
- "suggest": [
-  "turvei",
-  "turveg"
- ]
+ "submitted": "2026-09-01 07:37:29"
 }

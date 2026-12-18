@@ -7,8 +7,7 @@ headless Edge on a computer (`browser/soundrest170.js`), on *hus* (24627):
   before);
 * `point` (the default) and `page`: the rest asks for that one clip, as since 159.
 
-The second part (the marks now; brief
-`evidence/brief-table-marks-170-2026-11-06.md`): the sound list `/audio/<k>.json` is fetched only
+The second part (the marks now): the sound list `/audio/<k>.json` is fetched only
 when a recording is wanted —
 
 * under every value, opening the article asks for no list, and the table still shows its icons at

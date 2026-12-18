@@ -5,7 +5,8 @@ Pins:
 
 * **The setting** (`site/shell.js` `SETTINGS`): `nestminis`, with 139's in place and stacked among
   its values, under Article -> Small articles (`sub: 'mini'`), right after `minicontent`. Since
-  decisions 147 (2026-10-29) it has four values, the default `second`, and the limit `nestlimit`
+  decisions 147 (2026-10-29) it has four values, the default `second` (`inplace` since site
+  decisions 224, 2026-12-17), and the limit `nestlimit`
   (139's drop-down 1 to 5, drawn only while stacked) is gone: the row, the words and the presets'
   values are pinned in `test_ordpar_nestminis147.py`; here only that no limit field is drawn.
 * **The words** (`site/strings/en.json`) of 139 that still stand: the label, in place, off.
@@ -111,8 +112,8 @@ class Settings(unittest.TestCase):
 class Script(unittest.TestCase):
 
     def test_a_reads_the_settings_itself(self):
-        # decisions 147: four values, the default `second`, no limit
-        self.assertIn("setting('nestminis', ['second', 'inplace', 'stacked', 'off'], 'second')", MINI_JS)
+        # decisions 147: four values, no limit; the default `inplace` since site decisions 224
+        self.assertIn("setting('nestminis', ['inplace', 'second', 'stacked', 'off'], 'inplace')", MINI_JS)
         self.assertNotIn("setting('nestlimit'", MINI_JS)
 
     def test_b_target_no_longer_depth_one(self):
@@ -177,7 +178,7 @@ BUNDLE = _built("site", "ordpar.js")
 class Built(unittest.TestCase):
 
     def test_a_the_bundle_and_the_sheet(self):
-        self.assertIn("setting('nestminis', ['second', 'inplace', 'stacked', 'off'], 'second')", BUNDLE)
+        self.assertIn("setting('nestminis', ['inplace', 'second', 'stacked', 'off'], 'inplace')", BUNDLE)   # 224
         self.assertIn("function peekFix(x)", BUNDLE)
         css = _built("site", "article.css")
         self.assertIsNotNone(css)

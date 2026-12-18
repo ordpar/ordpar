@@ -7,13 +7,15 @@ ever scrolls the main window. Through `browser/nestminis147.js`, with real mouse
 real keys, on *båt* (8608) -> *skip (II)* (52833) -> *slagskip* (54202) -> *krigsskip* (32118) ->
 *orlogsskip* (43359), all translated:
 
-* the default with nothing saved: the first box, a second box, two steps in the second box (the
+* `second` saved (the default until site decisions 224, 2026-12-17, made it `inplace`; saved here
+  so the test keeps its subject, with the one-time move's mark, so it is not moved): the first box,
+  a second box, two steps in the second box (the
   back line in the second box only, "← <word>", the focus on it), the back line one word back (the
   focus on the link stepped from), Escape stepping back then closing the second (the focus on the
   word that opened it), then the first; a click inside the first box closes the second; the same
   word again closes its box; a click outside closes all; aria-expanded — computer, 390 px, light and
   dark;
-* the default from the keyboard: Enter in the first box opens the second, the focus on its
+* `second` from the keyboard: Enter in the first box opens the second, the focus on its
   headword; Enter in the second steps, the focus on the back line; Escape back, then closed;
 * `stacked`: four boxes (three after the first: no limit); Escape closes one at a time;
 * **rule 3**: in place, second, stacked and off, at 1,280 and 390 px, with `miniscroll` on and off,
@@ -24,8 +26,8 @@ real keys, on *båt* (8608) -> *skip (II)* (52833) -> *slagskip* (54202) -> *kri
   where the box scrolls (since decisions 165, when a nested box opens above its word where the room
   below is short, the 390 x 844 boxes no longer have to scroll: so rule 3 runs also in a short
   window, 1,280 x 240, and a phone on its side, 760 x 280, where they still do);
-* the settings page: the four choices, the default first (107), in Robin's words, the default checked, no limit
-  field, the hint's words.
+* the settings page: the four choices, the default first (107; `inplace` since 224), in the ruled
+  words, the default checked, no limit field, the hint's words.
 
 Rule 3 was shown failing on https://ordpar.no before the build (`ORDPAR_TEST_BASE`; the report of
 2026-10-29). Each run and group is its own check, so one that cannot run (the live site's old
@@ -56,8 +58,8 @@ RUNS = {
     "phone-landscape": dict(w=760, h=280, mobile=True, groups=["rule3"], modes=["second"]),
 }
 #: what WORDS in `test_ordpar_nestminis147.py` pins, as the page draws it
-CHOICES = [["second", True, "Opens its small article in a second box; a link there changes that box"],
-           ["inplace", False, "Opens its small article in the same box"],
+CHOICES = [["inplace", True, "Opens its small article in the same box"],   # site decisions 224: the default
+           ["second", False, "Opens its small article in a second box; a link there changes that box"],
            ["stacked", False, "Opens each small article in a box of its own"],
            ["off", False, "Opens its whole article"]]
 HINT = ("In the same box: the box changes to the new word, and a line at its top, such as \"← skip\", goes "

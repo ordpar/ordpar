@@ -1,0 +1,133 @@
+{
+ "article_id": 123706,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ brukt som $",
+      "items": [
+       {
+        "article_id": 44935,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 51895,
+          "lemma": "pille",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 123705,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 125318,
+          "lemma": "narremedisin",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 45095,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 52070,
+          "lemma": "placebo",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 158168,
+          "lemma": "plasebo",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "pille",
+   "hgno": 0,
+   "id": 2007907,
+   "inflection_class": "m1",
+   "initial_lexeme": "narre",
+   "lemma": "narrepille",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "narrepille"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "narrepillen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "narrepiller"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "narrepillene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-08-01 10:50:05",
+ "suggest": [
+  "narrepille"
+ ]
+}

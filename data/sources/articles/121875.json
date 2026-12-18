@@ -1,0 +1,226 @@
+{
+ "article_id": 121875,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "det å $",
+      "items": [
+       {
+        "article_id": 36434,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 42286,
+          "lemma": "lyve",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 155850,
+          "lemma": "juge",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 41349,
+          "lemma": "ljuge",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 42062,
+          "lemma": "lyge",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 34416,
+        "definition_id": 4,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 42553,
+          "lemma": "løgn",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "dette er bare skryt og jug",
+       "items": []
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $, $ $",
+    "items": [
+     {
+      "text": "juge",
+      "type_": "usage"
+     },
+     {
+      "id": "jf",
+      "type_": "relation"
+     },
+     {
+      "article_id": 36434,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 42286,
+        "lemma": "lyve",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 155850,
+        "lemma": "juge",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 41349,
+        "lemma": "ljuge",
+        "type_": "lemma"
+       },
+       {
+        "hgno": 0,
+        "id": 42062,
+        "lemma": "lyge",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "jug",
+   "hgno": 0,
+   "id": 157028,
+   "inflection_class": "n.",
+   "lemma": "jug",
+   "paradigm_info": [
+    {
+     "from": "2005-07-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "jug"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "juget"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 757,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "ljug",
+   "hgno": 0,
+   "id": 41347,
+   "inflection_class": "n.",
+   "lemma": "ljug",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ljug"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ljuget"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 757,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Neuter"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2022-01-20 14:01:57",
+ "suggest": [
+  "jug",
+  "ljug"
+ ]
+}

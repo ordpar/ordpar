@@ -1,0 +1,142 @@
+{
+ "article_id": 61499,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som skildrer terreng og landskap med tanke på terreng, bebyggelse, natur $",
+      "items": [
+       {
+        "id": "o_l",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "person med $ som fag",
+      "items": [
+       {
+        "article_id": 61500,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 70342,
+          "lemma": "topografi",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$",
+      "items": [
+       {
+        "article_id": 33700,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 39541,
+          "lemma": "landmåler",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av gresk $ ‘sted’ og $",
+    "items": [
+     {
+      "text": "topos",
+      "type_": "usage"
+     },
+     {
+      "article_id": 20606,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 138,
+        "lemma": "-graf",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "topograf",
+   "hgno": 0,
+   "id": 70341,
+   "inflection_class": "m1",
+   "is_standard": true,
+   "lemma": "topograf",
+   "mo_link": 0,
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "topograf"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "topografen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "topografer"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "topografene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false,
+   "stress_vowel": 0
+  }
+ ],
+ "submitted": "2024-03-21 14:28:21"
+}

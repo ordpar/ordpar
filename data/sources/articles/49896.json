@@ -1,0 +1,123 @@
+{
+ "article_id": 49896,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "person som studerer $ har studert ett eller flere $ fag",
+      "items": [
+       {
+        "id": "el",
+        "type_": "entity"
+       },
+       {
+        "article_id": 127342,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 135941,
+          "lemma": "samfunnsvitenskapelig",
+          "markdown_lemma": "samfunnsvitenskapelig",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "samfunnsvitenskapelige"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $",
+    "items": [
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 68841,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 351,
+        "lemma": "-viter",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "viter",
+   "hgno": 0,
+   "id": 57245,
+   "inflection_class": "m2",
+   "initial_lexeme": "samfunn",
+   "junction": "s",
+   "lemma": "samfunnsviter",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "samfunnsviter"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "samfunnsviteren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "samfunnsvitere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "samfunnsviterne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-04-12 10:47:28",
+ "suggest": [
+  "samfunnsviter"
+ ]
+}

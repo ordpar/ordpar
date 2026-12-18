@@ -1,0 +1,134 @@
+{
+ "article_id": 131963,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "attest": [],
+      "content": "enhet for informasjonsmengde = 1000 $",
+      "items": [
+       {
+        "article_id": 119612,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 167969,
+          "lemma": "kilobit",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "attest": [],
+      "content": "symbol $",
+      "items": [
+       {
+        "text": "Mb",
+        "type_": "usage"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "av $ og $",
+    "items": [
+     {
+      "article_id": 37621,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 44088,
+        "lemma": "mega-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     },
+     {
+      "article_id": 6133,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 7210,
+        "lemma": "bit",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "bit",
+   "hgno": 0,
+   "id": 122758,
+   "inflection_class": "m1",
+   "initial_lexeme": "mega-",
+   "is_standard": true,
+   "lemma": "megabit",
+   "mo_link": 0,
+   "neg_junction": "-",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "megabit"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "megabiten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "megabiter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "megabitene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2025-11-03 08:25:47"
+}

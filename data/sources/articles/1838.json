@@ -1,0 +1,173 @@
+{
+ "article_id": 1838,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "eldre betegnelse for $",
+      "items": [
+       {
+        "article_id": 107663,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 161000,
+          "lemma": "angstlidelse",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 40746,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 47723,
+          "lemma": "nevrose",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 47683,
+          "lemma": "neurose",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "nevrose",
+   "hgno": 0,
+   "id": 2337,
+   "inflection_class": "m1",
+   "initial_lexeme": "angst",
+   "lemma": "angstnevrose",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "angstnevrose"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "angstnevrosen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "angstnevroser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "angstnevrosene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "neurose",
+   "hgno": 0,
+   "id": 2336,
+   "inflection_class": "m1",
+   "initial_lexeme": "angst",
+   "lemma": "angstneurose",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "angstneurose"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "angstneurosen"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "angstneuroser"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "angstneurosene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-18 07:31:06",
+ "suggest": [
+  "angstnevrose",
+  "angstneurose"
+ ]
+}

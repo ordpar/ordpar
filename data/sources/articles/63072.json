@@ -5,12 +5,126 @@
    {
     "elements": [
      {
-      "content": "dobbelt, som består av to",
-      "items": [],
-      "type_": "explanation"
+      "elements": [
+       {
+        "attest": [],
+        "content": "som det er to av",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "i ord som $, $ og $",
+        "items": [
+         {
+          "article_id": 63075,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72173,
+            "lemma": "tvebo",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 72174,
+            "lemma": "tvebu",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 63078,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72178,
+            "lemma": "tveegget",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 72177,
+            "lemma": "tveegga",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 63118,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72224,
+            "lemma": "tvetydig",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "brukt forsterkende",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "i ord som $",
+        "items": [
+         {
+          "article_id": 63081,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 72184,
+            "lemma": "tvekrokete",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 72182,
+            "lemma": "tvekroket",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 72231,
+            "lemma": "tvikrokete",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 72229,
+            "lemma": "tvikroket",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
      }
     ],
-    "id": 2,
+    "id": 1,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -20,7 +134,7 @@
     "items": [
      {
       "id": "norr.",
-      "type_": "language"
+      "type_": "entity"
      },
      {
       "text": "tvé",
@@ -28,7 +142,7 @@
      },
      {
       "id": "el",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
       "text": "tví-",
@@ -36,24 +150,34 @@
      },
      {
       "id": "besl",
-      "type_": "relation"
+      "type_": "entity"
      },
      {
-      "text": "to",
-      "type_": "usage"
+      "article_id": 61288,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 70107,
+        "lemma": "to",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
    "final_lexeme": "tve-",
    "hgno": 0,
    "id": 72170,
+   "is_standard": true,
    "lemma": "tve-",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -75,8 +199,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:25",
- "suggest": [
-  "tve-"
- ]
+ "submitted": "2018-11-26 09:55:27"
 }

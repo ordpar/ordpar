@@ -34,6 +34,8 @@ ROOT = os.path.dirname(ORDPAR)
 sys.path.insert(0, ROOT)
 from ordpar.sitegen import thanks, page, chrome  # noqa: E402
 from ordpar import build_site  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import builtpage  # noqa: E402
 
 OPENING = ("Readers help us in two ways: by telling us about mistakes in the articles, and with ideas "
            "for making the dictionary or the Anki deck better. Here we list the mistakes we have "
@@ -260,7 +262,7 @@ class Build(unittest.TestCase):
 
     def _built(self):
         with io.open(os.path.join(self.out, "thanks", "index.html"), encoding="utf-8") as f:
-            return f.read()
+            return builtpage.full(f.read())          # written packed (site decisions 156)
 
     def test_write_thanks_with_the_section(self):
         self._switch("http://192.168.0.100:8787/report")

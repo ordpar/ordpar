@@ -1,0 +1,155 @@
+{
+ "article_id": 7607,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ i $: $",
+      "items": [
+       {
+        "id": "saerl",
+        "type_": "entity"
+       },
+       {
+        "id": "fl",
+        "type_": "grammar"
+       },
+       {
+        "article_id": 7674,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 9075,
+          "lemma": "bruddstykke",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 9050,
+          "lemma": "brottstykke",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "hun siterte $ av et dikt",
+       "items": [
+        {
+         "text": "brokker",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $",
+    "items": [
+     {
+      "id": "ty.",
+      "type_": "language"
+     }
+    ],
+    "type_": "etymology_language"
+   },
+   {
+    "content": "$ med $",
+    "items": [
+     {
+      "id": "besl",
+      "type_": "relation"
+     },
+     {
+      "article_id": 7407,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 2,
+        "id": 8742,
+        "lemma": "brekke",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "brokke",
+   "hgno": 0,
+   "id": 8980,
+   "inflection_class": "m1",
+   "lemma": "brokke",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "brokke"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "brokken"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "brokker"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "brokkene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 566,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-06-18 14:03:19",
+ "suggest": [
+  "brokke"
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "article_id": 49221,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "kortfarge eller spillkort med røde ruter som symbol",
+      "items": [],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $, $,  $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "entity"
+       },
+       {
+        "article_id": 23886,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 28196,
+          "lemma": "hjerter",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 30364,
+        "definition_id": 4,
+        "definition_order": 2,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 81638,
+          "lemma": "kløver",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 55813,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 64229,
+          "lemma": "spar",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "melde $",
+       "items": [
+        {
+         "items": [],
+         "text": "ruter",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     },
+     {
+      "explanation": {
+       "content": "",
+       "items": []
+      },
+      "quote": {
+       "content": "spille ut en $",
+       "items": [
+        {
+         "items": [],
+         "text": "ruter",
+         "type_": "usage"
+        }
+       ]
+      },
+      "type_": "example"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "$ $ av $",
+    "items": [
+     {
+      "id": "oppr",
+      "type_": "entity"
+     },
+     {
+      "id": "fl",
+      "type_": "grammar"
+     },
+     {
+      "article_id": 49209,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 1,
+        "id": 56498,
+        "lemma": "rute",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "ruter",
+   "hgno": 1,
+   "id": 56509,
+   "inflection_class": "m2, m.",
+   "lemma": "ruter",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ruter"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ruteren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "rutere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ruterne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "ruter"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "ruteren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "ruter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "ruterne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 577,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-07-26 08:46:30",
+ "suggest": [
+  "ruter"
+ ]
+}

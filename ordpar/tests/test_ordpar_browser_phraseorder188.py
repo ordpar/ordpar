@@ -2,11 +2,13 @@
 (`browser/phraseorder188.js`), on a computer (clicked) and a phone (tapped), over pages this test
 renders with the levels.
 
-* **Settings**: "Order of the set phrases" right after "CEFR level after the headword", under
-  Article's Language, hidden while the boxes are off and shown once they are on; Alphabetical then
-  By CEFR level, Alphabetical checked with nothing stored; its "?" says a level stays alphabetical;
-  By CEFR level stores `phraseorder` = level; the preset Default gives alpha (and the boxes off, the
-  setting hidden again), For learners level with the boxes on.
+* **Settings**: "Order of set phrases and search results" right after "CEFR level after the headword", under
+  Article's Language, hidden while the boxes are off and shown once they are on; By CEFR level then
+  Same order as ordbokene.no (the words since site decisions 208; by level first and the default
+  since 226, 2026-12-17), the first checked with nothing stored; its "?" says a level keeps
+  ordbokene.no's order; Same order stores `phraseorder` = alpha, By CEFR level level; the preset
+  Plain gives alpha (and the boxes off, the setting hidden again; 227), Default level with the
+  boxes on (226), For learners level with the boxes on.
 * **The order**: what level gives is worked out here from the page's own order (each block's
   `data-level`, its group): the translated phrases A1, A2, B1, B2, C, then any with no level, each
   level in the page's order, then the untranslated ones the same way. Alphabetical, or level with
@@ -18,10 +20,14 @@ renders with the levels.
   the eye's whole-article mode (186), the eye pressed too; "Show N more examples" (exlimit 1), a
   line pressed, the block grown and the order kept; Norwegian only (152); print. Each by level and
   the same height in both orders.
-* **The groups**: 5516 (one translated phrase, the rest untranslated): each group by level, the
+* **The groups**: *hop* 24158 (one translated phrase, the rest untranslated; 5516 until 2026-12-09,
+  when all its set phrases were translated): each group by level, the
   untranslated heading after the translated phrase and before its group; under Norwegian only too
-  (no heading there). A Norwegian-only article, 46031.
-* **The address**: `#levels=on&phraseorder=level` orders by level for the visit, nothing stored.
+  (no heading there). A Norwegian-only article, 67698 (*verb*; *presens*, 46031, until 2026-11-27,
+  when it was translated), whose blocks with a link move by level: the focus and the small article
+  below are checked there. Both are fixtures since 2026-12-17 (below).
+* **The address**: with the boxes off and alpha stored, `#levels=on&phraseorder=level` orders by
+  level for the visit, the stored values kept.
 * **Every article shown whole**: the word page *hus* and each full result of *fisk* (list view off),
   an article opened in a list row.
 * **The page's own order** (the keyboard, decisions 188): in every check above, the order of the
@@ -43,51 +49,41 @@ block of *hus*, not on a real small article.
 The overlay (`ORDPAR_TEST_OVERLAY`, laid over `ordpar/out/` by the harness): the pages above
 rendered through `build_site.Builder` with `ordpar/levels.tsv` (and the clip names in
 `.cache/ordpar-audio-names.tsv` where that file is here, so the sound icons show), the working tree's
-`/site/` files written as the build writes them and the shell pages, as `test_ordpar_browser_levels187`
-makes its own. Skipped without Edge, bun, a build or the mirror.
+`/site/` files written as the build writes them and the shell pages, by `fixturepages.render`, as
+`test_ordpar_browser_levels187` makes its own. *hop* and *verb* were translated whole by 2026-12-10,
+and since the library of 2026-12-11 no translated page has had an untranslated set phrase, so the
+two shapes are rendered as they stood (`fixturepages`: the rows withheld, each drawn exactly as an
+article no batch has reached): *hop*'s three set phrases with no library row on 2026-12-09, and
+*verb* with the five of its set phrases that had none on 2026-11-27 (*sterke verb* and *svake verb*
+had theirs). Skipped without Edge, bun, a build or the mirror.
 """
 import os
-import shutil
 import sys
-import tempfile
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "browser"))
 sys.path.insert(0, HERE)
 import harness  # noqa: E402
-import test_ordpar_levels187 as L  # noqa: E402
+import fixturepages  # noqa: E402
 
-IDS = (24627, 5516, 46031, 14903, 14904)
-NAMES = os.path.join(L.REPO, ".cache", "ordpar-audio-names.tsv")
+IDS = (24627, 24158, 67698, 14903, 14904)
+#: withheld from the library (the docstring): *hop*'s *alle i hop*, *i hop* and *til hope*; *verb*
+#: and its set phrases but *sterke verb* and *svake verb*
+UNTRANSLATED = (117677, 102851, 102852,
+                67698, 106122, 126317, 126019, 101470, 103835)
 RANK = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C": 5}
 SITE = None
 RESULTS = {}
 OWN = None
-SKIP = harness.skip_reason() or (None if L.mirror_path() else "no mirror (ordpar/local-paths.json `mirror`)")
+SKIP = harness.skip_reason() or fixturepages.available()
 
 
 def make_overlay():
-    from ordpar import build_site, build_index
-    from ordpar.sitegen import audio, page
-    d = tempfile.mkdtemp(prefix="ordpar-phraseorder188-")
-    b = L.builder(True)
-    if os.path.exists(NAMES):
-        b.audio = audio.Names.read(NAMES)
-    for aid in IDS:
-        html = page.finish(b.page(aid)["html"])
-        path = os.path.join(d, "bm-en", str(aid), "index.html")
-        os.makedirs(os.path.dirname(path))
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(html)
-    shutil.copytree(os.path.join(L.ORDPAR, "site"), os.path.join(d, "site"))
-    build_site.write_assets(d)
-    build_site.write_strings(os.path.join(d, "site", "strings", "en.json"))
-    build_index.copy_shell(d, stats=build_index.site_stats(harness.OUT))
-    front = os.path.join(d, "index.html")      # the build's own front page stays
-    if os.path.exists(front):
-        os.remove(front)
-    return d
+    # the pages written as the build writes them (packed, the classes short: site decisions 156),
+    # with the working tree's /site/ files and the shell pages; the rows named withheld, and no
+    # others (`exprs=False`: *verb*'s two translated set phrases keep theirs)
+    return fixturepages.render(__file__, IDS, UNTRANSLATED, site=True, exprs=False)
 
 
 def setUpModule():
@@ -97,8 +93,8 @@ def setUpModule():
         return
     OWN = make_overlay()
     if harness.OVERLAY:
-        print("test_ordpar_browser_phraseorder188: its own overlay %s, not %s" % (OWN, harness.OVERLAY))
-    harness.OVERLAY = OWN
+        print("test_ordpar_browser_phraseorder188: its own overlay %s, not %s" % (OWN.path, harness.OVERLAY))
+    harness.OVERLAY = OWN.path
     SITE = harness.Site()
     for mobile in (False, True):
         RESULTS["phone" if mobile else "computer"] = SITE.check("phraseorder188.js", {"mobile": mobile})
@@ -108,7 +104,7 @@ def tearDownModule():
     if SITE:
         SITE.close()
     if OWN:
-        shutil.rmtree(OWN, ignore_errors=True)
+        OWN.close()
 
 
 def page_order(sec):
@@ -157,14 +153,19 @@ class PhraseOrder(unittest.TestCase):
             with self.subTest(n):
                 off, on = c["fieldOff"], c["fieldOn"]
                 self.assertEqual((off["before"], off["shown"]), ("levels", False), off)
+                # site decisions 226: by level the default, listed first
                 self.assertEqual((on["before"], on["after"], on["title"], on["sub"], on["choices"], on["checked"]),
-                                 ("levels", "exlimit", "Order of the set phrases", "Language",
-                                  ["Alphabetical, as in Bokmålsordboka", "By CEFR level, A1 first"], ["alpha"]), on)
+                                 ("levels", "exlimit", "Order of set phrases and search results", "Language",
+                                  ["By CEFR level, A1 first", "Same order as ordbokene.no"], ["level"]), on)
                 self.assertTrue(on["shown"] and on["hint"], on)
-                self.assertIn("within a level they stay alphabetical", c["hintBox"] or "")
-                self.assertEqual(c["stored"], "level")
-                self.assertEqual(c["presetDefault"], {"order": "alpha", "levels": "off"})
-                self.assertFalse(c["fieldAfterDefault"]["shown"])
+                self.assertIn("within a level, the order above", c["hintBox"] or "")   # 208, corrected
+                self.assertEqual((c["storedAlpha"], c["stored"]), ("alpha", "level"))
+                # 227: Plain gives ordbokene.no's order with the boxes off (the setting hidden); 226:
+                # Default by level with the boxes on
+                self.assertEqual(c["presetPlain"], {"order": "alpha", "levels": "off"})
+                self.assertFalse(c["fieldAfterPlain"]["shown"])
+                self.assertEqual(c["presetDefault"], {"order": "level", "levels": "on"})
+                self.assertTrue(c["fieldAfterDefault"]["shown"])
                 self.assertEqual(c["presetLearners"], {"order": "level", "levels": "on"})
 
     def test_b_alphabetical_and_with_the_boxes_off(self):
@@ -213,7 +214,7 @@ class PhraseOrder(unittest.TestCase):
             with self.subTest(n):
                 self.assertBoth(c["icons"], "icons")
                 self.assertEqual(c["icons"]["alpha"][0]["icons"], c["icons"]["level"][0]["icons"])
-                if os.path.exists(NAMES):
+                if os.path.exists(fixturepages.NAMES):
                     self.assertGreater(c["icons"]["level"][0]["icons"], 0)
                 self.assertBoth(c["eyeAll"], "eye, all the English")
                 self.assertTrue(c["eyeAllPressed"]["pressed"])
@@ -224,7 +225,10 @@ class PhraseOrder(unittest.TestCase):
                 self.assertBoth(c["nbo"], "Norwegian only")
                 self.assertLevel(c["print"]["level"], "print")
 
+    @fixturepages.needs_fixture
     def test_g_the_two_groups(self):
+        # hop and verb are fixtures (the docstring): since the library of 2026-12-11 no translated
+        # page of the build shows an untranslated set phrase
         for n, c in self.each():
             with self.subTest(n):
                 g = c["groups"]
@@ -243,7 +247,7 @@ class PhraseOrder(unittest.TestCase):
         for n, c in self.each():
             with self.subTest(n):
                 self.assertLevel(c["address"]["secs"], "address")
-                self.assertIsNone(c["address"]["stored"])
+                self.assertEqual(c["address"]["stored"], "alpha")      # the saved value untouched
                 self.assertEqual(c["address"]["hash"], "")
 
     def test_i_every_article_shown_whole(self):

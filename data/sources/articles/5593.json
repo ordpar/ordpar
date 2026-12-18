@@ -7,11 +7,11 @@
      {
       "elements": [
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 45103,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 2,
@@ -24,8 +24,6 @@
          },
          {
           "article_id": 51924,
-          "definition_id": 5,
-          "definition_order": 0,
           "lemmas": [
            {
             "hgno": 0,
@@ -40,6 +38,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -56,6 +55,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -73,21 +73,23 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
+        "attest": [],
         "content": "være plaget av, gjøre seg umak med",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
         "content": "$, $",
         "items": [
          {
           "article_id": 5112,
-          "definition_id": null,
           "lemmas": [
            {
             "hgno": 0,
@@ -116,6 +118,7 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -132,6 +135,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -143,6 +147,7 @@
         "type_": "example"
        },
        {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -155,10 +160,12 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
   ],
@@ -168,10 +175,10 @@
     "items": [
      {
       "id": "l.ty.",
-      "type_": "language"
+      "type_": "entity"
      }
     ],
-    "type_": "etymology_language"
+    "type_": "etymology_reference"
    }
   ],
   "pronunciation": [
@@ -188,6 +195,7 @@
    "hgno": 0,
    "id": 6573,
    "inflection_class": "verb, v2",
+   "is_standard": true,
    "lemma": "besvære",
    "paradigm_info": [
     {
@@ -459,122 +467,6 @@
        "tags": [
         "Past"
        ],
-       "word_form": "besværet"
-      },
-      {
-       "tags": [
-        "<PerfPart>"
-       ],
-       "word_form": "besværet"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Neuter",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "besværet"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Masc/Fem",
-        "Ind",
-        "Sing"
-       ],
-       "word_form": "besværet"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Def",
-        "Sing"
-       ],
-       "word_form": "besværede"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PerfPart>",
-        "Plur"
-       ],
-       "word_form": "besværede"
-      },
-      {
-       "tags": [
-        "Adj",
-        "<PresPart>"
-       ],
-       "word_form": "besværende"
-      },
-      {
-       "tags": [
-        "Imp"
-       ],
-       "word_form": "besvær"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [],
-       "word_form": null
-      }
-     ],
-     "inflection_group": "VERB_regular",
-     "paradigm_id": 7,
-     "standardisation": "STANDARD",
-     "tags": [
-      "VERB"
-     ],
-     "to": null
-    },
-    {
-     "from": "1996-01-01",
-     "inflection": [
-      {
-       "tags": [
-        "Inf"
-       ],
-       "word_form": "besvære"
-      },
-      {
-       "tags": [],
-       "word_form": null
-      },
-      {
-       "tags": [
-        "Pres"
-       ],
-       "word_form": "besværer"
-      },
-      {
-       "tags": [
-        "Inf",
-        "Pass"
-       ],
-       "word_form": "besværes"
-      },
-      {
-       "tags": [
-        "Pres",
-        "Pass"
-       ],
-       "word_form": "besværes"
-      },
-      {
-       "tags": [
-        "Past"
-       ],
        "word_form": "besværte"
       },
       {
@@ -653,13 +545,126 @@
       "VERB"
      ],
      "to": null
+    },
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Inf"
+       ],
+       "word_form": "besvære"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [
+        "Pres"
+       ],
+       "word_form": "besværer"
+      },
+      {
+       "tags": [
+        "Inf",
+        "Pass"
+       ],
+       "word_form": "besværes"
+      },
+      {
+       "tags": [
+        "Pres",
+        "Pass"
+       ],
+       "word_form": "besværes"
+      },
+      {
+       "tags": [
+        "Past"
+       ],
+       "word_form": "besværet"
+      },
+      {
+       "tags": [
+        "<PerfPart>"
+       ],
+       "word_form": "besværet"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "besværet"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "besværet"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "besværede"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PerfPart>",
+        "Plur"
+       ],
+       "word_form": "besværede"
+      },
+      {
+       "tags": [
+        "Adj",
+        "<PresPart>"
+       ],
+       "word_form": "besværende"
+      },
+      {
+       "tags": [
+        "Imp"
+       ],
+       "word_form": "besvær"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "VERB_regular",
+     "paradigm_id": 7,
+     "standardisation": "STANDARD",
+     "tags": [
+      "VERB"
+     ],
+     "to": null
     }
    ],
    "split_inf": false
   }
  ],
- "submitted": "2021-03-08 09:08:15",
- "suggest": [
-  "besvære"
- ]
+ "submitted": "2026-11-13 11:47:02"
 }

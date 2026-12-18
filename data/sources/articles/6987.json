@@ -1,0 +1,153 @@
+{
+ "article_id": 6987,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "i $ og logikk: som har to mulige verdier for variabler, kalt ‘sann’ eller ‘usann’, og uttrykt som 1 eller 0",
+      "items": [
+       {
+        "id": "mat",
+        "type_": "entity"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "article": {
+       "article_id": 101111,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "algebra som tar i bruk logiske operatorer",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 3,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 1141639,
+         "lemma": "boolsk algebra",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 101111,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "boolsk algebra"
+      ],
+      "type_": "sub_article"
+     }
+    ],
+    "id": 2,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "etter $ til den engelske matematikeren $, 1815–1864",
+    "items": [
+     {
+      "id": "navnet",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "G. Boole",
+      "type_": "usage"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "boolsk",
+   "hgno": 0,
+   "id": 8197,
+   "inflection_class": "a2",
+   "lemma": "boolsk",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "boolsk"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "boolske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "boolske"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "boolsk"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 452,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-12-09 15:04:24",
+ "suggest": [
+  "boolsk"
+ ]
+}

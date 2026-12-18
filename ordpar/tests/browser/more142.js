@@ -83,6 +83,8 @@ run(async () => {
       linkOnly: a ? l.textContent.slice(0, l.textContent.length - a.textContent.length) : null,
       color: l ? getComputedStyle(l).color : null, muted: getComputedStyle(document.documentElement).getPropertyValue('--ordpar-muted').trim(),
       firstShown: visible.length ? visible[0].className : null,
+      // site decisions 206: the front page's announcement box, when there is one, comes first
+      firstAfterNews: (v => v.length ? v[0].className : null)(visible.filter(e => !e.classList.contains('ordpar-news'))),
       inHeader: !!(l && l.closest('header')),
       belowHeader: lr ? lr.top >= hdr.bottom - 1 : null,
       belowRandom: lr && rnd ? lr.top >= rnd.getBoundingClientRect().bottom - 1 : null,

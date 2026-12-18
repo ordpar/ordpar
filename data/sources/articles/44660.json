@@ -1,0 +1,257 @@
+{
+ "article_id": 44660,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "article": {
+       "article_id": 123560,
+       "body": {
+        "definitions": [
+         {
+          "elements": [
+           {
+            "content": "nervene som går fra hjerne og ryggmarg og ut til alle deler av kroppen",
+            "items": [],
+            "type_": "explanation"
+           }
+          ],
+          "id": 1,
+          "sub_definition": false,
+          "type_": "definition"
+         }
+        ]
+       },
+       "lemmas": [
+        {
+         "hgno": 0,
+         "id": 2007655,
+         "lemma": "det perifere nervesystemet",
+         "type_": "lemma"
+        }
+       ]
+      },
+      "article_id": 123560,
+      "intro": {
+       "content": "",
+       "items": []
+      },
+      "lemmas": [
+       "det perifere nervesystemet"
+      ],
+      "type_": "sub_article"
+     },
+     {
+      "elements": [
+       {
+        "content": "som hører til eller ligger i utkanten",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "stedet har en nokså perifer beliggenhet",
+         "items": []
+        },
+        "type_": "example"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "hun er en perifer bekjent",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 3,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "content": "$, $",
+        "items": [
+         {
+          "article_id": 66045,
+          "definition_id": null,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 75813,
+            "lemma": "uvesentlig",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         },
+         {
+          "article_id": 64364,
+          "definition_id": 6,
+          "definition_order": 4,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 73711,
+            "lemma": "underordnet",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 73708,
+            "lemma": "underordna",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "$ spørsmål",
+         "items": [
+          {
+           "items": [],
+           "text": "perifere",
+           "type_": "usage"
+          }
+         ]
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 2,
+      "sub_definition": false,
+      "type_": "definition"
+     }
+    ],
+    "id": 1,
+    "sub_definition": false,
+    "type_": "definition"
+   }
+  ],
+  "etymology": [
+   {
+    "content": "fra $ $, $ $",
+    "items": [
+     {
+      "id": "gr.",
+      "type_": "entity"
+     },
+     {
+      "items": [],
+      "text": "peripheres",
+      "type_": "usage"
+     },
+     {
+      "id": "jf",
+      "type_": "entity"
+     },
+     {
+      "article_id": 44657,
+      "definition_id": null,
+      "lemmas": [
+       {
+        "hgno": 0,
+        "id": 51624,
+        "lemma": "peri-",
+        "type_": "lemma"
+       }
+      ],
+      "type_": "article_ref"
+     }
+    ],
+    "type_": "etymology_reference"
+   }
+  ]
+ },
+ "lemmas": [
+  {
+   "added_norm": false,
+   "final_lexeme": "perifer",
+   "hgno": 0,
+   "id": 51627,
+   "inflection_class": "a1",
+   "lemma": "perifer",
+   "paradigm_info": [
+    {
+     "from": "2014-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Pos",
+        "Masc/Fem",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "perifer"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Plur"
+       ],
+       "word_form": "perifere"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Def",
+        "Sing"
+       ],
+       "word_form": "perifere"
+      },
+      {
+       "tags": [
+        "Pos",
+        "Neuter",
+        "Ind",
+        "Sing"
+       ],
+       "word_form": "perifert"
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      },
+      {
+       "tags": [],
+       "word_form": null
+      }
+     ],
+     "inflection_group": "ADJ_regular",
+     "paradigm_id": 441,
+     "standardisation": "STANDARD",
+     "tags": [
+      "ADJ"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2023-09-22 11:36:19",
+ "suggest": [
+  "perifer"
+ ]
+}

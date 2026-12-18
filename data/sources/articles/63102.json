@@ -7,11 +7,13 @@
      {
       "elements": [
        {
-        "content": "$ tvers gjennom noe",
+        "attest": [],
+        "content": "plant $ tvers gjennom noe",
         "items": [
          {
           "article_id": 55174,
-          "definition_id": null,
+          "definition_id": 1,
+          "definition_order": 2,
           "lemmas": [
            {
             "hgno": 2,
@@ -26,6 +28,13 @@
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "content": "plan eller bilde som viser noe gjennomskåret",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -43,16 +52,40 @@
        }
       ],
       "id": 2,
+      "sub_definition": false,
       "type_": "definition"
      },
      {
       "elements": [
        {
-        "content": "gjennomsnitt, representativt utvalg",
+        "attest": [],
+        "content": "representativt utvalg",
         "items": [],
         "type_": "explanation"
        },
        {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 19856,
+          "definition_id": 3,
+          "definition_order": 1,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 23143,
+            "lemma": "gjennomsnitt",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
         "explanation": {
          "content": "",
          "items": []
@@ -70,14 +103,65 @@
        }
       ],
       "id": 4,
+      "sub_definition": false,
+      "type_": "definition"
+     },
+     {
+      "elements": [
+       {
+        "attest": [],
+        "content": "skjematisk framstilling",
+        "items": [],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "content": "$",
+        "items": [
+         {
+          "article_id": 48318,
+          "lemmas": [
+           {
+            "hgno": 0,
+            "id": 55490,
+            "lemma": "resymé",
+            "type_": "lemma"
+           },
+           {
+            "hgno": 0,
+            "id": 133771,
+            "lemma": "resyme",
+            "type_": "lemma"
+           }
+          ],
+          "type_": "article_ref"
+         }
+        ],
+        "type_": "explanation"
+       },
+       {
+        "attest": [],
+        "explanation": {
+         "content": "",
+         "items": []
+        },
+        "quote": {
+         "content": "artikkelen gir et tverrsnitt av utviklingen",
+         "items": []
+        },
+        "type_": "example"
+       }
+      ],
+      "id": 1,
+      "sub_definition": false,
       "type_": "definition"
      }
     ],
     "id": 3,
+    "sub_definition": false,
     "type_": "definition"
    }
-  ],
-  "pronunciation": []
+  ]
  },
  "lemmas": [
   {
@@ -86,7 +170,9 @@
    "id": 72206,
    "inflection_class": "n1",
    "initial_lexeme": "tverr",
+   "is_standard": true,
    "lemma": "tverrsnitt",
+   "mo_link": 0,
    "paradigm_info": [
     {
      "from": "1996-01-01",
@@ -174,8 +260,5 @@
    "split_inf": false
   }
  ],
- "submitted": "2016-12-05 02:00:26",
- "suggest": [
-  "tverrsnitt"
- ]
+ "submitted": "2024-11-04 12:41:52"
 }

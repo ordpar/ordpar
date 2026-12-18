@@ -1,0 +1,130 @@
+{
+ "article_id": 10855,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ $ lån til innkjøp av $ $ til betaling av $",
+      "items": [
+       {
+        "article_id": 32000,
+        "definition_id": 5,
+        "definition_order": 3,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 37598,
+          "lemma": "kreditt",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 10858,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 12690,
+          "lemma": "driftsmiddel",
+          "markdown_lemma": "driftsmiddel",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "driftsmidler"
+       },
+       {
+        "id": "el",
+        "type_": "relation"
+       },
+       {
+        "article_id": 111568,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 94516,
+          "lemma": "driftsutgift",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref",
+        "word_form": "driftsutgifter"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "kreditt",
+   "hgno": 0,
+   "id": 12687,
+   "inflection_class": "m1",
+   "initial_lexeme": "drift",
+   "junction": "s",
+   "lemma": "driftskreditt",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "driftskreditt"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "driftskreditten"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "driftskreditter"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "driftskredittene"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 564,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-12-10 11:11:05",
+ "suggest": [
+  "driftskreditt"
+ ]
+}

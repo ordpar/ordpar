@@ -1,0 +1,231 @@
+{
+ "article_id": 6746,
+ "body": {
+  "definitions": [
+   {
+    "elements": [
+     {
+      "content": "$ i et $ som forvalter et $ eller et $",
+      "items": [
+       {
+        "article_id": 5572,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 6549,
+          "lemma": "bestyrer",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 7140,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 8383,
+          "lemma": "bostyre",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 9813,
+          "lemma": "bustyre",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 31265,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 36790,
+          "lemma": "konkursbo",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 36791,
+          "lemma": "konkursbu",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       },
+       {
+        "article_id": 11471,
+        "definition_id": null,
+        "lemmas": [
+         {
+          "hgno": 0,
+          "id": 13426,
+          "lemma": "dødsbo",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 0,
+          "id": 13427,
+          "lemma": "dødsbu",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     },
+     {
+      "content": "$ $",
+      "items": [
+       {
+        "id": "jf",
+        "type_": "relation"
+       },
+       {
+        "article_id": 6739,
+        "definition_id": 6,
+        "definition_order": 1,
+        "lemmas": [
+         {
+          "hgno": 2,
+          "id": 7928,
+          "lemma": "bo",
+          "type_": "lemma"
+         },
+         {
+          "hgno": 3,
+          "id": 9451,
+          "lemma": "bu",
+          "type_": "lemma"
+         }
+        ],
+        "type_": "article_ref"
+       }
+      ],
+      "type_": "explanation"
+     }
+    ],
+    "id": 2,
+    "type_": "definition"
+   }
+  ],
+  "pronunciation": []
+ },
+ "lemmas": [
+  {
+   "final_lexeme": "bestyrer",
+   "hgno": 0,
+   "id": 7934,
+   "inflection_class": "m2",
+   "initial_lexeme": "bo",
+   "lemma": "bobestyrer",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "bobestyrer"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "bobestyreren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "bobestyrere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "bobestyrerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  },
+  {
+   "final_lexeme": "bestyrer",
+   "hgno": 0,
+   "id": 9458,
+   "inflection_class": "m2",
+   "initial_lexeme": "bu",
+   "lemma": "bubestyrer",
+   "paradigm_info": [
+    {
+     "from": "1996-01-01",
+     "inflection": [
+      {
+       "tags": [
+        "Sing",
+        "Ind"
+       ],
+       "word_form": "bubestyrer"
+      },
+      {
+       "tags": [
+        "Sing",
+        "Def"
+       ],
+       "word_form": "bubestyreren"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Ind"
+       ],
+       "word_form": "bubestyrere"
+      },
+      {
+       "tags": [
+        "Plur",
+        "Def"
+       ],
+       "word_form": "bubestyrerne"
+      }
+     ],
+     "inflection_group": "NOUN_regular",
+     "paradigm_id": 576,
+     "standardisation": "STANDARD",
+     "tags": [
+      "NOUN",
+      "Masc"
+     ],
+     "to": null
+    }
+   ],
+   "split_inf": false
+  }
+ ],
+ "submitted": "2020-08-18 09:17:24",
+ "suggest": [
+  "bobestyrer",
+  "bubestyrer"
+ ]
+}
